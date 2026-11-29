@@ -49,3 +49,14 @@ export function getSectionInitials(name: string): string {
   if (words.length === 1) return words[0].slice(0, 2).toUpperCase();
   return (words[0][0] + words[1][0]).toUpperCase();
 }
+
+/**
+ * Strips leading "Dr.", "د.", or "دكتور" prefixes so greeting and prescription
+ * letterhead consistently render "Dr. <name>" without duplicate titles.
+ */
+export function stripDoctorTitlePrefix(rawName: string): string {
+  return rawName
+    .trim()
+    .replace(/^(?:dr\.?|doctor|د\.?|د\/|دكتور)\s+/i, '')
+    .trim();
+}

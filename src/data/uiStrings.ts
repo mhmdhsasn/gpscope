@@ -80,6 +80,10 @@ export const UI_STRINGS = {
       en: 'Sections',
       ar: 'الأقسام',
     },
+    recentlyViewedHeading: {
+      en: 'Recently viewed',
+      ar: 'شوهد مؤخراً',
+    },
     favoritesHeading: {
       en: 'Favorites',
       ar: 'المفضلة',

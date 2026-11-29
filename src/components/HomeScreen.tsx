@@ -2,7 +2,6 @@ import React, { useMemo, useState } from 'react';
 import {
   Baby,
   Bookmark,
-  ChevronRight,
   Ear,
   Eye,
   HeartHandshake,
@@ -61,6 +60,7 @@ interface HomeScreenProps {
   branches: BranchSection[];
   cases: ClinicalCase[];
   bookmarks: BookmarkedProtocol[];
+  recentConditionIds: string[];
   recentSearches: RecentMedicalSearch[];
   onOpenSection: (sectionId: string) => void;
   onOpenCondition: (caseId: string) => void;
@@ -71,6 +71,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
   branches,
   cases,
   bookmarks,
+  recentConditionIds,
   recentSearches,
   onOpenSection,
   onOpenCondition,
@@ -90,12 +91,13 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
     [bookmarks]
   );
 
-  const favoriteCases = useMemo(() => {
+  const recentlyViewedCases = useMemo(() => {
     const map = new Map(cases.map((c) => [c.id, c]));
-    return bookmarks
-      .map((b) => map.get(b.caseId))
+    return recentConditionIds
+      .slice(0, 3)
+      .map((id) => map.get(id))
       .filter((c): c is ClinicalCase => c !== undefined);
-  }, [cases, bookmarks]);
+  }, [cases, recentConditionIds]);
 
   const normalizedQuery = useMemo(() => normalizeSearchText(query), [query]);
 
@@ -228,7 +230,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
           </section>
         ) : (
           <>
-            {/* 1. Sections: Clean Single-Column Vertical List */}
+            {/* 1. Sections: Clean Single-Column Vertical List (No Chevrons) */}
             <section aria-labelledby="sections-heading" className="space-y-3">
               <h2 id="sections-heading" className="text-[22px] font-bold text-[var(--ink)]">
                 {t(UI_STRINGS.home.sectionsHeading)}
@@ -246,70 +248,49 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
                       key={section.id}
                       type="button"
                       onClick={() => onOpenSection(section.id)}
-                      className="w-full min-h-[52px] px-4 py-3 rounded-[10px] bg-[var(--teal-tint)] text-[var(--teal-deep)] flex items-center justify-between gap-3 text-start"
+                      className="w-full min-h-[52px] px-4 py-3 rounded-[10px] bg-[var(--teal-tint)] text-[var(--teal-deep)] flex items-center gap-3 text-start"
                     >
-                      <div className="flex items-center gap-3 min-w-0">
-                        <Icon
-                          aria-hidden="true"
-                          className="w-5 h-5 text-[var(--teal-deep)] shrink-0"
-                        />
-                        <span className="text-base font-bold leading-snug break-words">
-                          {getBranchName(section)}
-                        </span>
-                      </div>
-
-                      <ChevronRight
+                      <Icon
                         aria-hidden="true"
-                        className="w-5 h-5 text-[var(--teal-deep)] shrink-0 rtl:rotate-180"
+                        className="w-5 h-5 text-[var(--teal-deep)] shrink-0"
                       />
+                      <span className="text-base font-bold leading-snug break-words">
+                        {getBranchName(section)}
+                      </span>
                     </button>
                   );
                 })}
               </div>
             </section>
 
-            {/* 2. Favorites as simple surface rows */}
-            <section aria-labelledby="home-favorites-heading" className="space-y-2.5">
-              <h2
-                id="home-favorites-heading"
-                className="text-[22px] font-bold text-[var(--ink)]"
-              >
-                {t(UI_STRINGS.home.favoritesHeading)}
-              </h2>
+            {/* 2. Recently Viewed (Up to 3 plain rows, hidden completely when empty) */}
+            {recentlyViewedCases.length > 0 && (
+              <section aria-labelledby="recently-viewed-heading" className="space-y-2">
+                <h2
+                  id="recently-viewed-heading"
+                  className="text-[20px] font-bold text-[var(--ink)]"
+                >
+                  {t(UI_STRINGS.home.recentlyViewedHeading)}
+                </h2>
 
-              {favoriteCases.length === 0 ? (
-                <p className="text-sm text-[var(--muted)]">
-                  {t(UI_STRINGS.home.noFavoritesYet)}
-                </p>
-              ) : (
-                <ul className="space-y-2">
-                  {favoriteCases.map((fav) => (
-                    <li key={fav.id}>
+                <ul className="border-t border-[var(--line)]">
+                  {recentlyViewedCases.map((recentItem) => (
+                    <li
+                      key={recentItem.id}
+                      className="border-b border-[var(--line)]"
+                    >
                       <button
                         type="button"
-                        onClick={() => onOpenCondition(fav.id)}
-                        className="w-full min-h-[48px] px-4 py-3 rounded-[8px] bg-[var(--surface)] text-[var(--ink)] flex items-center justify-between gap-3 text-start"
+                        onClick={() => onOpenCondition(recentItem.id)}
+                        className="w-full min-h-[46px] py-3 text-start text-base font-medium text-[var(--ink)] leading-snug break-words"
                       >
-                        <span className="text-base font-medium break-words">
-                          {t(fav.title)}
-                        </span>
-                        <span
-                          aria-hidden="true"
-                          className="text-xl leading-none text-[var(--muted)] shrink-0 rtl:rotate-180"
-                        >
-                          ›
-                        </span>
+                        {t(recentItem.title)}
                       </button>
                     </li>
                   ))}
                 </ul>
-              )}
-            </section>
-
-            {/* 3. Muted end line */}
-            <p className="text-sm text-[var(--muted)] pt-2">
-              {t(UI_STRINGS.home.moreComingSoon)}
-            </p>
+              </section>
+            )}
           </>
         )}
       </div>

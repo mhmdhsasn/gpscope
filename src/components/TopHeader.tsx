@@ -14,6 +14,7 @@ import {
   getReadAnnouncementIds,
   saveReadAnnouncementIds,
 } from '../utils/announcements';
+import { stripDoctorTitlePrefix } from '../utils/arabicNormalize';
 import { NotificationsModal } from './NotificationsModal';
 
 interface TopHeaderProps {
@@ -29,7 +30,13 @@ export const TopHeader: React.FC<TopHeaderProps> = ({
   onQueryChange,
   onOpenSettings,
 }) => {
-  const { t } = useApp();
+  const { lang, doctorName, t } = useApp();
+  const cleanDocName = stripDoctorTitlePrefix(doctorName);
+  const greetingText = cleanDocName
+    ? lang === 'ar'
+      ? `مرحباً، د. ${cleanDocName}`
+      : `Hello, Dr. ${cleanDocName}`
+    : t(UI_STRINGS.greeting);
   const [isSearchFocused, setIsSearchFocused] = useState(false);
   const [isNotificationsOpen, setIsNotificationsOpen] = useState(false);
   const [announcements, setAnnouncements] = useState<AnnouncementItem[]>(() =>
@@ -101,18 +108,20 @@ export const TopHeader: React.FC<TopHeaderProps> = ({
     isSearchFocused && query.trim().length === 0 && recentSearches.length > 0;
 
   return (
-    <header className="bg-[var(--teal)] text-white px-4 pt-5 pb-5 transition-colors duration-200">
-      <div className="max-w-xl mx-auto space-y-4">
-        <div className="flex items-start justify-between gap-3">
-          <div>
-            <p className="text-sm text-white/90">{t(UI_STRINGS.greeting)}</p>
-            <div className="flex items-center gap-2.5 mt-1">
-              <img
-                src="/logo.png"
-                alt="GP Scope"
-                className="w-8 h-8 rounded-lg object-cover shrink-0"
-              />
-              <h1 className="text-[24px] font-bold leading-tight">
+    <header className="bg-[var(--teal)] text-white px-4 pt-4 pb-4 transition-colors duration-200">
+      <div className="max-w-xl mx-auto space-y-3.5">
+        <div className="flex items-center justify-between gap-3">
+          <div className="flex items-center gap-3 min-w-0">
+            <img
+              src="/logo.png"
+              alt="GP Scope"
+              className="w-11 h-11 rounded-full object-contain bg-[#F2F5F7] p-0.5 shrink-0"
+            />
+            <div className="min-w-0">
+              <p className="text-[13px] font-medium text-white/85 leading-snug break-words">
+                {greetingText}
+              </p>
+              <h1 className="text-[22px] font-bold tracking-tight leading-tight text-white">
                 {t(UI_STRINGS.appTitle)}
               </h1>
             </div>
@@ -123,7 +132,7 @@ export const TopHeader: React.FC<TopHeaderProps> = ({
               type="button"
               onClick={() => setIsNotificationsOpen(true)}
               aria-label="Notifications"
-              className="relative min-h-[44px] min-w-[44px] inline-flex items-center justify-center rounded-[8px] border border-white/35 text-white hover:bg-white/10 focus-visible:outline-white shrink-0 transition-colors duration-150"
+              className="relative min-h-[44px] min-w-[44px] inline-flex items-center justify-center rounded-[10px] bg-white/10 border border-white/20 text-white hover:bg-white/20 focus-visible:outline-white shrink-0 transition-colors duration-150"
             >
               <Bell className="w-5 h-5" />
               {hasUnreadAnnouncements && (
@@ -138,7 +147,7 @@ export const TopHeader: React.FC<TopHeaderProps> = ({
               type="button"
               onClick={onOpenSettings}
               aria-label="Settings"
-              className="min-h-[44px] min-w-[44px] inline-flex items-center justify-center rounded-[8px] border border-white/35 text-white hover:bg-white/10 focus-visible:outline-white shrink-0 transition-colors duration-150"
+              className="min-h-[44px] min-w-[44px] inline-flex items-center justify-center rounded-[10px] bg-white/10 border border-white/20 text-white hover:bg-white/20 focus-visible:outline-white shrink-0 transition-colors duration-150"
             >
               <Settings className="w-5 h-5" />
             </button>
@@ -150,7 +159,7 @@ export const TopHeader: React.FC<TopHeaderProps> = ({
           <div className="relative flex items-center">
             <Search
               aria-hidden="true"
-              className="w-5 h-5 text-[#566573] absolute start-3.5 pointer-events-none"
+              className="w-4 h-4 text-[#42635F] absolute start-3.5 pointer-events-none"
             />
             <input
               ref={inputRef}
@@ -172,7 +181,7 @@ export const TopHeader: React.FC<TopHeaderProps> = ({
               placeholder={t(UI_STRINGS.home.searchPlaceholder)}
               aria-label={t(UI_STRINGS.home.searchPlaceholder)}
               aria-expanded={showRecentDropdown}
-              className="w-full min-h-[48px] bg-white text-[#16202A] placeholder:text-[#566573] rounded-[10px] ps-11 pe-11 py-2.5 text-base border-0 focus:outline-none focus:ring-2 focus:ring-white"
+              className="w-full min-h-[46px] bg-[#E8F3F1] focus:bg-white text-[#132A28] placeholder:text-[#42635F] rounded-xl ps-10 pe-10 py-2 text-[15px] border border-white/30 focus:outline-none focus:ring-2 focus:ring-white/60 transition-colors duration-150"
             />
             {query && (
               <button
@@ -184,9 +193,9 @@ export const TopHeader: React.FC<TopHeaderProps> = ({
                   setIsSearchFocused(true);
                 }}
                 aria-label={t(UI_STRINGS.home.clearSearch)}
-                className="min-h-[44px] min-w-[44px] absolute end-1 inline-flex items-center justify-center text-[#566573] hover:text-[#16202A]"
+                className="min-h-[44px] min-w-[44px] absolute end-1 inline-flex items-center justify-center text-[#42635F] hover:text-[#132A28]"
               >
-                <X className="w-5 h-5" />
+                <X className="w-4 h-4" />
               </button>
             )}
           </div>
