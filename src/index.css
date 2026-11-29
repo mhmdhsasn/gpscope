@@ -35,7 +35,7 @@
     /* Editorial & Clinical Font Stack Tokens */
     --display-font: 'Plus Jakarta Sans', 'IBM Plex Sans Arabic', 'Inter', system-ui, -apple-system, sans-serif;
     --ui-font: 'Inter', 'IBM Plex Sans Arabic', system-ui, -apple-system, 'Segoe UI', Tahoma, sans-serif;
-    --hand-font: 'Caveat', 'IBM Plex Sans Arabic', system-ui, cursive;
+    --hand-font: 'Kalam', 'IBM Plex Sans Arabic', system-ui, cursive;
   }
 
   .dark {
@@ -123,18 +123,6 @@
 @layer utilities {
   .pb-safe {
     padding-bottom: env(safe-area-inset-bottom, 0px);
-  }
-
-  /* Faint horizontal ruled lines behind prescription handwriting */
-  .rx-sheet-rules {
-    background-image: repeating-linear-gradient(
-      to bottom,
-      transparent 0px,
-      transparent 29px,
-      var(--paper-rule) 29px,
-      var(--paper-rule) 30px
-    );
-    line-height: 30px;
   }
 
   .animate-scope-wiggle {

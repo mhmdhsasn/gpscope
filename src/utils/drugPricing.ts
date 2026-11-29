@@ -282,29 +282,71 @@ export function resolvePrescriptionDrugPricing(
         ? `${sortedTradeLocalized} (${nameLocalized})`
         : nameLocalized;
 
-    const rawSegments = tradeEn
-      .replace(/\([^)]*\)/g, ' ')
-      .split(/\s*(?:\+|\/|,|\bor\b|\band\b)\s*/i)
-      .map((s) => s.trim())
+    const cleanedTradeEn = tradeEn.replace(/\([^)]*\)/g, ' ');
+    const plusGroups = cleanedTradeEn
+      .split(/\s*\+\s*/)
+      .map((g) => g.trim())
       .filter(Boolean);
 
     const seenBrands = new Set<string>();
-    const allCandidateCount = rawSegments.length;
-    const pricedItems: Array<{ brand: string; price: number; idx: number }> = [];
+    let allCandidateCount = 0;
+    let pricedItems: Array<{ brand: string; price: number; idx: number }> = [];
 
-    rawSegments.forEach((seg, idx) => {
-      const price = getBrandPrice(seg);
-      const shortBrand = cleanShortBrandDisplay(seg) || seg;
-      const dedupeKey = shortBrand.toLowerCase();
-      if (price !== null && !seenBrands.has(dedupeKey)) {
-        seenBrands.add(dedupeKey);
-        pricedItems.push({ brand: shortBrand, price, idx });
+    if (plusGroups.length >= 2) {
+      // Multi-drug '+' combination: preserve left-to-right '+' group order,
+      // and when total priced candidates > 4, pick the lead priced brand per '+' drug group.
+      const pricedByGroup: Array<Array<{ brand: string; price: number; idx: number }>> = [];
+      let runningIdx = 0;
+
+      for (const group of plusGroups) {
+        const groupSegs = group
+          .split(/\s*(?:\/|,|\bor\b|\band\b)\s*/i)
+          .map((s) => s.trim())
+          .filter(Boolean);
+        allCandidateCount += groupSegs.length;
+
+        const groupPriced: Array<{ brand: string; price: number; idx: number }> = [];
+        for (const seg of groupSegs) {
+          const price = getBrandPrice(seg);
+          const shortBrand = cleanShortBrandDisplay(seg) || seg;
+          const dedupeKey = shortBrand.toLowerCase();
+          if (price !== null && !seenBrands.has(dedupeKey)) {
+            seenBrands.add(dedupeKey);
+            groupPriced.push({ brand: shortBrand, price, idx: runningIdx });
+          }
+          runningIdx += 1;
+        }
+        if (groupPriced.length > 0) {
+          pricedByGroup.push(groupPriced);
+        }
       }
-    });
 
-    pricedItems.sort((a, b) =>
-      a.price !== b.price ? a.price - b.price : a.idx - b.idx
-    );
+      const totalPriced = pricedByGroup.reduce((acc, g) => acc + g.length, 0);
+      pricedItems =
+        totalPriced > 4
+          ? pricedByGroup.map((g) => g[0]).slice(0, 4)
+          : pricedByGroup.flat();
+    } else {
+      const rawSegments = cleanedTradeEn
+        .split(/\s*(?:\/|,|\bor\b|\band\b)\s*/i)
+        .map((s) => s.trim())
+        .filter(Boolean);
+      allCandidateCount = rawSegments.length;
+
+      rawSegments.forEach((seg, idx) => {
+        const price = getBrandPrice(seg);
+        const shortBrand = cleanShortBrandDisplay(seg) || seg;
+        const dedupeKey = shortBrand.toLowerCase();
+        if (price !== null && !seenBrands.has(dedupeKey)) {
+          seenBrands.add(dedupeKey);
+          pricedItems.push({ brand: shortBrand, price, idx });
+        }
+      });
+
+      pricedItems.sort((a, b) =>
+        a.price !== b.price ? a.price - b.price : a.idx - b.idx
+      );
+    }
 
     const priceBadges: PrescriptionPriceBadge[] = pricedItems.map((item) => ({
       key: item.brand,
