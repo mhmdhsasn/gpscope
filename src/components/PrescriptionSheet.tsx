@@ -1,4 +1,14 @@
-import React, { useState } from 'react';
+import React from 'react';
+import {
+  Baby,
+  Ear,
+  Eye,
+  HeartHandshake,
+  Scissors,
+  Siren,
+  Sparkles,
+  Stethoscope,
+} from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { UI_STRINGS } from '../data/uiStrings';
 import type {
@@ -6,6 +16,7 @@ import type {
   ClinicalCase,
   Language,
   PatientVariant,
+  SpecialtyIconName,
   StructuredDrug,
 } from '../types/clinical';
 import {
@@ -13,7 +24,34 @@ import {
   resolveText,
   stripDoctorTitlePrefix,
 } from '../utils/arabicNormalize';
-import { BranchLogo } from './BranchLogo';
+
+const SPECIALTY_ICON_MAP: Record<
+  SpecialtyIconName,
+  React.ComponentType<{ className?: string }>
+> = {
+  Siren,
+  Stethoscope,
+  Baby,
+  Scissors,
+  HeartHandshake,
+  Eye,
+  Ear,
+  Sparkles,
+};
+
+const SECTION_ID_FALLBACK_ICON: Record<
+  string,
+  React.ComponentType<{ className?: string }>
+> = {
+  emergency: Siren,
+  'internal-medicine': Stethoscope,
+  pediatrics: Baby,
+  surgery: Scissors,
+  obgyn: HeartHandshake,
+  ophthalmology: Eye,
+  ent: Ear,
+  dermatology: Sparkles,
+};
 
 export interface PrescriptionSheetProps {
   condition: ClinicalCase;
@@ -108,11 +146,13 @@ export const PrescriptionSheet: React.FC<PrescriptionSheetProps> = ({
   section,
   variant,
 }) => {
-  const { lang, doctorName, clinicName, t, tList } = useApp();
+  const { lang, doctorName, t, tList } = useApp();
   const cleanDocName = stripDoctorTitlePrefix(doctorName);
-  const [patientName, setPatientName] = useState('');
-  const [patientAge, setPatientAge] = useState('');
-  const [patientDate, setPatientDate] = useState('');
+
+  const SectionIcon =
+    (section.icon ? SPECIALTY_ICON_MAP[section.icon] : undefined) ??
+    SECTION_ID_FALLBACK_ICON[section.id] ??
+    Stethoscope;
 
   const sectionTitle = lang === 'ar' ? section.nameAr || section.name : section.name;
   const activeDrugs: StructuredDrug[] = variant?.drugs ?? condition.drugs ?? [];
@@ -129,93 +169,24 @@ export const PrescriptionSheet: React.FC<PrescriptionSheetProps> = ({
       aria-label="Prescription sheet"
       className="bg-[var(--paper-bg)] text-[var(--paper-ink)] border border-[var(--paper-line)] rounded-[8px] shadow-[0_1px_4px_rgba(22,32,42,0.06)] overflow-hidden"
     >
-      {/* 1. Printed Letterhead */}
-      <header className="px-4 sm:px-5 pt-4 pb-3.5 border-b border-[var(--paper-line)] flex flex-wrap items-center justify-between gap-3">
-        <div className="flex items-center gap-3 min-w-0">
-          <BranchLogo section={section} size={40} />
-          <div className="text-[17px] font-bold text-[var(--paper-ink)] leading-snug break-words">
+      {/* 1. Clean Prescription Header */}
+      <header className="px-4 sm:px-5 py-3 border-b border-[var(--paper-line)] flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
+        <div className="flex items-center gap-2 min-w-0">
+          <SectionIcon
+            aria-hidden="true"
+            className="w-[18px] h-[18px] text-[#0F766E] shrink-0"
+          />
+          <div className="text-[16px] font-bold text-[var(--paper-ink)] leading-snug break-words">
             {sectionTitle}
           </div>
         </div>
 
-        {/* Doctor & Clinic Name from Settings (or blank rules when empty) */}
-        <div className="text-xs text-[var(--paper-muted)] space-y-1.5 min-w-[175px]">
-          <div className="flex items-baseline gap-1.5">
-            <span className="font-medium shrink-0">
-              {t(UI_STRINGS.prescription.doctorLabel)}
-            </span>
-            {cleanDocName ? (
-              <span className="font-semibold text-[var(--paper-ink)] break-words">
-                {cleanDocName}
-              </span>
-            ) : (
-              <span
-                aria-hidden="true"
-                className="flex-1 border-b border-[var(--paper-line)] inline-block min-w-[110px] h-3.5"
-              />
-            )}
+        {cleanDocName && (
+          <div className="text-sm font-semibold text-[var(--paper-muted)] break-words">
+            {`${t(UI_STRINGS.prescription.doctorLabel)} ${cleanDocName}`}
           </div>
-
-          <div className="flex items-baseline gap-1.5">
-            <span className="font-medium shrink-0">
-              {t(UI_STRINGS.prescription.clinicLabel)}
-            </span>
-            {clinicName.trim() ? (
-              <span className="font-semibold text-[var(--paper-ink)] break-words">
-                {clinicName.trim()}
-              </span>
-            ) : (
-              <span
-                aria-hidden="true"
-                className="flex-1 border-b border-[var(--paper-line)] inline-block min-w-[110px] h-3.5"
-              />
-            )}
-          </div>
-        </div>
+        )}
       </header>
-
-      {/* 2. Patient Line with Blank Rules: Name, Age, Date */}
-      <div className="px-4 sm:px-5 py-3 border-b border-[var(--paper-line)] flex flex-wrap items-baseline gap-x-4 gap-y-2 text-xs text-[var(--paper-muted)]">
-        <label className="flex items-baseline gap-1.5 flex-1 min-w-[155px]">
-          <span className="font-medium shrink-0">
-            {t(UI_STRINGS.prescription.patientName)}
-          </span>
-          <input
-            type="text"
-            value={patientName}
-            onChange={(e) => setPatientName(e.target.value)}
-            aria-label={t(UI_STRINGS.prescription.patientName)}
-            className="w-full bg-transparent border-b border-[var(--paper-line)] focus:border-[var(--pen-blue)] focus:outline-none px-1 font-hand text-[19px] leading-none text-[var(--pen-blue)]"
-          />
-        </label>
-
-        <label className="flex items-baseline gap-1.5 w-20 shrink-0">
-          <span className="font-medium shrink-0">
-            {t(UI_STRINGS.prescription.patientAge)}
-          </span>
-          <input
-            type="text"
-            value={patientAge}
-            onChange={(e) => setPatientAge(e.target.value)}
-            aria-label={t(UI_STRINGS.prescription.patientAge)}
-            className="w-full bg-transparent border-b border-[var(--paper-line)] focus:border-[var(--pen-blue)] focus:outline-none px-1 font-hand text-[19px] leading-none text-[var(--pen-blue)] text-center"
-          />
-        </label>
-
-        <label className="flex items-baseline gap-1.5 w-32 shrink-0">
-          <span className="font-medium shrink-0">
-            {t(UI_STRINGS.prescription.patientDate)}
-          </span>
-          <input
-            type="text"
-            dir="ltr"
-            value={patientDate}
-            onChange={(e) => setPatientDate(e.target.value)}
-            aria-label={t(UI_STRINGS.prescription.patientDate)}
-            className="w-full bg-transparent border-b border-[var(--paper-line)] focus:border-[var(--pen-blue)] focus:outline-none px-1 font-hand text-[18px] leading-none text-[var(--pen-blue)] text-center"
-          />
-        </label>
-      </div>
 
       {/* 3. Ruled Paper Body with Red ℞ and Pen-Blue (#1B2A6B) Handwriting */}
       <div className="rx-sheet-rules px-4 sm:px-5 pt-2 pb-5">

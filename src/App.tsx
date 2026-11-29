@@ -14,6 +14,7 @@ import { CalculatorsScreen } from './components/CalculatorsScreen';
 import { DrugsScreen } from './components/DrugsScreen';
 import { SettingsScreen } from './components/SettingsScreen';
 import { InstallPromptBanner } from './components/InstallPromptBanner';
+import { AiChatWidget } from './components/AiChatWidget';
 
 const CLINICAL_CASES = casesData as ClinicalCase[];
 
@@ -106,7 +107,7 @@ const BrandSplashScreen: React.FC = () => {
         </div>
 
         <div className="space-y-1">
-          <h1 className="text-[26px] font-bold tracking-tight text-[var(--ink)]">
+          <h1 className="font-display text-[26px] font-extrabold tracking-tight text-slate-900 dark:text-[var(--ink)]">
             {t(UI_STRINGS.appTitle)}
           </h1>
           <p className="text-sm text-[var(--muted)]">
@@ -146,6 +147,7 @@ const GPScopeShell: React.FC = () => {
       return false;
     }
   });
+  const [isInstallBannerVisible, setIsInstallBannerVisible] = useState(false);
 
   useEffect(() => {
     if (!showSplash) return;
@@ -267,7 +269,7 @@ const GPScopeShell: React.FC = () => {
 
   return (
     <div className="min-h-dvh flex flex-col bg-[var(--bg)] text-[var(--ink)]">
-      <main className="flex-1 w-full pb-24">
+      <main className="flex-1 w-full pb-28">
         {isSettingsOpen ? (
           <SettingsScreen onBack={() => setIsSettingsOpen(false)} />
         ) : activeCondition && activeSection ? (
@@ -325,7 +327,12 @@ const GPScopeShell: React.FC = () => {
         </div>
       )}
 
-      <InstallPromptBanner />
+      <InstallPromptBanner onVisibilityChange={setIsInstallBannerVisible} />
+
+      <AiChatWidget
+        liftAboveBanner={isInstallBannerVisible}
+        onOpenCondition={handleOpenCondition}
+      />
 
       <BottomNav
         activeTab={isSettingsOpen ? null : activeTab}

@@ -2,6 +2,7 @@ import React, { useMemo, useState } from 'react';
 import {
   Baby,
   Bookmark,
+  ChevronRight,
   Ear,
   Eye,
   HeartHandshake,
@@ -91,6 +92,11 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
     [bookmarks]
   );
 
+  const branchById = useMemo(
+    () => new Map(branches.map((b) => [b.id, b])),
+    [branches]
+  );
+
   const recentlyViewedCases = useMemo(() => {
     const map = new Map(cases.map((c) => [c.id, c]));
     return recentConditionIds
@@ -174,11 +180,11 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
       />
 
       {/* Body */}
-      <div className="max-w-xl mx-auto px-4 pt-2 pb-6 space-y-6">
+      <div className="max-w-xl mx-auto px-4 pt-0 pb-6 space-y-6">
         {normalizedQuery ? (
           /* Live Search Results */
           <section aria-label={t(UI_STRINGS.home.searchResultsHeading)} className="space-y-2">
-            <h2 className="text-lg font-semibold text-[var(--ink)]">
+            <h2 className="font-display text-lg font-bold tracking-tight text-slate-900 dark:text-[var(--ink)]">
               {t(UI_STRINGS.home.searchResultsHeading)}
             </h2>
 
@@ -232,7 +238,10 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
           <>
             {/* 1. Sections: Clean Single-Column Vertical List (No Chevrons) */}
             <section aria-labelledby="sections-heading" className="space-y-3">
-              <h2 id="sections-heading" className="text-lg font-semibold text-[var(--ink)]">
+              <h2
+                id="sections-heading"
+                className="font-display text-lg font-bold tracking-tight text-slate-900 dark:text-[var(--ink)]"
+              >
                 {t(UI_STRINGS.home.sectionsHeading)}
               </h2>
 
@@ -263,31 +272,51 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
               </div>
             </section>
 
-            {/* 2. Recently Viewed (Up to 3 plain rows, hidden completely when empty) */}
+            {/* 2. Recently Viewed (Up to 3 clinical cards, hidden completely when empty) */}
             {recentlyViewedCases.length > 0 && (
-              <section aria-labelledby="recently-viewed-heading" className="space-y-2">
+              <section aria-labelledby="recently-viewed-heading" className="space-y-3">
                 <h2
                   id="recently-viewed-heading"
-                  className="text-lg font-semibold text-[var(--ink)]"
+                  className="font-display text-lg font-bold tracking-tight text-slate-900 dark:text-[var(--ink)]"
                 >
                   {t(UI_STRINGS.home.recentlyViewedHeading)}
                 </h2>
 
-                <ul className="border-t border-[var(--line)]">
-                  {recentlyViewedCases.map((recentItem) => (
-                    <li
-                      key={recentItem.id}
-                      className="border-b border-[var(--line)]"
-                    >
-                      <button
-                        type="button"
-                        onClick={() => onOpenCondition(recentItem.id)}
-                        className="w-full min-h-[46px] py-3 text-start text-base font-medium text-[var(--ink)] leading-snug break-words"
-                      >
-                        {t(recentItem.title)}
-                      </button>
-                    </li>
-                  ))}
+                <ul className="flex flex-col gap-2.5">
+                  {recentlyViewedCases.map((recentItem) => {
+                    const itemBranch = branchById.get(
+                      recentItem.sectionId ?? recentItem.categoryId ?? ''
+                    );
+                    const departmentLabel = itemBranch
+                      ? getBranchName(itemBranch)
+                      : '';
+
+                    return (
+                      <li key={recentItem.id}>
+                        <button
+                          type="button"
+                          onClick={() => onOpenCondition(recentItem.id)}
+                          className="w-full min-h-[56px] px-4 py-3 rounded-xl bg-white dark:bg-[var(--surface)] border border-slate-200/90 dark:border-[var(--line)] shadow-xs hover:bg-slate-50/90 dark:hover:bg-slate-800/60 hover:border-[#0F766E]/35 dark:hover:border-[#7FE3D9]/35 flex items-center justify-between gap-3 text-start transition-colors duration-150"
+                        >
+                          <div className="min-w-0 flex-1 space-y-1">
+                            <div className="text-base font-semibold text-slate-900 dark:text-[var(--ink)] leading-snug break-words">
+                              {t(recentItem.title)}
+                            </div>
+                            {departmentLabel && (
+                              <span className="inline-flex items-center text-xs font-medium px-2 py-0.5 rounded-md bg-[var(--teal-tint)] text-[var(--teal-deep)]">
+                                {departmentLabel}
+                              </span>
+                            )}
+                          </div>
+
+                          <ChevronRight
+                            aria-hidden="true"
+                            className="w-4 h-4 text-slate-400 dark:text-[var(--muted)] shrink-0 rtl:rotate-180"
+                          />
+                        </button>
+                      </li>
+                    );
+                  })}
                 </ul>
               </section>
             )}

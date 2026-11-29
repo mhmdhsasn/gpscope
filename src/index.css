@@ -32,9 +32,10 @@
     --paper-line: #D9E0E5;
     --paper-rule: #E8EEF2;
 
-    /* Single Handwriting Variable (swappable later for custom doctor font file) */
-    --hand-font: 'Caveat', 'Noto Sans Arabic', system-ui, cursive;
-    --ui-font: 'Inter', system-ui, -apple-system, 'Segoe UI', 'Noto Sans Arabic', Tahoma, sans-serif;
+    /* Editorial & Clinical Font Stack Tokens */
+    --display-font: 'Plus Jakarta Sans', 'IBM Plex Sans Arabic', 'Inter', system-ui, -apple-system, sans-serif;
+    --ui-font: 'Inter', 'IBM Plex Sans Arabic', system-ui, -apple-system, 'Segoe UI', Tahoma, sans-serif;
+    --hand-font: 'Caveat', 'IBM Plex Sans Arabic', system-ui, cursive;
   }
 
   .dark {
@@ -72,6 +73,8 @@
     background-color: var(--bg);
     color: var(--ink);
     font-family: var(--ui-font);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
     -webkit-tap-highlight-color: transparent;
     text-rendering: optimizeLegibility;
   }
@@ -83,6 +86,14 @@
     font-family: var(--ui-font);
     font-size: 16px;
     line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--display-font);
   }
 
   h1,

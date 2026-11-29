@@ -238,6 +238,22 @@ export const UI_STRINGS = {
       en: 'Red flags:',
       ar: 'علامات الخطر:',
     },
+    basicNoteCardTitle: {
+      en: 'Basic note',
+      ar: 'ملاحظة أساسية',
+    },
+    ifNoResponseCardTitle: {
+      en: 'If no response',
+      ar: 'عند عدم الاستجابة',
+    },
+    contraindicationsCardTitle: {
+      en: 'Contraindications',
+      ar: 'موانع الاستعمال',
+    },
+    redFlagsCardTitle: {
+      en: 'Red flags',
+      ar: 'علامات الخطر',
+    },
     copyPrescription: {
       en: 'Copy prescription',
       ar: 'نسخ الروشتة',
@@ -394,6 +410,124 @@ export const UI_STRINGS = {
     copiedDose: {
       en: 'Calculated dose copied',
       ar: 'تم نسخ الجرعة المحسوبة',
+    },
+  },
+  aiChat: {
+    fabLabel: {
+      en: 'AI Assistant',
+      ar: 'المساعد الطبي',
+    },
+    fabAriaLabel: {
+      en: 'Open GP Scope AI clinical assistant',
+      ar: 'فتح المساعد الطبي الذكي GP Scope',
+    },
+    modalTitle: {
+      en: 'GP Scope AI',
+      ar: 'مساعد GP Scope الذكي',
+    },
+    modalSubtitle: {
+      en: 'Clinical Reference Aid',
+      ar: 'مساعد مرجعي سريري',
+    },
+    disclaimer: {
+      en: 'AI clinical reference aid — correlate with bedside assessment and clinical judgment.',
+      ar: 'أداة مرجعية سريرية بالذكاء الاصطناعي — لا تغني عن الفحص السريري والحكم الطبي المباشر.',
+    },
+    clearChat: {
+      en: 'Clear chat',
+      ar: 'مسح المحادثة',
+    },
+    closeAriaLabel: {
+      en: 'Close AI assistant',
+      ar: 'إغلاق المساعد الذكي',
+    },
+    emptyTitle: {
+      en: 'Ask a clinical question',
+      ar: 'اسأل سؤالاً طبياً سريرياً',
+    },
+    emptySubtitle: {
+      en: 'Quick differential diagnosis, drug alternatives, pediatric/pregnancy cautions, or red flags.',
+      ar: 'مراجعة سريعة للتشخيص التفريقي، بدائل الأدوية، محاذير الحمل والأطفال، أو علامات الخطر.',
+    },
+    startersHeading: {
+      en: 'Quick clinical prompts',
+      ar: 'أسئلة سريرية سريعة',
+    },
+    starterDifferentialBadge: {
+      en: 'Differential Dx',
+      ar: 'تشخيص تفريقي',
+    },
+    starterDifferentialPrompt: {
+      en: 'Concise differential diagnosis and initial ER workup for acute epigastric pain in an adult.',
+      ar: 'التشخيص التفريقي المختصر والفحوصات الأولية لألم فم المعدة الحاد في الطوارئ لبالغ.',
+    },
+    starterAlternativesBadge: {
+      en: 'Drug alternatives',
+      ar: 'بدائل دوائية',
+    },
+    starterAlternativesPrompt: {
+      en: 'Safe oral antibiotic alternatives for an adult with beta-lactam allergy and acute bacterial sinusitis.',
+      ar: 'بدائل المضادات الحيوية الفموية الآمنة لبالغ لديه حساسية بنسلين ومصاب بالتهاب الجيوب الأنفية الحاد.',
+    },
+    starterCautionsBadge: {
+      en: 'Pregnancy & Pediatrics',
+      ar: 'الحمل والأطفال',
+    },
+    starterCautionsPrompt: {
+      en: 'Which common outpatient analgesics and antiemetics are safe versus contraindicated in pregnancy?',
+      ar: 'ما هي المسكنات ومضادات القيء الشائعة الآمنة والممنوعة أثناء الحمل؟',
+    },
+    starterRedFlagsBadge: {
+      en: 'Red flags',
+      ar: 'علامات الخطر',
+    },
+    starterRedFlagsPrompt: {
+      en: 'Key red flags requiring urgent hospital referral in a febrile child under 5 years without clear focus.',
+      ar: 'أهم علامات الخطر التي تستدعي التحويل العاجل للمستشفى في طفل أقل من 5 سنوات يعاني من حمى بدون بؤرة واضحة.',
+    },
+    inputPlaceholder: {
+      en: 'Ask about differentials, drugs, dosing cautions, or red flags...',
+      ar: 'اسأل عن التشخيص التفريقي، الأدوية، محاذير الجرعات، أو علامات الخطر...',
+    },
+    sendAriaLabel: {
+      en: 'Send clinical question',
+      ar: 'إرسال السؤال الطبي',
+    },
+    thinking: {
+      en: 'Reviewing clinical reference...',
+      ar: 'جاري مراجعة المرجع السريري...',
+    },
+    offlineBanner: {
+      en: 'You are offline. AI chat requires internet — all GP Scope protocols, calculators, and Drug Index remain available offline.',
+      ar: 'أنت غير متصل بالإنترنت. المحادثة الذكية تتطلب إنترنت — بينما تعمل جميع البروتوكولات والحاسبات ودليل الأدوية بدون إنترنت.',
+    },
+    offlineSendError: {
+      en: 'No internet connection. Reconnect to use GP Scope AI.',
+      ar: 'لا يوجد اتصال بالإنترنت. يرجى الاتصال بالإنترنت لاستخدام المساعد الذكي.',
+    },
+    missingKeyError: {
+      en: 'AI service is not configured yet. Add GEMINI_API_KEY in your server environment variables.',
+      ar: 'لم يتم ضبط مفتاح الخدمة بعد. أضف GEMINI_API_KEY في متغيرات بيئة الخادم.',
+    },
+    rateLimitError: {
+      en: 'Rate limit reached on Gemini API. Please wait a few seconds and try again.',
+      ar: 'تم الوصول للحد المؤقت للطلبات في Gemini. يرجى الانتظار بضع ثوانٍ ثم المحاولة مرة أخرى.',
+    },
+    endpointUnavailableError: {
+      en: 'The /api/chat endpoint is unreachable in this environment. Deploy to Vercel or run the dev server with GEMINI_API_KEY configured.',
+      ar: 'نقطة الاتصال /api/chat غير متاحة في هذه البيئة. يرجى النشر على Vercel أو تشغيل خادم التطوير مع ضبط GEMINI_API_KEY.',
+    },
+    genericError: {
+      en: 'Unable to complete the AI request right now. Please check your connection and try again.',
+      ar: 'تعذر إتمام الطلب حالياً. يرجى التحقق من الاتصال والمحاولة مرة أخرى.',
+    },
+    retryBtn: {
+      en: 'Retry',
+      ar: 'إعادة المحاولة',
+    },
+    groundedBadge: {
+      en: 'Grounded in GP Scope DB',
+      ar: 'مستند إلى قاعدة بيانات GP Scope',
     },
   },
 } satisfies Record<string, unknown>;

@@ -35,7 +35,13 @@ function detectIOSSafari(): boolean {
   return isSafari;
 }
 
-export const InstallPromptBanner: React.FC = () => {
+interface InstallPromptBannerProps {
+  onVisibilityChange?: (visible: boolean) => void;
+}
+
+export const InstallPromptBanner: React.FC<InstallPromptBannerProps> = ({
+  onVisibilityChange,
+}) => {
   const { t } = useApp();
   const [deferredPrompt, setDeferredPrompt] = useState<BeforeInstallPromptEvent | null>(null);
   const [isStandalone, setIsStandalone] = useState<boolean>(() => isRunningStandalone());
@@ -102,14 +108,15 @@ export const InstallPromptBanner: React.FC = () => {
     }
   };
 
-  if (isStandalone || isDismissed) {
-    return null;
-  }
-
   const showNativeInstall = deferredPrompt !== null;
   const showIOSHint = !showNativeInstall && isIOSSafari;
+  const isVisible = !isStandalone && !isDismissed && (showNativeInstall || showIOSHint);
 
-  if (!showNativeInstall && !showIOSHint) {
+  useEffect(() => {
+    onVisibilityChange?.(isVisible);
+  }, [isVisible, onVisibilityChange]);
+
+  if (!isVisible) {
     return null;
   }
 

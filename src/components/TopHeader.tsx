@@ -14,7 +14,6 @@ import {
   getReadAnnouncementIds,
   saveReadAnnouncementIds,
 } from '../utils/announcements';
-import { stripDoctorTitlePrefix } from '../utils/arabicNormalize';
 import { GPScopeLogoMark } from './GPScopeLogoMark';
 import { NotificationsModal } from './NotificationsModal';
 
@@ -31,13 +30,7 @@ export const TopHeader: React.FC<TopHeaderProps> = ({
   onQueryChange,
   onOpenSettings,
 }) => {
-  const { lang, doctorName, t } = useApp();
-  const cleanDocName = stripDoctorTitlePrefix(doctorName);
-  const greetingText = cleanDocName
-    ? lang === 'ar'
-      ? `مرحباً، د. ${cleanDocName}`
-      : `Hello, Dr. ${cleanDocName}`
-    : t(UI_STRINGS.greeting);
+  const { t } = useApp();
 
   const [isSearchFocused, setIsSearchFocused] = useState(false);
   const [isNotificationsOpen, setIsNotificationsOpen] = useState(false);
@@ -119,10 +112,9 @@ export const TopHeader: React.FC<TopHeaderProps> = ({
             <GPScopeLogoMark className="w-[42px] h-[42px]" />
             <h1
               dir="ltr"
-              className="text-[22px] leading-none tracking-[-0.01em] text-white select-none"
+              className="font-display text-[22px] font-extrabold leading-none tracking-tight text-white select-none"
             >
-              <span className="font-bold">GP</span>{' '}
-              <span className="font-medium">Scope</span>
+              {t(UI_STRINGS.appTitle)}
             </h1>
           </div>
 
@@ -155,15 +147,8 @@ export const TopHeader: React.FC<TopHeaderProps> = ({
         </div>
       </header>
 
-      {/* 2. Plain Greeting Line Below Header */}
-      <div className="max-w-xl mx-auto px-4 pt-3.5 pb-1">
-        <p className="text-[15px] font-normal text-[#566573] dark:text-[var(--muted)] leading-normal break-words">
-          {greetingText}
-        </p>
-      </div>
-
-      {/* 3. Sticky Full-Width Search Bar Beneath the 64px Header */}
-      <div className="sticky top-16 z-30 bg-[var(--bg)] px-4 py-2.5">
+      {/* 2. Sticky Full-Width 48px Search Bar First Beneath Header (16px top & bottom spacing) */}
+      <div className="sticky top-16 z-30 bg-[var(--bg)] px-4 py-4">
         <div ref={searchWrapperRef} className="max-w-xl mx-auto relative">
           <div className="relative flex items-center">
             <Search

@@ -69,6 +69,14 @@ export const PrescriptionScreen: React.FC<PrescriptionScreenProps> = ({
   const ifNoResponse = t(condition.ifNoResponse).trim();
   const contraindications = t(condition.contraindications).trim();
   const redFlags = tList(condition.redFlags);
+  const formattedRedFlags = useMemo(
+    () =>
+      redFlags
+        .flatMap((item) => item.split(/\s*(?:·|\n)\s*/))
+        .map((s) => s.trim())
+        .filter(Boolean),
+    [redFlags]
+  );
 
   const handleBookmark = async () => {
     const saved = await toggleBookmark(condition.id);
@@ -197,48 +205,69 @@ export const PrescriptionScreen: React.FC<PrescriptionScreenProps> = ({
           variant={activeVariant}
         />
 
-        {/* Understated Editorial Clinical Notes + Single Copy Prescription Button */}
+        {/* Distinct Scannable Protocol Note Cards + Single Copy Prescription Button */}
         <div className="pt-1">
-          {(basicNotes || ifNoResponse || contraindications || redFlags.length > 0) && (
-            <div className="border-b border-[var(--line)] mb-4 text-sm text-[var(--ink)] leading-relaxed">
-              {/* 1. Basic note / action */}
+          {(basicNotes ||
+            ifNoResponse ||
+            contraindications ||
+            formattedRedFlags.length > 0) && (
+            <div className="space-y-3 mb-4">
+              {/* 1. Basic note */}
               {basicNotes && (
-                <div className="border-t border-[var(--line)] py-2.5 break-words">
-                  <strong className="font-bold text-[var(--teal-deep)] me-1.5">
-                    {t(UI_STRINGS.prescription.basicNoteLabel)}
-                  </strong>
-                  <span>{basicNotes}</span>
-                </div>
+                <section className="rounded-xl p-4 bg-teal-50/40 dark:bg-teal-950/30 border border-teal-200/70 dark:border-teal-800/50 space-y-1.5">
+                  <h2 className="text-sm font-bold text-[#0F766E] dark:text-[#7FE3D9]">
+                    {t(UI_STRINGS.prescription.basicNoteCardTitle)}
+                  </h2>
+                  <p className="text-sm text-slate-800 dark:text-[var(--ink)] leading-relaxed break-words">
+                    {basicNotes}
+                  </p>
+                </section>
               )}
 
               {/* 2. If no response */}
               {ifNoResponse && (
-                <div className="border-t border-[var(--line)] py-2.5 break-words">
-                  <strong className="font-bold text-amber-800 dark:text-amber-400 me-1.5">
-                    {t(UI_STRINGS.prescription.ifNoResponseLabel)}
-                  </strong>
-                  <span>{ifNoResponse}</span>
-                </div>
+                <section className="rounded-xl p-4 bg-amber-50/50 dark:bg-amber-950/30 border border-amber-200/80 dark:border-amber-800/50 space-y-1.5">
+                  <h2 className="text-sm font-bold text-amber-900 dark:text-amber-300">
+                    {t(UI_STRINGS.prescription.ifNoResponseCardTitle)}
+                  </h2>
+                  <p className="text-sm text-slate-800 dark:text-[var(--ink)] leading-relaxed break-words">
+                    {ifNoResponse}
+                  </p>
+                </section>
               )}
 
-              {/* 3. Contraindications & Red flags */}
-              {(contraindications || redFlags.length > 0) && (
-                <div className="border-t border-[var(--line)] py-2.5 break-words space-y-1">
-                  <div>
-                    <strong className="font-bold text-[var(--red-ink)] me-1.5">
-                      {t(UI_STRINGS.prescription.contraindicationsLabel)}
-                    </strong>
-                    <span>{contraindications || redFlags.join(' · ')}</span>
-                  </div>
-                  {contraindications && redFlags.length > 0 && (
-                    <div>
-                      <strong className="font-semibold text-[var(--red-ink)] me-1.5">
-                        {t(UI_STRINGS.prescription.redFlagsInlineLabel)}
-                      </strong>
-                      <span>{redFlags.join(' · ')}</span>
-                    </div>
+              {/* 3. Contraindications */}
+              {contraindications && (
+                <section className="rounded-xl p-4 bg-orange-50/60 dark:bg-orange-950/30 border border-orange-200/90 dark:border-orange-800/50 space-y-1.5">
+                  <h2 className="text-sm font-bold text-orange-900 dark:text-orange-300">
+                    {t(UI_STRINGS.prescription.contraindicationsCardTitle)}
+                  </h2>
+                  <p className="text-sm text-slate-800 dark:text-[var(--ink)] leading-relaxed break-words">
+                    {contraindications}
+                  </p>
+                </section>
+              )}
+
+              {/* 4. Red flags */}
+              {formattedRedFlags.length > 0 && (
+                <section className="rounded-xl p-4 bg-red-50/70 dark:bg-red-950/35 border border-red-200 dark:border-red-800/60 space-y-1.5">
+                  <h2 className="text-sm font-bold text-red-700 dark:text-red-300">
+                    {t(UI_STRINGS.prescription.redFlagsCardTitle)}
+                  </h2>
+                  {formattedRedFlags.length === 1 ? (
+                    <p className="text-sm text-red-950 dark:text-red-100 leading-relaxed break-words">
+                      {formattedRedFlags[0]}
+                    </p>
+                  ) : (
+                    <ul className="list-disc ps-5 space-y-1 text-sm text-red-950 dark:text-red-100 leading-relaxed">
+                      {formattedRedFlags.map((flag, idx) => (
+                        <li key={idx} className="break-words">
+                          {flag}
+                        </li>
+                      ))}
+                    </ul>
                   )}
-                </div>
+                </section>
               )}
             </div>
           )}

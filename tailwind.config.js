@@ -43,6 +43,7 @@ export default {
         },
       },
       fontFamily: {
+        display: ['var(--display-font)'],
         sans: ['var(--ui-font)'],
         hand: ['var(--hand-font)'],
       },

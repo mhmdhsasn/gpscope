@@ -3,6 +3,7 @@ import { Bell, CheckCheck, Pin, X } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { UI_STRINGS } from '../data/uiStrings';
 import type { AnnouncementItem } from '../types/clinical';
+import { stripDoctorTitlePrefix } from '../utils/arabicNormalize';
 
 interface NotificationsModalProps {
   isOpen: boolean;
@@ -79,7 +80,11 @@ export const NotificationsModal: React.FC<NotificationsModalProps> = ({
   onMarkAllRead,
   onMarkOneRead,
 }) => {
-  const { t } = useApp();
+  const { doctorName, t } = useApp();
+  const cleanDocName = stripDoctorTitlePrefix(doctorName);
+  const modalGreeting = cleanDocName
+    ? `أهلاً يا دكتور ${cleanDocName}`
+    : 'أهلاً يا دكتور';
 
   useEffect(() => {
     if (!isOpen) return;
@@ -114,9 +119,10 @@ export const NotificationsModal: React.FC<NotificationsModalProps> = ({
             <Bell className="w-5 h-5 text-[var(--teal-deep)] shrink-0" aria-hidden="true" />
             <h2
               id="notifications-modal-title"
-              className="text-base sm:text-lg font-bold text-[var(--ink)] leading-snug break-words"
+              dir="auto"
+              className="font-display text-base sm:text-lg font-bold text-[var(--ink)] leading-snug break-words"
             >
-              {t(UI_STRINGS.notifications.modalTitle)}
+              {modalGreeting}
             </h2>
           </div>
 

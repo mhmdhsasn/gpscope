@@ -1,10 +1,49 @@
-import { defineConfig } from 'vite';
+import { defineConfig, loadEnv, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
 import { VitePWA } from 'vite-plugin-pwa';
+
+function localApiChatPlugin(): Plugin {
+  return {
+    name: 'gp-scope-local-api-chat',
+    configureServer(server) {
+      const env = loadEnv(server.config.mode, server.config.root, '');
+      const nodeProc = (
+        globalThis as { process?: { env?: Record<string, string | undefined> } }
+      ).process;
+      if (nodeProc?.env) {
+        if (env.GEMINI_API_KEY && !nodeProc.env.GEMINI_API_KEY) {
+          nodeProc.env.GEMINI_API_KEY = env.GEMINI_API_KEY;
+        }
+      }
+
+      server.middlewares.use('/api/chat', async (req, res) => {
+        try {
+          const mod = await server.ssrLoadModule('/api/chat.ts');
+          if (typeof mod?.default === 'function') {
+            await mod.default(req, res);
+            return;
+          }
+          res.statusCode = 500;
+          res.setHeader('Content-Type', 'application/json; charset=utf-8');
+          res.end(JSON.stringify({ error: 'Invalid /api/chat handler export.' }));
+        } catch {
+          res.statusCode = 500;
+          res.setHeader('Content-Type', 'application/json; charset=utf-8');
+          res.end(
+            JSON.stringify({
+              error: 'Local /api/chat handler failed to execute.',
+            })
+          );
+        }
+      });
+    },
+  };
+}
 
 export default defineConfig({
   plugins: [
     react(),
+    localApiChatPlugin(),
     VitePWA({
       registerType: 'autoUpdate',
       includeAssets: ['logo.png'],
@@ -38,6 +77,7 @@ export default defineConfig({
       },
       workbox: {
         globPatterns: ['**/*.{js,css,html,ico,png,svg,json,woff2}'],
+        navigateFallbackDenylist: [/^\/api\//],
         cleanupOutdatedCaches: true,
         clientsClaim: true,
         skipWaiting: true,
