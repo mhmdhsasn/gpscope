@@ -414,16 +414,16 @@ export const UI_STRINGS = {
   },
   aiChat: {
     fabLabel: {
-      en: 'AI Assistant',
-      ar: 'المساعد الطبي',
+      en: 'AI SCOPE',
+      ar: 'AI SCOPE',
     },
     fabAriaLabel: {
-      en: 'Open GP Scope AI clinical assistant',
-      ar: 'فتح المساعد الطبي الذكي GP Scope',
+      en: 'Open AI SCOPE clinical assistant',
+      ar: 'فتح المساعد الطبي الذكي AI SCOPE',
     },
     modalTitle: {
-      en: 'GP Scope AI',
-      ar: 'مساعد GP Scope الذكي',
+      en: 'AI SCOPE',
+      ar: 'AI SCOPE',
     },
     modalSubtitle: {
       en: 'Clinical Reference Aid',
@@ -486,8 +486,8 @@ export const UI_STRINGS = {
       ar: 'أهم علامات الخطر التي تستدعي التحويل العاجل للمستشفى في طفل أقل من 5 سنوات يعاني من حمى بدون بؤرة واضحة.',
     },
     inputPlaceholder: {
-      en: 'Ask about differentials, drugs, dosing cautions, or red flags...',
-      ar: 'اسأل عن التشخيص التفريقي، الأدوية، محاذير الجرعات، أو علامات الخطر...',
+      en: 'SCOPE ANYTHING',
+      ar: 'SCOPE ANYTHING',
     },
     sendAriaLabel: {
       en: 'Send clinical question',
