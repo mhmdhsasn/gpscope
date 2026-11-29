@@ -12,6 +12,7 @@ import {
 import { useApp } from '../context/AppContext';
 import { UI_STRINGS } from '../data/uiStrings';
 import { matchCasesForConversation } from '../utils/chatCaseMatcher';
+import { GPScopeLogoMark } from './GPScopeLogoMark';
 
 export interface GroundedProtocolRef {
   id: string;
@@ -33,83 +34,6 @@ interface AiChatWidgetProps {
   liftAboveBanner?: boolean;
   onOpenCondition?: (caseId: string) => void;
 }
-
-/**
- * Crisp solid-white stethoscope + crosshair scope reticle mark matching GP Scope's
- * brand geometry, designed for sharp legibility at 20-24px directly on #0F766E.
- */
-const AIScopeMark: React.FC<{ className?: string }> = ({
-  className = 'w-5 h-5',
-}) => (
-  <svg
-    viewBox="0 0 28 28"
-    fill="none"
-    xmlns="http://www.w3.org/2000/svg"
-    aria-hidden="true"
-    className={`${className} shrink-0`}
-  >
-    {/* Stethoscope binaural arms & U-yoke */}
-    <path
-      d="M 8.2 4.2 C 6.2 7.2 8.8 10.8 14 11.2 C 19.2 10.8 21.8 7.2 19.8 4.2"
-      stroke="#FFFFFF"
-      strokeWidth="2.1"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    />
-    {/* Inward-angled stethoscope earpieces */}
-    <ellipse
-      cx="9.1"
-      cy="3.6"
-      rx="1.8"
-      ry="1.25"
-      transform="rotate(28 9.1 3.6)"
-      fill="#FFFFFF"
-    />
-    <ellipse
-      cx="18.9"
-      cy="3.6"
-      rx="1.8"
-      ry="1.25"
-      transform="rotate(-28 18.9 3.6)"
-      fill="#FFFFFF"
-    />
-    {/* Tubing stem connecting to scope chestpiece */}
-    <path
-      d="M 14 11.2 V 12.8"
-      stroke="#FFFFFF"
-      strokeWidth="2.2"
-      strokeLinecap="round"
-    />
-    {/* Scope / crosshair chestpiece outer & inner rings */}
-    <circle
-      cx="14"
-      cy="19.3"
-      r="6.5"
-      stroke="#FFFFFF"
-      strokeWidth="2.15"
-    />
-    <circle
-      cx="14"
-      cy="19.3"
-      r="3.8"
-      stroke="#FFFFFF"
-      strokeWidth="1.05"
-    />
-    {/* 4 cardinal reticle ticks + fine center crosshair */}
-    <path
-      d="M 14 12.8 V 15.6 M 14 23.0 V 25.8 M 7.5 19.3 H 10.3 M 17.7 19.3 H 20.5"
-      stroke="#FFFFFF"
-      strokeWidth="1.65"
-      strokeLinecap="round"
-    />
-    <path
-      d="M 14 17.8 V 20.8 M 12.5 19.3 H 15.5"
-      stroke="#FFFFFF"
-      strokeWidth="1.05"
-      strokeLinecap="round"
-    />
-  </svg>
-);
 
 const CHAT_STORAGE_KEY = 'gp-scope-ai-chat-v1';
 const MAX_STORED_MESSAGES = 30;
@@ -281,7 +205,7 @@ export const AiChatWidget: React.FC<AiChatWidgetProps> = ({
   );
 
   const scrollContainerRef = useRef<HTMLDivElement | null>(null);
-  const inputRef = useRef<HTMLInputElement | null>(null);
+  const textareaRef = useRef<HTMLTextAreaElement | null>(null);
   const abortControllerRef = useRef<AbortController | null>(null);
 
   useEffect(() => {
@@ -475,12 +399,22 @@ export const AiChatWidget: React.FC<AiChatWidgetProps> = ({
     const nextConversation = [...messages, userMsg];
     setMessages(nextConversation);
     setInput('');
+    if (textareaRef.current) {
+      textareaRef.current.style.height = 'auto';
+    }
     void requestAssistantReply(nextConversation);
   };
 
   const handleFormSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     handleSendText(input);
+  };
+
+  const handleTextareaKeyDown = (e: React.KeyboardEvent<HTMLTextAreaElement>) => {
+    if (e.key === 'Enter' && !e.shiftKey) {
+      e.preventDefault();
+      handleSendText(input);
+    }
   };
 
   const handleClearChat = () => {
@@ -499,11 +433,11 @@ export const AiChatWidget: React.FC<AiChatWidgetProps> = ({
 
   return (
     <>
-      {/* Floating Action Button (`AI SCOPE` + Scope Icon) positioned cleanly above BottomNav */}
+      {/* Compact Mobile-First `AI SCOPE` Floating Action Button */}
       {!isOpen && (
         <div
           className={`fixed inset-x-0 z-30 pointer-events-none px-4 pb-safe transition-all duration-150 ${
-            liftAboveBanner ? 'bottom-[148px]' : 'bottom-[72px]'
+            liftAboveBanner ? 'bottom-[144px]' : 'bottom-[68px]'
           }`}
         >
           <div className="max-w-xl mx-auto flex justify-end">
@@ -511,9 +445,9 @@ export const AiChatWidget: React.FC<AiChatWidgetProps> = ({
               type="button"
               onClick={() => setIsOpen(true)}
               aria-label={t(UI_STRINGS.aiChat.fabAriaLabel)}
-              className="pointer-events-auto min-h-[44px] h-11 px-4 rounded-full bg-[#0F766E] hover:bg-[#0B5A53] text-white border border-[#0B5A53] shadow-sm inline-flex items-center gap-2 font-display text-[13px] font-extrabold tracking-wide transition-colors duration-150"
+              className="pointer-events-auto h-10 py-2 px-3.5 rounded-full bg-[#0F766E] hover:bg-[#0B5A53] text-white border border-[#0B5A53]/80 shadow-sm inline-flex items-center gap-1.5 font-display text-xs font-semibold tracking-wide transition-colors duration-150"
             >
-              <AIScopeMark className="w-[21px] h-[21px]" />
+              <GPScopeLogoMark className="w-4 h-4" />
               <span dir="ltr">{t(UI_STRINGS.aiChat.fabLabel)}</span>
             </button>
           </div>
@@ -536,7 +470,7 @@ export const AiChatWidget: React.FC<AiChatWidgetProps> = ({
             {/* Crisp Solid #0F766E Teal Header */}
             <header className="h-14 px-4 bg-[#0F766E] text-white flex items-center justify-between gap-2 shrink-0">
               <div className="flex items-center gap-2.5 min-w-0">
-                <AIScopeMark className="w-6 h-6" />
+                <GPScopeLogoMark className="w-6 h-6" />
                 <h2
                   id="gp-scope-ai-chat-title"
                   dir="ltr"
@@ -718,31 +652,36 @@ export const AiChatWidget: React.FC<AiChatWidgetProps> = ({
               )}
             </div>
 
-            {/* Clean Single-Line Search / Prompt Input Bar (`SCOPE ANYTHING`) */}
+            {/* Unified Rounded Chat Input Bar (`SCOPE ANYTHING`) */}
             <form
               onSubmit={handleFormSubmit}
               className="px-3.5 py-2.5 bg-[var(--bg)] border-t border-[var(--line)] pb-safe shrink-0"
             >
-              <div className="flex items-center gap-2">
-                <input
-                  ref={inputRef}
-                  type="text"
+              <div className="rounded-xl border border-slate-200 dark:border-[var(--line)] bg-slate-50 dark:bg-[var(--surface)] focus-within:border-[#0F766E] dark:focus-within:border-[#7FE3D9] focus-within:bg-white dark:focus-within:bg-[var(--bg)] px-3 py-1.5 flex items-center gap-2 transition-colors duration-150">
+                <textarea
+                  ref={textareaRef}
+                  rows={1}
                   value={input}
-                  onChange={(e) => setInput(e.target.value)}
+                  onChange={(e) => {
+                    setInput(e.target.value);
+                    e.target.style.height = 'auto';
+                    e.target.style.height = `${Math.min(e.target.scrollHeight, 96)}px`;
+                  }}
+                  onKeyDown={handleTextareaKeyDown}
                   placeholder={t(UI_STRINGS.aiChat.inputPlaceholder)}
                   aria-label={t(UI_STRINGS.aiChat.inputPlaceholder)}
                   disabled={isLoading}
                   dir="auto"
-                  className="flex-1 h-11 min-h-[44px] rounded-[10px] bg-white dark:bg-[var(--surface)] text-[var(--ink)] placeholder:text-[#566573] dark:placeholder:text-[var(--muted)] placeholder:text-xs placeholder:font-semibold placeholder:tracking-wider border border-[#D9E0E5] dark:border-[var(--line)] focus:border-[#0F766E] focus:ring-1 focus:ring-[#0F766E] focus:outline-none px-3.5 text-sm"
+                  className="flex-1 max-h-24 bg-transparent border-0 focus:outline-none focus:ring-0 resize-none py-1 font-sans text-sm leading-5 text-slate-800 dark:text-[var(--ink)] placeholder:text-slate-400 dark:placeholder:text-[var(--muted)] placeholder:font-medium"
                 />
 
                 <button
                   type="submit"
                   disabled={!input.trim() || isLoading}
                   aria-label={t(UI_STRINGS.aiChat.sendAriaLabel)}
-                  className="h-11 w-11 min-h-[44px] min-w-[44px] rounded-[10px] bg-[#0F766E] hover:bg-[#0B5A53] disabled:opacity-45 disabled:pointer-events-none text-white inline-flex items-center justify-center shrink-0 transition-colors duration-150"
+                  className="w-8 h-8 rounded-lg bg-[#0F766E] hover:bg-[#0B5A53] disabled:opacity-40 disabled:pointer-events-none text-white inline-flex items-center justify-center shrink-0 transition-colors duration-150"
                 >
-                  <Send className="w-[18px] h-[18px] rtl:-scale-x-100" aria-hidden="true" />
+                  <Send className="w-4 h-4 rtl:-scale-x-100" aria-hidden="true" />
                 </button>
               </div>
             </form>
