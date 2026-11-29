@@ -60,6 +60,72 @@ export interface PrescriptionSheetProps {
   variant?: PatientVariant | null;
 }
 
+interface SplitPrescriptionDrugTitle {
+  tradeText: string;
+  genericParenText: string;
+  trailingText: string;
+}
+
+/**
+ * Splits a resolved prescription drug title into commercial/trade name
+ * (`text-slate-900 font-semibold`) and parenthetical scientific/generic name
+ * (`text-sky-600 font-normal`) across both `tradeName + name` and `Generic (Trade)` entries.
+ */
+function splitPrescriptionDrugTitle(
+  drug: StructuredDrug,
+  displayDrugName: string,
+  lang: Language
+): SplitPrescriptionDrugTitle {
+  const hasExplicitTrade = Boolean(resolveText(drug.tradeName, 'en').trim());
+
+  if (hasExplicitTrade) {
+    const nameLocalized = resolveText(drug.name, lang).trim();
+    const expectedSuffix = nameLocalized ? ` (${nameLocalized})` : '';
+
+    if (expectedSuffix && displayDrugName.endsWith(expectedSuffix)) {
+      const tradePart = displayDrugName
+        .slice(0, displayDrugName.length - expectedSuffix.length)
+        .trim();
+      return {
+        tradeText: tradePart,
+        genericParenText: `(${nameLocalized})`,
+        trailingText: '',
+      };
+    }
+
+    const openIdx = displayDrugName.indexOf('(');
+    if (openIdx > 0 && displayDrugName.endsWith(')')) {
+      return {
+        tradeText: displayDrugName.slice(0, openIdx).trim(),
+        genericParenText: displayDrugName.slice(openIdx).trim(),
+        trailingText: '',
+      };
+    }
+
+    return {
+      tradeText: displayDrugName,
+      genericParenText: '',
+      trailingText: '',
+    };
+  }
+
+  // Fallback for entries structured as "Generic (Trade) [optional suffix]"
+  const legacyMatch = /^([^(]+?)\s*\(([^)]+)\)\s*(.*)$/.exec(displayDrugName);
+  if (legacyMatch) {
+    return {
+      tradeText: legacyMatch[2].trim(),
+      genericParenText: `(${legacyMatch[1].trim()})`,
+      trailingText: legacyMatch[3].trim(),
+    };
+  }
+
+  return {
+    tradeText: displayDrugName,
+    genericParenText: '',
+    trailingText: '',
+  };
+}
+
 /**
  * Formats the exact plain-text representation of the Prescription Sheet
  * used by "Copy prescription".
@@ -185,8 +251,8 @@ export const PrescriptionSheet: React.FC<PrescriptionSheetProps> = ({
         )}
       </header>
 
-      {/* 3. Ruled Paper Body with Red ℞ and Pen-Blue (#1B2A6B) Handwriting */}
-      <div className="rx-sheet-rules px-4 sm:px-5 pt-2 pb-5">
+      {/* 2. Ruled Paper Body with Red ℞ and Handwritten Medications */}
+      <div className="rx-sheet-rules px-4 sm:px-5 pt-2 pb-3">
         {/* Red ℞ Mark */}
         <div
           dir="ltr"
@@ -195,11 +261,13 @@ export const PrescriptionSheet: React.FC<PrescriptionSheetProps> = ({
           ℞
         </div>
 
-        {/* Numbered Drugs List in --hand-font and #1B2A6B */}
+        {/* Numbered Drugs List in --hand-font */}
         <ol className="ps-1 sm:ps-2 font-hand text-[20px] leading-[30px] text-[var(--pen-blue)]">
           {activeDrugs.map((drug, idx) => {
             const { displayDrugName, priceBadges } =
               resolvePrescriptionDrugPricing(drug, lang);
+            const { tradeText, genericParenText, trailingText } =
+              splitPrescriptionDrugTitle(drug, displayDrugName, lang);
             const strength = t(drug.strength);
             const form = t(drug.form);
             const dose = t(drug.dose);
@@ -209,31 +277,33 @@ export const PrescriptionSheet: React.FC<PrescriptionSheetProps> = ({
 
             return (
               <li key={idx} className="mb-[12px] break-words">
-                <div className="font-bold">
-                  <span dir="ltr" className="me-1.5">
+                <div>
+                  <span dir="ltr" className="me-1.5 text-slate-900 font-semibold">
                     {idx + 1}.
                   </span>
-                  <span>{displayDrugName}</span>
-                  {strength && <span> — {strength}</span>}
-                  {form && <span className="font-medium"> ({form})</span>}
-                  {priceBadges.length > 0 && (
-                    <span className="print:hidden ms-2 inline-flex flex-wrap items-center gap-1 align-middle font-sans font-normal">
-                      {priceBadges.map((badge) => (
-                        <span
-                          key={badge.key}
-                          className="print:hidden inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-[#E3F2EF] text-[#0F766E] border border-[#0F766E]/25 text-[11px] font-semibold leading-none"
-                        >
-                          {badge.brandLabel && (
-                            <>
-                              <span dir="ltr">{badge.brandLabel}</span>
-                              <span aria-hidden="true" className="opacity-70">
-                                ·
-                              </span>
-                            </>
-                          )}
-                          <span>{badge.priceText}</span>
-                        </span>
-                      ))}
+                  <span className="text-slate-900 font-semibold">{tradeText}</span>
+                  {genericParenText && (
+                    <span className="text-sky-600 font-normal">
+                      {' '}
+                      {genericParenText}
+                    </span>
+                  )}
+                  {trailingText && (
+                    <span className="text-slate-700 font-normal">
+                      {' '}
+                      {trailingText}
+                    </span>
+                  )}
+                  {strength && (
+                    <span className="text-slate-900 font-semibold">
+                      {' '}
+                      — {strength}
+                    </span>
+                  )}
+                  {form && (
+                    <span className="text-slate-700 font-normal">
+                      {' '}
+                      ({form})
                     </span>
                   )}
                 </div>
@@ -241,17 +311,36 @@ export const PrescriptionSheet: React.FC<PrescriptionSheetProps> = ({
                   {[dose, frequency, duration].filter(Boolean).join(' · ')}
                   {note ? ` (${note})` : ''}
                 </div>
+                {priceBadges.length > 0 && (
+                  <div className="print:hidden ps-4 font-sans text-[11.5px] font-normal text-slate-400 tabular-nums leading-snug">
+                    {priceBadges.map((badge, bIdx) => (
+                      <React.Fragment key={badge.key}>
+                        {bIdx > 0 && <span aria-hidden="true"> · </span>}
+                        {badge.brandLabel ? (
+                          <>
+                            <span dir="ltr">{badge.brandLabel}</span>{' '}
+                            <span>{badge.priceText}</span>
+                          </>
+                        ) : (
+                          <span>{badge.priceText}</span>
+                        )}
+                      </React.Fragment>
+                    ))}
+                  </div>
+                )}
               </li>
             );
           })}
         </ol>
+      </div>
 
-        {/* Short Handwritten Clinical Footer Lines: Dx, Investigations, Advice, Follow-up */}
+      {/* 3. Clean Clinical Sans-Serif Footer (Dx, Investigations, Advice, Follow-up) + Signature */}
+      <div className="px-4 sm:px-5 pt-3.5 pb-20 print:pb-5 border-t border-[var(--paper-line)] font-display">
         {(dx || investigations.length > 0 || advice.length > 0 || followUp) && (
-          <div className="mt-3 pt-2.5 border-t border-[var(--paper-line)] font-hand text-[19px] leading-[30px] text-[var(--paper-ink)] space-y-0.5">
+          <div className="space-y-1.5 text-[13.5px] leading-relaxed font-medium text-slate-800">
             {dx && (
               <div className="break-words">
-                <strong className="font-sans text-[15px] text-blue-700 dark:text-blue-600 font-semibold me-1.5">
+                <strong className="font-bold text-[#0F766E] me-1.5">
                   {t(UI_STRINGS.prescription.dxLabel)}
                 </strong>
                 <span>{dx}</span>
@@ -260,7 +349,7 @@ export const PrescriptionSheet: React.FC<PrescriptionSheetProps> = ({
 
             {investigations.length > 0 && (
               <div className="break-words">
-                <strong className="font-sans text-[15px] text-blue-700 dark:text-blue-600 font-semibold me-1.5">
+                <strong className="font-bold text-[#0F766E] me-1.5">
                   {t(UI_STRINGS.prescription.investigationsLabel)}
                 </strong>
                 <span>{investigations.join(' — ')}</span>
@@ -269,7 +358,7 @@ export const PrescriptionSheet: React.FC<PrescriptionSheetProps> = ({
 
             {advice.length > 0 && (
               <div className="break-words">
-                <strong className="font-sans text-[15px] text-blue-700 dark:text-blue-600 font-semibold me-1.5">
+                <strong className="font-bold text-[#0F766E] me-1.5">
                   {t(UI_STRINGS.prescription.adviceLabel)}
                 </strong>
                 <span>{advice.join(' — ')}</span>
@@ -278,7 +367,7 @@ export const PrescriptionSheet: React.FC<PrescriptionSheetProps> = ({
 
             {followUp && (
               <div className="break-words">
-                <strong className="font-sans text-[15px] text-blue-700 dark:text-blue-600 font-semibold me-1.5">
+                <strong className="font-bold text-[#0F766E] me-1.5">
                   {t(UI_STRINGS.prescription.followUpLabel)}
                 </strong>
                 <span>{followUp}</span>
@@ -288,7 +377,7 @@ export const PrescriptionSheet: React.FC<PrescriptionSheetProps> = ({
         )}
 
         {/* Signature Line */}
-        <div className="mt-[30px] flex justify-end">
+        <div className="mt-6 flex justify-end">
           <div className="min-w-[150px] text-center">
             {cleanDocName ? (
               <div className="font-hand text-[21px] font-bold text-[var(--pen-blue)] leading-[30px]">
@@ -297,7 +386,7 @@ export const PrescriptionSheet: React.FC<PrescriptionSheetProps> = ({
             ) : (
               <div className="h-[30px]" />
             )}
-            <div className="border-t border-[var(--paper-line)] pt-0.5 text-xs text-[var(--paper-muted)]">
+            <div className="border-t border-[var(--paper-line)] pt-0.5 font-sans text-xs text-[var(--paper-muted)]">
               {t(UI_STRINGS.prescription.signatureLabel)}
             </div>
           </div>
