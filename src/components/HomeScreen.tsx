@@ -66,6 +66,7 @@ interface HomeScreenProps {
   onOpenSection: (sectionId: string) => void;
   onOpenCondition: (caseId: string) => void;
   onOpenSettings: () => void;
+  onOpenShiftTrap?: () => void;
   isNotificationsOpen?: boolean;
   onOpenNotifications?: () => void;
   onCloseNotifications?: () => void;
@@ -80,6 +81,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
   onOpenSection,
   onOpenCondition,
   onOpenSettings,
+  onOpenShiftTrap,
   isNotificationsOpen,
   onOpenNotifications,
   onCloseNotifications,
@@ -183,6 +185,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
         recentSearches={recentSearches}
         onQueryChange={setQuery}
         onOpenSettings={onOpenSettings}
+        onOpenShiftTrap={onOpenShiftTrap}
         isNotificationsOpen={isNotificationsOpen}
         onOpenNotifications={onOpenNotifications}
         onCloseNotifications={onCloseNotifications}

@@ -16,12 +16,14 @@ import {
 } from '../utils/announcements';
 import { GPScopeLogoMark } from './GPScopeLogoMark';
 import { NotificationsModal } from './NotificationsModal';
+import { useShiftTrapProgress } from '../data/shiftTraps';
 
 interface TopHeaderProps {
   query: string;
   recentSearches: RecentMedicalSearch[];
   onQueryChange: (value: string) => void;
   onOpenSettings: () => void;
+  onOpenShiftTrap?: () => void;
   isNotificationsOpen?: boolean;
   onOpenNotifications?: () => void;
   onCloseNotifications?: () => void;
@@ -32,11 +34,13 @@ export const TopHeader: React.FC<TopHeaderProps> = ({
   recentSearches,
   onQueryChange,
   onOpenSettings,
+  onOpenShiftTrap,
   isNotificationsOpen: controlledNotificationsOpen,
   onOpenNotifications,
   onCloseNotifications,
 }) => {
   const { t } = useApp();
+  const { isAnsweredToday } = useShiftTrapProgress();
 
   const [isSearchFocused, setIsSearchFocused] = useState(false);
   const [localNotificationsOpen, setLocalNotificationsOpen] = useState(false);
@@ -130,16 +134,34 @@ export const TopHeader: React.FC<TopHeaderProps> = ({
       {/* 1. Single-Row 64px Solid Teal Header */}
       <header className="sticky top-0 z-40 h-16 bg-[#0F766E] text-white px-4 flex items-center">
         <div className="w-full max-w-xl mx-auto flex items-center justify-between gap-3">
-          {/* Left: Solid-white Stethoscope + G mark (no container) + GP Scope wordmark */}
-          <div className="flex items-center gap-2.5 min-w-0">
-            <GPScopeLogoMark className="w-[42px] h-[42px]" />
+          {/* Left: Clickable Brand Logo + GP Scope Wordmark (Opens Daily Shift Trap) */}
+          <button
+            type="button"
+            onClick={onOpenShiftTrap}
+            aria-label="Open Daily Shift Trap"
+            className="min-h-[44px] py-1 pe-2 rounded-[10px] inline-flex items-center gap-2.5 min-w-0 text-start hover:bg-white/10 focus-visible:bg-white/10 focus-visible:outline-white transition-colors duration-150"
+          >
+            <span className="relative inline-flex items-center justify-center shrink-0">
+              <GPScopeLogoMark
+                className={`w-[42px] h-[42px] ${
+                  !isAnsweredToday ? 'animate-scope-wiggle' : ''
+                }`}
+              />
+              {!isAnsweredToday && (
+                <span
+                  aria-hidden="true"
+                  className="absolute top-0.5 end-0.5 w-2 h-2 rounded-full bg-amber-300 ring-2 ring-[#0F766E]"
+                />
+              )}
+            </span>
+
             <h1
               dir="ltr"
               className="font-display text-[22px] font-extrabold leading-none tracking-tight text-white select-none"
             >
               {t(UI_STRINGS.appTitle)}
             </h1>
-          </div>
+          </button>
 
           {/* Right: Clean borderless/backgroundless 44px icon buttons (subtle tint on hover/focus) */}
           <div className="flex items-center gap-1 shrink-0">

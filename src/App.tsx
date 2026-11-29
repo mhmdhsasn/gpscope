@@ -15,6 +15,7 @@ import { DrugsScreen } from './components/DrugsScreen';
 import { SettingsScreen } from './components/SettingsScreen';
 import { InstallPromptBanner } from './components/InstallPromptBanner';
 import { AiChatWidget } from './components/AiChatWidget';
+import { DailyShiftTrapModal } from './components/DailyShiftTrapModal';
 
 const CLINICAL_CASES = casesData as ClinicalCase[];
 
@@ -128,6 +129,7 @@ interface GPScopeNavSnapshot {
   isSettingsOpen: boolean;
   isNotificationsOpen: boolean;
   isAiChatOpen: boolean;
+  isShiftTrapOpen: boolean;
 }
 
 const ROOT_NAV_SNAPSHOT: GPScopeNavSnapshot = {
@@ -139,6 +141,7 @@ const ROOT_NAV_SNAPSHOT: GPScopeNavSnapshot = {
   isSettingsOpen: false,
   isNotificationsOpen: false,
   isAiChatOpen: false,
+  isShiftTrapOpen: false,
 };
 
 function isValidNavTab(val: unknown): val is NavTabId {
@@ -171,6 +174,7 @@ function parseHistorySnapshot(raw: unknown): GPScopeNavSnapshot | null {
     isSettingsOpen: Boolean(obj.isSettingsOpen),
     isNotificationsOpen: Boolean(obj.isNotificationsOpen),
     isAiChatOpen: Boolean(obj.isAiChatOpen),
+    isShiftTrapOpen: Boolean(obj.isShiftTrapOpen),
   };
 }
 
@@ -196,7 +200,8 @@ function isSameNavView(
     a.activeConditionId === b.activeConditionId &&
     a.isSettingsOpen === b.isSettingsOpen &&
     a.isNotificationsOpen === b.isNotificationsOpen &&
-    a.isAiChatOpen === b.isAiChatOpen
+    a.isAiChatOpen === b.isAiChatOpen &&
+    a.isShiftTrapOpen === b.isShiftTrapOpen
   );
 }
 
@@ -219,6 +224,7 @@ const GPScopeShell: React.FC = () => {
     isSettingsOpen,
     isNotificationsOpen,
     isAiChatOpen,
+    isShiftTrapOpen,
   } = nav;
 
   const applyNav = useCallback((next: GPScopeNavSnapshot) => {
@@ -431,6 +437,7 @@ const GPScopeShell: React.FC = () => {
       isSettingsOpen: false,
       isNotificationsOpen: false,
       isAiChatOpen: false,
+      isShiftTrapOpen: false,
     };
 
     if (curr.depth === 0) {
@@ -458,6 +465,7 @@ const GPScopeShell: React.FC = () => {
       isSettingsOpen: false,
       isNotificationsOpen: false,
       isAiChatOpen: false,
+      isShiftTrapOpen: false,
     }));
   };
 
@@ -478,6 +486,7 @@ const GPScopeShell: React.FC = () => {
       isSettingsOpen: false,
       isNotificationsOpen: false,
       isAiChatOpen: false,
+      isShiftTrapOpen: false,
     }));
   };
 
@@ -501,6 +510,7 @@ const GPScopeShell: React.FC = () => {
       isSettingsOpen: true,
       isNotificationsOpen: false,
       isAiChatOpen: false,
+      isShiftTrapOpen: false,
     }));
   };
 
@@ -516,6 +526,7 @@ const GPScopeShell: React.FC = () => {
       ...curr,
       isNotificationsOpen: true,
       isAiChatOpen: false,
+      isShiftTrapOpen: false,
     }));
   };
 
@@ -531,6 +542,7 @@ const GPScopeShell: React.FC = () => {
       ...curr,
       isAiChatOpen: true,
       isNotificationsOpen: false,
+      isShiftTrapOpen: false,
     }));
   };
 
@@ -538,6 +550,22 @@ const GPScopeShell: React.FC = () => {
     stepBack((curr) => ({
       ...curr,
       isAiChatOpen: false,
+    }));
+  };
+
+  const handleOpenShiftTrap = () => {
+    pushNav((curr) => ({
+      ...curr,
+      isShiftTrapOpen: true,
+      isNotificationsOpen: false,
+      isAiChatOpen: false,
+    }));
+  };
+
+  const handleCloseShiftTrap = () => {
+    stepBack((curr) => ({
+      ...curr,
+      isShiftTrapOpen: false,
     }));
   };
 
@@ -584,12 +612,19 @@ const GPScopeShell: React.FC = () => {
             onOpenSection={handleOpenSection}
             onOpenCondition={handleOpenCondition}
             onOpenSettings={handleOpenSettings}
+            onOpenShiftTrap={handleOpenShiftTrap}
             isNotificationsOpen={isNotificationsOpen}
             onOpenNotifications={handleOpenNotifications}
             onCloseNotifications={handleCloseNotifications}
           />
         )}
       </main>
+
+      <DailyShiftTrapModal
+        isOpen={isShiftTrapOpen}
+        onClose={handleCloseShiftTrap}
+        onOpenCondition={handleOpenCondition}
+      />
 
       {/* Action Confirmation Toast */}
       {toastMessage && (

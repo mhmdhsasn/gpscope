@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { AlertTriangle, Check, ChevronDown, Copy, Search, X } from 'lucide-react';
+import { AlertTriangle, Check, ChevronDown, Copy, Minus, Plus, RotateCcw, Search, X } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import { UI_STRINGS } from '../../data/uiStrings';
 import type { BilingualText } from '../../types/clinical';
@@ -806,10 +806,19 @@ const EGYPTIAN_PEDS_DRUGS: EgyptianPediatricDrug[] = [
   },
 ];
 
+type CalcMode = 'weight' | 'age';
+type AgeUnit = 'months' | 'years';
+
 const QUICK_WEIGHTS = ['8', '10', '12', '15', '20', '25'];
+const QUICK_AGES_MONTHS = ['2', '4', '6', '9', '11'];
+const QUICK_AGES_YEARS = ['1', '2', '4', '6', '9', '12'];
 
 export const PediatricDoseCalculatorTool: React.FC = () => {
   const { lang, t, showToast } = useApp();
+  const [calcMode, setCalcMode] = useState<CalcMode>('weight');
+  const [ageUnit, setAgeUnit] = useState<AgeUnit>('years');
+  const [ageInput, setAgeInput] = useState<string>('3');
+  const [ageWeightDelta, setAgeWeightDelta] = useState<number>(0);
   const [selectedCategory, setSelectedCategory] = useState<PedsDrugCategory>('all');
   const [drugQuery, setDrugQuery] = useState<string>('');
   const [isSelectorOpen, setIsSelectorOpen] = useState<boolean>(false);
@@ -872,11 +881,80 @@ export const PediatricDoseCalculatorTool: React.FC = () => {
     setIsSelectorOpen(true);
   };
 
-  const calculation = useMemo(() => {
-    const weight = parseFloat(weightInput);
-    if (Number.isNaN(weight) || weight < 2 || weight > 75) {
+  const handleAgeUnitChange = (nextUnit: AgeUnit) => {
+    setAgeUnit(nextUnit);
+    setAgeWeightDelta(0);
+    const parsed = parseFloat(ageInput);
+    if (nextUnit === 'months') {
+      if (Number.isNaN(parsed) || parsed < 1 || parsed > 11) {
+        setAgeInput('6');
+      }
+    } else {
+      if (Number.isNaN(parsed) || parsed < 1 || parsed > 14) {
+        setAgeInput('3');
+      }
+    }
+  };
+
+  const handleAgeInputChange = (val: string) => {
+    setAgeInput(val);
+    setAgeWeightDelta(0);
+  };
+
+  // Standard APLS / Pediatric Clinical Age-to-Weight Estimation
+  const ageEstimation = useMemo(() => {
+    const ageVal = parseFloat(ageInput);
+    if (Number.isNaN(ageVal)) return null;
+
+    let rawKg: number;
+    if (ageUnit === 'months') {
+      if (ageVal < 1 || ageVal > 11) return null;
+      // Infants (1–11 months): (ageMonths + 9) / 2
+      rawKg = (ageVal + 9) / 2;
+    } else {
+      if (ageVal < 1 || ageVal > 14) return null;
+      // Children (1–5 years): (ageYears * 2) + 8
+      // Children (6–14 years): (ageYears * 3) + 7
+      rawKg = ageVal <= 5 ? ageVal * 2 + 8 : ageVal * 3 + 7;
+    }
+
+    const baseKg = Math.round(rawKg * 10) / 10;
+    const effectiveKg = Math.round(Math.min(75, Math.max(2, baseKg + ageWeightDelta)) * 10) / 10;
+
+    return {
+      baseKg,
+      effectiveKg,
+    };
+  }, [ageInput, ageUnit, ageWeightDelta]);
+
+  const handleAdjustEstimatedWeight = (stepKg: number) => {
+    if (!ageEstimation) return;
+    setAgeWeightDelta((prev) => {
+      const candidateDelta = Math.round((prev + stepKg) * 10) / 10;
+      const candidateWeight = ageEstimation.baseKg + candidateDelta;
+      if (candidateWeight < 2 || candidateWeight > 75) {
+        return prev;
+      }
+      return candidateDelta;
+    });
+  };
+
+  const effectiveWeight = useMemo(() => {
+    if (calcMode === 'age') {
+      return ageEstimation ? ageEstimation.effectiveKg : null;
+    }
+    const parsed = parseFloat(weightInput);
+    if (Number.isNaN(parsed) || parsed < 2 || parsed > 75) {
       return null;
     }
+    return parsed;
+  }, [calcMode, ageEstimation, weightInput]);
+
+  const calculation = useMemo(() => {
+    if (effectiveWeight === null || effectiveWeight < 2 || effectiveWeight > 75) {
+      return null;
+    }
+    const weight = effectiveWeight;
 
     if (activeVariant.customCalc) {
       const custom = activeVariant.customCalc(weight);
@@ -921,14 +999,23 @@ export const PediatricDoseCalculatorTool: React.FC = () => {
       frequencyText: activeVariant.frequencyLabel,
       isCapped,
     };
-  }, [weightInput, activeVariant]);
+  }, [effectiveWeight, activeVariant]);
 
   const handleCopyDose = async () => {
     if (!calculation) return;
+    const weightDescriptorAr =
+      calcMode === 'age'
+        ? `~${calculation.weight.toFixed(1)} كجم (وزن تقديري بالعمر)`
+        : `${calculation.weight} كجم`;
+    const weightDescriptorEn =
+      calcMode === 'age'
+        ? `~${calculation.weight.toFixed(1)} kg (Est. by age)`
+        : `${calculation.weight} kg`;
+
     const summary =
       lang === 'ar'
-        ? `${selectedDrug.tradeTitle.ar}\nالوزن: ${calculation.weight} كجم\nالجرعة: ${calculation.roundedMl} سم (${calculation.roundedMg} مجم) — ${calculation.frequencyText.ar}`
-        : `${selectedDrug.tradeTitle.en}\nWeight: ${calculation.weight} kg\nDose: ${calculation.roundedMl} ml (${calculation.roundedMg} mg) — ${calculation.frequencyText.en}`;
+        ? `${selectedDrug.tradeTitle.ar}\nالوزن: ${weightDescriptorAr}\nالجرعة: ${calculation.roundedMl} سم (${calculation.roundedMg} مجم) — ${calculation.frequencyText.ar}`
+        : `${selectedDrug.tradeTitle.en}\nWeight: ${weightDescriptorEn}\nDose: ${calculation.roundedMl} ml (${calculation.roundedMg} mg) — ${calculation.frequencyText.en}`;
 
     try {
       await navigator.clipboard.writeText(summary);
@@ -941,10 +1028,254 @@ export const PediatricDoseCalculatorTool: React.FC = () => {
   };
 
   const showList = isSelectorOpen || drugQuery.trim().length > 0;
+  const quickAges = ageUnit === 'months' ? QUICK_AGES_MONTHS : QUICK_AGES_YEARS;
 
   return (
     <div className="space-y-4">
-      {/* 1. Category Filter Chips + Searchable Compact Medication Selector */}
+      {/* 1. Clean Mode Toggle (By Weight vs. By Age Est.) + Input Panel */}
+      <div className="space-y-3">
+        <div
+          role="tablist"
+          aria-label={lang === 'ar' ? 'طريقة حساب الوزن' : 'Weight calculation mode'}
+          className="bg-[var(--surface)] border border-[var(--line)] rounded-[10px] p-1 grid grid-cols-2 gap-1"
+        >
+          <button
+            type="button"
+            role="tab"
+            aria-selected={calcMode === 'weight'}
+            onClick={() => setCalcMode('weight')}
+            className={`min-h-[40px] px-3 py-2 rounded-[8px] text-xs sm:text-sm transition-colors duration-150 ${
+              calcMode === 'weight'
+                ? 'bg-[#0F766E] text-white font-semibold'
+                : 'text-[var(--muted)] hover:text-[var(--ink)] font-medium'
+            }`}
+          >
+            {lang === 'ar' ? 'بالوزن الفعلي (kg)' : 'By Weight (kg)'}
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={calcMode === 'age'}
+            onClick={() => setCalcMode('age')}
+            className={`min-h-[40px] px-3 py-2 rounded-[8px] text-xs sm:text-sm transition-colors duration-150 ${
+              calcMode === 'age'
+                ? 'bg-[#0F766E] text-white font-semibold'
+                : 'text-[var(--muted)] hover:text-[var(--ink)] font-medium'
+            }`}
+          >
+            {lang === 'ar' ? 'بالعمر (وزن تقديري)' : 'By Age (Est.)'}
+          </button>
+        </div>
+
+        {calcMode === 'weight' ? (
+          <div className="bg-[var(--surface)] border border-[var(--line)] rounded-[10px] p-4 space-y-3">
+            <label htmlFor="peds-weight" className="block text-sm font-bold text-[var(--ink)]">
+              {lang === 'ar' ? 'وزن الطفل الفعلي (كجم)' : 'Child weight (kg)'}
+            </label>
+
+            <div className="flex items-center gap-3">
+              <input
+                id="peds-weight"
+                type="number"
+                inputMode="decimal"
+                step="0.5"
+                min="2"
+                max="75"
+                dir="ltr"
+                value={weightInput}
+                onChange={(e) => setWeightInput(e.target.value)}
+                className="w-32 min-h-[48px] bg-[var(--bg)] border border-[var(--line)] rounded-[8px] px-3.5 py-2 text-xl font-bold text-[var(--ink)] text-start focus:border-[#0F766E] focus:outline-none"
+              />
+              <span className="text-base font-medium text-[var(--muted)]">
+                {lang === 'ar' ? 'كجم (2–75)' : 'kg (2–75)'}
+              </span>
+            </div>
+
+            <div className="flex flex-wrap gap-2">
+              {QUICK_WEIGHTS.map((w) => (
+                <button
+                  key={w}
+                  type="button"
+                  onClick={() => setWeightInput(w)}
+                  className={`min-h-[40px] min-w-[54px] px-3 py-1.5 text-sm rounded-[8px] border ${
+                    weightInput === w
+                      ? 'bg-[#0F766E] text-white border-[#0F766E] font-bold'
+                      : 'bg-[var(--bg)] border-[var(--line)] text-[var(--ink)] font-medium'
+                  }`}
+                >
+                  {w} kg
+                </button>
+              ))}
+            </div>
+          </div>
+        ) : (
+          <div className="bg-[var(--surface)] border border-[var(--line)] rounded-[10px] p-4 space-y-3">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <label htmlFor="peds-age" className="text-sm font-bold text-[var(--ink)]">
+                {lang === 'ar' ? 'عمر الطفل' : "Child's age"}
+              </label>
+
+              {/* Age Unit Toggle: Months (1–11 mo) vs Years (1–14 yr) */}
+              <div
+                role="group"
+                aria-label={lang === 'ar' ? 'وحدة العمر' : 'Age unit'}
+                className="inline-flex items-center bg-[var(--bg)] border border-[var(--line)] rounded-[8px] p-0.5"
+              >
+                <button
+                  type="button"
+                  onClick={() => handleAgeUnitChange('months')}
+                  className={`min-h-[34px] px-2.5 py-1 rounded-[6px] text-xs transition-colors ${
+                    ageUnit === 'months'
+                      ? 'bg-[#0F766E] text-white font-semibold'
+                      : 'text-[var(--muted)] hover:text-[var(--ink)] font-medium'
+                  }`}
+                >
+                  {lang === 'ar' ? 'شهور (1–11)' : 'Months (1–11 mo)'}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => handleAgeUnitChange('years')}
+                  className={`min-h-[34px] px-2.5 py-1 rounded-[6px] text-xs transition-colors ${
+                    ageUnit === 'years'
+                      ? 'bg-[#0F766E] text-white font-semibold'
+                      : 'text-[var(--muted)] hover:text-[var(--ink)] font-medium'
+                  }`}
+                >
+                  {lang === 'ar' ? 'سنوات (1–14)' : 'Years (1–14 yr)'}
+                </button>
+              </div>
+            </div>
+
+            <div className="flex items-center gap-3">
+              <input
+                id="peds-age"
+                type="number"
+                inputMode="decimal"
+                step={ageUnit === 'months' ? '1' : '0.5'}
+                min="1"
+                max={ageUnit === 'months' ? '11' : '14'}
+                dir="ltr"
+                value={ageInput}
+                onChange={(e) => handleAgeInputChange(e.target.value)}
+                className="w-28 min-h-[48px] bg-[var(--bg)] border border-[var(--line)] rounded-[8px] px-3.5 py-2 text-xl font-bold text-[var(--ink)] text-start focus:border-[#0F766E] focus:outline-none"
+              />
+              <span className="text-sm sm:text-base font-medium text-[var(--muted)]">
+                {ageUnit === 'months'
+                  ? lang === 'ar'
+                    ? 'شهر (رضع 1–11 شهر)'
+                    : 'months (infants 1–11 mo)'
+                  : lang === 'ar'
+                    ? 'سنة (أطفال 1–14 سنة)'
+                    : 'years (children 1–14 yr)'}
+              </span>
+            </div>
+
+            {/* Quick Age Chips */}
+            <div className="flex flex-wrap gap-2">
+              {quickAges.map((a) => (
+                <button
+                  key={a}
+                  type="button"
+                  onClick={() => handleAgeInputChange(a)}
+                  className={`min-h-[38px] min-w-[52px] px-2.5 py-1.5 text-xs sm:text-sm rounded-[8px] border ${
+                    ageInput === a
+                      ? 'bg-[#0F766E] text-white border-[#0F766E] font-bold'
+                      : 'bg-[var(--bg)] border-[var(--line)] text-[var(--ink)] font-medium'
+                  }`}
+                >
+                  {ageUnit === 'months'
+                    ? lang === 'ar'
+                      ? `${a} ش`
+                      : `${a} mo`
+                    : lang === 'ar'
+                      ? `${a} س`
+                      : `${a} yr`}
+                </button>
+              ))}
+            </div>
+
+            {/* Prominent #0F766E/10 Estimated Weight Summary Pill + Quick -/+ Fine-Tune */}
+            {ageEstimation ? (
+              <div className="space-y-2 pt-0.5">
+                <div className="bg-[#0F766E]/10 border border-[#0F766E]/30 rounded-[10px] px-3.5 py-2.5 flex items-center justify-between gap-3">
+                  <div className="min-w-0">
+                    <div className="text-xs font-semibold text-[var(--teal-deep)]">
+                      {lang === 'ar' ? 'الوزن التقديري المحسوب' : 'Estimated Weight'}
+                    </div>
+                    <div className="flex flex-wrap items-baseline gap-2 mt-0.5">
+                      <span
+                        className="text-xl font-bold text-[var(--teal-deep)] tracking-tight"
+                        dir="ltr"
+                      >
+                        ~{ageEstimation.effectiveKg.toFixed(1)} kg
+                      </span>
+                      {ageWeightDelta !== 0 && (
+                        <span className="text-xs font-semibold text-[var(--teal-deep)] opacity-85" dir="ltr">
+                          ({ageWeightDelta > 0 ? `+${ageWeightDelta.toFixed(1)}` : ageWeightDelta.toFixed(1)} kg)
+                        </span>
+                      )}
+                    </div>
+                  </div>
+
+                  <div className="inline-flex items-center gap-1.5 shrink-0" dir="ltr">
+                    {ageWeightDelta !== 0 && (
+                      <button
+                        type="button"
+                        onClick={() => setAgeWeightDelta(0)}
+                        aria-label={
+                          lang === 'ar'
+                            ? 'إعادة ضبط الوزن التقديري'
+                            : 'Reset fine-tuned weight offset'
+                        }
+                        title={lang === 'ar' ? 'إعادة ضبط' : 'Reset'}
+                        className="min-h-[38px] min-w-[34px] px-2 inline-flex items-center justify-center rounded-[8px] border border-[#0F766E]/30 bg-[var(--bg)] text-[var(--teal-deep)] hover:border-[#0F766E]"
+                      >
+                        <RotateCcw className="w-3.5 h-3.5" />
+                      </button>
+                    )}
+                    <button
+                      type="button"
+                      onClick={() => handleAdjustEstimatedWeight(-0.5)}
+                      disabled={ageEstimation.effectiveKg <= 2}
+                      aria-label={lang === 'ar' ? 'تقليل الوزن التقديري 0.5 كجم' : 'Decrease estimated weight by 0.5 kg'}
+                      className="min-h-[38px] min-w-[38px] inline-flex items-center justify-center rounded-[8px] border border-[#0F766E]/30 bg-[var(--bg)] text-[var(--teal-deep)] font-bold hover:border-[#0F766E] disabled:opacity-40"
+                    >
+                      <Minus className="w-4 h-4" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => handleAdjustEstimatedWeight(0.5)}
+                      disabled={ageEstimation.effectiveKg >= 75}
+                      aria-label={lang === 'ar' ? 'زيادة الوزن التقديري 0.5 كجم' : 'Increase estimated weight by 0.5 kg'}
+                      className="min-h-[38px] min-w-[38px] inline-flex items-center justify-center rounded-[8px] border border-[#0F766E]/30 bg-[var(--bg)] text-[var(--teal-deep)] font-bold hover:border-[#0F766E] disabled:opacity-40"
+                    >
+                      <Plus className="w-4 h-4" />
+                    </button>
+                  </div>
+                </div>
+
+                <p className="text-xs leading-relaxed text-[var(--muted)]">
+                  {lang === 'ar'
+                    ? 'وزن تقديري بمعادلة APLS العمرية — يُفضل استخدام الوزن الفعلي المقاس متى توفر.'
+                    : 'Estimated weight via APLS/pediatric age formula — use actual measured weight whenever available.'}
+                </p>
+              </div>
+            ) : (
+              <div className="bg-[var(--bg)] border border-[var(--line)] rounded-[8px] px-3 py-2.5 text-xs sm:text-sm text-[var(--muted)]">
+                {ageUnit === 'months'
+                  ? lang === 'ar'
+                    ? 'أدخل عمر الرضيع بين 1 و 11 شهراً (لعمر سنة فأكثر اختر "سنوات").'
+                    : 'Enter infant age between 1 and 11 months (switch to Years for ≥ 1 yr).'
+                  : lang === 'ar'
+                    ? 'أدخل عمر الطفل بين 1 و 14 سنة (للرضع أقل من سنة اختر "شهور").'
+                    : 'Enter child age between 1 and 14 years (switch to Months for infants < 1 yr).'}
+              </div>
+            )}
+          </div>
+        )}
+      </div>
+
+      {/* 2. Category Filter Chips + Searchable Compact Medication Selector */}
       <div className="space-y-2.5">
         <div className="flex items-center justify-between gap-2">
           <span className="text-sm font-bold text-[var(--ink)]">
@@ -1113,62 +1444,34 @@ export const PediatricDoseCalculatorTool: React.FC = () => {
         )}
       </div>
 
-      {/* 2. Child Weight */}
-      <div className="bg-[var(--surface)] rounded-[10px] p-4 space-y-3">
-        <label htmlFor="peds-weight" className="block text-sm font-bold text-[var(--ink)]">
-          {lang === 'ar' ? 'وزن الطفل (كجم)' : 'Child weight (kg)'}
-        </label>
-
-        <div className="flex items-center gap-3">
-          <input
-            id="peds-weight"
-            type="number"
-            inputMode="decimal"
-            step="0.5"
-            min="2"
-            max="75"
-            dir="ltr"
-            value={weightInput}
-            onChange={(e) => setWeightInput(e.target.value)}
-            className="w-32 min-h-[48px] bg-[var(--bg)] border border-[var(--line)] rounded-[8px] px-3.5 py-2 text-xl font-bold text-[var(--ink)] text-start focus:border-[var(--teal)] focus:outline-none"
-          />
-          <span className="text-base font-medium text-[var(--muted)]">
-            {lang === 'ar' ? 'كجم (2–75)' : 'kg (2–75)'}
-          </span>
-        </div>
-
-        <div className="flex flex-wrap gap-2">
-          {QUICK_WEIGHTS.map((w) => (
-            <button
-              key={w}
-              type="button"
-              onClick={() => setWeightInput(w)}
-              className={`min-h-[44px] min-w-[54px] px-3 py-2 text-sm rounded-[8px] border ${
-                weightInput === w
-                  ? 'bg-[var(--teal)] text-white border-[var(--teal)] font-bold'
-                  : 'bg-[var(--bg)] border-[var(--line)] text-[var(--ink)] font-medium'
-              }`}
-            >
-              {w} kg
-            </button>
-          ))}
-        </div>
-      </div>
-
       {/* 3. Calculated Result Card */}
       {!calculation ? (
-        <div className="bg-[var(--surface)] rounded-[10px] p-4 text-base text-[var(--muted)]">
-          {lang === 'ar'
-            ? 'أدخل وزناً صحيحاً بين 2 و 75 كجم لحساب الجرعة.'
-            : 'Enter a valid child weight between 2 and 75 kg.'}
+        <div className="bg-[var(--surface)] border border-[var(--line)] rounded-[10px] p-4 text-sm sm:text-base text-[var(--muted)]">
+          {calcMode === 'age'
+            ? lang === 'ar'
+              ? 'أدخل عمراً صحيحاً ضمن النطاق المحدد لحساب الوزن التقديري والجرعة.'
+              : 'Enter a valid child age within range to calculate estimated weight and dose.'
+            : lang === 'ar'
+              ? 'أدخل وزناً صحيحاً بين 2 و 75 كجم لحساب الجرعة.'
+              : 'Enter a valid child weight between 2 and 75 kg.'}
         </div>
       ) : (
         <div className="space-y-3">
           <div className="bg-[var(--teal-tint)] border-[1.5px] border-[var(--teal)] rounded-[10px] p-4 text-[var(--teal-deep)] space-y-3">
             <div className="flex items-start justify-between gap-3">
               <div className="space-y-1 min-w-0">
-                <div className="text-sm font-bold">
-                  {lang === 'ar' ? 'الجرعة في المرة الواحدة' : 'Calculated single dose'}
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="text-sm font-bold">
+                    {lang === 'ar' ? 'الجرعة في المرة الواحدة' : 'Calculated single dose'}
+                  </span>
+                  <span
+                    className="text-xs font-semibold px-2 py-0.5 rounded-[6px] bg-[#0F766E]/15 border border-[#0F766E]/25"
+                    dir="ltr"
+                  >
+                    {calcMode === 'age'
+                      ? `~${calculation.weight.toFixed(1)} kg (Est.)`
+                      : `${calculation.weight} kg`}
+                  </span>
                 </div>
                 <div className="text-[26px] font-bold leading-tight" dir="ltr">
                   {calculation.roundedMl} ml{' '}
