@@ -104,14 +104,6 @@
     padding-bottom: env(safe-area-inset-bottom, 0px);
   }
 
-  .no-scrollbar {
-    scrollbar-width: none;
-    -ms-overflow-style: none;
-  }
-  .no-scrollbar::-webkit-scrollbar {
-    display: none;
-  }
-
   /* Faint horizontal ruled lines behind prescription handwriting */
   .rx-sheet-rules {
     background-image: repeating-linear-gradient(

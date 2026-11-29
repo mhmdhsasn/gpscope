@@ -8,11 +8,7 @@ import type {
   PatientVariant,
   StructuredDrug,
 } from '../types/clinical';
-import {
-  resolveList,
-  resolveText,
-  stripDoctorTitlePrefix,
-} from '../utils/arabicNormalize';
+import { resolveList, resolveText } from '../utils/arabicNormalize';
 import { BranchLogo } from './BranchLogo';
 
 export interface PrescriptionSheetProps {
@@ -48,10 +44,7 @@ export function formatPrescriptionPlainText(
 
   const lines: string[] = [];
   lines.push(sectionTitle);
-  const cleanDocName = stripDoctorTitlePrefix(doctorName);
-  if (cleanDocName) {
-    lines.push(`${resolveText(UI_STRINGS.prescription.doctorLabel, lang)} ${cleanDocName}`);
-  }
+  if (doctorName.trim()) lines.push(doctorName.trim());
   if (clinicName.trim()) lines.push(clinicName.trim());
   lines.push('----------------------------------------');
   lines.push('℞');
@@ -109,7 +102,6 @@ export const PrescriptionSheet: React.FC<PrescriptionSheetProps> = ({
   variant,
 }) => {
   const { lang, doctorName, clinicName, t, tList } = useApp();
-  const cleanDocName = stripDoctorTitlePrefix(doctorName);
   const [patientName, setPatientName] = useState('');
   const [patientAge, setPatientAge] = useState('');
   const [patientDate, setPatientDate] = useState('');
@@ -144,9 +136,9 @@ export const PrescriptionSheet: React.FC<PrescriptionSheetProps> = ({
             <span className="font-medium shrink-0">
               {t(UI_STRINGS.prescription.doctorLabel)}
             </span>
-            {cleanDocName ? (
+            {doctorName.trim() ? (
               <span className="font-semibold text-[var(--paper-ink)] break-words">
-                {cleanDocName}
+                {doctorName.trim()}
               </span>
             ) : (
               <span
@@ -306,9 +298,9 @@ export const PrescriptionSheet: React.FC<PrescriptionSheetProps> = ({
         {/* Signature Line */}
         <div className="mt-[30px] flex justify-end">
           <div className="min-w-[150px] text-center">
-            {cleanDocName ? (
+            {doctorName.trim() ? (
               <div className="font-hand text-[21px] font-bold text-[var(--pen-blue)] leading-[30px]">
-                {`${t(UI_STRINGS.prescription.doctorLabel)} ${cleanDocName}`}
+                {doctorName.trim()}
               </div>
             ) : (
               <div className="h-[30px]" />

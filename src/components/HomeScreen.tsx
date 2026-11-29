@@ -2,6 +2,7 @@ import React, { useMemo, useState } from 'react';
 import {
   Baby,
   Bookmark,
+  ChevronRight,
   Ear,
   Eye,
   HeartHandshake,
@@ -60,7 +61,6 @@ interface HomeScreenProps {
   branches: BranchSection[];
   cases: ClinicalCase[];
   bookmarks: BookmarkedProtocol[];
-  recentConditionIds: string[];
   recentSearches: RecentMedicalSearch[];
   onOpenSection: (sectionId: string) => void;
   onOpenCondition: (caseId: string) => void;
@@ -71,7 +71,6 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
   branches,
   cases,
   bookmarks,
-  recentConditionIds,
   recentSearches,
   onOpenSection,
   onOpenCondition,
@@ -97,14 +96,6 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
       .map((b) => map.get(b.caseId))
       .filter((c): c is ClinicalCase => c !== undefined);
   }, [cases, bookmarks]);
-
-  const recentlyViewedCases = useMemo(() => {
-    const map = new Map(cases.map((c) => [c.id, c]));
-    return recentConditionIds
-      .slice(0, 3)
-      .map((id) => map.get(id))
-      .filter((c): c is ClinicalCase => c !== undefined);
-  }, [cases, recentConditionIds]);
 
   const normalizedQuery = useMemo(() => normalizeSearchText(query), [query]);
 
@@ -181,7 +172,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
       />
 
       {/* Body */}
-      <div className="max-w-xl mx-auto px-4 py-4 space-y-5">
+      <div className="max-w-xl mx-auto px-4 py-5 space-y-6">
         {normalizedQuery ? (
           /* Live Search Results */
           <section aria-label={t(UI_STRINGS.home.searchResultsHeading)} className="space-y-2">
@@ -237,66 +228,40 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
           </section>
         ) : (
           <>
-            {/* Recently Viewed (Up to 3 plain rows, hidden completely when empty) */}
-            {recentlyViewedCases.length > 0 && (
-              <section aria-labelledby="recently-viewed-heading" className="space-y-1.5">
-                <h2
-                  id="recently-viewed-heading"
-                  className="text-sm font-bold text-[var(--muted)]"
-                >
-                  {t(UI_STRINGS.home.recentlyViewedHeading)}
-                </h2>
-                <ul className="border-t border-[var(--line)]">
-                  {recentlyViewedCases.map((recentItem) => (
-                    <li
-                      key={recentItem.id}
-                      className="border-b border-[var(--line)]"
-                    >
-                      <button
-                        type="button"
-                        onClick={() => onOpenCondition(recentItem.id)}
-                        className="w-full min-h-[42px] py-2 text-start text-[15px] font-medium text-[var(--ink)] leading-snug break-words"
-                      >
-                        {t(recentItem.title)}
-                      </button>
-                    </li>
-                  ))}
-                </ul>
-              </section>
-            )}
-
-            {/* 1. Sections: 2-Column Plain Tiles Grid (Icon Above Label, No Chevrons) */}
-            <section aria-labelledby="sections-heading" className="space-y-2.5">
-              <h2 id="sections-heading" className="text-[20px] font-bold text-[var(--ink)]">
+            {/* 1. Sections: Clean Single-Column Vertical List */}
+            <section aria-labelledby="sections-heading" className="space-y-3">
+              <h2 id="sections-heading" className="text-[22px] font-bold text-[var(--ink)]">
                 {t(UI_STRINGS.home.sectionsHeading)}
               </h2>
 
-              <div className="grid grid-cols-2 gap-2.5">
+              <div className="flex flex-col gap-2.5">
                 {specialtyBranches.map((section) => {
                   const Icon =
                     (section.icon ? SPECIALTY_ICON_MAP[section.icon] : undefined) ??
                     SECTION_ID_FALLBACK_ICON[section.id] ??
                     Stethoscope;
-                  const isEmergency = section.id === 'emergency';
 
                   return (
                     <button
                       key={section.id}
                       type="button"
                       onClick={() => onOpenSection(section.id)}
-                      className="w-full min-h-[64px] px-3.5 py-2.5 rounded-[10px] bg-[var(--surface)] border border-[var(--line)] flex flex-col items-start justify-center gap-1.5 text-start transition-colors duration-150 hover:border-[var(--teal)]"
+                      className="w-full min-h-[52px] px-4 py-3 rounded-[10px] bg-[var(--teal-tint)] text-[var(--teal-deep)] flex items-center justify-between gap-3 text-start"
                     >
-                      <Icon
+                      <div className="flex items-center gap-3 min-w-0">
+                        <Icon
+                          aria-hidden="true"
+                          className="w-5 h-5 text-[var(--teal-deep)] shrink-0"
+                        />
+                        <span className="text-base font-bold leading-snug break-words">
+                          {getBranchName(section)}
+                        </span>
+                      </div>
+
+                      <ChevronRight
                         aria-hidden="true"
-                        className={`w-5 h-5 shrink-0 ${
-                          isEmergency
-                            ? 'text-red-500 dark:text-red-400'
-                            : 'text-[var(--teal)] dark:text-[var(--teal-deep)]'
-                        }`}
+                        className="w-5 h-5 text-[var(--teal-deep)] shrink-0 rtl:rotate-180"
                       />
-                      <span className="text-[15px] font-semibold text-[var(--ink)] leading-snug break-words">
-                        {getBranchName(section)}
-                      </span>
                     </button>
                   );
                 })}

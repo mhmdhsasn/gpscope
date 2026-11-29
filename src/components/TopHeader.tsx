@@ -14,7 +14,6 @@ import {
   getReadAnnouncementIds,
   saveReadAnnouncementIds,
 } from '../utils/announcements';
-import { stripDoctorTitlePrefix } from '../utils/arabicNormalize';
 import { NotificationsModal } from './NotificationsModal';
 
 interface TopHeaderProps {
@@ -30,13 +29,7 @@ export const TopHeader: React.FC<TopHeaderProps> = ({
   onQueryChange,
   onOpenSettings,
 }) => {
-  const { lang, doctorName, t } = useApp();
-  const cleanDocName = stripDoctorTitlePrefix(doctorName);
-  const greetingText = cleanDocName
-    ? lang === 'ar'
-      ? `مرحباً، د. ${cleanDocName}`
-      : `Hello, Dr. ${cleanDocName}`
-    : t(UI_STRINGS.greeting);
+  const { t } = useApp();
   const [isSearchFocused, setIsSearchFocused] = useState(false);
   const [isNotificationsOpen, setIsNotificationsOpen] = useState(false);
   const [announcements, setAnnouncements] = useState<AnnouncementItem[]>(() =>
@@ -112,12 +105,12 @@ export const TopHeader: React.FC<TopHeaderProps> = ({
       <div className="max-w-xl mx-auto space-y-4">
         <div className="flex items-start justify-between gap-3">
           <div>
-            <p className="text-sm text-white/90 break-words">{greetingText}</p>
+            <p className="text-sm text-white/90">{t(UI_STRINGS.greeting)}</p>
             <div className="flex items-center gap-2.5 mt-1">
               <img
                 src="/logo.png"
                 alt="GP Scope"
-                className="w-11 h-11 rounded-[10px] object-cover shrink-0"
+                className="w-8 h-8 rounded-lg object-cover shrink-0"
               />
               <h1 className="text-[24px] font-bold leading-tight">
                 {t(UI_STRINGS.appTitle)}

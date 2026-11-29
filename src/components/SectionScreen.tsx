@@ -22,30 +22,6 @@ interface SubcategoryGroup {
   items: ClinicalCase[];
 }
 
-function toSentenceCase(label: string): string {
-  const trimmed = label.trim();
-  if (!trimmed || !/[a-zA-Z]/.test(trimmed)) return trimmed;
-
-  return trimmed
-    .split(/\s+/)
-    .map((word, index) => {
-      const cleanAlpha = word.replace(/[^a-zA-Z]/g, '');
-      if (
-        cleanAlpha.length >= 2 &&
-        cleanAlpha.length <= 5 &&
-        cleanAlpha === cleanAlpha.toUpperCase()
-      ) {
-        return word;
-      }
-      const lower = word.toLowerCase();
-      if (index === 0) {
-        return lower.replace(/[a-z]/, (ch) => ch.toUpperCase());
-      }
-      return lower;
-    })
-    .join(' ');
-}
-
 export const SectionScreen: React.FC<SectionScreenProps> = ({
   section,
   conditions,
@@ -201,24 +177,33 @@ export const SectionScreen: React.FC<SectionScreenProps> = ({
           </p>
         ) : hasSubcategories ? (
           <div>
-            {/* Subcategory Filter Chips (Wrap up to 2 lines, no counters, no scrollbar) */}
+            {/* Top Horizontal Subcategory Filter Pills */}
             <div
               role="tablist"
               aria-label="Subcategory filters"
-              className="flex flex-wrap items-center gap-2 pt-3.5 pb-1.5 no-scrollbar"
+              className="flex items-center gap-2 overflow-x-auto pt-4 pb-2"
             >
               <button
                 type="button"
                 role="tab"
                 aria-selected={activeSubcategoryKey === 'all'}
                 onClick={() => setSelectedSubcategoryKey('all')}
-                className={`min-h-[40px] px-3.5 py-1.5 rounded-full text-sm transition-colors duration-150 ${
+                className={`min-h-[44px] px-3.5 py-2 rounded-full text-sm whitespace-nowrap shrink-0 inline-flex items-center gap-1.5 transition-colors duration-150 ${
                   activeSubcategoryKey === 'all'
                     ? 'bg-[var(--teal)] text-white font-bold'
                     : 'bg-[var(--surface)] text-[var(--ink)] border border-[var(--line)] font-medium'
                 }`}
               >
-                {t(UI_STRINGS.section.allFilter)}
+                <span>{t(UI_STRINGS.section.allFilter)}</span>
+                <span
+                  className={`text-xs px-1.5 py-0.5 rounded-full ${
+                    activeSubcategoryKey === 'all'
+                      ? 'bg-white/20 text-white'
+                      : 'bg-[var(--teal-tint)] text-[var(--teal-deep)] font-semibold'
+                  }`}
+                >
+                  {conditions.length}
+                </span>
               </button>
 
               {subcategoryGroups.map((group) => {
@@ -230,13 +215,22 @@ export const SectionScreen: React.FC<SectionScreenProps> = ({
                     role="tab"
                     aria-selected={isSelected}
                     onClick={() => setSelectedSubcategoryKey(group.key)}
-                    className={`min-h-[40px] px-3.5 py-1.5 rounded-full text-sm transition-colors duration-150 ${
+                    className={`min-h-[44px] px-3.5 py-2 rounded-full text-sm whitespace-nowrap shrink-0 inline-flex items-center gap-1.5 transition-colors duration-150 ${
                       isSelected
                         ? 'bg-[var(--teal)] text-white font-bold'
                         : 'bg-[var(--surface)] text-[var(--ink)] border border-[var(--line)] font-medium'
                     }`}
                   >
-                    {t(group.label)}
+                    <span>{t(group.label)}</span>
+                    <span
+                      className={`text-xs px-1.5 py-0.5 rounded-full ${
+                        isSelected
+                          ? 'bg-white/20 text-white'
+                          : 'bg-[var(--teal-tint)] text-[var(--teal-deep)] font-semibold'
+                      }`}
+                    >
+                      {group.items.length}
+                    </span>
                   </button>
                 );
               })}
@@ -249,10 +243,10 @@ export const SectionScreen: React.FC<SectionScreenProps> = ({
                   <section key={group.key} aria-labelledby={`subcat-heading-${idx}`}>
                     <h2
                       id={`subcat-heading-${idx}`}
-                      className="text-sm font-bold text-[var(--ink)] mt-4 mb-1.5 break-words"
+                      className="text-xs font-bold ltr:uppercase ltr:tracking-wider text-[var(--teal-deep)] bg-[var(--teal-tint-soft)] border border-[#0F766E]/20 dark:border-[#7FE3D9]/20 px-3 py-1.5 rounded-lg mb-2 mt-4 flex items-center justify-between gap-2"
                     >
-                      <span>{toSentenceCase(t(group.label))}</span>{' '}
-                      <span className="font-normal text-[var(--muted)]">
+                      <span className="break-words">{t(group.label)}</span>
+                      <span className="text-[11px] font-semibold opacity-80 shrink-0">
                         ({group.items.length})
                       </span>
                     </h2>

@@ -84,7 +84,6 @@ const DEFAULT_BRANCHES: BranchSection[] = [
 ];
 
 const SPLASH_SESSION_KEY = 'gp-scope-splash-shown';
-const RECENTLY_VIEWED_KEY = 'gp-scope-recently-viewed';
 
 const BrandSplashScreen: React.FC = () => {
   const { t } = useApp();
@@ -124,19 +123,6 @@ const GPScopeShell: React.FC = () => {
   const [activeSectionId, setActiveSectionId] = useState<string | null>(null);
   const [activeConditionId, setActiveConditionId] = useState<string | null>(null);
   const [isSettingsOpen, setIsSettingsOpen] = useState<boolean>(false);
-  const [recentConditionIds, setRecentConditionIds] = useState<string[]>(() => {
-    try {
-      const raw = localStorage.getItem(RECENTLY_VIEWED_KEY);
-      if (!raw) return [];
-      const parsed: unknown = JSON.parse(raw);
-      if (Array.isArray(parsed)) {
-        return parsed.filter((id): id is string => typeof id === 'string').slice(0, 3);
-      }
-    } catch {
-      // Ignore storage restrictions
-    }
-    return [];
-  });
 
   const [showSplash, setShowSplash] = useState<boolean>(() => {
     try {
@@ -242,15 +228,6 @@ const GPScopeShell: React.FC = () => {
   const handleOpenCondition = (caseId: string) => {
     setIsSettingsOpen(false);
     setActiveConditionId(caseId);
-    setRecentConditionIds((prev) => {
-      const next = [caseId, ...prev.filter((id) => id !== caseId)].slice(0, 3);
-      try {
-        localStorage.setItem(RECENTLY_VIEWED_KEY, JSON.stringify(next));
-      } catch {
-        // Ignore storage restrictions
-      }
-      return next;
-    });
     window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
   };
 
@@ -302,7 +279,6 @@ const GPScopeShell: React.FC = () => {
             branches={branches}
             cases={CLINICAL_CASES}
             bookmarks={safeBookmarks}
-            recentConditionIds={recentConditionIds}
             recentSearches={recentSearches}
             onOpenSection={handleOpenSection}
             onOpenCondition={handleOpenCondition}
