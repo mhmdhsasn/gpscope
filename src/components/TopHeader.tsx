@@ -22,6 +22,9 @@ interface TopHeaderProps {
   recentSearches: RecentMedicalSearch[];
   onQueryChange: (value: string) => void;
   onOpenSettings: () => void;
+  isNotificationsOpen?: boolean;
+  onOpenNotifications?: () => void;
+  onCloseNotifications?: () => void;
 }
 
 export const TopHeader: React.FC<TopHeaderProps> = ({
@@ -29,11 +32,31 @@ export const TopHeader: React.FC<TopHeaderProps> = ({
   recentSearches,
   onQueryChange,
   onOpenSettings,
+  isNotificationsOpen: controlledNotificationsOpen,
+  onOpenNotifications,
+  onCloseNotifications,
 }) => {
   const { t } = useApp();
 
   const [isSearchFocused, setIsSearchFocused] = useState(false);
-  const [isNotificationsOpen, setIsNotificationsOpen] = useState(false);
+  const [localNotificationsOpen, setLocalNotificationsOpen] = useState(false);
+  const isNotificationsOpen = controlledNotificationsOpen ?? localNotificationsOpen;
+
+  const handleOpenNotifications = () => {
+    if (onOpenNotifications) {
+      onOpenNotifications();
+    } else {
+      setLocalNotificationsOpen(true);
+    }
+  };
+
+  const handleCloseNotifications = () => {
+    if (onCloseNotifications) {
+      onCloseNotifications();
+    } else {
+      setLocalNotificationsOpen(false);
+    }
+  };
   const [announcements, setAnnouncements] = useState<AnnouncementItem[]>(() =>
     getInitialAnnouncements()
   );
@@ -122,7 +145,7 @@ export const TopHeader: React.FC<TopHeaderProps> = ({
           <div className="flex items-center gap-1 shrink-0">
             <button
               type="button"
-              onClick={() => setIsNotificationsOpen(true)}
+              onClick={handleOpenNotifications}
               aria-label="Notifications"
               className="relative min-h-[44px] min-w-[44px] inline-flex items-center justify-center rounded-[10px] text-white hover:bg-white/10 focus-visible:bg-white/10 focus-visible:outline-white shrink-0 transition-colors duration-150"
             >
@@ -262,7 +285,7 @@ export const TopHeader: React.FC<TopHeaderProps> = ({
         isOpen={isNotificationsOpen}
         announcements={announcements}
         readIds={readIds}
-        onClose={() => setIsNotificationsOpen(false)}
+        onClose={handleCloseNotifications}
         onMarkAllRead={handleMarkAllRead}
         onMarkOneRead={handleMarkOneRead}
       />

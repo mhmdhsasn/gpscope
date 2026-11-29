@@ -66,6 +66,9 @@ interface HomeScreenProps {
   onOpenSection: (sectionId: string) => void;
   onOpenCondition: (caseId: string) => void;
   onOpenSettings: () => void;
+  isNotificationsOpen?: boolean;
+  onOpenNotifications?: () => void;
+  onCloseNotifications?: () => void;
 }
 
 export const HomeScreen: React.FC<HomeScreenProps> = ({
@@ -77,6 +80,9 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
   onOpenSection,
   onOpenCondition,
   onOpenSettings,
+  isNotificationsOpen,
+  onOpenNotifications,
+  onCloseNotifications,
 }) => {
   const { lang, t, showToast } = useApp();
   const [query, setQuery] = useState('');
@@ -177,6 +183,9 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
         recentSearches={recentSearches}
         onQueryChange={setQuery}
         onOpenSettings={onOpenSettings}
+        isNotificationsOpen={isNotificationsOpen}
+        onOpenNotifications={onOpenNotifications}
+        onCloseNotifications={onCloseNotifications}
       />
 
       {/* Body */}

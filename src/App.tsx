@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
 import casesData from './data/cases.json';
 import { AppProvider, useApp } from './context/AppContext';
@@ -119,13 +119,191 @@ const BrandSplashScreen: React.FC = () => {
   );
 };
 
+interface GPScopeNavSnapshot {
+  __gpScope: true;
+  depth: number;
+  activeTab: NavTabId;
+  activeSectionId: string | null;
+  activeConditionId: string | null;
+  isSettingsOpen: boolean;
+  isNotificationsOpen: boolean;
+  isAiChatOpen: boolean;
+}
+
+const ROOT_NAV_SNAPSHOT: GPScopeNavSnapshot = {
+  __gpScope: true,
+  depth: 0,
+  activeTab: 'home',
+  activeSectionId: null,
+  activeConditionId: null,
+  isSettingsOpen: false,
+  isNotificationsOpen: false,
+  isAiChatOpen: false,
+};
+
+function isValidNavTab(val: unknown): val is NavTabId {
+  return (
+    val === 'home' ||
+    val === 'favorites' ||
+    val === 'calculators' ||
+    val === 'drugs'
+  );
+}
+
+function parseHistorySnapshot(raw: unknown): GPScopeNavSnapshot | null {
+  if (!raw || typeof raw !== 'object') return null;
+  const obj = raw as Record<string, unknown>;
+  if (obj.__gpScope !== true) return null;
+
+  const depth =
+    typeof obj.depth === 'number' && Number.isFinite(obj.depth) && obj.depth >= 0
+      ? Math.floor(obj.depth)
+      : 0;
+
+  return {
+    __gpScope: true,
+    depth,
+    activeTab: isValidNavTab(obj.activeTab) ? obj.activeTab : 'home',
+    activeSectionId:
+      typeof obj.activeSectionId === 'string' ? obj.activeSectionId : null,
+    activeConditionId:
+      typeof obj.activeConditionId === 'string' ? obj.activeConditionId : null,
+    isSettingsOpen: Boolean(obj.isSettingsOpen),
+    isNotificationsOpen: Boolean(obj.isNotificationsOpen),
+    isAiChatOpen: Boolean(obj.isAiChatOpen),
+  };
+}
+
+function didPrimaryViewChange(
+  prev: GPScopeNavSnapshot,
+  next: GPScopeNavSnapshot
+): boolean {
+  return (
+    prev.activeTab !== next.activeTab ||
+    prev.activeSectionId !== next.activeSectionId ||
+    prev.activeConditionId !== next.activeConditionId ||
+    prev.isSettingsOpen !== next.isSettingsOpen
+  );
+}
+
+function isSameNavView(
+  a: Omit<GPScopeNavSnapshot, '__gpScope' | 'depth'>,
+  b: Omit<GPScopeNavSnapshot, '__gpScope' | 'depth'>
+): boolean {
+  return (
+    a.activeTab === b.activeTab &&
+    a.activeSectionId === b.activeSectionId &&
+    a.activeConditionId === b.activeConditionId &&
+    a.isSettingsOpen === b.isSettingsOpen &&
+    a.isNotificationsOpen === b.isNotificationsOpen &&
+    a.isAiChatOpen === b.isAiChatOpen
+  );
+}
+
 const GPScopeShell: React.FC = () => {
   const { toastMessage } = useApp();
   const [branches, setBranches] = useState<BranchSection[]>(DEFAULT_BRANCHES);
-  const [activeTab, setActiveTab] = useState<NavTabId>('home');
-  const [activeSectionId, setActiveSectionId] = useState<string | null>(null);
-  const [activeConditionId, setActiveConditionId] = useState<string | null>(null);
-  const [isSettingsOpen, setIsSettingsOpen] = useState<boolean>(false);
+  const [nav, setNav] = useState<GPScopeNavSnapshot>(() => {
+    if (typeof window === 'undefined') return ROOT_NAV_SNAPSHOT;
+    return parseHistorySnapshot(window.history.state) ?? ROOT_NAV_SNAPSHOT;
+  });
+
+  const navRef = useRef<GPScopeNavSnapshot>(nav);
+  const isBackPendingRef = useRef<boolean>(false);
+  const pendingTargetAfterGoRef = useRef<GPScopeNavSnapshot | null>(null);
+
+  const {
+    activeTab,
+    activeSectionId,
+    activeConditionId,
+    isSettingsOpen,
+    isNotificationsOpen,
+    isAiChatOpen,
+  } = nav;
+
+  const applyNav = useCallback((next: GPScopeNavSnapshot) => {
+    const prev = navRef.current;
+    navRef.current = next;
+    setNav(next);
+    if (didPrimaryViewChange(prev, next)) {
+      window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+    }
+  }, []);
+
+  // Stamp root history entry on initial mount and sync all mobile Back / swipe-back gestures via popstate
+  useEffect(() => {
+    const existing = parseHistorySnapshot(window.history.state);
+    if (!existing) {
+      window.history.replaceState(ROOT_NAV_SNAPSHOT, '');
+      navRef.current = ROOT_NAV_SNAPSHOT;
+    }
+
+    const handlePopState = (event: PopStateEvent) => {
+      isBackPendingRef.current = false;
+
+      if (pendingTargetAfterGoRef.current) {
+        const target = pendingTargetAfterGoRef.current;
+        pendingTargetAfterGoRef.current = null;
+        window.history.replaceState(target, '');
+        applyNav(target);
+        return;
+      }
+
+      const restored = parseHistorySnapshot(event.state);
+      if (restored) {
+        applyNav(restored);
+      } else {
+        window.history.replaceState(ROOT_NAV_SNAPSHOT, '');
+        applyNav(ROOT_NAV_SNAPSHOT);
+      }
+    };
+
+    window.addEventListener('popstate', handlePopState);
+    return () => window.removeEventListener('popstate', handlePopState);
+  }, [applyNav]);
+
+  const pushNav = useCallback(
+    (
+      buildNext: (
+        curr: GPScopeNavSnapshot
+      ) => Omit<GPScopeNavSnapshot, '__gpScope' | 'depth'>
+    ) => {
+      const curr = navRef.current;
+      const targetFields = buildNext(curr);
+      if (isSameNavView(curr, targetFields)) return;
+
+      const next: GPScopeNavSnapshot = {
+        __gpScope: true,
+        depth: curr.depth + 1,
+        ...targetFields,
+      };
+      isBackPendingRef.current = false;
+      window.history.pushState(next, '');
+      applyNav(next);
+    },
+    [applyNav]
+  );
+
+  const stepBack = useCallback(
+    (fallback?: (curr: GPScopeNavSnapshot) => GPScopeNavSnapshot) => {
+      const curr = navRef.current;
+      if (curr.depth > 0) {
+        if (isBackPendingRef.current) return;
+        isBackPendingRef.current = true;
+        window.history.back();
+        window.setTimeout(() => {
+          isBackPendingRef.current = false;
+        }, 180);
+        return;
+      }
+
+      const next = fallback ? fallback(curr) : ROOT_NAV_SNAPSHOT;
+      window.history.replaceState(next, '');
+      applyNav(next);
+    },
+    [applyNav]
+  );
+
   const [recentConditionIds, setRecentConditionIds] = useState<string[]>(() => {
     try {
       const raw = localStorage.getItem(RECENTLY_VIEWED_KEY);
@@ -227,24 +405,63 @@ const GPScopeShell: React.FC = () => {
   }
 
   const handleSelectTab = (tab: NavTabId) => {
-    setIsSettingsOpen(false);
-    setActiveConditionId(null);
-    setActiveSectionId(null);
-    setActiveTab(tab);
-    window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+    const curr = navRef.current;
+
+    if (tab === 'home') {
+      if (curr.depth === 0 && isSameNavView(curr, ROOT_NAV_SNAPSHOT)) {
+        window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+        return;
+      }
+      if (curr.depth > 0) {
+        pendingTargetAfterGoRef.current = ROOT_NAV_SNAPSHOT;
+        window.history.go(-curr.depth);
+        return;
+      }
+      window.history.replaceState(ROOT_NAV_SNAPSHOT, '');
+      applyNav(ROOT_NAV_SNAPSHOT);
+      return;
+    }
+
+    const tabTarget: GPScopeNavSnapshot = {
+      __gpScope: true,
+      depth: 1,
+      activeTab: tab,
+      activeSectionId: null,
+      activeConditionId: null,
+      isSettingsOpen: false,
+      isNotificationsOpen: false,
+      isAiChatOpen: false,
+    };
+
+    if (curr.depth === 0) {
+      window.history.pushState(tabTarget, '');
+      applyNav(tabTarget);
+    } else if (curr.depth === 1) {
+      if (isSameNavView(curr, tabTarget)) {
+        window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+        return;
+      }
+      window.history.replaceState(tabTarget, '');
+      applyNav(tabTarget);
+    } else {
+      pendingTargetAfterGoRef.current = tabTarget;
+      window.history.go(-(curr.depth - 1));
+    }
   };
 
   const handleOpenSection = (sectionId: string) => {
-    setIsSettingsOpen(false);
-    setActiveConditionId(null);
-    setActiveSectionId(sectionId);
-    setActiveTab('home');
-    window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+    pushNav((curr) => ({
+      ...curr,
+      activeTab: 'home',
+      activeSectionId: sectionId,
+      activeConditionId: null,
+      isSettingsOpen: false,
+      isNotificationsOpen: false,
+      isAiChatOpen: false,
+    }));
   };
 
   const handleOpenCondition = (caseId: string) => {
-    setIsSettingsOpen(false);
-    setActiveConditionId(caseId);
     setRecentConditionIds((prev) => {
       const next = [caseId, ...prev.filter((id) => id !== caseId)].slice(0, 3);
       try {
@@ -254,24 +471,81 @@ const GPScopeShell: React.FC = () => {
       }
       return next;
     });
-    window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+
+    pushNav((curr) => ({
+      ...curr,
+      activeConditionId: caseId,
+      isSettingsOpen: false,
+      isNotificationsOpen: false,
+      isAiChatOpen: false,
+    }));
   };
 
   const handleBackFromCondition = () => {
-    setActiveConditionId(null);
-    window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+    stepBack((curr) => ({
+      ...curr,
+      activeConditionId: null,
+    }));
+  };
+
+  const handleBackFromSection = () => {
+    stepBack((curr) => ({
+      ...curr,
+      activeSectionId: null,
+    }));
   };
 
   const handleOpenSettings = () => {
-    setIsSettingsOpen(true);
-    window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+    pushNav((curr) => ({
+      ...curr,
+      isSettingsOpen: true,
+      isNotificationsOpen: false,
+      isAiChatOpen: false,
+    }));
+  };
+
+  const handleCloseSettings = () => {
+    stepBack((curr) => ({
+      ...curr,
+      isSettingsOpen: false,
+    }));
+  };
+
+  const handleOpenNotifications = () => {
+    pushNav((curr) => ({
+      ...curr,
+      isNotificationsOpen: true,
+      isAiChatOpen: false,
+    }));
+  };
+
+  const handleCloseNotifications = () => {
+    stepBack((curr) => ({
+      ...curr,
+      isNotificationsOpen: false,
+    }));
+  };
+
+  const handleOpenAiChat = () => {
+    pushNav((curr) => ({
+      ...curr,
+      isAiChatOpen: true,
+      isNotificationsOpen: false,
+    }));
+  };
+
+  const handleCloseAiChat = () => {
+    stepBack((curr) => ({
+      ...curr,
+      isAiChatOpen: false,
+    }));
   };
 
   return (
     <div className="min-h-dvh flex flex-col bg-[var(--bg)] text-[var(--ink)]">
       <main className="flex-1 w-full pb-28">
         {isSettingsOpen ? (
-          <SettingsScreen onBack={() => setIsSettingsOpen(false)} />
+          <SettingsScreen onBack={handleCloseSettings} />
         ) : activeCondition && activeSection ? (
           <PrescriptionScreen
             condition={activeCondition}
@@ -285,7 +559,7 @@ const GPScopeShell: React.FC = () => {
             section={activeSection}
             conditions={sectionConditions}
             bookmarkedIds={bookmarkedIds}
-            onBack={() => setActiveSectionId(null)}
+            onBack={handleBackFromSection}
             onOpenCondition={handleOpenCondition}
             onOpenSettings={handleOpenSettings}
           />
@@ -310,6 +584,9 @@ const GPScopeShell: React.FC = () => {
             onOpenSection={handleOpenSection}
             onOpenCondition={handleOpenCondition}
             onOpenSettings={handleOpenSettings}
+            isNotificationsOpen={isNotificationsOpen}
+            onOpenNotifications={handleOpenNotifications}
+            onCloseNotifications={handleCloseNotifications}
           />
         )}
       </main>
@@ -332,6 +609,9 @@ const GPScopeShell: React.FC = () => {
       <AiChatWidget
         liftAboveBanner={isInstallBannerVisible}
         onOpenCondition={handleOpenCondition}
+        isOpen={isAiChatOpen}
+        onOpen={handleOpenAiChat}
+        onClose={handleCloseAiChat}
       />
 
       <BottomNav

@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   AlertCircle,
   Database,
@@ -33,6 +33,9 @@ export interface StoredChatMessage {
 interface AiChatWidgetProps {
   liftAboveBanner?: boolean;
   onOpenCondition?: (caseId: string) => void;
+  isOpen?: boolean;
+  onOpen?: () => void;
+  onClose?: () => void;
 }
 
 const CHAT_STORAGE_KEY = 'gp-scope-ai-chat-v1';
@@ -188,9 +191,29 @@ function renderAssistantContent(content: string): React.ReactNode {
 export const AiChatWidget: React.FC<AiChatWidgetProps> = ({
   liftAboveBanner = false,
   onOpenCondition,
+  isOpen: controlledIsOpen,
+  onOpen,
+  onClose,
 }) => {
   const { lang, t } = useApp();
-  const [isOpen, setIsOpen] = useState(false);
+  const [localIsOpen, setLocalIsOpen] = useState(false);
+  const isOpen = controlledIsOpen ?? localIsOpen;
+
+  const openChat = useCallback(() => {
+    if (onOpen) {
+      onOpen();
+    } else {
+      setLocalIsOpen(true);
+    }
+  }, [onOpen]);
+
+  const closeChat = useCallback(() => {
+    if (onClose) {
+      onClose();
+    } else {
+      setLocalIsOpen(false);
+    }
+  }, [onClose]);
   const [messages, setMessages] = useState<StoredChatMessage[]>(() =>
     loadStoredMessages()
   );
@@ -233,12 +256,12 @@ export const AiChatWidget: React.FC<AiChatWidgetProps> = ({
     if (!isOpen) return;
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
-        setIsOpen(false);
+        closeChat();
       }
     };
     document.addEventListener('keydown', handleKeyDown);
     return () => document.removeEventListener('keydown', handleKeyDown);
-  }, [isOpen]);
+  }, [isOpen, closeChat]);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -443,7 +466,7 @@ export const AiChatWidget: React.FC<AiChatWidgetProps> = ({
           <div className="max-w-xl mx-auto flex justify-end">
             <button
               type="button"
-              onClick={() => setIsOpen(true)}
+              onClick={openChat}
               aria-label={t(UI_STRINGS.aiChat.fabAriaLabel)}
               className="pointer-events-auto h-10 py-2 px-3.5 rounded-full bg-[#0F766E] hover:bg-[#0B5A53] text-white border border-[#0B5A53]/80 shadow-sm inline-flex items-center gap-1.5 font-display text-xs font-semibold tracking-wide transition-colors duration-150"
             >
@@ -460,7 +483,7 @@ export const AiChatWidget: React.FC<AiChatWidgetProps> = ({
           role="dialog"
           aria-modal="true"
           aria-labelledby="gp-scope-ai-chat-title"
-          onClick={() => setIsOpen(false)}
+          onClick={closeChat}
           className="fixed inset-0 z-50 bg-black/45 flex items-end sm:items-center justify-center p-0 sm:p-4"
         >
           <div
@@ -496,7 +519,7 @@ export const AiChatWidget: React.FC<AiChatWidgetProps> = ({
 
                 <button
                   type="button"
-                  onClick={() => setIsOpen(false)}
+                  onClick={closeChat}
                   aria-label={t(UI_STRINGS.aiChat.closeAriaLabel)}
                   className="min-h-[40px] min-w-[40px] inline-flex items-center justify-center rounded-[8px] text-white hover:bg-white/10 transition-colors duration-150 focus-visible:outline-white"
                 >
@@ -586,7 +609,9 @@ export const AiChatWidget: React.FC<AiChatWidgetProps> = ({
                                   key={p.id}
                                   type="button"
                                   onClick={() => {
-                                    setIsOpen(false);
+                                    if (!onClose) {
+                                      setLocalIsOpen(false);
+                                    }
                                     onOpenCondition(p.id);
                                   }}
                                   className="inline-flex items-center px-2 py-0.5 rounded-md bg-[var(--bg)] hover:bg-[var(--teal-tint)] text-[var(--muted)] hover:text-[var(--teal-deep)] border border-[var(--line)] text-[11px] font-medium transition-colors duration-150 break-words"
