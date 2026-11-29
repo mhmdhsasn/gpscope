@@ -1,0 +1,341 @@
+import React, { useEffect, useMemo, useState } from 'react';
+import { useLiveQuery } from 'dexie-react-hooks';
+import casesData from './data/cases.json';
+import { AppProvider, useApp } from './context/AppContext';
+import { UI_STRINGS } from './data/uiStrings';
+import { db } from './db/db';
+import type { BranchSection, ClinicalCase, NavTabId } from './types/clinical';
+import { BottomNav } from './components/BottomNav';
+import { HomeScreen } from './components/HomeScreen';
+import { SectionScreen } from './components/SectionScreen';
+import { PrescriptionScreen } from './components/PrescriptionScreen';
+import { FavoritesScreen } from './components/FavoritesScreen';
+import { CalculatorsScreen } from './components/CalculatorsScreen';
+import { DrugsScreen } from './components/DrugsScreen';
+import { SettingsScreen } from './components/SettingsScreen';
+
+const CLINICAL_CASES = casesData as ClinicalCase[];
+
+const DEFAULT_BRANCHES: BranchSection[] = [
+  {
+    id: 'emergency',
+    name: 'Emergency',
+    nameAr: 'الطوارئ',
+    icon: 'Siren',
+    logo: '/branches/emergency.svg',
+    accentColor: '#0F766E',
+  },
+  {
+    id: 'internal-medicine',
+    name: 'Internal Medicine',
+    nameAr: 'الباطنة العامة',
+    icon: 'Stethoscope',
+    logo: '/branches/internal-medicine.svg',
+    accentColor: '#0F766E',
+  },
+  {
+    id: 'pediatrics',
+    name: 'Pediatrics',
+    nameAr: 'الأطفال',
+    icon: 'Baby',
+    logo: '/branches/pediatrics.svg',
+    accentColor: '#0F766E',
+  },
+  {
+    id: 'surgery',
+    name: 'Surgery Clinic',
+    nameAr: 'عيادة الجراحة',
+    icon: 'Scissors',
+    logo: '/branches/surgery.svg',
+    accentColor: '#0F766E',
+  },
+  {
+    id: 'obgyn',
+    name: 'Obstetrics & Gynecology',
+    nameAr: 'النساء والتوليد',
+    icon: 'HeartHandshake',
+    logo: '/branches/obgyn.svg',
+    accentColor: '#0F766E',
+  },
+  {
+    id: 'ophthalmology',
+    name: 'Ophthalmology',
+    nameAr: 'الرمد والعيون',
+    icon: 'Eye',
+    logo: '/branches/ophthalmology.svg',
+    accentColor: '#0F766E',
+  },
+  {
+    id: 'ent',
+    name: 'ENT',
+    nameAr: 'الأنف والأذن والحنجرة',
+    icon: 'Ear',
+    logo: '/branches/ent.svg',
+    accentColor: '#0F766E',
+  },
+  {
+    id: 'dermatology',
+    name: 'Dermatology',
+    nameAr: 'الجلدية',
+    icon: 'Sparkles',
+    logo: '/branches/dermatology.svg',
+    accentColor: '#0F766E',
+  },
+];
+
+const SPLASH_SESSION_KEY = 'gp-scope-splash-shown';
+const RECENTLY_VIEWED_KEY = 'gp-scope-recently-viewed';
+
+const BrandSplashScreen: React.FC = () => {
+  const { t } = useApp();
+
+  return (
+    <div
+      role="status"
+      aria-live="polite"
+      className="min-h-dvh flex flex-col items-center justify-center px-6 bg-[var(--bg)] text-[var(--ink)] transition-colors duration-200"
+    >
+      <div className="flex flex-col items-center text-center space-y-4">
+        <div className="w-24 h-24 rounded-[22px] bg-[#F1F4F6] border border-[var(--line)] p-1.5 flex items-center justify-center dark:brightness-95">
+          <img
+            src="/logo.png"
+            alt="GP Scope"
+            className="w-full h-full object-cover rounded-[18px]"
+          />
+        </div>
+
+        <div className="space-y-1">
+          <h1 className="text-[26px] font-bold tracking-tight text-[var(--ink)]">
+            {t(UI_STRINGS.appTitle)}
+          </h1>
+          <p className="text-sm text-[var(--muted)]">
+            {t(UI_STRINGS.splashSubtitle)}
+          </p>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+const GPScopeShell: React.FC = () => {
+  const { toastMessage } = useApp();
+  const [branches, setBranches] = useState<BranchSection[]>(DEFAULT_BRANCHES);
+  const [activeTab, setActiveTab] = useState<NavTabId>('home');
+  const [activeSectionId, setActiveSectionId] = useState<string | null>(null);
+  const [activeConditionId, setActiveConditionId] = useState<string | null>(null);
+  const [isSettingsOpen, setIsSettingsOpen] = useState<boolean>(false);
+  const [recentConditionIds, setRecentConditionIds] = useState<string[]>(() => {
+    try {
+      const raw = localStorage.getItem(RECENTLY_VIEWED_KEY);
+      if (!raw) return [];
+      const parsed: unknown = JSON.parse(raw);
+      if (Array.isArray(parsed)) {
+        return parsed.filter((id): id is string => typeof id === 'string').slice(0, 3);
+      }
+    } catch {
+      // Ignore storage restrictions
+    }
+    return [];
+  });
+
+  const [showSplash, setShowSplash] = useState<boolean>(() => {
+    try {
+      return sessionStorage.getItem(SPLASH_SESSION_KEY) !== '1';
+    } catch {
+      return false;
+    }
+  });
+
+  useEffect(() => {
+    if (!showSplash) return;
+    const timer = window.setTimeout(() => {
+      setShowSplash(false);
+      try {
+        sessionStorage.setItem(SPLASH_SESSION_KEY, '1');
+      } catch {
+        // Ignore storage restrictions
+      }
+    }, 450);
+    return () => window.clearTimeout(timer);
+  }, [showSplash]);
+
+  // Dynamically load /branches/branches.json
+  useEffect(() => {
+    let cancelled = false;
+    fetch('/branches/branches.json')
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data: BranchSection[] | null) => {
+        if (!cancelled && Array.isArray(data) && data.length > 0) {
+          setBranches(data);
+        }
+      })
+      .catch(() => {
+        // Offline fallback already covered by DEFAULT_BRANCHES
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  const bookmarks = useLiveQuery(
+    () => db.bookmarks.orderBy('savedAt').reverse().toArray(),
+    []
+  );
+
+  const recentSearches =
+    useLiveQuery(() => db.recentSearches.orderBy('searchedAt').reverse().toArray(), []) ?? [];
+
+  const safeBookmarks = bookmarks ?? [];
+
+  const bookmarkedIds = useMemo(
+    () => new Set(safeBookmarks.map((b) => b.caseId)),
+    [safeBookmarks]
+  );
+
+  const activeCondition = useMemo(
+    () => CLINICAL_CASES.find((c) => c.id === activeConditionId) ?? null,
+    [activeConditionId]
+  );
+
+  const activeSection = useMemo(() => {
+    const targetId =
+      activeCondition?.sectionId ||
+      activeCondition?.categoryId ||
+      activeSectionId;
+    if (!targetId) return null;
+    return (
+      branches.find((b) => b.id === targetId) ?? {
+        id: targetId,
+        name: targetId,
+      }
+    );
+  }, [activeCondition, activeSectionId, branches]);
+
+  const sectionConditions = useMemo(() => {
+    if (!activeSectionId) return [];
+    return CLINICAL_CASES.filter(
+      (c) => (c.sectionId || c.categoryId) === activeSectionId
+    );
+  }, [activeSectionId]);
+
+  // Render centered brand splash while offline IndexedDB hydrates or during initial splash sequence
+  if (showSplash || bookmarks === undefined) {
+    return <BrandSplashScreen />;
+  }
+
+  const handleSelectTab = (tab: NavTabId) => {
+    setIsSettingsOpen(false);
+    setActiveConditionId(null);
+    setActiveSectionId(null);
+    setActiveTab(tab);
+    window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+  };
+
+  const handleOpenSection = (sectionId: string) => {
+    setIsSettingsOpen(false);
+    setActiveConditionId(null);
+    setActiveSectionId(sectionId);
+    setActiveTab('home');
+    window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+  };
+
+  const handleOpenCondition = (caseId: string) => {
+    setIsSettingsOpen(false);
+    setActiveConditionId(caseId);
+    setRecentConditionIds((prev) => {
+      const next = [caseId, ...prev.filter((id) => id !== caseId)].slice(0, 3);
+      try {
+        localStorage.setItem(RECENTLY_VIEWED_KEY, JSON.stringify(next));
+      } catch {
+        // Ignore storage restrictions
+      }
+      return next;
+    });
+    window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+  };
+
+  const handleBackFromCondition = () => {
+    setActiveConditionId(null);
+    window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+  };
+
+  const handleOpenSettings = () => {
+    setIsSettingsOpen(true);
+    window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+  };
+
+  return (
+    <div className="min-h-dvh flex flex-col bg-[var(--bg)] text-[var(--ink)]">
+      <main className="flex-1 w-full pb-24">
+        {isSettingsOpen ? (
+          <SettingsScreen onBack={() => setIsSettingsOpen(false)} />
+        ) : activeCondition && activeSection ? (
+          <PrescriptionScreen
+            condition={activeCondition}
+            section={activeSection}
+            isBookmarked={bookmarkedIds.has(activeCondition.id)}
+            onBack={handleBackFromCondition}
+            onOpenSettings={handleOpenSettings}
+          />
+        ) : activeTab === 'home' && activeSectionId && activeSection ? (
+          <SectionScreen
+            section={activeSection}
+            conditions={sectionConditions}
+            bookmarkedIds={bookmarkedIds}
+            onBack={() => setActiveSectionId(null)}
+            onOpenCondition={handleOpenCondition}
+            onOpenSettings={handleOpenSettings}
+          />
+        ) : activeTab === 'favorites' ? (
+          <FavoritesScreen
+            cases={CLINICAL_CASES}
+            bookmarks={safeBookmarks}
+            onOpenCondition={handleOpenCondition}
+            onOpenSettings={handleOpenSettings}
+          />
+        ) : activeTab === 'calculators' ? (
+          <CalculatorsScreen onOpenSettings={handleOpenSettings} />
+        ) : activeTab === 'drugs' ? (
+          <DrugsScreen onOpenSettings={handleOpenSettings} />
+        ) : (
+          <HomeScreen
+            branches={branches}
+            cases={CLINICAL_CASES}
+            bookmarks={safeBookmarks}
+            recentConditionIds={recentConditionIds}
+            recentSearches={recentSearches}
+            onOpenSection={handleOpenSection}
+            onOpenCondition={handleOpenCondition}
+            onOpenSettings={handleOpenSettings}
+          />
+        )}
+      </main>
+
+      {/* Action Confirmation Toast */}
+      {toastMessage && (
+        <div
+          role="status"
+          aria-live="polite"
+          className="fixed bottom-20 inset-x-0 z-40 pointer-events-none flex justify-center px-4"
+        >
+          <div className="bg-[var(--ink)] text-[var(--bg)] px-4 py-2.5 rounded-[8px] text-sm font-semibold">
+            {toastMessage}
+          </div>
+        </div>
+      )}
+
+      <BottomNav
+        activeTab={isSettingsOpen ? null : activeTab}
+        onSelectTab={handleSelectTab}
+      />
+    </div>
+  );
+};
+
+export default function App() {
+  return (
+    <AppProvider>
+      <GPScopeShell />
+    </AppProvider>
+  );
+}

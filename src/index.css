@@ -1,0 +1,137 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* GP Scope Light Mode Tokens */
+    --teal: #0F766E;
+    --teal-deep: #0B5A53;
+    --teal-tint: #E3F2EF;
+    --teal-tint-soft: rgba(15, 118, 110, 0.075);
+
+    --ink: #16202A;
+    --muted: #566573;
+    --surface: #F1F4F6;
+    --line: #D9E0E5;
+    --bg: #FFFFFF;
+
+    --red: #C0392B;
+    --red-tint: #FDECEA;
+    --red-ink: #9B1C15;
+
+    --amber: #C9A227;
+    --amber-tint: #FFF6DD;
+    --amber-ink: #6B5200;
+
+    /* Prescription Sheet Specific Tokens */
+    --pen-blue: #1B2A6B;
+    --paper-bg: #FFFFFF;
+    --paper-ink: #16202A;
+    --paper-muted: #566573;
+    --paper-line: #D9E0E5;
+    --paper-rule: #E8EEF2;
+
+    /* Single Handwriting Variable (swappable later for custom doctor font file) */
+    --hand-font: 'Caveat', 'Noto Sans Arabic', system-ui, cursive;
+    --ui-font: 'Roboto', system-ui, -apple-system, 'Segoe UI', 'Noto Sans Arabic', Tahoma, sans-serif;
+  }
+
+  .dark {
+    /* GP Scope Dark Mode Tokens (AA Contrast Verified) */
+    --teal: #0F766E;
+    --teal-deep: #7FE3D9;
+    --teal-tint: #132F2D;
+    --teal-tint-soft: rgba(19, 47, 45, 0.65);
+
+    --ink: #EAF0F5;
+    --muted: #9AA8B6;
+    --surface: #18232E;
+    --line: #283645;
+    --bg: #0F171E;
+
+    --red: #E05A4E;
+    --red-tint: #2D1615;
+    --red-ink: #F7B4AE;
+
+    --amber: #D9B23B;
+    --amber-tint: #2B2412;
+    --amber-ink: #F5DC8B;
+
+    /* Keep paper sheet crisp & realistic on dark page background */
+    --pen-blue: #1B2A6B;
+    --paper-bg: #F8FAFC;
+    --paper-ink: #16202A;
+    --paper-muted: #566573;
+    --paper-line: #CBD5E1;
+    --paper-rule: #E2E8F0;
+  }
+
+  html {
+    font-size: 16px;
+    background-color: var(--bg);
+    color: var(--ink);
+    font-family: var(--ui-font);
+    -webkit-tap-highlight-color: transparent;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    min-height: 100dvh;
+    background-color: var(--bg);
+    color: var(--ink);
+    font-family: var(--ui-font);
+    line-height: 1.5;
+  }
+
+  *:focus-visible {
+    outline: 2px solid var(--teal);
+    outline-offset: 2px;
+  }
+
+  input[type='number']::-webkit-inner-spin-button,
+  input[type='number']::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+  input[type='number'] {
+    -moz-appearance: textfield;
+  }
+}
+
+@layer utilities {
+  .pb-safe {
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  .no-scrollbar {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Faint horizontal ruled lines behind prescription handwriting */
+  .rx-sheet-rules {
+    background-image: repeating-linear-gradient(
+      to bottom,
+      transparent 0px,
+      transparent 29px,
+      var(--paper-rule) 29px,
+      var(--paper-rule) 30px
+    );
+    line-height: 30px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,1476 @@
+[
+  {
+    "id": "amoxicillin-clavulanate",
+    "category": { "en": "Antibiotics (Penicillins)", "ar": "المضادات الحيوية (البنسيلينات)" },
+    "genericName": { "en": "Amoxicillin / Clavulanic Acid", "ar": "أموكسيسيلين / حمض الكلافولانيك" },
+    "tradeNames": ["Augmentin", "Hibiotic", "Megamox", "Curam", "Magnabiotic", "Emoxclav"],
+    "forms": {
+      "en": "Tab: 375, 625, 1000 mg | Susp: 156, 228, 312, 457, 600 mg/5ml | IV Vial: 600, 1200 mg",
+      "ar": "أقراص: ٣٧٥، ٦٢٥، ١٠٠٠ مجم | شراب: ١٥٦، ٢٢٨، ٣١٢، ٤٥٧، ٦٠٠ مجم | حقن وريد: ٦٠٠، ١٢٠٠ مجم"
+    },
+    "adultDose": {
+      "en": "625 mg PO every 8h OR 1000 mg PO every 12h (IV: 1.2 g every 12h)",
+      "ar": "قرص ٦٢٥ مجم كل ٨ ساعات أو قرص ١ جم كل ١٢ ساعة (وريد: ١.٢ جم كل ١٢ ساعة)"
+    },
+    "pediatricDose": {
+      "en": "25–50 mg/kg/day divided q8–12h. Quick rule: 156 mg = half weight; 228 mg = third weight; 312/457 mg = quarter weight",
+      "ar": "٢٥–٥٠ مجم/كجم/يوم كل ٨–١٢ ساعة. للتسهيل: تركيز ١٥٦ = نصف الوزن | ٢٢٨ = ثلث الوزن | ٣١٢ أو ٤٥٧ = ربع الوزن"
+    },
+    "notes": {
+      "en": "Avoid before 9 months (causes diarrhea); adjust dose in hepatic impairment; give IV only (never IM).",
+      "ar": "لا يُفضل قبل ٩ شهور (يسبب إسهال)؛ تُضبط الجرعة في مرضى الكبد؛ الحقن وريد فقط."
+    }
+  },
+  {
+    "id": "ampicillin-sulbactam",
+    "category": { "en": "Antibiotics (Penicillins)", "ar": "المضادات الحيوية (البنسيلينات)" },
+    "genericName": { "en": "Ampicillin / Sulbactam", "ar": "أمبيسيلين / سولباكتام" },
+    "tradeNames": ["Unasyn", "Unictam", "Sulbin", "Ampictam", "Sigmacyn", "Ultracillin"],
+    "forms": {
+      "en": "Tab: 375 mg | Susp: 250 mg/5ml | Vial (IM/IV): 375, 750, 1500, 3000 mg",
+      "ar": "أقراص: ٣٧٥ مجم | شراب: ٢٥٠ مجم/٥ مل | حقن (عضل/وريد): ٣٧٥، ٧٥٠، ١٥٠٠، ٣٠٠٠ مجم"
+    },
+    "adultDose": {
+      "en": "1.5–3 g IM/IV every 12h (or 375–750 mg PO every 12h)",
+      "ar": "١.٥–٢ جم عضل أو وريد كل ١٢ ساعة (أو قرص ٣٧٥–٧٥٠ مجم كل ١٢ ساعة)"
+    },
+    "pediatricDose": {
+      "en": "Oral Susp: 50–100 mg/kg/day divided q8h | Injection: 150 mg/kg/day IM/IV divided q8–12h",
+      "ar": "الشراب: ٥٠–١٠٠ مجم/كجم/يوم كل ٨ ساعات | الحقن: ١٥٠ مجم/كجم/يوم عضل أو وريد كل ٨–١٢ ساعة"
+    },
+    "notes": {
+      "en": "Perform penicillin allergy skin test before injection; do not mix with aminoglycosides or hydrocortisone in the same syringe/line.",
+      "ar": "اعمل اختبار حساسية قبل الحقن؛ ممنوع خلطه مع الأمينوجليكوزيد أو الكورتيزون في سرنجة أو محلول واحد."
+    }
+  },
+  {
+    "id": "benzathine-penicillin",
+    "category": { "en": "Antibiotics (Penicillins)", "ar": "المضادات الحيوية (البنسيلينات)" },
+    "genericName": { "en": "Benzathine Penicillin G", "ar": "بنزاثين بنسيلين طويل المفعول" },
+    "tradeNames": ["Depopen", "Durapen-S", "Retarpen", "Lastipen", "Pencitard"],
+    "forms": {
+      "en": "Deep IM Vial: 1.2 Million IU",
+      "ar": "فيال حقن عضل عميق فقط: ١.٢ مليون وحدة"
+    },
+    "adultDose": {
+      "en": "1.2–2.4 Million IU deep IM once every 2–4 weeks (Rheumatic fever prophylaxis / Streptococcal URTI)",
+      "ar": "١.٢–٢.٤ مليون وحدة حقن عضل عميق كل ٢–٤ أسابيع"
+    },
+    "pediatricDose": {
+      "en": "50,000 IU/kg deep IM single dose (or every 3–4 weeks for rheumatic prophylaxis; max 2.4 MIU)",
+      "ar": "٥٠ ألف وحدة/كجم عضل عميق كل ٢–٤ أسابيع (بحد أقصى ٢.٤ مليون وحدة)"
+    },
+    "notes": {
+      "en": "DEEP IM ONLY — NEVER give IV. Always perform allergy test beforehand.",
+      "ar": "حقن عضل عميق فقط — ممنوع الوريد نهائياً. يجب عمل اختبار حساسية قبل الحقن."
+    }
+  },
+  {
+    "id": "azithromycin",
+    "category": { "en": "Antibiotics (Macrolides)", "ar": "المضادات الحيوية (الماكروليد)" },
+    "genericName": { "en": "Azithromycin", "ar": "أزيثروميسين" },
+    "tradeNames": ["Zithromax", "Zithrokan", "Xithrone", "Zisrocin", "Azrolid", "Azi-Once"],
+    "forms": {
+      "en": "Tab/Cap: 250, 500 mg | Susp: 100, 200 mg/5ml | Vial: 500 mg",
+      "ar": "أقراص/كبسول: ٢٥٠، ٥٠٠ مجم | شراب: ١٠٠، ٢٠٠ مجم/٥ مل | فيال: ٥٠٠ مجم"
+    },
+    "adultDose": {
+      "en": "500 mg once daily for 3 days (or 500 mg Day 1, then 250 mg daily for 4 days)",
+      "ar": "٥٠٠ مجم مرة واحدة يومياً لمدة ٣ أيام (أو ٥٠٠ مجم أول يوم ثم ٢٥٠ مجم يومياً لـ ٤ أيام)"
+    },
+    "pediatricDose": {
+      "en": "10 mg/kg once daily for 3 days. Quick rule: 100 mg/5ml = half weight OD; 200 mg/5ml = quarter weight OD",
+      "ar": "١٠ مجم/كجم مرة يومياً لـ ٣ أيام. للتسهيل: تركيز ١٠٠ = نصف الوزن يومياً | تركيز ٢٠٠ = ربع الوزن يومياً"
+    },
+    "notes": {
+      "en": "Safe in penicillin allergy; avoid in severe hepatic disease or QT prolongation.",
+      "ar": "آمن في حساسية البنسيلين؛ يُتجنب في مرضى الكبد أو استطالة موجة QT بالقلب."
+    }
+  },
+  {
+    "id": "clarithromycin",
+    "category": { "en": "Antibiotics (Macrolides)", "ar": "المضادات الحيوية (الماكروليد)" },
+    "genericName": { "en": "Clarithromycin", "ar": "كلاريثروميسين" },
+    "tradeNames": ["Klacid", "Klarimix", "Clarithro", "Clarikan", "Claribiotic"],
+    "forms": {
+      "en": "Tab/Cap: 250, 500 mg | Susp: 125, 250 mg/5ml",
+      "ar": "أقراص/كبسول: ٢٥٠، ٥٠٠ مجم | شراب: ١٢٥، ٢٥٠ مجم/٥ مل"
+    },
+    "adultDose": {
+      "en": "250–500 mg PO every 12h (500 mg BID in H. pylori eradication)",
+      "ar": "٢٥٠–٥٠٠ مجم كل ١٢ ساعة (٥٠٠ مجم مرتين يومياً في بروتوكول جرثومة المعدة)"
+    },
+    "pediatricDose": {
+      "en": "15 mg/kg/day divided every 12h",
+      "ar": "١٥ مجم/كجم/يوم مقسمة كل ١٢ ساعة"
+    },
+    "notes": {
+      "en": "Adjust dose in renal impairment; increases Warfarin, Theophylline, and Carbamazepine levels.",
+      "ar": "تُضبط الجرعة في مرضى الكلى؛ يرفع تركيز الماريفان والثيوفيللين في الدم."
+    }
+  },
+  {
+    "id": "cefadroxil",
+    "category": { "en": "Antibiotics (1st Gen Cephalosporins)", "ar": "المضادات الحيوية (سيفالوسبورين الجيل الأول)" },
+    "genericName": { "en": "Cefadroxil", "ar": "سيفادروكسيل" },
+    "tradeNames": ["Duricef", "Curisafe", "Biodroxil", "Ibidroxil", "Longicef"],
+    "forms": {
+      "en": "Tab/Cap: 500, 1000 mg | Susp: 125, 250, 500 mg/5ml",
+      "ar": "أقراص/كبسول: ٥٠٠، ١٠٠٠ مجم | شراب: ١٢٥، ٢٥٠، ٥٠٠ مجم/٥ مل"
+    },
+    "adultDose": {
+      "en": "500 mg–1 g PO every 12h",
+      "ar": "٥٠٠ مجم – ١ جم كل ١٢ ساعة"
+    },
+    "pediatricDose": {
+      "en": "30 mg/kg/day divided every 12h",
+      "ar": "٣٠ مجم/كجم/يوم مقسمة كل ١٢ ساعة"
+    },
+    "notes": {
+      "en": "Excellent for streptococcal pharyngitis/tonsillitis and skin/soft tissue infections.",
+      "ar": "ممتاز في التهاب الحلق واللوزتين والتهابات الجلد البكتيرية."
+    }
+  },
+  {
+    "id": "cefuroxime",
+    "category": { "en": "Antibiotics (2nd Gen Cephalosporins)", "ar": "المضادات الحيوية (سيفالوسبورين الجيل الثاني)" },
+    "genericName": { "en": "Cefuroxime", "ar": "سيفيوروكسيم" },
+    "tradeNames": ["Zinnat", "Zinacef", "Ceroxim", "Highcef", "Pancef"],
+    "forms": {
+      "en": "Tab: 250, 500 mg | Susp: 125 mg/5ml | Vial (IM/IV): 750, 1500 mg",
+      "ar": "أقراص: ٢٥٠، ٥٠٠ مجم | شراب: ١٢٥ مجم/٥ مل | حقن (عضل/وريد): ٧٥٠، ١٥٠٠ مجم"
+    },
+    "adultDose": {
+      "en": "250–500 mg PO every 12h | Injection: 750 mg IM/IV every 8–12h",
+      "ar": "الأقراص: ٢٥٠–٥٠٠ مجم كل ١٢ ساعة | الحقن: ٧٥٠ مجم عضل أو وريد كل ٨–١٢ ساعة"
+    },
+    "pediatricDose": {
+      "en": "Oral Susp: 30 mg/kg/day divided q12h | Injection: 75–150 mg/kg/day divided q8h",
+      "ar": "الشراب: ٣٠ مجم/كجم/يوم كل ١٢ ساعة | الحقن: ٧٥–١٥٠ مجم/كجم/يوم كل ٨ ساعات"
+    },
+    "notes": {
+      "en": "Crosses blood-brain barrier; take oral tablets after food for better absorption.",
+      "ar": "يعبر الحاجز الدموي الدماغي؛ يُؤخذ بعد الأكل لتحسين الامتصاص."
+    }
+  },
+  {
+    "id": "cefixime",
+    "category": { "en": "Antibiotics (3rd Gen Cephalosporins)", "ar": "المضادات الحيوية (سيفالوسبورين الجيل الثالث)" },
+    "genericName": { "en": "Cefixime", "ar": "سيفيكسيم" },
+    "tradeNames": ["Suprax", "Ximacef", "Hebixime", "Flavicef"],
+    "forms": {
+      "en": "Cap: 200, 400 mg | Susp: 100, 200 mg/5ml",
+      "ar": "كبسول: ٢٠٠، ٤٠٠ مجم | شراب: ١٠٠، ٢٠٠ مجم/٥ مل"
+    },
+    "adultDose": {
+      "en": "400 mg PO once daily (or 200 mg every 12h)",
+      "ar": "٤٠٠ مجم مرة واحدة يومياً (أو ٢٠٠ مجم كل ١٢ ساعة)"
+    },
+    "pediatricDose": {
+      "en": "8 mg/kg once daily (or divided every 12h)",
+      "ar": "٨ مجم/كجم مرة واحدة يومياً (أو مقسمة كل ١٢ ساعة)"
+    },
+    "notes": {
+      "en": "Potent oral 3rd-gen cephalosporin for UTI, typhoid, otitis media, and respiratory infections.",
+      "ar": "مضاد حيوي فموي قوي من الجيل الثالث لعدوى المسالك البولية والتيفود والتهاب الأذن الوسطى."
+    }
+  },
+  {
+    "id": "cefotaxime",
+    "category": { "en": "Antibiotics (3rd Gen Cephalosporins)", "ar": "المضادات الحيوية (سيفالوسبورين الجيل الثالث)" },
+    "genericName": { "en": "Cefotaxime", "ar": "سيفوتاكسيم" },
+    "tradeNames": ["Claforan", "Cefotax", "Ceforan", "Cefaxim", "Xorin", "Rametax"],
+    "forms": {
+      "en": "Vial (IM/IV): 250, 500, 1000, 2000 mg",
+      "ar": "فيال (عضل/وريد): ٢٥٠، ٥٠٠، ١٠٠٠، ٢٠٠٠ مجم"
+    },
+    "adultDose": {
+      "en": "1–2 g IM or IV every 12h (up to every 8h in severe infections)",
+      "ar": "١–٢ جم عضل أو وريد كل ١٢ ساعة (أو كل ٨ ساعات في العدوى الشديدة)"
+    },
+    "pediatricDose": {
+      "en": "50–100 mg/kg/day IM or IV divided every 12h (safe in neonates)",
+      "ar": "٥٠–١٠٠ مجم/كجم/يوم عضل أو وريد مقسمة كل ١٢ ساعة (آمن في حديثي الولادة)"
+    },
+    "notes": {
+      "en": "Preferred over Ceftriaxone in neonates (< 2 months) and when calcium-containing IV fluids are running.",
+      "ar": "يُفضل عن السيفترياكسون في حديثي الولادة (أقل من شهرين) ومع محاليل الرينجر."
+    }
+  },
+  {
+    "id": "ceftriaxone",
+    "category": { "en": "Antibiotics (3rd Gen Cephalosporins)", "ar": "المضادات الحيوية (سيفالوسبورين الجيل الثالث)" },
+    "genericName": { "en": "Ceftriaxone", "ar": "سيفترياكسون" },
+    "tradeNames": ["Rocephin", "Ceftriaxone", "Cefaxone", "Epicephin", "Triaxone", "Wintriaxone", "Xoraxon"],
+    "forms": {
+      "en": "Vial (IM or IV): 250, 500, 1000, 2000 mg",
+      "ar": "فيال (عضل أو وريد): ٢٥٠، ٥٠٠، ١٠٠٠، ٢٠٠٠ مجم"
+    },
+    "adultDose": {
+      "en": "1–2 g IM or IV once daily (or every 12h in severe infections)",
+      "ar": "١–٢ جم عضل أو وريد مرة واحدة يومياً (أو كل ١٢ ساعة في الحالات الشديدة)"
+    },
+    "pediatricDose": {
+      "en": "50–75 mg/kg/day IM or IV once daily (or divided q12h)",
+      "ar": "٥٠–٧٥ مجم/كجم/يوم عضل أو وريد مرة واحدة يومياً"
+    },
+    "notes": {
+      "en": "CRITICAL: Never give IM vial (dissolved with Lidocaine) via IV route; contraindicated in neonates (< 2 months) and NEVER mix with Ringer's Lactate (calcium precipitation).",
+      "ar": "تحذير هام: ممنوع إعطاء فيال العضل (المذاب بالليدوكايين) في الوريد؛ ممنوع أقل من شهرين وممنوع خلطه مع محلول رينجر."
+    }
+  },
+  {
+    "id": "gentamicin",
+    "category": { "en": "Antibiotics (Aminoglycosides)", "ar": "المضادات الحيوية (الأمينوجليكوزيد)" },
+    "genericName": { "en": "Gentamicin", "ar": "جنتاميسين" },
+    "tradeNames": ["Garamycin", "Epigent", "Gentamicin", "Regaminol"],
+    "forms": {
+      "en": "Ampoule (IM/IV): 20, 40, 80 mg",
+      "ar": "أمبول (عضل/وريد): ٢٠، ٤٠، ٨٠ مجم"
+    },
+    "adultDose": {
+      "en": "5 mg/kg/day IM or IV divided every 12h (typically 80 mg every 12h)",
+      "ar": "٥ مجم/كجم/يوم عضل أو وريد كل ١٢ ساعة (غالباً أمبول ٨٠ مجم كل ١٢ ساعة)"
+    },
+    "pediatricDose": {
+      "en": "5 mg/kg/day IM or IV divided every 8h",
+      "ar": "٥ مجم/كجم/يوم عضل أو وريد مقسمة كل ٨ ساعات"
+    },
+    "notes": {
+      "en": "Nephrotoxic & ototoxic: contraindicated in renal impairment, pregnancy, and with Furosemide/NSAIDs. Never mix in same syringe.",
+      "ar": "يؤثر على الكلى والسمع: ممنوع في قصور الكلى والحمل ومع اللازيكس والمسكنات، وممنوع خلطه في سرنجة واحدة."
+    }
+  },
+  {
+    "id": "doxycycline",
+    "category": { "en": "Antibiotics (Tetracyclines)", "ar": "المضادات الحيوية (التتراسيكلين)" },
+    "genericName": { "en": "Doxycycline", "ar": "دوكسيسيكلين" },
+    "tradeNames": ["Vibramycin", "Doxymycin", "Doxy MR", "Tabocine", "Doxycost"],
+    "forms": {
+      "en": "Cap/Tab: 100, 200 mg",
+      "ar": "كبسول/أقراص: ١٠٠، ٢٠٠ مجم"
+    },
+    "adultDose": {
+      "en": "200 mg on Day 1 (100 mg q12h), then 100 mg once or twice daily with plenty of water",
+      "ar": "٢٠٠ مجم أول يوم (١٠٠ مجم كل ١٢ ساعة)، ثم ١٠٠ مجم مرة أو مرتين يومياً مع كوب ماء كبير"
+    },
+    "pediatricDose": {
+      "en": "Contraindicated < 8 years. Age > 8 yrs: 4.4 mg/kg/day Day 1, then 2.2 mg/kg/day divided q12h",
+      "ar": "ممنوع أقل من ٨ سنوات. أكبر من ٨ سنوات: ٤.٤ مجم/كجم أول يوم ثم ٢.٢ مجم/كجم مقسمة كل ١٢ ساعة"
+    },
+    "notes": {
+      "en": "Contraindicated in pregnancy, lactation, and children < 8 yrs (teeth discoloration). Safe in renal patients without dose adjustment. Separate by 2h from milk/iron/antacids.",
+      "ar": "ممنوع في الحمل والرضاعة والأطفال أقل من ٨ سنوات. آمن في مرضى الكلى بدون تعديل الجرعة. يُفصل بساعتين عن اللبن والحديد ومضادات الحموضة."
+    }
+  },
+  {
+    "id": "ciprofloxacin",
+    "category": { "en": "Antibiotics (Fluoroquinolones)", "ar": "المضادات الحيوية (الفلوروكينولون)" },
+    "genericName": { "en": "Ciprofloxacin", "ar": "سيبروفلوكساسين" },
+    "tradeNames": ["Ciprobay", "Ciprofar", "Cipro", "Cipromax", "Ciprocin", "Ciprinol"],
+    "forms": {
+      "en": "Tab: 250, 500, 750 mg | IV Vial: 200, 400 mg",
+      "ar": "أقراص: ٢٥٠، ٥٠٠، ٧٥٠ مجم | فيال وريد: ٢٠٠، ٤٠٠ مجم"
+    },
+    "adultDose": {
+      "en": "500–750 mg PO every 12h | IV: 400 mg every 12h",
+      "ar": "٥٠٠–٧٥٠ مجم أقراص كل ١٢ ساعة | وريد: ٤٠٠ مجم كل ١٢ ساعة"
+    },
+    "pediatricDose": {
+      "en": "Contraindicated < 18 years (cartilage/bone toxicity) except specific life-threatening indications",
+      "ar": "ممنوع أقل من ١٨ سنة (يؤثر على غضاريف النمو) إلا للضرورة القصوى"
+    },
+    "notes": {
+      "en": "Contraindicated in pregnancy, lactation, < 18 yrs, and epilepsy. Separate by 2h from dairy/iron/calcium/antacids.",
+      "ar": "ممنوع في الحمل والرضاعة وأقل من ١٨ سنة ومرضى الصرع. يُفصل بساعتين عن منتجات الألبان والحديد والكالسيوم."
+    }
+  },
+  {
+    "id": "levofloxacin",
+    "category": { "en": "Antibiotics (Fluoroquinolones)", "ar": "المضادات الحيوية (الفلوروكينولون)" },
+    "genericName": { "en": "Levofloxacin", "ar": "ليفوفلوكساسين" },
+    "tradeNames": ["Tavanic", "Leeflox", "Levoxin", "Levanic", "Tavacin", "Floxabact"],
+    "forms": {
+      "en": "Tab: 250, 500, 750 mg | IV Vial: 500 mg",
+      "ar": "أقراص: ٢٥٠، ٥٠٠، ٧٥٠ مجم | فيال وريد: ٥٠٠ مجم"
+    },
+    "adultDose": {
+      "en": "500–750 mg PO or IV once daily",
+      "ar": "٥٠٠–٧٥٠ مجم مرة واحدة يومياً (أقراص أو وريد)"
+    },
+    "pediatricDose": {
+      "en": "Contraindicated < 18 years",
+      "ar": "ممنوع أقل من ١٨ سنة"
+    },
+    "notes": {
+      "en": "Respiratory fluoroquinolone (pneumonia, acute bacterial sinusitis, complicated UTI). Avoid in pregnancy, epilepsy, and QT prolongation.",
+      "ar": "كينولون تنفسي قوي (للالتهاب الرئوي والجيوب الأنفية وعدوى البول). يُمنع في الحمل والصرع واستطالة QT."
+    }
+  },
+  {
+    "id": "nitrofurantoin",
+    "category": { "en": "Urinary Antiseptics", "ar": "مطهر للمسالك البولية" },
+    "genericName": { "en": "Nitrofurantoin", "ar": "نيتروفيورانتوين" },
+    "tradeNames": ["Uvamin Retard", "Macrofuran", "Mepafuran"],
+    "forms": {
+      "en": "Cap: 50, 100 mg",
+      "ar": "كبسول: ٥٠، ١٠٠ مجم"
+    },
+    "adultDose": {
+      "en": "100 mg PO every 12h after meals for 5–7 days (uncomplicated lower UTI)",
+      "ar": "١٠٠ مجم كل ١٢ ساعة بعد الأكل مباشرة لمدة ٥–٧ أيام (لالتهاب المثانة البسيط)"
+    },
+    "pediatricDose": {
+      "en": "Age > 1 month: 5 mg/kg/day divided every 6h after food",
+      "ar": "أكبر من شهر: ٥ مجم/كجم/يوم مقسمة كل ٦ ساعات بعد الأكل"
+    },
+    "notes": {
+      "en": "Contraindicated in G6PD deficiency (favism), neonates < 1 month, pregnancy at term (38–42 wks), and severe renal impairment.",
+      "ar": "ممنوع في أنيميا الفول، حديثي الولادة أقل من شهر، آخر شهر في الحمل (٣٨–٤٢ أسبوع)، وقصور الكلى الشديد."
+    }
+  },
+  {
+    "id": "metronidazole",
+    "category": { "en": "Antiprotozoal / Anaerobic", "ar": "مضاد للطفيليات والبكتيريا اللاهوائية" },
+    "genericName": { "en": "Metronidazole", "ar": "ميترونيدازول" },
+    "tradeNames": ["Flagyl", "Amrizole", "Flazol", "Dumozol", "Flagicure"],
+    "forms": {
+      "en": "Tab: 250, 500 mg | Susp: 125, 200 mg/5ml | IV Vial: 500 mg",
+      "ar": "أقراص: ٢٥٠، ٥٠٠ مجم | شراب: ١٢٥، ٢٠٠ مجم/٥ مل | فيال وريد: ٥٠٠ مجم"
+    },
+    "adultDose": {
+      "en": "Amebiasis: 500–750 mg q8h for 10 days | Giardiasis: 500 mg q12h for 7 days",
+      "ar": "للأميبا: ٥٠٠–٧٥٠ مجم كل ٨ ساعات لـ ١٠ أيام | للجيارديا: ٥٠٠ مجم كل ١٢ ساعة لـ ٧ أيام"
+    },
+    "pediatricDose": {
+      "en": "Amebiasis: 30–50 mg/kg/day divided q8h for 10 days | Giardiasis: 15 mg/kg/day divided q8h for 5 days",
+      "ar": "للأميبا: ٣٠–٥٠ مجم/كجم/يوم كل ٨ ساعات لـ ١٠ أيام | للجيارديا: ١٥ مجم/كجم/يوم كل ٨ ساعات لـ ٥ أيام"
+    },
+    "notes": {
+      "en": "NEVER combine with Mebendazole or Albendazole (risk of Stevens-Johnson Syndrome). Causes metallic taste; reduce dose in liver disease.",
+      "ar": "ممنوع دمجه مع ميبيندازول أو ألبيندازول (خطر متلازمة ستيفنز جونسون). يسبب طعماً معدنياً بالفم وتُقلل جرعته في مرضى الكبد."
+    }
+  },
+  {
+    "id": "albendazole",
+    "category": { "en": "Antiparasitic (Anthelmintic)", "ar": "مضاد للديدان والطفيليات" },
+    "genericName": { "en": "Albendazole", "ar": "ألبيندازول" },
+    "tradeNames": ["Alzental", "Bendax", "Vermizole", "Antizole"],
+    "forms": {
+      "en": "Tab: 200 mg | Susp: 100 mg/5ml",
+      "ar": "أقراص: ٢٠٠ مجم | شراب: ١٠٠ مجم/٥ مل"
+    },
+    "adultDose": {
+      "en": "Pinworm / Ascaris / Hookworm: 400 mg (2 tabs) single dose after fatty meal (repeat after 2 weeks for pinworm)",
+      "ar": "الديدان الدبوسية والإسكارس والإنكلستوما: ٤٠٠ مجم (قرصين) جرعة واحدة بعد وجبة دسمة (تُكرر بعد أسبوعين للدبوسية)"
+    },
+    "pediatricDose": {
+      "en": "Age > 2 yrs: 400 mg (20 ml of 100mg/5ml susp) single dose after meal (repeat after 2 weeks for pinworm)",
+      "ar": "أكبر من سنتين: ٤٠٠ مجم (زجاجة كاملة ٢٠ مل) جرعة واحدة بعد الأكل (تُكرر بعد أسبوعين للدبوسية)"
+    },
+    "notes": {
+      "en": "Contraindicated in pregnancy; fatty food increases absorption; NEVER combine with Metronidazole.",
+      "ar": "ممنوع في الحمل؛ الوجبة الدسمة تزيد امتصاصه؛ ممنوع دمجه مع الفلاجيل."
+    }
+  },
+  {
+    "id": "fluconazole",
+    "category": { "en": "Systemic Antifungals", "ar": "مضادات الفطريات الجهازية" },
+    "genericName": { "en": "Fluconazole", "ar": "فلوكونازول" },
+    "tradeNames": ["Diflucan", "Flucoral", "Treflucan", "Alkanazole", "Fungican"],
+    "forms": {
+      "en": "Cap: 50, 150, 200 mg | Susp: 50 mg/5ml | IV Vial: 2 mg/ml",
+      "ar": "كبسول: ٥٠، ١٥٠، ٢٠٠ مجم | شراب: ٥٠ مجم/٥ مل | فيال وريد: ٢ مجم/مل"
+    },
+    "adultDose": {
+      "en": "Vaginal Candidiasis: 150 mg single oral dose | Oral Thrush: 200 mg Day 1, then 100 mg daily for 14 days",
+      "ar": "فطريات المهبل: ١٥٠ مجم كبسولة واحدة فقط | فطريات الفم: ٢٠٠ مجم أول يوم ثم ١٠٠ مجم يومياً لأسبوعين"
+    },
+    "pediatricDose": {
+      "en": "6–12 mg/kg on Day 1, then 3 mg/kg once daily",
+      "ar": "٦–١٢ مجم/كجم أول يوم ثم ٣ مجم/كجم مرة يومياً"
+    },
+    "notes": {
+      "en": "Contraindicated in pregnancy, lactation, and severe liver disease.",
+      "ar": "ممنوع في الحمل والرضاعة وأمراض الكبد الشديدة."
+    }
+  },
+  {
+    "id": "nystatin",
+    "category": { "en": "Antifungals (Oral Thrush)", "ar": "مضاد للفطريات (فطريات الفم)" },
+    "genericName": { "en": "Nystatin Oral Drops", "ar": "نيستاتين نقط للفم" },
+    "tradeNames": ["Mycostatin", "Fungistatin"],
+    "forms": {
+      "en": "Oral Suspension Drops: 100,000 IU/ml",
+      "ar": "نقط معلقة للفم: ١٠٠,٠٠٠ وحدة/مل"
+    },
+    "adultDose": {
+      "en": "4–5 ml swish and swallow every 6h for 7–10 days",
+      "ar": "٤–٥ مل مضمضة وبلع كل ٦ ساعات لمدة ٧–١٠ أيام"
+    },
+    "pediatricDose": {
+      "en": "< 2 months: 1 ml q6h | 2 mos–2 yrs: 2 ml q6h | > 2 yrs: 4 ml q6h for 7–10 days",
+      "ar": "أقل من شهرين: ١ مل كل ٦ ساعات | من شهرين لسنتين: ٢ مل كل ٦ ساعات | أكبر من سنتين: ٤ مل كل ٦ ساعات"
+    },
+    "notes": {
+      "en": "Safe in infants and pregnancy (not absorbed systemically); apply after feeding.",
+      "ar": "آمن للرضع والحوامل لأنه لا يُمتص للدم؛ يُعطى بعد الرضاعة."
+    }
+  },
+  {
+    "id": "acyclovir",
+    "category": { "en": "Antivirals", "ar": "مضادات الفيروسات" },
+    "genericName": { "en": "Acyclovir", "ar": "أسيكلوفير" },
+    "tradeNames": ["Zovirax", "Novirus", "Virusat", "Acivirax"],
+    "forms": {
+      "en": "Tab: 200, 400, 800 mg | Susp: 200 mg/5ml | Cream 5% | IV Vial: 250, 500 mg",
+      "ar": "أقراص: ٢٠٠، ٤٠٠، ٨٠٠ مجم | شراب: ٢٠٠ مجم/٥ مل | كريم ٥٪ | فيال وريد: ٢٥٠، ٥٠٠ مجم"
+    },
+    "adultDose": {
+      "en": "Herpes Simplex: 200–400 mg 5 times/day for 5–7 days | Herpes Zoster: 800 mg 5 times/day for 7 days",
+      "ar": "الهربس البسيط: ٢٠٠–٤٠٠ مجم ٥ مرات يومياً لـ ٥–٧ أيام | الحزام الناري: ٨٠٠ مجم ٥ مرات يومياً لـ ٧ أيام"
+    },
+    "pediatricDose": {
+      "en": "20 mg/kg PO every 6h (max 800 mg/dose) for 5 days",
+      "ar": "٢٠ مجم/كجم بالفم كل ٦ ساعات لمدة ٥ أيام"
+    },
+    "notes": {
+      "en": "Ensure adequate hydration; adjust dose in renal impairment.",
+      "ar": "يجب شرب سوائل كافية وتعديل الجرعة في مرضى الكلى."
+    }
+  },
+  {
+    "id": "dexamethasone",
+    "category": { "en": "Corticosteroids", "ar": "الكورتيزون (مضادات الالتهاب والحساسية)" },
+    "genericName": { "en": "Dexamethasone", "ar": "ديكساميثازون" },
+    "tradeNames": ["Dexamethasone", "Dexonium", "Fortecortin", "Epidron", "Deltasone", "Orasone"],
+    "forms": {
+      "en": "Amp (IM/Slow IV): 8 mg/2ml, 4 mg/ml | Tab: 0.5, 0.75 mg | Syrup: 0.5 mg/5ml",
+      "ar": "أمبول (عضل/وريد ببطء): ٨ مجم/٢ مل، ٤ مجم/مل | أقراص: ٠.٥، ٠.٧٥ مجم | شراب: ٠.٥ مجم/٥ مل"
+    },
+    "adultDose": {
+      "en": "Allergic reactions: 4–8 mg IM/slow IV stat, then oral taper (4 mg Day 1, 3 mg Days 2–3, 1.5 mg Day 4, 0.75 mg Days 5–6)",
+      "ar": "الحساسية: ٤–٨ مجم عضل أو وريد ببطء، ثم سحب تدريجي بالفم (٤ مجم أول يوم، ٣ مجم ثاني وثالث يوم، ١.٥ مجم رابع يوم، ٠.٧٥ مجم خامس وسادس يوم)"
+    },
+    "pediatricDose": {
+      "en": "Croup: 0.6 mg/kg PO/IM single dose (max 16 mg) | Inflammation: 0.3 mg/kg/day divided q12h. Quick rule: 1 ml/10 kg",
+      "ar": "الخانوق (Croup): ٠.٦ مجم/كجم جرعة واحدة (بحد أقصى ١٦ مجم) | الالتهاب: ٠.٣ مجم/كجم/يوم كل ١٢ ساعة. للتسهيل: ١ سم لكل ١٠ كجم"
+    },
+    "notes": {
+      "en": "Take oral doses after meals with PPI if prolonged; taper gradually if used > 7–10 days; caution in DM, HTN, and peptic ulcer.",
+      "ar": "يُؤخذ بعد الأكل مع دواء للمعدة؛ يجب السحب التدريجي إذا استُخدم أكثر من أسبوع؛ الحذر مع مرضى السكر والضغط وقرحة المعدة."
+    }
+  },
+  {
+    "id": "hydrocortisone",
+    "category": { "en": "Corticosteroids", "ar": "الكورتيزون (مضادات الالتهاب والحساسية)" },
+    "genericName": { "en": "Hydrocortisone Sodium Succinate", "ar": "هيدروكورتيزون" },
+    "tradeNames": ["Solu-Cortef", "Hydrocortisone", "Sigmacortin"],
+    "forms": {
+      "en": "Vial (IM/Slow IV): 100 mg, 500 mg",
+      "ar": "فيال (عضل/وريد ببطء): ١٠٠ مجم، ٥٠٠ مجم"
+    },
+    "adultDose": {
+      "en": "100–500 mg IM or slow IV every 6h (Acute asthma, anaphylaxis, severe allergy)",
+      "ar": "١٠٠–٥٠٠ مجم عضل أو وريد ببطء كل ٦ ساعات (أزمة الربو والصدمة التحسسية)"
+    },
+    "pediatricDose": {
+      "en": "< 12 yrs: 1–2 mg/kg IM/slow IV every 6h (max 250 mg/day). Quick rule: 1 ml/10 kg",
+      "ar": "أقل من ١٢ سنة: ١–٢ مجم/كجم كل ٦ ساعات (بحد أقصى ٢٥٠ مجم/يوم). للتسهيل: ١ سم لكل ١٠ كجم"
+    },
+    "notes": {
+      "en": "Do NOT mix with Ampicillin in the same IV infusion (inactivates penicillin).",
+      "ar": "ممنوع خلطه مع الأمبيسيلين في محلول واحد لأنه يبطل مفعوله."
+    }
+  },
+  {
+    "id": "prednisolone",
+    "category": { "en": "Corticosteroids", "ar": "الكورتيزون (مضادات الالتهاب والحساسية)" },
+    "genericName": { "en": "Prednisolone", "ar": "بريدنيزولون" },
+    "tradeNames": ["Solupred", "Hostacortin", "Predsol", "Predsol Forte", "Xilone", "Xilone Forte", "Pedicort"],
+    "forms": {
+      "en": "Tab: 5, 20 mg | Syrup: 5 mg/5ml, 15 mg/5ml (Forte)",
+      "ar": "أقراص: ٥، ٢٠ مجم | شراب: ٥ مجم/٥ مل، ١٥ مجم/٥ مل (فورت)"
+    },
+    "adultDose": {
+      "en": "5–60 mg PO once daily after breakfast (40–50 mg/day for 5 days in acute asthma/COPD exacerbation)",
+      "ar": "٥–٦٠ مجم مرة واحدة يومياً بعد الإفطار (٤٠–٥٠ مجم يومياً لمدة ٥ أيام في أزمات الربو والسدة الرئوية)"
+    },
+    "pediatricDose": {
+      "en": "1–2 mg/kg/day PO once daily or divided BID. Quick rule (5 mg/5ml): third of weight twice daily",
+      "ar": "١–٢ مجم/كجم/يوم مرة واحدة أو مرتين يومياً. للتسهيل (تركيز ٥ مجم): ثلث الوزن مرتين يومياً"
+    },
+    "notes": {
+      "en": "Always give after food; short 5-day asthma bursts do not require tapering.",
+      "ar": "يُعطى دائماً بعد الأكل؛ الكورس القصير (٥ أيام) في أزمات الصدر لا يحتاج سحباً تدريجياً."
+    }
+  },
+  {
+    "id": "pseudoephedrine-combinations",
+    "category": { "en": "Respiratory (Decongestants & Cold)", "ar": "الجهاز التنفسي (مزيلات الاحتقان والبرد)" },
+    "genericName": { "en": "Pseudoephedrine (± Paracetamol / Antihistamine)", "ar": "سودوإيفيدرين (أدوية البرد واحتقان الأنف)" },
+    "tradeNames": ["Congestal", "Comtrex", "1-2-3 (One Two Three)", "Flurest", "Clarinase", "Panadol Cold & Flu", "Brufen Flu"],
+    "forms": {
+      "en": "Tab/Cap & Pediatric Syrup",
+      "ar": "أقراص/كبسولات وشراب للأطفال"
+    },
+    "adultDose": {
+      "en": "1 tablet/capsule 3 times daily for 5–7 days (Clarinase/Loratin-D: 1 tab every 12h)",
+      "ar": "قرص أو كبسولة ٣ مرات يومياً لمدة ٥–٧ أيام (كلارينيز / لوراتين-دي: قرص كل ١٢ ساعة)"
+    },
+    "pediatricDose": {
+      "en": "Contraindicated < 2 years. Age 2–6 yrs: third of weight every 8h | 6–12 yrs: 5 ml (1 spoon) every 8h",
+      "ar": "ممنوع أقل من سنتين. من ٢–٦ سنوات: ثلث الوزن كل ٨ ساعات | من ٦–١٢ سنة: ملعقة ٥ سم كل ٨ ساعات"
+    },
+    "notes": {
+      "en": "Contraindicated in Hypertension, cardiac patients, and angle-closure glaucoma (use plain Paracetamol + saline nasal drops instead).",
+      "ar": "ممنوع لمرضى الضغط والقلب والمياه الزرقاء (استخدم بنادول سادة ونقط محلول ملح للأنف بدلاً منها)."
+    }
+  },
+  {
+    "id": "xylometazoline",
+    "category": { "en": "Respiratory (Nasal Drops)", "ar": "الجهاز التنفسي (نقط الأنف)" },
+    "genericName": { "en": "Xylometazoline / Oxymetazoline Nasal Drops", "ar": "زايلوميتازولين / أوكسيميتازولين نقط للأنف" },
+    "tradeNames": ["Otrivin Adult / Ped", "Balkis", "Nasostop", "Afrin", "Iliadin", "Oxymet"],
+    "forms": {
+      "en": "Nasal Drops/Spray: Adult (0.1%) & Pediatric (0.05%)",
+      "ar": "نقط/بخاخ للأنف: كبار (٠.١٪) وأطفال (٠.٠٥٪)"
+    },
+    "adultDose": {
+      "en": "2–3 drops in each nostril every 8–12h for MAXIMUM 5 days",
+      "ar": "٢–٣ نقط بكل فتحة أنف كل ٨–١٢ ساعة لمدة ٥ أيام بحد أقصى"
+    },
+    "pediatricDose": {
+      "en": "< 6 months: use Saline drops ONLY (Lyse / Otrivin Baby Saline). Age > 6 mos–12 yrs: 2–3 ped drops q8–12h for max 5 days",
+      "ar": "أقل من ٦ شهور: نقط محلول ملح فقط (لايس / أوتريفين بيبي سالين). من ٦ شهور–١٢ سنة: ٢–٣ نقط أطفال كل ٨–١٢ ساعة بحد أقصى ٥ أيام"
+    },
+    "notes": {
+      "en": "NEVER use > 5 consecutive days (causes rebound rhinitis medicamentosa / atrophic rhinitis).",
+      "ar": "ممنوع الاستخدام أكثر من ٥ أيام متتالية لتجنب الاحتقان الارتدادي وضمور غشاء الأنف."
+    }
+  },
+  {
+    "id": "dimethindene",
+    "category": { "en": "Antihistamines (1st Gen - Sedating)", "ar": "مضادات الهيستامين (الجيل الأول)" },
+    "genericName": { "en": "Dimethindene Maleate", "ar": "دايميثيندين ماليات" },
+    "tradeNames": ["Fenistil Drops", "Fenistil Syrup", "Fenistil Tab"],
+    "forms": {
+      "en": "Oral Drops: 1 mg/ml | Syrup: 0.5 mg/5ml | Tab: 1 mg",
+      "ar": "نقط بالفم: ١ مجم/مل | شراب: ٠.٥ مجم/٥ مل | أقراص: ١ مجم"
+    },
+    "adultDose": {
+      "en": "1–2 mg (1–2 tabs or 10–20 ml syrup) 3 times daily",
+      "ar": "١–٢ مجم (١–٢ قرص أو ملعقة كبيرة) ٣ مرات يومياً"
+    },
+    "pediatricDose": {
+      "en": "Safe after 1 month of age. Quick rule (Drops): 1–2 drops/kg/dose 3 times daily (1–12 mos: 5 drops TID; 1–8 yrs: 10 drops TID)",
+      "ar": "آمن بعد عمر شهر. للتسهيل (النقط): ١–٢ نقطة/كجم في الجرعة ٣ مرات يومياً (من شهر لسنة: ٥ نقط ٣ مرات؛ من ١–٨ سنوات: ١٠ نقط ٣ مرات)"
+    },
+    "notes": {
+      "en": "Contraindicated < 1 month (risk of sleep apnea); causes drowsiness; use cautiously in acute bronchitis/asthma.",
+      "ar": "ممنوع أقل من شهر (خطر توقف التنفس أثناء النوم)؛ يسبب النعاس."
+    }
+  },
+  {
+    "id": "cetirizine",
+    "category": { "en": "Antihistamines (2nd Gen - Non-Sedating)", "ar": "مضادات الهيستامين (الجيل الثاني - لا تسبب النعاس)" },
+    "genericName": { "en": "Cetirizine", "ar": "سيتريزين" },
+    "tradeNames": ["Zyrtec", "Alerid", "Cetrak", "Histazine", "Cetritin", "Tomazine"],
+    "forms": {
+      "en": "Tab: 5, 10 mg | Syrup: 5 mg/5ml | Oral Drops: 10 mg/ml",
+      "ar": "أقراص: ٥، ١٠ مجم | شراب: ٥ مجم/٥ مل | نقط بالفم: ١٠ مجم/مل"
+    },
+    "adultDose": {
+      "en": "10 mg once daily at bedtime",
+      "ar": "١٠ مجم (قرص واحد) مرة واحدة قبل النوم"
+    },
+    "pediatricDose": {
+      "en": "2–6 yrs: 2.5–5 mg (2.5–5 ml syrup) once at bedtime | > 6 yrs: 5–10 mg once at bedtime. Drops: 1–2 drops/kg at bedtime",
+      "ar": "من ٢–٦ سنوات: ٢.٥–٥ سم شراب مرة قبل النوم | أكبر من ٦ سنوات: ٥–١٠ مجم قبل النوم. النقط: ١–٢ نقطة/كجم قبل النوم"
+    },
+    "notes": {
+      "en": "Minimal sedation; ideal for urticaria, allergic rhinitis, and pruritus.",
+      "ar": "قليل التسبب في النعاس؛ مثالي للأرتيكاريا وحساسية الأنف والهرش."
+    }
+  },
+  {
+    "id": "fexofenadine",
+    "category": { "en": "Antihistamines (3rd Gen - Non-Sedating)", "ar": "مضادات الهيستامين (الجيل الثالث - بدون نعاس)" },
+    "genericName": { "en": "Fexofenadine", "ar": "فيكسوفينادين" },
+    "tradeNames": ["Telfast", "Fexon", "Fastel", "Fexodine", "Fastofen", "Alertam"],
+    "forms": {
+      "en": "Tab: 60, 120, 180 mg | Susp: 30 mg/5ml",
+      "ar": "أقراص: ٦٠، ١٢٠، ١٨٠ مجم | شراب: ٣٠ مجم/٥ مل"
+    },
+    "adultDose": {
+      "en": "Allergic rhinitis: 120 mg once daily | Chronic urticaria: 180 mg once daily (or 60 mg BID)",
+      "ar": "حساسية الأنف: ١٢٠ مجم مرة يومياً | الأرتيكاريا المزمنة: ١٨٠ مجم مرة يومياً"
+    },
+    "pediatricDose": {
+      "en": "6 mos–2 yrs: 15 mg (2.5 ml) BID | 2–11 yrs: 30 mg (5 ml) BID",
+      "ar": "من ٦ شهور–سنتين: ٢.٥ مل مرتين يومياً | من ٢–١١ سنة: ٥ مل مرتين يومياً"
+    },
+    "notes": {
+      "en": "Completely non-sedating; preferred antihistamine in hepatic or renal patients; do not take with fruit juices.",
+      "ar": "لا يسبب النعاس نهائياً؛ الخيار المفضل لمرضى الكبد والكلى؛ لا يُشرب مع عصائر الفاكهة."
+    }
+  },
+  {
+    "id": "salbutamol",
+    "category": { "en": "Respiratory (Bronchodilators - SABA)", "ar": "الجهاز التنفسي (موسعات الشعب)" },
+    "genericName": { "en": "Salbutamol (Albuterol)", "ar": "سالبوتامول" },
+    "tradeNames": ["Ventolin", "Farcolin", "Vental", "Salbovent", "Bronchovent"],
+    "forms": {
+      "en": "Inhaler: 100 mcg/puff | Respirator Sol: 5 mg/ml | Syrup: 2 mg/5ml | Tab: 2, 4 mg",
+      "ar": "بخاخ: ١٠٠ ميكروجرام/بخة | محلول استنشاق: ٥ مجم/مل | شراب: ٢ مجم/٥ مل | أقراص: ٢، ٤ مجم"
+    },
+    "adultDose": {
+      "en": "Inhaler: 2 puffs q6h PRN | Nebulizer: 1 ml (5 mg) + 2–3 ml saline q6–8h | Oral: 2–4 mg q8h",
+      "ar": "البخاخ: بختان كل ٦ ساعات عند اللزوم | جلسة البخار: ١ سم + ٢–٣ سم ملح كل ٦–٨ ساعات | الأقراص: ٢–٤ مجم كل ٨ ساعات"
+    },
+    "pediatricDose": {
+      "en": "Nebulizer: <2 yrs: 0.2 mg/kg + 3 ml saline q6h; 2–12 yrs: 0.5 ml (2.5 mg) + 3 ml saline | Syrup quick rule: third of weight TID",
+      "ar": "جلسة البخار: أقل من سنتين ٠.٢ مجم/كجم + ٣ سم ملح؛ من ٢–١٢ سنة نصف سم + ٣ سم ملح | الشراب للتسهيل: ثلث الوزن ٣ مرات يومياً"
+    },
+    "notes": {
+      "en": "Side effects: fine tremors, tachycardia, and hypokalemia with high doses.",
+      "ar": "الأعراض الجانبية: رعشة خفيفة باليدين، تسارع ضربات القلب، ونقص البوتاسيوم مع الجرعات العالية."
+    }
+  },
+  {
+    "id": "montelukast",
+    "category": { "en": "Respiratory (Asthma & Allergy Prophylaxis)", "ar": "الجهاز التنفسي (الوقاية من الربو والحساسية)" },
+    "genericName": { "en": "Montelukast", "ar": "مونتيلوكاست" },
+    "tradeNames": ["Singulair", "Kokast", "Kast", "Montekal", "Clear Air", "Asmakast", "Sedokast"],
+    "forms": {
+      "en": "Chewable Tab: 4, 5 mg | Film-Coated Tab: 10 mg",
+      "ar": "أقراص مضغ: ٤، ٥ مجم | أقراص بلع: ١٠ مجم"
+    },
+    "adultDose": {
+      "en": "10 mg once daily in the evening",
+      "ar": "١٠ مجم (قرص واحد) مرة واحدة مساءً"
+    },
+    "pediatricDose": {
+      "en": "2–5 yrs: 4 mg chewable once daily in the evening | 6–14 yrs: 5 mg chewable once daily in the evening",
+      "ar": "من ٢–٥ سنوات: ٤ مجم قرص مضغ مرة مساءً | من ٦–١٤ سنة: ٥ مجم قرص مضغ مرة مساءً"
+    },
+    "notes": {
+      "en": "For chronic asthma control and allergic rhinitis prophylaxis — NOT for acute asthma attack relief.",
+      "ar": "للسيطرة الوقائية على حساسية الصدر والأنف — لا يُستخدم لإيقاف الأزمة الحادة."
+    }
+  },
+  {
+    "id": "dextromethorphan",
+    "category": { "en": "Respiratory (Dry Cough Antitussive)", "ar": "الجهاز التنفسي (مهدئات الكحة الجافة)" },
+    "genericName": { "en": "Dextromethorphan (or Pipazetate / Herbal)", "ar": "ديكستروميثورفان (أو بيبازيتات / أعشاب)" },
+    "tradeNames": ["Codaphen-N", "Rhinotus", "Tusskan", "Selgon (Pipazetate)", "Bronchicum / Sine Dry (Herbal)"],
+    "forms": {
+      "en": "Syrup, Drops & Suppositories",
+      "ar": "شراب ونقط ولبوس"
+    },
+    "adultDose": {
+      "en": "Dextromethorphan 30 mg (1–2 spoons) every 8h | Selgon Tab: 1 tab 3 times daily",
+      "ar": "ديكستروميثورفان ٣٠ مجم كل ٨ ساعات | سيلجون أقراص: قرص ٣ مرات يومياً"
+    },
+    "pediatricDose": {
+      "en": "< 2 yrs: use Herbal syrup (Sine Dry / Balsam) 2.5 ml TID | 4–6 yrs: 7.5 mg q8h | 6–12 yrs: 15 mg q8h (Selgon drops: 1–2 drops/kg TID)",
+      "ar": "أقل من سنتين: شراب أعشاب (ساين دراي / بلسم) ٢.٥ سم ٣ مرات | من ٤–٦ سنوات: ٧.٥ مجم كل ٨ ساعات | سيلجون نقط: ١–٢ نقطة/كجم ٣ مرات"
+    },
+    "notes": {
+      "en": "NEVER give cough suppressants in productive/wet cough (causes mucus retention and secondary pneumonia).",
+      "ar": "ممنوع إعطاء مهدئات الكحة في الكحة ببلغم لأنها تحبس البلغم وتسبب التهاباً رئوياً."
+    }
+  },
+  {
+    "id": "ambroxol-bromhexine",
+    "category": { "en": "Respiratory (Mucolytics / Wet Cough)", "ar": "الجهاز التنفسي (مذيبات البلغم)" },
+    "genericName": { "en": "Ambroxol / Bromhexine", "ar": "أمبروكسول / برومهيكسين" },
+    "tradeNames": ["Muco", "Mucofar", "Mucosin", "Bronchopro", "Bisolvon", "Solvin", "Farcosolvin"],
+    "forms": {
+      "en": "Syrup: 15 mg/5ml (Ambroxol), 4 mg/5ml (Bromhexine) | Oral Drops | Tab/Cap",
+      "ar": "شراب، نقط بالفم، أقراص وكبسولات"
+    },
+    "adultDose": {
+      "en": "Ambroxol 30 mg (10 ml or 1 tab) 3 times daily after meals | Bromhexine 8–16 mg TID",
+      "ar": "أمبروكسول ٣٠ مجم (١٠ مل أو قرص) ٣ مرات بعد الأكل | برومهيكسين ٨–١٦ مجم ٣ مرات يومياً"
+    },
+    "pediatricDose": {
+      "en": "Ambroxol: <2 yrs: 7.5 mg (2.5 ml) BID; 2–5 yrs: 2.5 ml TID; 6–12 yrs: 5 ml TID. Give morning and afternoon (avoid right before sleep)",
+      "ar": "أمبروكسول: أقل من سنتين ٢.٥ مل مرتين؛ من ٢–٥ سنوات ٢.٥ مل ٣ مرات؛ من ٦–١٢ سنة ٥ مل ٣ مرات. يُفضل إعطاؤه صباحاً وعصراً (وليس قبل النوم مباشرة)"
+    },
+    "notes": {
+      "en": "Remind parents that adequate water/fluid intake is the best natural mucolytic; Bromhexine is safe in pregnancy.",
+      "ar": "شرب الماء والسوائل بكثرة هو أفضل مذيب طبيعي للبلغم؛ البرومهيكسين آمن أثناء الحمل."
+    }
+  },
+  {
+    "id": "omeprazole",
+    "category": { "en": "GIT (Proton Pump Inhibitors - PPI)", "ar": "الجهاز الهضمي (مثبطات مضخة البروتون)" },
+    "genericName": { "en": "Omeprazole", "ar": "أوميبرازول" },
+    "tradeNames": ["Omez", "Gastrazole", "Napizole", "Epiprazole", "Fastcure", "Pepzol"],
+    "forms": {
+      "en": "Cap: 10, 20, 40 mg",
+      "ar": "كبسول: ١٠، ٢٠، ٤٠ مجم"
+    },
+    "adultDose": {
+      "en": "20–40 mg once daily 30–60 minutes before breakfast",
+      "ar": "٢٠–٤٠ مجم مرة واحدة يومياً قبل الإفطار بـ ٣٠–٦٠ دقيقة"
+    },
+    "pediatricDose": {
+      "en": "Age > 1 yr: <10 kg: 5 mg OD | 10–20 kg: 10 mg OD | >20 kg: 20 mg OD before breakfast",
+      "ar": "أكبر من سنة: أقل من ١٠ كجم = ٥ مجم يومياً | ١٠–٢٠ كجم = ١٠ مجم | أكبر من ٢٠ كجم = ٢٠ مجم قبل الفطار"
+    },
+    "notes": {
+      "en": "Avoid combining Omeprazole with Clopidogrel (Plavix) as it reduces Plavix antiplatelet efficacy — use Pantoprazole instead.",
+      "ar": "تجنب دمجه مع البلافيكس (كلوبيدوجريل) لأنه يقلل فاعليته في السيولة — استخدم بانتوبرازول بدلاً منه."
+    }
+  },
+  {
+    "id": "pantoprazole",
+    "category": { "en": "GIT (Proton Pump Inhibitors - PPI)", "ar": "الجهاز الهضمي (مثبطات مضخة البروتون)" },
+    "genericName": { "en": "Pantoprazole", "ar": "بانتوبرازول" },
+    "tradeNames": ["Controloc", "Pantazol", "Zurcal", "Antopral", "Perloc", "Protofix"],
+    "forms": {
+      "en": "Tab: 20, 40 mg | IV Vial: 40 mg",
+      "ar": "أقراص: ٢٠، ٤٠ مجم | فيال وريد: ٤٠ مجم"
+    },
+    "adultDose": {
+      "en": "Oral: 20–40 mg once daily 30–60 min before breakfast | IV: 40 mg slow IV or infusion",
+      "ar": "الأقراص: ٢٠–٤٠ مجم مرة يومياً قبل الفطار بـ ٣٠–٦٠ دقيقة | الحقن: ٤٠ مجم وريد ببطء"
+    },
+    "pediatricDose": {
+      "en": "Age > 5 yrs: 20 mg once daily before breakfast",
+      "ar": "أكبر من ٥ سنوات: ٢٠ مجم مرة واحدة يومياً قبل الإفطار"
+    },
+    "notes": {
+      "en": "Preferred PPI in patients taking Clopidogrel (Plavix) or Warfarin due to minimal CYP2C19 interaction.",
+      "ar": "مثبط الحموضة المفضل لمرضى القلب الذين يتناولون بلافيكس لقلة تداخله الدوائي."
+    }
+  },
+  {
+    "id": "famotidine",
+    "category": { "en": "GIT (H2 Receptor Blockers)", "ar": "الجهاز الهضمي (مضادات الحموضة H2)" },
+    "genericName": { "en": "Famotidine", "ar": "فاموتيدين" },
+    "tradeNames": ["Antodine", "Famotin", "Famotak", "Peptic", "Gastrodine"],
+    "forms": {
+      "en": "Tab: 20, 40 mg | Amp (IM/Slow IV): 20 mg/2ml | Eff Sachets: 20 mg",
+      "ar": "أقراص: ٢٠، ٤٠ مجم | أمبول (عضل/وريد ببطء): ٢٠ مجم | فوار: ٢٠ مجم"
+    },
+    "adultDose": {
+      "en": "20 mg every 12h OR 40 mg at bedtime | ER Amp: 20 mg IM or slow IV",
+      "ar": "٢٠ مجم كل ١٢ ساعة أو ٤٠ مجم قبل النوم | الطوارئ: أمبول ٢٠ مجم عضل أو وريد ببطء"
+    },
+    "pediatricDose": {
+      "en": "< 3 mos: 0.5 mg/kg once daily | > 3 mos: 0.5 mg/kg every 12h. IV quick rule: 1 ml/10 kg q12h",
+      "ar": "أقل من ٣ شهور: ٠.٥ مجم/كجم مرة يومياً | أكبر من ٣ شهور: ٠.٥ مجم/كجم كل ١٢ ساعة. الحقن: ١ سم لكل ١٠ كجم"
+    },
+    "notes": {
+      "en": "Safe in pregnancy and does not inhibit hepatic CYP enzymes.",
+      "ar": "آمن في الحمل ولا يتداخل مع إنزيمات الكبد."
+    }
+  },
+  {
+    "id": "antacids",
+    "category": { "en": "GIT (Antacids & Alginates)", "ar": "الجهاز الهضمي (مضادات الحموضة الموضعية)" },
+    "genericName": { "en": "Aluminum/Magnesium Hydroxide & Alginates", "ar": "مضادات الحموضة الفورية" },
+    "tradeNames": ["Epicogel", "Mucogel", "Gaviscon", "Maalox Plus", "Rennie", "Fawar Fruit"],
+    "forms": {
+      "en": "Oral Suspension, Chewable Tab, Effervescent Sachets",
+      "ar": "شراب معلق، أقراص للمضغ، أكياس فوارة"
+    },
+    "adultDose": {
+      "en": "10–15 ml (1 tablespoon) or 1–2 chewable tabs after meals and at bedtime PRN",
+      "ar": "ملعقة كبيرة (١٠–١٥ مل) أو ١–٢ قرص مضغ بعد الأكل وعند اللزوم"
+    },
+    "pediatricDose": {
+      "en": "< 1 yr: 2.5–5 ml after feeds TID | > 1 yr: 5–10 ml after meals TID",
+      "ar": "أقل من سنة: ٢.٥–٥ سم بعد الرضاعة ٣ مرات | أكبر من سنة: ٥–١٠ سم بعد الأكل ٣ مرات"
+    },
+    "notes": {
+      "en": "Separate by at least 2 hours from Fluoroquinolones, Tetracyclines, Iron, and Warfarin.",
+      "ar": "يجب الفصل بساعتين على الأقل بينه وبين المضادات الحيوية والحديد وأدوية السيولة."
+    }
+  },
+  {
+    "id": "ondansetron",
+    "category": { "en": "GIT (Antiemetics)", "ar": "الجهاز الهضمي (مضادات القيء)" },
+    "genericName": { "en": "Ondansetron", "ar": "أوندانسيترون" },
+    "tradeNames": ["Zofran", "Danset", "Danofran", "Emerest"],
+    "forms": {
+      "en": "Amp (IM/Slow IV): 4 mg/2ml, 8 mg/4ml | ODT Tab: 4, 8 mg",
+      "ar": "أمبول (عضل/وريد ببطء): ٤ مجم، ٨ مجم | أقراص سريعة الذوبان: ٤، ٨ مجم"
+    },
+    "adultDose": {
+      "en": "4–8 mg slow IV/IM or PO every 8–12h",
+      "ar": "٤–٨ مجم وريد ببطء أو عضل أو بالفم كل ٨–١٢ ساعة"
+    },
+    "pediatricDose": {
+      "en": "1 mo–12 yrs: 0.1–0.15 mg/kg slow IV/IM or PO q8–12h. Quick rule: <15 kg = 2 mg; 15–30 kg = 4 mg; >30 kg = 8 mg (1 ml/10 kg)",
+      "ar": "من شهر–١٢ سنة: ٠.١–٠.١٥ مجم/كجم كل ٨–١٢ ساعة. للتسهيل: <١٥ كجم = ٢ مجم | ١٥–٣٠ كجم = ٤ مجم | >٣٠ كجم = ٨ مجم (١ سم/١٠ كجم)"
+    },
+    "notes": {
+      "en": "1st-choice antiemetic in pediatrics (no extrapyramidal side effects); inject IV slowly over 30–60 sec.",
+      "ar": "الخيار الأول للترجيع في الأطفال (لا يسبب تشنجات عضلية مثل البريمبران)؛ يُحقن وريد ببطء."
+    }
+  },
+  {
+    "id": "domperidone",
+    "category": { "en": "GIT (Prokinetics & Antiemetics)", "ar": "الجهاز الهضمي (منظمات حركة المعدة والقيء)" },
+    "genericName": { "en": "Domperidone", "ar": "دومبيريدون" },
+    "tradeNames": ["Motilium", "Motinorm", "Farcotilium", "Gastromotil"],
+    "forms": {
+      "en": "Tab: 10 mg | Susp: 5 mg/5ml | Supp: 10, 30, 60 mg",
+      "ar": "أقراص: ١٠ مجم | شراب: ٥ مجم/٥ مل | لبوس: ١٠، ٣٠، ٦٠ مجم"
+    },
+    "adultDose": {
+      "en": "10 mg 3 times daily 30 minutes before meals",
+      "ar": "١٠ مجم (قرص واحد) ٣ مرات يومياً قبل الأكل بنصف ساعة"
+    },
+    "pediatricDose": {
+      "en": "0.2–0.4 mg/kg 30 min before meals TID. Quick rule (Susp): third of weight every 8h",
+      "ar": "٠.٢–٠.٤ مجم/كجم قبل الأكل بنصف ساعة ٣ مرات. للتسهيل (الشراب): ثلث الوزن كل ٨ ساعات"
+    },
+    "notes": {
+      "en": "Contraindicated in GI bleeding, intestinal obstruction, and with QT-prolonging drugs (Erythromycin/Ketoconazole).",
+      "ar": "ممنوع في نزيف الجهاز الهضمي والانسداد المعوي ومع الإريثروميسين والكيتوكونازول."
+    }
+  },
+  {
+    "id": "hyoscine-butylbromide",
+    "category": { "en": "GIT (Antispasmodics)", "ar": "الجهاز الهضمي (مضادات التقلصات والمغص)" },
+    "genericName": { "en": "Hyoscine Butylbromide", "ar": "هيوسين بيوتيل بروميد" },
+    "tradeNames": ["Buscopan", "Spasmocin", "Butacid", "No-Spasm"],
+    "forms": {
+      "en": "Tab: 10 mg | Amp (IM/Slow IV): 20 mg/ml | Supp: 15 mg",
+      "ar": "أقراص: ١٠ مجم | أمبول (عضل/وريد ببطء): ٢٠ مجم/مل | لبوس: ١٥ مجم"
+    },
+    "adultDose": {
+      "en": "Oral: 10–20 mg 3–4 times daily | Injection: 20 mg IM or slow IV (may repeat after 30 min; max 100 mg/day)",
+      "ar": "الأقراص: ١٠–٢٠ مجم ٣–٤ مرات يومياً | الحقن: أمبول ٢٠ مجم عضل أو وريد ببطء (بحد أقصى ١٠٠ مجم/يوم)"
+    },
+    "pediatricDose": {
+      "en": "6–12 yrs: 10 mg 3 times daily",
+      "ar": "من ٦–١٢ سنة: ١٠ مجم ٣ مرات يومياً"
+    },
+    "notes": {
+      "en": "Safe during pregnancy; avoid in narrow-angle glaucoma and urinary retention (BPH).",
+      "ar": "آمن أثناء الحمل؛ يُتجنب في المياه الزرقاء واحتباس البول وتضخم البروستاتا."
+    }
+  },
+  {
+    "id": "tiemonium-methylsulfate",
+    "category": { "en": "GIT (Antispasmodics)", "ar": "الجهاز الهضمي (مضادات التقلصات والمغص)" },
+    "genericName": { "en": "Tiemonium Methylsulfate", "ar": "تيمونيوم ميثيل سلفات" },
+    "tradeNames": ["Visceralgine", "Spasmofree", "Viscera", "Timogen"],
+    "forms": {
+      "en": "Tab: 50 mg | Syrup: 10 mg/5ml | Amp (IM/Slow IV): 5 mg/2ml",
+      "ar": "أقراص: ٥٠ مجم | شراب: ١٠ مجم/٥ مل | أمبول (عضل/وريد ببطء): ٥ مجم/٢ مل"
+    },
+    "adultDose": {
+      "en": "Oral: 50 mg (1 tab) 3 times daily | Amp: 1 ampoule IM or slow IV up to 3 times daily",
+      "ar": "الأقراص: قرص ٥٠ مجم ٣ مرات يومياً | الحقن: أمبول عضل أو وريد ببطء حتى ٣ مرات يومياً"
+    },
+    "pediatricDose": {
+      "en": "Syrup: 3 mg/kg/day divided q8h (approx. half weight in ml TID) | Amp: 2 ml/10 kg q8h PRN",
+      "ar": "الشراب: ٣ مجم/كجم/يوم كل ٨ ساعات | الحقن: ٢ سم لكل ١٠ كجم كل ٨ ساعات عند اللزوم"
+    },
+    "notes": {
+      "en": "Safe during pregnancy; effective for visceral, biliary, and renal colic.",
+      "ar": "آمن أثناء الحمل؛ فعال للمغص المعوي والمراري والكلوي."
+    }
+  },
+  {
+    "id": "mebeverine",
+    "category": { "en": "GIT (IBS Antispasmodics)", "ar": "الجهاز الهضمي (مضادات تقلصات القولون)" },
+    "genericName": { "en": "Mebeverine (± Sulpiride / Simethicone)", "ar": "ميبيفرين (علاج القولون العصبي)" },
+    "tradeNames": ["Duspatalin 135/200 mg", "Coloverin", "Coloverin A / D", "Colona", "Colospasmin Forte"],
+    "forms": {
+      "en": "Tab: 135 mg | SR Cap: 200 mg",
+      "ar": "أقراص: ١٣٥ مجم | كبسولات ممتدة المفعول: ٢٠٠ مجم"
+    },
+    "adultDose": {
+      "en": "135 mg 3 times daily 20–30 min before meals (or 200 mg SR capsule twice daily before meals)",
+      "ar": "قرص ١٣٥ مجم ٣ مرات يومياً قبل الأكل بـ ٢٠–٣٠ دقيقة (أو كبسولة ٢٠٠ مجم مرتين يومياً قبل الأكل)"
+    },
+    "pediatricDose": {
+      "en": "Not recommended < 10 years",
+      "ar": "لا يُستخدم للأطفال أقل من ١٠ سنوات"
+    },
+    "notes": {
+      "en": "Direct musculotropic antispasmodic without anticholinergic side effects (safe in glaucoma & BPH).",
+      "ar": "مضاد لتقلصات القولون بدون آثار جانبية للكولين (آمن لمرضى البروستاتا والمياه الزرقاء)."
+    }
+  },
+  {
+    "id": "simethicone",
+    "category": { "en": "GIT (Antiflatulent / Infant Colic)", "ar": "الجهاز الهضمي (طارد للغازات ومغص الرضع)" },
+    "genericName": { "en": "Simethicone", "ar": "سيميثيكون" },
+    "tradeNames": ["Disflatyl", "Flatidyl", "Simethicone Drops", "Baby Rest", "Dentinox"],
+    "forms": {
+      "en": "Chewable Tab: 40 mg | Oral Drops: 40 mg/ml",
+      "ar": "أقراص مضغ: ٤٠ مجم | نقط بالفم: ٤٠ مجم/مل"
+    },
+    "adultDose": {
+      "en": "40–100 mg chewed after meals and at bedtime",
+      "ar": "قرص إلى قرصين مضغ بعد الأكل وقبل النوم"
+    },
+    "pediatricDose": {
+      "en": "< 2 yrs: 20 mg (0.3–0.5 ml / ~10 drops) every 6h after feeds | 2–12 yrs: 40 mg (0.6–1 ml) every 6h",
+      "ar": "أقل من سنتين: ٠.٣–٠.٥ مل (حوالي ١٠ نقط) كل ٦ ساعات بعد الرضاعة | من ٢–١٢ سنة: ٠.٦–١ مل كل ٦ ساعات"
+    },
+    "notes": {
+      "en": "Not absorbed systemically; completely safe in neonates, infants, and pregnancy.",
+      "ar": "لا يُمتص للدم؛ آمن تماماً لحديثي الولادة والرضع والحوامل."
+    }
+  },
+  {
+    "id": "nifuroxazide",
+    "category": { "en": "GIT (Antidiarrheal / Intestinal Antiseptic)", "ar": "الجهاز الهضمي (مطهر معوي للإسهال)" },
+    "genericName": { "en": "Nifuroxazide", "ar": "نيفوروكسازيد" },
+    "tradeNames": ["Antinal", "Diafuryl", "Diax", "Drotazide"],
+    "forms": {
+      "en": "Cap: 200 mg | Susp: 220 mg/5ml",
+      "ar": "كبسول: ٢٠٠ مجم | شراب: ٢٢٠ مجم/٥ مل"
+    },
+    "adultDose": {
+      "en": "200 mg (1 capsule) 3–4 times daily",
+      "ar": "كبسولة ٢٠٠ مجم ٣–٤ مرات يومياً"
+    },
+    "pediatricDose": {
+      "en": "< 2 yrs: 2.5 ml 3 times daily | > 2 yrs: 5 ml 3 times daily",
+      "ar": "أقل من سنتين: ٢.٥ مل ٣ مرات يومياً | أكبر من سنتين: ٥ مل ٣ مرات يومياً"
+    },
+    "notes": {
+      "en": "Non-absorbed local intestinal antiseptic; safe during pregnancy and lactation; always combine with ORS.",
+      "ar": "مطهر معوي موضعي لا يُمتص للدم؛ آمن في الحمل والرضاعة؛ يُوصف دائماً مع محلول معالجة الجفاف."
+    }
+  },
+  {
+    "id": "lactulose",
+    "category": { "en": "GIT (Osmotic Laxatives)", "ar": "الجهاز الهضمي (ملينات أسموزية)" },
+    "genericName": { "en": "Lactulose", "ar": "لاكتيلوز" },
+    "tradeNames": ["Duphalac", "Lactulose", "Sedalac", "Laxolac", "Golden Lax"],
+    "forms": {
+      "en": "Oral Syrup: 667 mg/ml",
+      "ar": "شراب: ٦٦٧ مجم/مل"
+    },
+    "adultDose": {
+      "en": "15–30 ml (1–2 tablespoons) once or twice daily with plenty of water (Hepatic encephalopathy: 30 ml q8h to achieve 2–3 soft stools/day)",
+      "ar": "١٥–٣٠ مل (١–٢ ملعقة كبيرة) مرة أو مرتين يومياً مع كوب ماء كبير"
+    },
+    "pediatricDose": {
+      "en": "1–3 ml/kg/day divided every 8–12h",
+      "ar": "١–٣ مل/كجم/يوم مقسمة كل ٨–١٢ ساعة"
+    },
+    "notes": {
+      "en": "Safe in pregnancy, lactation, elderly, and diabetic patients; contraindicated in intestinal obstruction.",
+      "ar": "آمن في الحمل والرضاعة وكبار السن ومرضى السكر؛ ممنوع في الانسداد المعوي."
+    }
+  },
+  {
+    "id": "urinary-alkalizers-citrate",
+    "category": { "en": "Genitourinary (Renal Stones & UTI)", "ar": "المسالك البولية (أملاح وحصوات الكلى)" },
+    "genericName": { "en": "Magnesium / Potassium Citrate & Piperazine", "ar": "فوارات الأملاح وحصوات الكلى" },
+    "tradeNames": ["Epimag", "Uralyt-U", "Urosolvine", "Urivin", "Coliurinal", "Proximol", "Rowatinex"],
+    "forms": {
+      "en": "Effervescent Sachets & Capsules",
+      "ar": "أكياس فوارة وكبسولات"
+    },
+    "adultDose": {
+      "en": "1 sachet dissolved in half glass of water 3 times daily after meals (Epimag for oxalate stones; Urosolvine/Urivin for uric acid)",
+      "ar": "كيس فوار على نصف كوب ماء ٣ مرات يومياً بعد الأكل (إبيماج لأملاح الأوكسالات؛ يوروسولفين/يوريفين لأملاح اليوريك أسيد)"
+    },
+    "pediatricDose": {
+      "en": "Half sachet in half glass of water 3 times daily",
+      "ar": "نصف كيس فوار على نصف كوب ماء ٣ مرات يومياً"
+    },
+    "notes": {
+      "en": "Do not combine Coliurinal/Renal-S (hexamine) with Sulfa drugs (crystalluria).",
+      "ar": "ممنوع استخدام كولي يورينال أو رينال-إس مع أدوية السلفا لتجنب ترسب البلورات بالكلى."
+    }
+  },
+  {
+    "id": "tamsulosin",
+    "category": { "en": "Genitourinary (Alpha-1 Blocker - BPH & Stones)", "ar": "المسالك البولية (تضخم البروستاتا وطرد الحصوات)" },
+    "genericName": { "en": "Tamsulosin", "ar": "تامسولوسين" },
+    "tradeNames": ["Omnic", "Tamsulin", "Block Alpha", "Tamsunorm", "Cure Pro"],
+    "forms": {
+      "en": "Modified-Release Cap/Tab: 0.4 mg",
+      "ar": "كبسول/أقراص ممتدة المفعول: ٠.٤ مجم"
+    },
+    "adultDose": {
+      "en": "0.4 mg (1 capsule) once daily 30 minutes after dinner (BPH & Medical Expulsive Therapy for distal ureteric stones)",
+      "ar": "٠.٤ مجم (كبسولة واحدة) مرة واحدة يومياً بعد العشاء بنصف ساعة (لتضخم البروستاتا وطرد حصوات الحالب)"
+    },
+    "pediatricDose": {
+      "en": "Not indicated in pediatrics",
+      "ar": "لا يُستخدم في الأطفال"
+    },
+    "notes": {
+      "en": "Give at night after dinner to minimize first-dose orthostatic hypotension and dizziness.",
+      "ar": "يُؤخذ ليلاً بعد العشاء لتقليل الدوخة وهبوط الضغط الانتصابي."
+    }
+  },
+  {
+    "id": "paracetamol",
+    "category": { "en": "Analgesics & Antipyretics", "ar": "المسكنات وخافضات الحرارة" },
+    "genericName": { "en": "Paracetamol (Acetaminophen)", "ar": "باراسيتامول" },
+    "tradeNames": ["Cetal", "Abimol", "Panadol", "Adol", "Pyral", "Paramol", "Novaldol 1000", "Perfalgan IV"],
+    "forms": {
+      "en": "Oral Drops: 100 mg/ml | Syrup: 120, 125, 250 mg/5ml | Supp: 120, 125, 250, 300 mg | Tab: 500, 1000 mg | IV Vial: 10 mg/ml (1 g/100 ml)",
+      "ar": "نقط: ١٠٠ مجم/مل | شراب: ١٢٠، ١٢٥، ٢٥٠ مجم/٥ مل | لبوس: ١٢٠، ١٢٥، ٢٥٠، ٣٠٠ مجم | أقراص: ٥٠٠، ١٠٠٠ مجم | فيال وريد: ١ جم/١٠٠ مل"
+    },
+    "adultDose": {
+      "en": "500–1000 mg PO or IV every 6 hours (maximum 4 g/day)",
+      "ar": "٥٠٠–١٠٠٠ مجم بالفم أو بالوريد كل ٦ ساعات (الحد الأقصى ٤ جم يومياً)"
+    },
+    "pediatricDose": {
+      "en": "Safe from Day 1 of life: 10–15 mg/kg/dose q6–8h. Quick rules: Drops (< 6 mos) = 2 drops/kg/dose; Syrup 250 mg/5ml = quarter weight; Syrup 120–125 mg/5ml = half weight; Supp = 1 supp/10 kg q12h",
+      "ar": "آمن من أول يوم بعد الولادة: ١٠–١٥ مجم/كجم في الجرعة كل ٦–٨ ساعات. للتسهيل: النقط (< ٦ شهور) = نقطتين/كجم | شراب ٢٥٠ = ربع الوزن | شراب ١٢٠/١٢٥ = نصف الوزن | اللبوس = لبوسة لكل ١٠ كجم كل ١٢ ساعة"
+    },
+    "notes": {
+      "en": "Safest antipyretic/analgesic in infants < 6 mos, pregnancy, lactation, asthma, peptic ulcer, cardiac/renal disease, and G6PD deficiency.",
+      "ar": "أكثر مسكن وخافض حرارة أماناً للرضع أقل من ٦ شهور والحوامل والمرضعات ومرضى الربو وقرحة المعدة والكلى والقلب وأنيميا الفول."
+    }
+  },
+  {
+    "id": "ibuprofen",
+    "category": { "en": "Analgesics & Antipyretics (NSAIDs)", "ar": "المسكنات وخافضات الحرارة (مضادات الالتهاب)" },
+    "genericName": { "en": "Ibuprofen", "ar": "إيبوبروفين" },
+    "tradeNames": ["Brufen", "Marcofen", "Profinal", "Ultrafen", "Flabu", "Catafen"],
+    "forms": {
+      "en": "Oral Drops: 40 mg/ml | Syrup: 100 mg/5ml | Supp: 100, 200, 300, 500 mg | Tab: 200, 400, 600 mg | Sachets: 600 mg",
+      "ar": "نقط: ٤٠ مجم/مل | شراب: ١٠٠ مجم/٥ مل | لبوس: ١٠٠، ٢٠٠، ٣٠٠، ٥٠٠ مجم | أقراص: ٢٠٠، ٤٠٠، ٦٠٠ مجم | فوار: ٦٠٠ مجم"
+    },
+    "adultDose": {
+      "en": "400–600 mg PO every 8 hours after meals (maximum 3200 mg/day)",
+      "ar": "قرص ٤٠٠–٦٠٠ مجم كل ٨ ساعات بعد الأكل (الحد الأقصى ٣٢٠٠ مجم يومياً)"
+    },
+    "pediatricDose": {
+      "en": "After 6 months of age: 5–10 mg/kg/dose q6–8h. Quick rules: Drops = 1–2 drops/kg/dose; Syrup 100 mg/5ml = quarter to half weight q6–8h",
+      "ar": "بعد عمر ٦ شهور: ٥–١٠ مجم/كجم في الجرعة كل ٦–٨ ساعات. للتسهيل: النقط = ١–٢ نقطة/كجم | الشراب ١٠٠ مجم = ربع إلى نصف الوزن كل ٦–٨ ساعات"
+    },
+    "notes": {
+      "en": "Contraindicated < 6 mos, in bronchial asthma, active peptic ulcer, renal impairment, dehydration, and 3rd trimester pregnancy. Never combine with another NSAID.",
+      "ar": "ممنوع أقل من ٦ شهور، وفي حساسية الصدر، قرحة المعدة، قصور الكلى، الجفاف، والثلث الأخير من الحمل. ممنوع دمجه مع مسكن NSAID آخر."
+    }
+  },
+  {
+    "id": "diclofenac",
+    "category": { "en": "Analgesics & Antipyretics (NSAIDs)", "ar": "المسكنات وخافضات الحرارة (مضادات الالتهاب)" },
+    "genericName": { "en": "Diclofenac Potassium / Sodium", "ar": "ديكلوفيناك بوتاسيوم / صوديوم" },
+    "tradeNames": ["Cataflam", "Catafast", "Dolphin-K", "Voltaren", "Declophen", "Diclac", "Olfen", "Baby Relief Supp"],
+    "forms": {
+      "en": "Drops: 0.5 mg/drop | Supp: 12.5, 25, 50, 75, 100 mg | Tab: 25, 50, 75, 100, 150 mg | Sachets: 50 mg | IM Amp: 75 mg/3ml",
+      "ar": "نقط | لبوس: ١٢.٥، ٢٥، ٥٠، ٧٥، ١٠٠ مجم | أقراص: ٢٥، ٥٠، ٧٥، ١٥٠ مجم | فوار: ٥٠ مجم | أمبول عضل: ٧٥ مجم"
+    },
+    "adultDose": {
+      "en": "50 mg PO/sachet every 8h (or 75 mg q12h) after meals | IM Amp: 75 mg deep IM every 12h PRN (1st line in renal colic)",
+      "ar": "قرص أو كيس فوار ٥٠ مجم كل ٨ ساعات بعد الأكل | الحقن: أمبول ٧٥ مجم عضل عميق كل ١٢ ساعة عند اللزوم (الخط الأول للمغص الكلوي)"
+    },
+    "pediatricDose": {
+      "en": "After 1 year of age: Supp 12.5 mg (< 15 kg) or 25 mg (> 15 kg) every 12h; Drops = 1 drop/kg q8h",
+      "ar": "بعد عمر سنة: لبوس ١٢.٥ مجم (< ١٥ كجم) أو ٢٥ مجم (> ١٥ كجم) كل ١٢ ساعة؛ النقط = نقطة/كجم كل ٨ ساعات"
+    },
+    "notes": {
+      "en": "Contraindicated < 1 year, in peptic ulcer, renal failure, asthma, and pregnancy; do NOT combine with Ibuprofen.",
+      "ar": "ممنوع أقل من سنة، وفي قرحة المعدة وقصور الكلى والربو والحمل؛ ممنوع دمجه مع البروفين."
+    }
+  },
+  {
+    "id": "ketorolac",
+    "category": { "en": "Analgesics (Potent NSAIDs)", "ar": "المسكنات القوية" },
+    "genericName": { "en": "Ketorolac Tromethamine", "ar": "كيتورولاك" },
+    "tradeNames": ["Ketolac", "Adolor", "Fam", "Ketorolin"],
+    "forms": {
+      "en": "Amp (IM/Slow IV): 15, 30 mg | Tab: 10 mg",
+      "ar": "أمبول (عضل/وريد ببطء): ١٥، ٣٠ مجم | أقراص: ١٠ مجم"
+    },
+    "adultDose": {
+      "en": "Injection: 30 mg IM or slow IV every 6–8h (max 120 mg/day) | Tab: 10 mg every 6h (max 40 mg/day). MAXIMUM duration: 5 days",
+      "ar": "الحقن: ٣٠ مجم عضل أو وريد ببطء كل ٦–٨ ساعات | الأقراص: ١٠ مجم كل ٦ ساعات. أقصى مدة استخدام: ٥ أيام فقط"
+    },
+    "pediatricDose": {
+      "en": "Contraindicated < 12–16 years",
+      "ar": "ممنوع للأطفال أقل من ١٢–١٦ سنة"
+    },
+    "notes": {
+      "en": "High risk of GI bleeding and acute kidney injury if used > 5 days or in dehydrated/elderly patients.",
+      "ar": "خطر مرتفع لنزيف المعدة والقصور الكلوي الحاد إذا استُخدم أكثر من ٥ أيام أو في كبار السن ومرضى الجفاف."
+    }
+  },
+  {
+    "id": "celecoxib",
+    "category": { "en": "Analgesics (Selective COX-2 Inhibitors)", "ar": "المسكنات (مثبطات COX-2 الانتقائية)" },
+    "genericName": { "en": "Celecoxib", "ar": "سيليكوكسيب" },
+    "tradeNames": ["Celebrex", "Celeborg", "Eurocox", "Celoxib", "Arytherx"],
+    "forms": {
+      "en": "Cap: 100, 200 mg",
+      "ar": "كبسول: ١٠٠، ٢٠٠ مجم"
+    },
+    "adultDose": {
+      "en": "100–200 mg once or twice daily after meals",
+      "ar": "١٠٠–٢٠٠ مجم مرة أو مرتين يومياً بعد الأكل"
+    },
+    "pediatricDose": {
+      "en": "Not recommended in pediatrics",
+      "ar": "لا يُستخدم في الأطفال"
+    },
+    "notes": {
+      "en": "Lower GI ulcer risk than traditional NSAIDs; contraindicated in sulfa allergy, ischemic heart disease, and pregnancy.",
+      "ar": "أقل تأثيراً على المعدة من المسكنات التقليدية؛ ممنوع في حساسية السلفا وأمراض الشرايين التاجية والحمل."
+    }
+  },
+  {
+    "id": "muscle-relaxants",
+    "category": { "en": "Musculoskeletal (Skeletal Muscle Relaxants)", "ar": "الجهاز العضلي (باسطات العضلات)" },
+    "genericName": { "en": "Methocarbamol / Chlorzoxazone (± Analgesic)", "ar": "ميثوكاربامول / كلورزوكسازون" },
+    "tradeNames": ["Dimra", "Methocarbex", "Myolgin", "Relaxon", "Parafon", "Myofen", "Norflex (Orphenadrine)"],
+    "forms": {
+      "en": "Tab/Cap (e.g. Dimra 500/50 mg, Myolgin 250/300 mg, Norflex 100 mg) | IM/IV Amp",
+      "ar": "أقراص/كبسولات (ديمرا، ميولجين، ريلاكسون، نورفلكس) وأمبولات"
+    },
+    "adultDose": {
+      "en": "1 tablet/capsule 3 times daily after meals for 3–7 days (Norflex 100 mg: 1 tab every 12h)",
+      "ar": "قرص أو كبسولة ٣ مرات يومياً بعد الأكل لمدة ٣–٧ أيام (نورفلكس ١٠٠ مجم: قرص كل ١٢ ساعة)"
+    },
+    "pediatricDose": {
+      "en": "Not recommended < 16 years (except Chlorzoxazone 20 mg/kg/day divided q8h if specifically indicated)",
+      "ar": "لا يُفضل أقل من ١٦ سنة"
+    },
+    "notes": {
+      "en": "Warn patients about drowsiness/dizziness while driving; avoid in pregnancy, lactation, and severe hepatic/renal disease.",
+      "ar": "نبه المريض أنه قد يسبب نعاساً ودوخة أثناء القيادة؛ يُتجنب في الحمل والرضاعة وأمراض الكبد والكلى."
+    }
+  },
+  {
+    "id": "colchicine-allopurinol",
+    "category": { "en": "Musculoskeletal (Gout & Hyperuricemia)", "ar": "النقرس وارتفاع أملاح اليوريك" },
+    "genericName": { "en": "Colchicine (Acute) / Allopurinol (Chronic)", "ar": "كولشيسين (للنوبة الحادة) / ألوبيورينول (للمزمن)" },
+    "tradeNames": ["Colmediten 0.5 mg", "Colchicine 0.5 mg", "Zyloric 100/300 mg", "No-Uric", "Uric-Pure"],
+    "forms": {
+      "en": "Tab: Colchicine 0.5 mg | Allopurinol 100, 300 mg",
+      "ar": "أقراص: كولشيسين ٠.٥ مجم | زيلوريك ١٠٠، ٣٠٠ مجم"
+    },
+    "adultDose": {
+      "en": "Acute Gout (Colchicine): 1 mg (2 tabs) stat, then 0.5 mg after 1h, then 0.5 mg BID | Chronic Gout (Allopurinol): start 100 mg OD, titrate to 100–300 mg/day",
+      "ar": "النوبة الحادة (كولشيسين): قرصين فوراً ثم قرص بعد ساعة ثم قرص مرتين يومياً | الوقاية المزمنة (زيلوريك): ١٠٠ مجم يومياً تُزاد تدريجياً إلى ١٠٠–٣٠٠ مجم يومياً"
+    },
+    "pediatricDose": {
+      "en": "Allopurinol (secondary hyperuricemia): 10 mg/kg/day divided q12h",
+      "ar": "ألوبيورينول: ١٠ مجم/كجم/يوم مقسمة كل ١٢ ساعة"
+    },
+    "notes": {
+      "en": "CRITICAL: Never start Allopurinol during an acute gout attack (worsens attack). Stop Colchicine immediately if diarrhea/vomiting occurs (toxicity sign).",
+      "ar": "تحذير هام: ممنوع بدء الزيلوريك أثناء نوبة النقرس الحادة لأنه يزيد الالتهاب. أوقف الكولشيسين فوراً إذا ظهر إسهال أو قيء."
+    }
+  },
+  {
+    "id": "furosemide",
+    "category": { "en": "Cardiovascular (Loop Diuretics)", "ar": "القلب والضغط (مدرات البول القوية)" },
+    "genericName": { "en": "Furosemide", "ar": "فيوروسيميد" },
+    "tradeNames": ["Lasix", "Salex", "Lafurex", "Edemex", "Examide"],
+    "forms": {
+      "en": "Tab: 40 mg | Amp (IM/Slow IV): 20 mg/2ml, 40 mg/4ml",
+      "ar": "أقراص: ٤٠ مجم | أمبول (عضل/وريد ببطء): ٢٠، ٤٠ مجم"
+    },
+    "adultDose": {
+      "en": "Oral: 20–80 mg once or twice daily (morning/afternoon) | Emergency IV (Pulmonary edema / Acute HF): 40–80 mg slow IV",
+      "ar": "الأقراص: ٢٠–٨٠ مجم مرة أو مرتين يومياً (صباحاً وعصراً) | الطوارئ (الارتشاح الرئوي): ٤٠–٨٠ مجم وريد ببطء"
+    },
+    "pediatricDose": {
+      "en": "1–2 mg/kg/dose PO or IV every 12–24h",
+      "ar": "١–٢ مجم/كجم في الجرعة كل ١٢–٢٤ ساعة"
+    },
+    "notes": {
+      "en": "Monitor Serum K+ (causes hypokalemia, hyperuricemia, hyperglycemia); avoid combining with Gentamicin (ototoxicity/nephrotoxicity).",
+      "ar": "راقب البوتاسيوم بالدم (يسبب نقص البوتاسيوم وارتفاع اليوريك أسيد والسكر)؛ لا يُدمج مع الجنتاميسين."
+    }
+  },
+  {
+    "id": "spironolactone",
+    "category": { "en": "Cardiovascular (K-Sparing Diuretics)", "ar": "القلب والكبد (مدرات البول الحافظة للبوتاسيوم)" },
+    "genericName": { "en": "Spironolactone (± Furosemide)", "ar": "سبيرونولاكتون" },
+    "tradeNames": ["Aldactone", "Epilactone", "Spectone", "Lasilactone (Combined)"],
+    "forms": {
+      "en": "Tab: 25, 50, 100 mg",
+      "ar": "أقراص: ٢٥، ٥٠، ١٠٠ مجم"
+    },
+    "adultDose": {
+      "en": "HTN/HF: 25–100 mg once or twice daily | Cirrhotic ascites/edema: 100 mg/day titrated up to 200–400 mg/day",
+      "ar": "الضغط وضعف القلب: ٢٥–١٠٠ مجم يومياً | استسقاء الكبد: ١٠٠ مجم يومياً تُزاد تدريجياً حسب الاستجابة"
+    },
+    "pediatricDose": {
+      "en": "1–3 mg/kg/day divided q12–24h",
+      "ar": "١–٣ مجم/كجم/يوم مقسمة كل ١٢–٢٤ ساعة"
+    },
+    "notes": {
+      "en": "Contraindicated in hyperkalemia and severe renal failure; monitor K+ closely when combined with ACE-I or ARBs; may cause gynecomastia.",
+      "ar": "ممنوع مع ارتفاع البوتاسيوم والفشل الكلوي؛ راقب البوتاسيوم عند دمجه مع أدوية الضغط ACE-I/ARBs."
+    }
+  },
+  {
+    "id": "bisoprolol-propranolol",
+    "category": { "en": "Cardiovascular (Beta-Blockers)", "ar": "القلب والضغط (حاصرات بيتا)" },
+    "genericName": { "en": "Bisoprolol (Selective) / Propranolol (Non-Selective)", "ar": "بيسوبرولول / بروبرانولول" },
+    "tradeNames": ["Concor 2.5, 5, 10 mg", "Concor Plus", "Caprol", "Inderal 10, 40 mg"],
+    "forms": {
+      "en": "Tab: Bisoprolol 2.5, 5, 10 mg | Propranolol 10, 40 mg",
+      "ar": "أقراص: كونكور ٢.٥، ٥، ١٠ مجم | إندرال ١٠، ٤٠ مجم"
+    },
+    "adultDose": {
+      "en": "Bisoprolol: 2.5–10 mg once daily (max 20 mg) | Propranolol: 10–40 mg 2–3 times daily",
+      "ar": "كونكور: ٢.٥–١٠ مجم مرة واحدة يومياً | إندرال: ١٠–٤٠ مجم ٢–٣ مرات يومياً"
+    },
+    "pediatricDose": {
+      "en": "Propranolol (arrhythmia/thyrotoxicosis): 1–4 mg/kg/day divided q8h",
+      "ar": "بروبرانولول: ١–٤ مجم/كجم/يوم مقسمة كل ٨ ساعات"
+    },
+    "notes": {
+      "en": "Contraindicated in Bronchial Asthma (especially Inderal), heart block, severe bradycardia, and acute decompensated HF. Never stop abruptly.",
+      "ar": "ممنوع في حساسية الصدر (خاصة الإندرال) وإحصار القلب وبطء النبض الشديد. ممنوع إيقافه فجأة."
+    }
+  },
+  {
+    "id": "captopril",
+    "category": { "en": "Cardiovascular (ACE Inhibitors)", "ar": "الضغط والقلب (مثبطات ACE)" },
+    "genericName": { "en": "Captopril", "ar": "كابتوبريل" },
+    "tradeNames": ["Capoten", "Capotril", "Farcopril", "Hypopress", "Capozide (+ HCT)"],
+    "forms": {
+      "en": "Tab: 25, 50 mg",
+      "ar": "أقراص: ٢٥، ٥٠ مجم"
+    },
+    "adultDose": {
+      "en": "Hypertensive Urgency: 12.5–25 mg PO stat (repeat after 30–60 min PRN) | Maintenance HTN: 25–50 mg every 8–12h on empty stomach",
+      "ar": "ارتفاع الضغط الطارئ: ١٢.٥–٢٥ مجم فوراً (تُكرر بعد ٣٠–٦٠ دقيقة عند اللزوم) | الضغط المزمن: ٢٥–٥٠ مجم كل ٨–١٢ ساعة على معدة فارغة"
+    },
+    "pediatricDose": {
+      "en": "0.3–0.5 mg/kg/dose every 8h",
+      "ar": "٠.٣–٠.٥ مجم/كجم في الجرعة كل ٨ ساعات"
+    },
+    "notes": {
+      "en": "Teratogenic (strictly contraindicated in pregnancy); causes dry cough and hyperkalemia; switch to an ARB (e.g. Candesartan/Valsartan) if dry cough develops.",
+      "ar": "ممنوع تماماً في الحمل؛ قد يسبب كحة جافة وارتفاع البوتاسيوم (يُستبدل بمجموعة ARBs مثل أتاكاند أو تارج عند حدوث كحة)."
+    }
+  },
+  {
+    "id": "amlodipine",
+    "category": { "en": "Cardiovascular (Calcium Channel Blockers)", "ar": "الضغط والقلب (حاصرات قنوات الكالسيوم)" },
+    "genericName": { "en": "Amlodipine", "ar": "أملوديبين" },
+    "tradeNames": ["Norvasc", "Alkapress", "Myodura", "Vasonorm", "Exforge (+ Valsartan)"],
+    "forms": {
+      "en": "Tab: 5, 10 mg",
+      "ar": "أقراص: ٥، ١٠ مجم"
+    },
+    "adultDose": {
+      "en": "5–10 mg once daily",
+      "ar": "٥–١٠ مجم (قرص واحد) مرة واحدة يومياً"
+    },
+    "pediatricDose": {
+      "en": "Age > 6 yrs: 2.5–5 mg once daily",
+      "ar": "أكبر من ٦ سنوات: ٢.٥–٥ مجم مرة واحدة يومياً"
+    },
+    "notes": {
+      "en": "Ideal for hypertension in asthmatic, diabetic, and PVD patients; may cause mild ankle edema or flushing.",
+      "ar": "ممتاز لمرضى الضغط المصابين بالربو أو السكر أو قصور الشرايين الطرفية؛ قد يسبب تورماً بسيطاً بالكاحل."
+    }
+  },
+  {
+    "id": "methyldopa",
+    "category": { "en": "Cardiovascular (Antihypertensives in Pregnancy)", "ar": "أدوية الضغط الآمنة في الحمل" },
+    "genericName": { "en": "Alpha-Methyldopa", "ar": "ألفا ميثيل دوبا" },
+    "tradeNames": ["Aldomet", "Epidopa", "Kadomet", "Alfadopa"],
+    "forms": {
+      "en": "Tab: 250 mg",
+      "ar": "أقراص: ٢٥٠ مجم"
+    },
+    "adultDose": {
+      "en": "250 mg 2–3 times daily (titrate up to 1000–2000 mg/day divided q8–12h; max 3 g/day)",
+      "ar": "٢٥٠ مجم مرتين إلى ٣ مرات يومياً (يمكن زيادتها تدريجياً حتى ٣ جم يومياً)"
+    },
+    "pediatricDose": {
+      "en": "10 mg/kg/day divided q8–12h",
+      "ar": "١٠ مجم/كجم/يوم مقسمة كل ٨–١٢ ساعة"
+    },
+    "notes": {
+      "en": "1st-line safe oral antihypertensive during pregnancy (gestational HTN / pre-eclampsia).",
+      "ar": "الخيار الأول الآمن لعلاج ارتفاع ضغط الدم أثناء الحمل."
+    }
+  },
+  {
+    "id": "isosorbide-dinitrate-nitroglycerin",
+    "category": { "en": "Cardiovascular (Antianginal Nitrates)", "ar": "القلب (موسعات الشرايين التاجية والذبحة)" },
+    "genericName": { "en": "Isosorbide Dinitrate / Nitroglycerin", "ar": "إيزوسوربيد ثنائي النترات / نيتروجليسرين" },
+    "tradeNames": ["Dinitra 5, 10, 20 mg", "Isordil", "Nitromac SR 2.5, 5 mg", "Nitroderm TTS 5, 10 Patch"],
+    "forms": {
+      "en": "SL/Oral Tab: 5, 10, 20 mg | SR Cap: 2.5, 5 mg | Transdermal Patch: 5, 10 mg",
+      "ar": "أقراص تحت اللسان/بالفم: ٥، ١٠، ٢٠ مجم | كبسول ممتد: ٢.٥، ٥ مجم | لاصقة: ٥، ١٠ مجم"
+    },
+    "adultDose": {
+      "en": "Acute Angina / MI / Pulmonary Edema: Dinitra 5 mg sublingually every 5 min (max 3 tabs = 15 mg) | Maintenance: Nitromac 2.5–5 mg BID",
+      "ar": "الذبحة الحادة / الجلطة / الارتشاح الرئوي: دينيترا ٥ مجم تحت اللسان كل ٥ دقائق (بحد أقصى ٣ أقراص) | الوقاية: نيتروماك مرتين يومياً"
+    },
+    "pediatricDose": {
+      "en": "Not routinely used in pediatrics",
+      "ar": "لا يُستخدم روتينياً في الأطفال"
+    },
+    "notes": {
+      "en": "CRITICAL: Measure BP before giving (contraindicated if SBP < 90 mmHg) and ask if patient took Sildenafil/Viagra within 24–48h (fatal hypotension).",
+      "ar": "تحذير هام: قِس الضغط قبل الإعطاء (ممنوع إذا كان الانقباضي < ٩٠) واسأل المريض هل تناول سيلدينافيل/فياجرا خلال ٢٤–٤٨ ساعة."
+    }
+  },
+  {
+    "id": "enoxaparin",
+    "category": { "en": "Antithrombotics (LMWH Anticoagulants)", "ar": "أدوية السيولة (هيبارين منخفض الوزن الجزيئي)" },
+    "genericName": { "en": "Enoxaparin Sodium", "ar": "إينوكسابارين صوديوم" },
+    "tradeNames": ["Clexane 20, 40, 60, 80 mg", "Clextan"],
+    "forms": {
+      "en": "Pre-filled SC Syringe: 20, 40, 60, 80 mg",
+      "ar": "سرنجة جاهزة تحت الجلد: ٢٠، ٤٠، ٦٠، ٨٠ مجم"
+    },
+    "adultDose": {
+      "en": "Prophylaxis: 40 mg SC once daily | Treatment (ACS / DVT / PE): 1 mg/kg SC every 12h",
+      "ar": "الوقاية: ٤٠ مجم تحت الجلد مرة يومياً | العلاج (جلطات القلب والساق والرئة): ١ مجم/كجم تحت الجلد كل ١٢ ساعة"
+    },
+    "pediatricDose": {
+      "en": "Treatment: 1 mg/kg SC every 12h",
+      "ar": "العلاج: ١ مجم/كجم تحت الجلد كل ١٢ ساعة"
+    },
+    "notes": {
+      "en": "Safe anticoagulant during pregnancy (does not cross placenta); monitor platelets if used > 5 days (HIT).",
+      "ar": "مضاد التجلط الآمن أثناء الحمل لأنه لا يعبر المشيمة؛ راقب الصفائح الدموية عند الاستخدام أكثر من ٥ أيام."
+    }
+  },
+  {
+    "id": "clopidogrel-aspirin",
+    "category": { "en": "Antithrombotics (Antiplatelets)", "ar": "مضادات الصفائح الدموية" },
+    "genericName": { "en": "Clopidogrel / Low-Dose Aspirin", "ar": "كلوبيدوجريل / أسبرين" },
+    "tradeNames": ["Plavix 75 mg", "Clatex 75 mg", "Myogrel", "Plavicard", "Aspocid 75 mg", "Ezacard 75 mg", "Asprotec 100 mg"],
+    "forms": {
+      "en": "Tab: Clopidogrel 75 mg | Aspirin 75, 81, 100 mg",
+      "ar": "أقراص: بلافيكس ٧٥ مجم | أسبوسيد ٧٥ مجم / إيزاكارد ٧٥ مجم"
+    },
+    "adultDose": {
+      "en": "Acute MI / Ischemic Stroke (after CT): Aspirin 300 mg (4 tabs chewed) + Clopidogrel 300 mg (4 tabs) stat, then 75 mg OD each",
+      "ar": "جلطة القلب أو المخ (بعد المقطعية): أسبرين ٣٠٠ مجم (٤ أقراص مضغ) + بلافيكس ٣٠٠ مجم (٤ أقراص) فوراً، ثم قرص ٧٥ مجم يومياً من كل صنف"
+    },
+    "pediatricDose": {
+      "en": "Aspirin contraindicated in children < 16 yrs with viral fever (Reye's syndrome)",
+      "ar": "الأسبرين ممنوع للأطفال أقل من ١٦ سنة مع الحمى الفيروسية (متلازمة راي)"
+    },
+    "notes": {
+      "en": "Never give antiplatelets in stroke before Brain CT rules out hemorrhage; use Pantoprazole (not Omeprazole) for gastric protection.",
+      "ar": "ممنوع إعطاء أدوية السيولة في السكتة الدماغية قبل استبعاد النزيف بالأشعة المقطعية؛ استخدم بانتوبرازول لحماية المعدة."
+    }
+  },
+  {
+    "id": "tranexamic-acid-etamsylate",
+    "category": { "en": "Hemostatics (Anti-Bleeding Drugs)", "ar": "أدوية وقف النزيف" },
+    "genericName": { "en": "Tranexamic Acid / Etamsylate", "ar": "حمض الترانيكساميك / إيتامسيلات" },
+    "tradeNames": ["Kapron 500 mg", "Cyclokapron 500 mg", "Tranex", "Dicynone 250/500 mg", "Haemostop"],
+    "forms": {
+      "en": "Tab/Cap: 250, 500 mg | Amp (Slow IV/IM): 500 mg/5ml (Kapron), 250 mg/2ml (Dicynone)",
+      "ar": "أقراص/كبسول: ٢٥٠، ٥٠٠ مجم | أمبول (وريد ببطء/عضل): كابرون ٥٠٠ مجم، ديسينون ٢٥٠ مجم"
+    },
+    "adultDose": {
+      "en": "Oral (e.g. Menorrhagia / DUB): 500–1000 mg 3 times daily for 3–5 days | ER Injection: 1–2 ampoules slow IV over 1–2 min or in infusion",
+      "ar": "الأقراص (النزيف الرحمي): ٥٠٠–١٠٠٠ مجم ٣ مرات يومياً لمدة ٣–٥ أيام | الطوارئ: ١–٢ أمبول وريد ببطء أو على المحلول"
+    },
+    "pediatricDose": {
+      "en": "Tranexamic acid: 10–15 mg/kg every 8h",
+      "ar": "حمض الترانيكساميك: ١٠–١٥ مجم/كجم كل ٨ ساعات"
+    },
+    "notes": {
+      "en": "Contraindicated in active thromboembolic disease (DVT/PE) and hematuria of upper urinary tract origin (clot colic).",
+      "ar": "ممنوع في حالات الجلطات النشطة (جلطة الساق أو الرئة) والبول المدمم من الكلى (لتجنب انسداد الحالب بالجلطات)."
+    }
+  },
+  {
+    "id": "atorvastatin",
+    "category": { "en": "Lipid-Lowering Agents (Statins)", "ar": "أدوية الكوليسترول والدهون" },
+    "genericName": { "en": "Atorvastatin", "ar": "أتورفاستاتين" },
+    "tradeNames": ["Lipitor", "Ator", "Atrostat", "Lipomax", "Lipinorm", "Lipiless"],
+    "forms": {
+      "en": "Tab: 10, 20, 40, 80 mg",
+      "ar": "أقراص: ١٠، ٢٠، ٤٠، ٨٠ مجم"
+    },
+    "adultDose": {
+      "en": "10–40 mg once daily in the evening (80 mg once daily in Acute Coronary Syndrome)",
+      "ar": "١٠–٤٠ مجم مرة واحدة مساءً (٨٠ مجم يومياً في جلطات القلب)"
+    },
+    "pediatricDose": {
+      "en": "Contraindicated in children < 10 years",
+      "ar": "ممنوع في الأطفال"
+    },
+    "notes": {
+      "en": "Contraindicated in pregnancy, lactation, and active liver disease; stop if severe unexplained muscle pain (myopathy) or ALT/AST > 3x upper limit.",
+      "ar": "ممنوع في الحمل والرضاعة وأمراض الكبد النشطة؛ يُوقف إذا ظهر ألم شديد غير مبرر بالعضلات أو ارتفعت إنزيمات الكبد ٣ أضعاف."
+    }
+  },
+  {
+    "id": "diosmin-hesperidin",
+    "category": { "en": "Vascular & Hemorrhoids (Venotonics)", "ar": "أدوية الأوردة والبواسير" },
+    "genericName": { "en": "Micronized Purified Flavonoid Fraction (Diosmin 450 + Hesperidin 50 mg)", "ar": "ديوسمين + هيسبيريدين" },
+    "tradeNames": ["Daflon 500 mg", "Dafrex 500 mg", "Diosed 500 mg", "Dioven 500 mg"],
+    "forms": {
+      "en": "Tab: 500 mg",
+      "ar": "أقراص: ٥٠٠ مجم"
+    },
+    "adultDose": {
+      "en": "Chronic Venous Insufficiency / Varicose Veins: 1 tab (500 mg) twice daily with meals | Acute Hemorrhoids: 2 tabs TID for 4 days, then 2 tabs BID for 3 days, then 1 tab BID",
+      "ar": "دوالي الساقين: قرص مرتين يومياً مع الأكل | البواسير الحادة: قرصين ٣ مرات يومياً لمدة ٤ أيام، ثم قرصين مرتين يومياً لمدة ٣ أيام، ثم قرص مرتين"
+    },
+    "pediatricDose": {
+      "en": "Not indicated in pediatrics",
+      "ar": "لا يُستخدم في الأطفال"
+    },
+    "notes": {
+      "en": "Safe during pregnancy and lactation (widely used for pregnancy hemorrhoids and varicose veins).",
+      "ar": "آمن أثناء الحمل والرضاعة (يُستخدم بأمان للبواسير ودوالي الساقين أثناء الحمل)."
+    }
+  },
+  {
+    "id": "alpha-chymotrypsin-trypsin",
+    "category": { "en": "Anti-Edematous Enzymes", "ar": "مضادات التورم والالتهاب" },
+    "genericName": { "en": "Trypsin / Chymotrypsin (or Alpha-Amylase)", "ar": "تربسين / كيموتربسين (أو ألفا أميليز)" },
+    "tradeNames": ["Alphintern", "Ambezim", "Newbezim", "Megalase", "Maxilase Syrup"],
+    "forms": {
+      "en": "Enteric-Coated Tab | Oral Syrup (Maxilase / Megalase)",
+      "ar": "أقراص مغلفة | شراب (ماكسيلاز / ميجالاز)"
+    },
+    "adultDose": {
+      "en": "1–2 tablets 3 times daily 30 minutes BEFORE meals",
+      "ar": "١–٢ قرص ٣ مرات يومياً قبل الأكل بنصف ساعة (على معدة فارغة)"
+    },
+    "pediatricDose": {
+      "en": "Maxilase / Megalase Syrup: 1 teaspoon (5 ml) 3 times daily",
+      "ar": "شراب ماكسيلاز أو ميجالاز: ملعقة صغيرة ٥ سم ٣ مرات يومياً"
+    },
+    "notes": {
+      "en": "Must be taken 30 min BEFORE meals so stomach enzymes do not digest the tablet; avoid in severe hepatic/renal failure or bleeding disorders.",
+      "ar": "يجب تناوله قبل الأكل بنصف ساعة حتى لا تهضمه عصارة المعدة؛ يُتجنب في اضطرابات سيولة الدم الشديدة."
+    }
+  },
+  {
+    "id": "vitamin-b12-complex",
+    "category": { "en": "Vitamins & Neurotonics", "ar": "الفيتامينات ومقويات الأعصاب" },
+    "genericName": { "en": "Hydroxocobalamin / Cyanocobalamin (Vit B12) & Vit B1-B6-B12", "ar": "فيتامين ب١٢ وفيتامين ب المركب" },
+    "tradeNames": ["Betolvex Amp", "Depovit B12 Amp", "Cobalvex Amp", "Neuroton", "Neurobion", "Neurovit", "Becozyme Amp"],
+    "forms": {
+      "en": "IM Ampoule & Tablets/Capsules",
+      "ar": "أمبولات حقن عضل وأقراص/كبسولات"
+    },
+    "adultDose": {
+      "en": "Vit B12 Amp (Betolvex/Depovit): 1 ampoule deep IM weekly for 1–2 months, then monthly | Vit B Complex Tab (Neuroton/Neurobion): 1 tab once or twice daily after meals",
+      "ar": "حقن فيتامين ب١٢ (بيتولفكس / ديبوفيت): حقنة عضل أسبوعياً لمدة شهرين ثم شهرياً | أقراص ب مركب (نيوروتون / نيوروبيون): قرص مرة أو مرتين بعد الأكل"
+    },
+    "pediatricDose": {
+      "en": "As indicated for documented deficiency",
+      "ar": "حسب الحاجة ونقص الفيتامين"
+    },
+    "notes": {
+      "en": "Essential in diabetic peripheral neuropathy, pernicious/megaloblastic anemia, and prolonged Metformin use.",
+      "ar": "أساسي في التهاب الأعصاب الطرفية لمرضى السكر، الأنيميا، والمرضى الذين يتناولون ميتفورمين (سيدوفاج) لفترات طويلة."
+    }
+  }
+]
