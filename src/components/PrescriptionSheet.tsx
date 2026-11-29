@@ -24,6 +24,7 @@ import {
   resolveText,
   stripDoctorTitlePrefix,
 } from '../utils/arabicNormalize';
+import { resolvePrescriptionDrugPricing } from '../utils/drugPricing';
 
 const SPECIALTY_ICON_MAP: Record<
   SpecialtyIconName,
@@ -95,12 +96,8 @@ export function formatPrescriptionPlainText(
   lines.push('℞');
 
   drugs.forEach((drug, idx) => {
-    const name = resolveText(drug.name, lang);
-    const tradeName = resolveText(drug.tradeName, lang);
-    const displayDrugName =
-      tradeName && !name.toLowerCase().includes(tradeName.toLowerCase())
-        ? `${tradeName} (${name})`
-        : name;
+    // Sort brand alternatives cheapest-first while keeping exported/shared Rx text completely free of price labels
+    const { displayDrugName } = resolvePrescriptionDrugPricing(drug, lang);
     const strength = resolveText(drug.strength, lang);
     const form = resolveText(drug.form, lang);
     const dose = resolveText(drug.dose, lang);
@@ -201,12 +198,8 @@ export const PrescriptionSheet: React.FC<PrescriptionSheetProps> = ({
         {/* Numbered Drugs List in --hand-font and #1B2A6B */}
         <ol className="ps-1 sm:ps-2 font-hand text-[20px] leading-[30px] text-[var(--pen-blue)]">
           {activeDrugs.map((drug, idx) => {
-            const name = t(drug.name);
-            const tradeName = t(drug.tradeName);
-            const displayDrugName =
-              tradeName && !name.toLowerCase().includes(tradeName.toLowerCase())
-                ? `${tradeName} (${name})`
-                : name;
+            const { displayDrugName, priceBadges } =
+              resolvePrescriptionDrugPricing(drug, lang);
             const strength = t(drug.strength);
             const form = t(drug.form);
             const dose = t(drug.dose);
@@ -223,6 +216,26 @@ export const PrescriptionSheet: React.FC<PrescriptionSheetProps> = ({
                   <span>{displayDrugName}</span>
                   {strength && <span> — {strength}</span>}
                   {form && <span className="font-medium"> ({form})</span>}
+                  {priceBadges.length > 0 && (
+                    <span className="print:hidden ms-2 inline-flex flex-wrap items-center gap-1 align-middle font-sans font-normal">
+                      {priceBadges.map((badge) => (
+                        <span
+                          key={badge.key}
+                          className="print:hidden inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-[#E3F2EF] text-[#0F766E] border border-[#0F766E]/25 text-[11px] font-semibold leading-none"
+                        >
+                          {badge.brandLabel && (
+                            <>
+                              <span dir="ltr">{badge.brandLabel}</span>
+                              <span aria-hidden="true" className="opacity-70">
+                                ·
+                              </span>
+                            </>
+                          )}
+                          <span>{badge.priceText}</span>
+                        </span>
+                      ))}
+                    </span>
+                  )}
                 </div>
                 <div className="ps-4 text-[19px] leading-[30px]">
                   {[dose, frequency, duration].filter(Boolean).join(' · ')}

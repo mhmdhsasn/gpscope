@@ -327,6 +327,10 @@ export const UI_STRINGS = {
       en: 'Notes & cautions',
       ar: 'ملاحظات ومحاذير',
     },
+    priceDisclaimer: {
+      en: 'Displayed prices are approximate reference estimates for standard packs in Egypt and may vary across pharmacies.',
+      ar: 'الأسعار المعروضة تقديرية استرشادية للعبوات القياسية في السوق المصري وقد تختلف بين الصيدليات.',
+    },
   },
   settings: {
     title: {

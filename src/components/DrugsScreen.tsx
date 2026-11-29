@@ -5,6 +5,7 @@ import { useApp } from '../context/AppContext';
 import { UI_STRINGS } from '../data/uiStrings';
 import type { EgyptianDrugItem, LocalizedString } from '../types/clinical';
 import { resolveText } from '../utils/arabicNormalize';
+import { formatApproxPrice, sortTradeNamesByPrice } from '../utils/drugPricing';
 import { buildSearchIndex, searchIndexedItems } from '../utils/smartSearch';
 
 const DRUG_ITEMS = drugsData as EgyptianDrugItem[];
@@ -27,7 +28,7 @@ interface DrugsScreenProps {
 }
 
 export const DrugsScreen: React.FC<DrugsScreenProps> = ({ onOpenSettings }) => {
-  const { t } = useApp();
+  const { lang, t } = useApp();
   const [query, setQuery] = useState('');
   const [selectedCategoryKey, setSelectedCategoryKey] = useState<string>('all');
   const [manualExpanded, setManualExpanded] = useState<Record<string, boolean>>({});
@@ -209,18 +210,37 @@ export const DrugsScreen: React.FC<DrugsScreenProps> = ({ onOpenSettings }) => {
                       />
                     </div>
 
-                    {/* Trade Names Row */}
+                    {/* Trade Names Row (Sorted Cheapest-First When Priced in drugPrices.json) */}
                     {drug.tradeNames.length > 0 && (
                       <div className="flex flex-wrap gap-1.5 mt-2">
-                        {drug.tradeNames.map((brand) => (
-                          <span
-                            key={brand}
-                            dir="ltr"
-                            className="text-xs font-medium px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 ring-1 ring-inset ring-slate-200/80 dark:ring-slate-700/70 break-words"
-                          >
-                            {brand}
-                          </span>
-                        ))}
+                        {sortTradeNamesByPrice(drug.tradeNames).map(
+                          ({ brand, price }) =>
+                            price !== null ? (
+                              <span
+                                key={brand}
+                                className="inline-flex items-center gap-1 text-xs font-medium px-2 py-0.5 rounded-md bg-teal-50/70 dark:bg-teal-950/35 text-slate-800 dark:text-slate-100 border border-[#0F766E]/30 dark:border-[#7FE3D9]/30 break-words"
+                              >
+                                <span dir="ltr">{brand}</span>
+                                <span
+                                  aria-hidden="true"
+                                  className="text-[#0F766E]/70 dark:text-[#7FE3D9]/70"
+                                >
+                                  ·
+                                </span>
+                                <span className="font-semibold text-[#0F766E] dark:text-[#7FE3D9]">
+                                  {formatApproxPrice(price, lang)}
+                                </span>
+                              </span>
+                            ) : (
+                              <span
+                                key={brand}
+                                dir="ltr"
+                                className="text-xs font-medium px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 ring-1 ring-inset ring-slate-200/80 dark:ring-slate-700/70 break-words"
+                              >
+                                {brand}
+                              </span>
+                            )
+                        )}
                       </div>
                     )}
 
@@ -269,6 +289,13 @@ export const DrugsScreen: React.FC<DrugsScreenProps> = ({ onOpenSettings }) => {
             })}
           </ul>
         )}
+
+        {/* Reference Pricing Disclaimer Footer */}
+        <footer className="pt-2 pb-1 border-t border-[var(--line)]">
+          <p className="text-xs text-[var(--muted)] leading-relaxed text-center">
+            {t(UI_STRINGS.drugs.priceDisclaimer)}
+          </p>
+        </footer>
       </div>
     </div>
   );

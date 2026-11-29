@@ -2,38 +2,10 @@ import React, { useEffect, useState } from 'react';
 import { Download, Share, X } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { UI_STRINGS } from '../data/uiStrings';
+import { usePwaInstall } from '../utils/pwaInstall';
 import { GPScopeLogoMark } from './GPScopeLogoMark';
 
-interface BeforeInstallPromptEvent extends Event {
-  readonly platforms?: string[];
-  readonly userChoice: Promise<{
-    outcome: 'accepted' | 'dismissed';
-    platform: string;
-  }>;
-  prompt(): Promise<void>;
-}
-
 const DISMISS_SESSION_KEY = 'gp-scope-install-banner-dismissed';
-
-function isRunningStandalone(): boolean {
-  if (typeof window === 'undefined') return false;
-  const displayStandalone = window.matchMedia?.('(display-mode: standalone)').matches ?? false;
-  const iosStandalone =
-    (window.navigator as Navigator & { standalone?: boolean }).standalone === true;
-  return displayStandalone || iosStandalone;
-}
-
-function detectIOSSafari(): boolean {
-  if (typeof window === 'undefined') return false;
-  const ua = window.navigator.userAgent || '';
-  const isIOS =
-    /iPhone|iPad|iPod/i.test(ua) ||
-    (window.navigator.platform === 'MacIntel' && window.navigator.maxTouchPoints > 1);
-  if (!isIOS) return false;
-  // Target Safari (exclude embedded / third-party iOS browsers that lack standard Safari bottom Share flow)
-  const isSafari = /Safari/i.test(ua) && !/CriOS|FxiOS|EdgiOS|OPiOS/i.test(ua);
-  return isSafari;
-}
 
 interface InstallPromptBannerProps {
   onVisibilityChange?: (visible: boolean) => void;
@@ -43,9 +15,9 @@ export const InstallPromptBanner: React.FC<InstallPromptBannerProps> = ({
   onVisibilityChange,
 }) => {
   const { t } = useApp();
-  const [deferredPrompt, setDeferredPrompt] = useState<BeforeInstallPromptEvent | null>(null);
-  const [isStandalone, setIsStandalone] = useState<boolean>(() => isRunningStandalone());
-  const [isIOSSafari] = useState<boolean>(() => detectIOSSafari());
+  const { canPromptInstall, isStandalone, isIOSSafari, promptInstall } =
+    usePwaInstall();
+
   const [isDismissed, setIsDismissed] = useState<boolean>(() => {
     try {
       return sessionStorage.getItem(DISMISS_SESSION_KEY) === '1';
@@ -53,38 +25,6 @@ export const InstallPromptBanner: React.FC<InstallPromptBannerProps> = ({
       return false;
     }
   });
-
-  useEffect(() => {
-    setIsStandalone(isRunningStandalone());
-
-    const handleBeforeInstallPrompt = (e: Event) => {
-      e.preventDefault();
-      setDeferredPrompt(e as BeforeInstallPromptEvent);
-    };
-
-    const handleAppInstalled = () => {
-      setDeferredPrompt(null);
-      setIsStandalone(true);
-    };
-
-    const mediaQuery = window.matchMedia?.('(display-mode: standalone)');
-    const handleDisplayModeChange = (e: MediaQueryListEvent) => {
-      if (e.matches) {
-        setIsStandalone(true);
-        setDeferredPrompt(null);
-      }
-    };
-
-    window.addEventListener('beforeinstallprompt', handleBeforeInstallPrompt);
-    window.addEventListener('appinstalled', handleAppInstalled);
-    mediaQuery?.addEventListener?.('change', handleDisplayModeChange);
-
-    return () => {
-      window.removeEventListener('beforeinstallprompt', handleBeforeInstallPrompt);
-      window.removeEventListener('appinstalled', handleAppInstalled);
-      mediaQuery?.removeEventListener?.('change', handleDisplayModeChange);
-    };
-  }, []);
 
   const handleDismiss = () => {
     setIsDismissed(true);
@@ -96,21 +36,14 @@ export const InstallPromptBanner: React.FC<InstallPromptBannerProps> = ({
   };
 
   const handleInstallClick = async () => {
-    if (!deferredPrompt) return;
-    try {
-      await deferredPrompt.prompt();
-      await deferredPrompt.userChoice;
-    } catch {
-      // Ignore prompt cancellation errors
-    } finally {
-      setDeferredPrompt(null);
-      setIsDismissed(true);
-    }
+    await promptInstall();
+    setIsDismissed(true);
   };
 
-  const showNativeInstall = deferredPrompt !== null;
+  const showNativeInstall = canPromptInstall;
   const showIOSHint = !showNativeInstall && isIOSSafari;
-  const isVisible = !isStandalone && !isDismissed && (showNativeInstall || showIOSHint);
+  const isVisible =
+    !isStandalone && !isDismissed && (showNativeInstall || showIOSHint);
 
   useEffect(() => {
     onVisibilityChange?.(isVisible);

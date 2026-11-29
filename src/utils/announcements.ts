@@ -1,7 +1,9 @@
 import type { AnnouncementItem, LocalizedText } from '../types/clinical';
 
 const READ_IDS_STORAGE_KEY = 'gp-scope-read-announcements';
-const CACHE_STORAGE_KEY = 'gp-scope-announcements-cache-v2';
+const LEGACY_CACHE_STORAGE_KEY = 'gp-scope-announcements-cache-v2';
+const CACHE_STORAGE_KEY = 'gp-scope-announcements-cache-v3';
+const REMOVED_ANNOUNCEMENT_IDS = new Set(['install-pwa-guide-v1']);
 
 export const SEED_ANNOUNCEMENTS: AnnouncementItem[] = [
   {
@@ -10,29 +12,19 @@ export const SEED_ANNOUNCEMENTS: AnnouncementItem[] = [
     type: { en: 'Guide', ar: 'دليل سريع' },
     date: '2026-11-29',
     title: {
-      en: 'Welcome to GP Scope',
-      ar: 'أهلاً بك في GP Scope — دليلك السريع في الاستقبال والعيادة',
+      en: 'Welcome to GP Scope, Doctor',
+      ar: 'أهلاً بيك في GP Scope يا دكتور',
     },
     message: {
-      en: 'تطبيق GP Scope معمول عشان يكون في إيدك بسرعة ومن غير نت وقت الزحمة:\n• ٨ أقسام إكلينيكية: روشتات وبروتوكولات جاهزة بالأسماء الموجودة في السوق المصري، مع التحاليل المهمة وعلامات الخطورة.\n• بحث ذكي وسريع: ابحث باسم الدواء العلمي أو التجاري أو بالعرض أو حتى باختصار زي MI وDKA وHTN، وحتى لو غلطت في حرف هيوصلك.\n• دليل الأدوية والحاسبات: جرعات الأطفال بالوزن، محاليل الأطفال (4-2-1)، غازات الدم (ABG)، ووظائف الكلى.\n\nلو عندك أي اقتراح أو روشتة حابب نضيفها، ابعتلي على تليجرام: https://t.me/mhmddhasan (@mhmddhasan)',
-      ar: 'تطبيق GP Scope معمول عشان يكون في إيدك بسرعة ومن غير نت وقت الزحمة:\n• ٨ أقسام إكلينيكية: روشتات وبروتوكولات جاهزة بالأسماء الموجودة في السوق المصري، مع التحاليل المهمة وعلامات الخطورة.\n• بحث ذكي وسريع: ابحث باسم الدواء العلمي أو التجاري أو بالعرض أو حتى باختصار زي MI وDKA وHTN، وحتى لو غلطت في حرف هيوصلك.\n• دليل الأدوية والحاسبات: جرعات الأطفال بالوزن، محاليل الأطفال (4-2-1)، غازات الدم (ABG)، ووظائف الكلى.\n\nلو عندك أي اقتراح أو روشتة حابب نضيفها، ابعتلي على تليجرام: https://t.me/mhmddhasan (@mhmddhasan)',
-    },
-  },
-  {
-    id: 'install-pwa-guide-v1',
-    pinned: true,
-    type: { en: 'Install App', ar: 'تثبيت التطبيق' },
-    date: '2026-11-29',
-    title: {
-      en: 'Install GP Scope on Your Phone Home Screen',
-      ar: 'تثبيت GP Scope كتطبيق على الشاشة الرئيسية للموبايل',
-    },
-    message: {
-      en: 'Install GP Scope as a standalone app for instant fullscreen offline access during shifts:\n• Android (Chrome): Tap the browser menu (⋮) in the top corner → select "Add to Home screen" or "Install app".\n• iPhone / iPad (Safari): Tap "Share" in the bottom bar → scroll down and tap "Add to Home Screen" → tap "Add".',
-      ar: 'ثبّت GP Scope كتطبيق مستقل على موبايلك ليفتح فوراً بملء الشاشة وبدون إنترنت وقت النوبتجيات:\n• أندرويد (Chrome): اضغط على قائمة المتصفح (⋮) أعلى الشاشة ← اختر "Add to Home screen" أو "Install app" (تثبيت التطبيق / الإضافة إلى الشاشة الرئيسية).\n• آيفون / آيباد (Safari): اضغط على زر المشاركة (Share) بالأسفل ← اختر "Add to Home Screen" (إضافة إلى الشاشة الرئيسية) ← اضغط "Add".',
+      en: 'التطبيق عبارة عن:\n• أقسام إكلينيكية: روشتات وبروتوكولات جاهزة بالأسماء الموجودة في السوق المصري، مع التحاليل المهمة وعلامات الخطورة.\n• بحث ذكي وسريع: ابحث باسم الدواء العلمي أو التجاري أو بالعرض أو حتى باختصار زي MI و DKA.\n• دليل الأدوية والحاسبات: دليل للأدوية والبدائل بالسعر التقريبي لكل دواء، وحاسبات لأشهر جرعات الأطفال بالوزن وحاجات تانية.\n\nلو عندك أي اقتراح أو قابلك أي مشكلة أو خطأ، ابعتلي على تليجرام: https://t.me/mhmddhasan (@mhmddhasan)',
+      ar: 'التطبيق عبارة عن:\n• أقسام إكلينيكية: روشتات وبروتوكولات جاهزة بالأسماء الموجودة في السوق المصري، مع التحاليل المهمة وعلامات الخطورة.\n• بحث ذكي وسريع: ابحث باسم الدواء العلمي أو التجاري أو بالعرض أو حتى باختصار زي MI و DKA.\n• دليل الأدوية والحاسبات: دليل للأدوية والبدائل بالسعر التقريبي لكل دواء، وحاسبات لأشهر جرعات الأطفال بالوزن وحاجات تانية.\n\nلو عندك أي اقتراح أو قابلك أي مشكلة أو خطأ، ابعتلي على تليجرام: https://t.me/mhmddhasan (@mhmddhasan)',
     },
   },
 ];
+
+function filterRemovedAnnouncements(items: AnnouncementItem[]): AnnouncementItem[] {
+  return items.filter((item) => item?.id && !REMOVED_ANNOUNCEMENT_IDS.has(item.id));
+}
 
 export function getReadAnnouncementIds(): Set<string> {
   try {
@@ -58,11 +50,16 @@ export function saveReadAnnouncementIds(ids: Iterable<string>): void {
 
 export function getInitialAnnouncements(): AnnouncementItem[] {
   try {
+    localStorage.removeItem(LEGACY_CACHE_STORAGE_KEY);
     const raw = localStorage.getItem(CACHE_STORAGE_KEY);
     if (raw) {
       const parsed: unknown = JSON.parse(raw);
       if (Array.isArray(parsed) && parsed.length > 0) {
-        return sortAnnouncements(mergeById(parsed as AnnouncementItem[], SEED_ANNOUNCEMENTS));
+        return sortAnnouncements(
+          filterRemovedAnnouncements(
+            mergeById(parsed as AnnouncementItem[], SEED_ANNOUNCEMENTS)
+          )
+        );
       }
     }
   } catch {
@@ -73,7 +70,10 @@ export function getInitialAnnouncements(): AnnouncementItem[] {
 
 function saveCachedAnnouncements(items: AnnouncementItem[]): void {
   try {
-    localStorage.setItem(CACHE_STORAGE_KEY, JSON.stringify(items));
+    localStorage.setItem(
+      CACHE_STORAGE_KEY,
+      JSON.stringify(filterRemovedAnnouncements(items))
+    );
   } catch {
     // Ignore storage errors
   }
@@ -103,10 +103,12 @@ function coerceLocalized(
 
 function normalizeRemoteRow(row: Record<string, unknown>): AnnouncementItem | null {
   const id = row.id !== undefined && row.id !== null ? String(row.id) : '';
+  if (!id || REMOVED_ANNOUNCEMENT_IDS.has(id)) return null;
+
   const title = coerceLocalized(row.title ?? row.title_en, row.title_ar);
   const message = coerceLocalized(row.message ?? row.body ?? row.message_en, row.message_ar);
 
-  if (!id || !title || !message) return null;
+  if (!title || !message) return null;
 
   const dateRaw =
     typeof row.date === 'string'
@@ -131,10 +133,14 @@ function mergeById(
 ): AnnouncementItem[] {
   const map = new Map<string, AnnouncementItem>();
   base.forEach((item) => {
-    if (item?.id) map.set(item.id, item);
+    if (item?.id && !REMOVED_ANNOUNCEMENT_IDS.has(item.id)) {
+      map.set(item.id, item);
+    }
   });
   incoming.forEach((item) => {
-    if (item?.id) map.set(item.id, item);
+    if (item?.id && !REMOVED_ANNOUNCEMENT_IDS.has(item.id)) {
+      map.set(item.id, item);
+    }
   });
   return Array.from(map.values());
 }
@@ -208,7 +214,7 @@ export async function fetchAnnouncements(): Promise<AnnouncementItem[]> {
     }
   }
 
-  const sorted = sortAnnouncements(merged);
+  const sorted = sortAnnouncements(filterRemovedAnnouncements(merged));
   saveCachedAnnouncements(sorted);
   return sorted;
 }

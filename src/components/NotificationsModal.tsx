@@ -1,9 +1,10 @@
-import React, { useEffect } from 'react';
-import { Bell, CheckCheck, Pin, X } from 'lucide-react';
+import React, { useEffect, useState } from 'react';
+import { Bell, CheckCheck, Download, Pin, X } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { UI_STRINGS } from '../data/uiStrings';
 import type { AnnouncementItem } from '../types/clinical';
 import { stripDoctorTitlePrefix } from '../utils/arabicNormalize';
+import { usePwaInstall } from '../utils/pwaInstall';
 
 interface NotificationsModalProps {
   isOpen: boolean;
@@ -14,12 +15,13 @@ interface NotificationsModalProps {
   onMarkOneRead: (id: string) => void;
 }
 
+const DOCTOR_NAME_STORAGE_KEY = 'quick-rx-doctor-name';
+
 /**
  * Renders a single line of text with clickable external links (`https://t.me/...`,
- * general `https://...` URLs, or Markdown `[label](https://...)` links).
+ * general `https://...` URLs, or Markdown `[label](https://...)` links) for generic announcements.
  */
 function renderLinkedLine(line: string): React.ReactNode {
-  // Normalize `[url](url)` or `[label](https://...)` and bare `https://...` URLs
   const tokenRegex = /\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)|(https?:\/\/[^\s)]+)/g;
   const parts: React.ReactNode[] = [];
   let lastIndex = 0;
@@ -39,7 +41,7 @@ function renderLinkedLine(line: string): React.ReactNode {
         rel="noopener noreferrer"
         dir="ltr"
         onClick={(e) => e.stopPropagation()}
-        className="text-[var(--teal-deep)] underline font-semibold hover:opacity-85 break-all"
+        className="inline-block font-semibold text-[#0F766E] dark:text-[#7FE3D9] underline hover:opacity-85"
       >
         {label}
       </a>
@@ -54,10 +56,6 @@ function renderLinkedLine(line: string): React.ReactNode {
   return parts.length > 0 ? parts : line;
 }
 
-/**
- * Renders multi-line announcement message bodies preserving `\n` line breaks
- * and empty paragraph spacing while auto-linking URLs.
- */
 function renderAnnouncementMessage(message: string): React.ReactNode {
   const lines = message.split('\n');
   return lines.map((line, idx) => {
@@ -72,6 +70,18 @@ function renderAnnouncementMessage(message: string): React.ReactNode {
   });
 }
 
+function readSavedDoctorName(contextDoctorName: string): string {
+  if (contextDoctorName.trim()) {
+    return stripDoctorTitlePrefix(contextDoctorName);
+  }
+  try {
+    const stored = localStorage.getItem(DOCTOR_NAME_STORAGE_KEY) ?? '';
+    return stripDoctorTitlePrefix(stored);
+  } catch {
+    return '';
+  }
+}
+
 export const NotificationsModal: React.FC<NotificationsModalProps> = ({
   isOpen,
   announcements,
@@ -80,11 +90,23 @@ export const NotificationsModal: React.FC<NotificationsModalProps> = ({
   onMarkAllRead,
   onMarkOneRead,
 }) => {
-  const { doctorName, t } = useApp();
-  const cleanDocName = stripDoctorTitlePrefix(doctorName);
+  const { lang, doctorName, t } = useApp();
+  const { isStandalone, isIOSSafari, promptInstall } = usePwaInstall();
+  const [showManualInstallHint, setShowManualInstallHint] = useState(false);
+
+  const cleanDocName = readSavedDoctorName(doctorName);
   const modalGreeting = cleanDocName
     ? `أهلاً يا دكتور ${cleanDocName}`
     : 'أهلاً يا دكتور';
+
+  const welcomeCardTitle =
+    lang === 'en'
+      ? cleanDocName
+        ? `Welcome to GP Scope, Dr. ${cleanDocName}`
+        : 'Welcome to GP Scope, Doctor'
+      : cleanDocName
+        ? `أهلاً بيك في GP Scope يا دكتور ${cleanDocName}`
+        : 'أهلاً بيك في GP Scope يا دكتور';
 
   useEffect(() => {
     if (!isOpen) return;
@@ -99,7 +121,22 @@ export const NotificationsModal: React.FC<NotificationsModalProps> = ({
 
   if (!isOpen) return null;
 
-  const unreadCount = announcements.filter((a) => !readIds.has(a.id)).length;
+  const visibleAnnouncements = announcements.filter(
+    (a) => a.id !== 'install-pwa-guide-v1'
+  );
+  const unreadCount = visibleAnnouncements.filter((a) => !readIds.has(a.id)).length;
+
+  const handleWelcomeInstallClick = async (
+    e: React.MouseEvent<HTMLButtonElement>
+  ) => {
+    e.stopPropagation();
+    const outcome = await promptInstall();
+    if (outcome === 'unavailable') {
+      setShowManualInstallHint(true);
+    } else if (outcome === 'accepted') {
+      setShowManualInstallHint(false);
+    }
+  };
 
   return (
     <div
@@ -116,7 +153,10 @@ export const NotificationsModal: React.FC<NotificationsModalProps> = ({
         {/* Modal Header */}
         <header className="px-4 py-3.5 bg-[var(--surface)] border-b border-[var(--line)] flex items-center justify-between gap-2 shrink-0">
           <div className="flex items-center gap-2 min-w-0">
-            <Bell className="w-5 h-5 text-[var(--teal-deep)] shrink-0" aria-hidden="true" />
+            <Bell
+              className="w-5 h-5 text-[var(--teal-deep)] shrink-0"
+              aria-hidden="true"
+            />
             <h2
               id="notifications-modal-title"
               dir="auto"
@@ -158,14 +198,15 @@ export const NotificationsModal: React.FC<NotificationsModalProps> = ({
 
         {/* Scrollable Announcements List */}
         <div className="p-4 overflow-y-auto space-y-3">
-          {announcements.length === 0 ? (
+          {visibleAnnouncements.length === 0 ? (
             <p className="py-8 text-center text-sm text-[var(--muted)]">
               {t(UI_STRINGS.notifications.emptyState)}
             </p>
           ) : (
-            announcements.map((item) => {
+            visibleAnnouncements.map((item) => {
               const isUnread = !readIds.has(item.id);
               const typeBadgeText = t(item.type).trim();
+              const isWelcomeGuide = item.id === 'welcome-guide-v1';
 
               return (
                 <article
@@ -173,13 +214,13 @@ export const NotificationsModal: React.FC<NotificationsModalProps> = ({
                   onClick={() => {
                     if (isUnread) onMarkOneRead(item.id);
                   }}
-                  className={`rounded-xl border p-4 space-y-2.5 transition-colors ${
+                  className={`rounded-xl border p-4 space-y-3 transition-colors ${
                     isUnread
                       ? 'bg-[var(--teal-tint-soft)] border-[var(--teal)] cursor-pointer'
                       : 'bg-[var(--surface)] border-[var(--line)]'
                   }`}
                 >
-                  {/* Top Metadata Row: Type Badge, Pinned Badge, Date, Unread Dot */}
+                  {/* Top Metadata Row: Pinned Badge, Type Badge, Date, Unread Dot */}
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div className="flex flex-wrap items-center gap-1.5">
                       {item.pinned && (
@@ -215,18 +256,108 @@ export const NotificationsModal: React.FC<NotificationsModalProps> = ({
                     </div>
                   </div>
 
-                  {/* Title */}
-                  <h3
-                    dir="auto"
-                    className="text-base font-bold text-[var(--ink)] leading-snug break-words"
-                  >
-                    {t(item.title)}
-                  </h3>
+                  {isWelcomeGuide ? (
+                    <>
+                      {/* Personalized Welcome Header */}
+                      <h3
+                        dir={lang === 'en' ? 'ltr' : 'rtl'}
+                        className="text-base font-bold text-[var(--ink)] leading-snug break-words"
+                      >
+                        {welcomeCardTitle}
+                      </h3>
 
-                  {/* Message Body */}
-                  <div className="text-sm text-[var(--ink)] space-y-1">
-                    {renderAnnouncementMessage(t(item.message))}
-                  </div>
+                      {/* Prominent One-Click PWA Install Section */}
+                      <div
+                        dir="rtl"
+                        className="rounded-xl bg-[var(--bg)] border border-[var(--line)] p-3 space-y-2.5 text-right"
+                      >
+                        <p className="text-sm text-[var(--ink)] leading-relaxed">
+                          تقدر تثبت التطبيق من هنا عشان توصله بسهولة وتستخدمه أوفلاين من غير نت:
+                        </p>
+
+                        {isStandalone ? (
+                          <div className="inline-flex items-center gap-1.5 rounded-lg bg-[#E3F2EF] dark:bg-teal-950/50 text-[#0F766E] dark:text-[#7FE3D9] border border-[#0F766E]/30 px-4 py-2 text-sm font-semibold">
+                            <span>التطبيق مثبت بالفعل ✓</span>
+                          </div>
+                        ) : (
+                          <div className="space-y-2">
+                            <button
+                              type="button"
+                              onClick={handleWelcomeInstallClick}
+                              className="w-full sm:w-auto bg-[#0F766E] hover:bg-[#0B5A53] text-white font-semibold rounded-lg px-4 py-2.5 text-sm inline-flex items-center justify-center gap-2 transition-colors duration-150"
+                            >
+                              <Download className="w-4 h-4 shrink-0" aria-hidden="true" />
+                              <span>تثبيت التطبيق (Install App)</span>
+                            </button>
+
+                            {isIOSSafari && (
+                              <p className="text-xs font-medium text-[#0F766E] dark:text-[#7FE3D9] leading-relaxed">
+                                اضغط Share ثم Add to Home Screen
+                              </p>
+                            )}
+
+                            {!isIOSSafari && showManualInstallHint && (
+                              <p className="text-xs text-[var(--muted)] leading-relaxed">
+                                من قائمة المتصفح (⋮) اختر Install app أو Add to Home screen.
+                              </p>
+                            )}
+                          </div>
+                        )}
+                      </div>
+
+                      {/* Updated Arabic Clinical Overview Body (RTL) */}
+                      <div
+                        dir="rtl"
+                        className="text-sm text-[var(--ink)] leading-relaxed space-y-1.5 text-right"
+                      >
+                        <p className="font-semibold">التطبيق عبارة عن:</p>
+                        <p className="break-words">
+                          • أقسام إكلينيكية: روشتات وبروتوكولات جاهزة بالأسماء الموجودة في السوق المصري، مع التحاليل المهمة وعلامات الخطورة.
+                        </p>
+                        <p className="break-words">
+                          • بحث ذكي وسريع: ابحث باسم الدواء العلمي أو التجاري أو بالعرض أو حتى باختصار زي MI و DKA.
+                        </p>
+                        <p className="break-words">
+                          • دليل الأدوية والحاسبات: دليل للأدوية والبدائل بالسعر التقريبي لكل دواء، وحاسبات لأشهر جرعات الأطفال بالوزن وحاجات تانية.
+                        </p>
+                      </div>
+
+                      {/* Proper LTR Telegram Link at the Bottom */}
+                      <div
+                        dir="rtl"
+                        className="pt-2 border-t border-[var(--line)] text-sm text-[var(--ink)] leading-relaxed space-y-1 text-right"
+                      >
+                        <p>لو عندك أي اقتراح أو قابلك أي مشكلة أو خطأ، ابعتلي على تليجرام:</p>
+                        <div>
+                          <a
+                            href="https://t.me/mhmddhasan"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            dir="ltr"
+                            onClick={(e) => e.stopPropagation()}
+                            className="inline-block font-semibold text-[#0F766E] dark:text-[#7FE3D9] underline hover:opacity-85"
+                          >
+                            https://t.me/mhmddhasan (@mhmddhasan)
+                          </a>
+                        </div>
+                      </div>
+                    </>
+                  ) : (
+                    <>
+                      {/* Generic Announcement Title */}
+                      <h3
+                        dir="auto"
+                        className="text-base font-bold text-[var(--ink)] leading-snug break-words"
+                      >
+                        {t(item.title)}
+                      </h3>
+
+                      {/* Generic Announcement Body */}
+                      <div className="text-sm text-[var(--ink)] space-y-1">
+                        {renderAnnouncementMessage(t(item.message))}
+                      </div>
+                    </>
+                  )}
                 </article>
               );
             })
