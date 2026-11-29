@@ -22183,5 +22183,2881 @@
     "source": "Doctor's Guide (2nd Ed. 2023)",
     "lastReviewed": "2026-11",
     "reviewStatus": "Verified"
+  },
+  {
+    "id": "derm-tinea-corporis-cruris",
+    "sectionId": "dermatology",
+    "categoryId": "dermatology",
+    "subcategory": {
+      "en": "Fungal Skin Infections",
+      "ar": "العدوى الفطرية الجلدية"
+    },
+    "title": {
+      "en": "Tinea Corporis / Tinea Cruris",
+      "ar": "تينيا الجسم وتينيا الفخذين (القوباء الحلقية)"
+    },
+    "keywords": [
+      "tinea corporis",
+      "tinea cruris",
+      "ringworm",
+      "jock itch",
+      "dermatophytosis",
+      "fungal skin infection",
+      "terbinafine",
+      "lamisil",
+      "fungibacid",
+      "sertaconazole",
+      "dermofix",
+      "miconazole",
+      "daktarin",
+      "itraconazole",
+      "itrapex",
+      "fluconazole",
+      "flucoral",
+      "تينيا",
+      "تنيه",
+      "فطريات الجلد",
+      "فطريات بين الفخذين",
+      "قوباء حلقية",
+      "لاميزيل",
+      "ديرموفيكس",
+      "داكتارين"
+    ],
+    "definition": {
+      "en": "Superficial dermatophyte infection presenting as annular erythematous scaly plaques with an **active raised advancing border and central clearing** on trunk/limbs (Tinea corporis) or inner thighs/inguinal folds typically sparing the scrotum (Tinea cruris). **NEVER prescribe standalone topical corticosteroids — causes Tinea incognito and rapid spread.**",
+      "ar": "عدوى فطرية سطحية تظهر على هيئة بقع حلقية حمراء متقشرة ذات **حافة نشطة مرتفعة وصفاء مركزي** على الجذع والأطراف (تينيا الجسم) أو أعلى الفخذين مع سلامة كيس الصفن غالباً (تينيا الفخذين). **يُمنع تماماً وصف الكورتيزون الموضعي بمفرده لأنه يطمس الشكل الإكلينيكي ويزيد انتشار الفطر.**"
+    },
+    "dx": {
+      "en": "Superficial Dermatophytosis (Tinea Corporis / Tinea Cruris)",
+      "ar": "تينيا الجسم أو تينيا الفخذين الفطرية"
+    },
+    "patientVariants": [
+      {
+        "id": "localized",
+        "label": {
+          "en": "Localized (Topical 1st Line)",
+          "ar": "إصابة موضعية محدودة"
+        },
+        "drugs": [
+          {
+            "name": {
+              "en": "Terbinafine 1% or Sertaconazole 2% Cream (Topical Antifungal)",
+              "ar": "تيربينافين 1% أو سيرتاكونازول 2% كريم (مضاد فطريات موضعي)"
+            },
+            "tradeName": {
+              "en": "Lamisil / Fungibacid 1% Cream or Dermofix 2% Cream (or Daktarin 2% Cream)",
+              "ar": "لاميزيل / فنجيباسيد 1% كريم أو ديرموفيكس 2% كريم (أو داكتارين 2%)"
+            },
+            "strength": {
+              "en": "1% – 2%",
+              "ar": "1% – 2%"
+            },
+            "form": {
+              "en": "Topical Cream",
+              "ar": "كريم موضعي"
+            },
+            "dose": {
+              "en": "Apply a thin layer covering the lesion plus 2 cm of surrounding normal skin",
+              "ar": "طبقة رقيقة تغطي الإصابة مع 2 سم من الجلد السليم المحيط"
+            },
+            "frequency": {
+              "en": "twice daily",
+              "ar": "مرتين يومياً"
+            },
+            "duration": {
+              "en": "for 2–4 weeks (continue 1 week after skin clears)",
+              "ar": "لمدة 2–4 أسابيع (يستمر أسبوعاً بعد اختفاء القشور)"
+            }
+          },
+          {
+            "name": {
+              "en": "Cetirizine 10 mg (For Pruritus Relief)",
+              "ar": "سيتريزين 10 مجم (لتهدئة الحكة)"
+            },
+            "tradeName": {
+              "en": "Zyrtec or Alerid 10 mg Tab",
+              "ar": "زيرتك أو أليريد 10 مجم أقراص"
+            },
+            "strength": {
+              "en": "10 mg",
+              "ar": "10 مجم"
+            },
+            "form": {
+              "en": "Tablet",
+              "ar": "أقراص"
+            },
+            "dose": {
+              "en": "1 tablet",
+              "ar": "قرص واحد"
+            },
+            "frequency": {
+              "en": "once nightly",
+              "ar": "مرة واحدة مساءً"
+            },
+            "duration": {
+              "en": "for 5–7 days if itchy",
+              "ar": "لمدة 5–7 أيام عند اللزوم للحكة"
+            }
+          }
+        ],
+        "basicNotes": {
+          "en": "Allylamines (Terbinafine) are fungicidal and achieve faster mycological cure than azoles; apply 2 cm beyond the visible border.",
+          "ar": "دهانات التيربينافين قاتلة للفطريات وتعطي شفاءً أسرع؛ يجب دهان 2 سم خارج الحافة الظاهرة للبقعة."
+        }
+      },
+      {
+        "id": "extensive",
+        "label": {
+          "en": "Extensive / Refractory Adult",
+          "ar": "إصابة منتشرة أو مستعصية (للبالغين)"
+        },
+        "drugs": [
+          {
+            "name": {
+              "en": "Oral Terbinafine 250 mg (Systemic Antifungal)",
+              "ar": "تيربينافين 250 مجم فموياً (مضاد فطريات جهازي)"
+            },
+            "tradeName": {
+              "en": "Lamisil or Fungibacid 250 mg Tab (Alt: Itrapex 100 mg Cap 2 caps OD with food)",
+              "ar": "لاميزيل أو فنجيباسيد 250 مجم أقراص (بديل: إيترابيكس 100 مجم كبسولتان يومياً بعد الأكل)"
+            },
+            "strength": {
+              "en": "250 mg",
+              "ar": "250 مجم"
+            },
+            "form": {
+              "en": "Tablet",
+              "ar": "أقراص"
+            },
+            "dose": {
+              "en": "1 tablet",
+              "ar": "قرص واحد"
+            },
+            "frequency": {
+              "en": "once daily",
+              "ar": "مرة واحدة يومياً"
+            },
+            "duration": {
+              "en": "for 2 weeks (check baseline LFTs if prolonged > 4 weeks)",
+              "ar": "لمدة أسبوعين (مع مراجعة وظائف الكبد إذا طالت المدة)"
+            }
+          },
+          {
+            "name": {
+              "en": "Topical Terbinafine 1% or Sertaconazole 2% Cream",
+              "ar": "تيربينافين 1% أو سيرتاكونازول 2% كريم موضعي"
+            },
+            "tradeName": {
+              "en": "Lamisil 1% Cream or Dermofix 2% Cream",
+              "ar": "لاميزيل 1% كريم أو ديرموفيكس 2% كريم"
+            },
+            "strength": {
+              "en": "1% – 2%",
+              "ar": "1% – 2%"
+            },
+            "form": {
+              "en": "Topical Cream",
+              "ar": "كريم موضعي"
+            },
+            "dose": {
+              "en": "Apply thin layer to lesions and 2 cm margin",
+              "ar": "طبقة رقيقة على البقع و2 سم حولها"
+            },
+            "frequency": {
+              "en": "twice daily",
+              "ar": "مرتين يومياً"
+            },
+            "duration": {
+              "en": "for 2–4 weeks",
+              "ar": "لمدة 2–4 أسابيع"
+            }
+          }
+        ],
+        "basicNotes": {
+          "en": "Also examine and treat concomitant Tinea pedis (athlete’s foot) to prevent autoinoculation back to the groin (\"two feet–one hand\" / cruris spread).",
+          "ar": "افحص القدمين وعالج تينيا الأصابع المصاحبة لمنع تكرار نقل العدوى للفخذين عند ارتداء الملابس."
+        }
+      }
+    ],
+    "drugs": [
+      {
+        "name": {
+          "en": "Terbinafine 1% or Sertaconazole 2% Cream",
+          "ar": "تيربينافين 1% أو سيرتاكونازول 2% كريم"
+        },
+        "tradeName": {
+          "en": "Lamisil / Fungibacid 1% Cream or Dermofix 2% Cream",
+          "ar": "لاميزيل / فنجيباسيد 1% كريم أو ديرموفيكس 2% كريم"
+        },
+        "strength": {
+          "en": "1% – 2%",
+          "ar": "1% – 2%"
+        },
+        "form": {
+          "en": "Topical Cream",
+          "ar": "كريم موضعي"
+        },
+        "dose": {
+          "en": "Apply thin layer covering lesion + 2 cm margin",
+          "ar": "طبقة رقيقة على الإصابة و2 سم حولها"
+        },
+        "frequency": {
+          "en": "twice daily",
+          "ar": "مرتين يومياً"
+        },
+        "duration": {
+          "en": "for 2–4 weeks",
+          "ar": "لمدة 2–4 أسابيع"
+        }
+      }
+    ],
+    "investigations": {
+      "en": [
+        "Clinical diagnosis; 10–20% KOH skin scraping microscopy from the active scaly border if atypical or steroid-modified (Tinea incognito)",
+        "Fasting blood glucose / HbA1c if recurrent, widespread, or refractory infection"
+      ],
+      "ar": [
+        "التشخيص إكلينيكي في أغلب الحالات؛ فحص قشور الحافة النشطة بمحلول هيدروكسيد البوتاسيوم (KOH) عند الاشتباه في تينيا مقنّعة بالكورتيزون",
+        "سكر صائم وتراكمي (HbA1c) في الحالات المنتشرة أو المتكررة بشدة"
+      ]
+    },
+    "advice": {
+      "en": [
+        "Dry groin and skin folds thoroughly after bathing using a separate towel, and wear loose 100% cotton underwear",
+        "Do NOT share towels, bedsheets, or gym clothing; put on socks BEFORE underwear if Tinea pedis is present to avoid groin reinfection",
+        "Continue topical antifungal for a full 7 days after the rash looks clear to eradicate residual spores"
+      ],
+      "ar": [
+        "تجفيف منطقة الفخذين وثنايا الجلد جيداً بمنشفة خاصة بعد الاستحمام وارتداء ملابس داخلية قطنية واسعة",
+        "عدم مشاركة المناشف أو الملابس، وارتداء الجوارب قبل الملابس الداخلية في حال وجود فطريات بالقدمين لمنع نقل العدوى",
+        "الاستمرار على الدهان المضاد للفطريات لمدة أسبوع إضافي بعد اختفاء الطفح لمنع الانتكاس"
+      ]
+    },
+    "followUp": {
+      "en": "Reassess after 2–3 weeks if lesions fail to regress or spread despite adherence.",
+      "ar": "متابعة بعد 2–3 أسابيع في حال عدم التحسن أو زيادة الانتشار."
+    },
+    "basicNotes": {
+      "en": "Avoid over-the-counter polypharmacy triple creams (steroid + antibiotic + antifungal like Mixderm / Kenacomb / Polyderm) — the potent steroid suppresses local immunity and causes striae, atrophy, and recalcitrant Tinea incognito.",
+      "ar": "تجنب الكريمات الثلاثية المحتوية على كورتيزون (مثل كيناكومب أو مكسدرم أو بوليديرم) لأن الكورتيزون يضعف المناعة الموضعية ويسبب علامات تمدد بالجلد وتينيا مستعصية."
+    },
+    "ifNoResponse": {
+      "en": "Switch to systemic Terbinafine 250 mg OD or Itraconazole 200 mg OD for 2 weeks ( given resistant Trichophyton indotineae strains), verify diagnosis via KOH/culture, and refer to Dermatology.",
+      "ar": "التحويل لمضاد فطريات فموي (تيربينافين 250 مجم أو إيتراكونازول 200 مجم يومياً لمدة أسبوعين) بعد التأكد من وظائف الكبد، أو العرض على أخصائي الجلدية."
+    },
+    "contraindications": {
+      "en": "Oral Terbinafine, Fluconazole, and Itraconazole are CONTRAINDICATED in pregnancy, lactation, and active liver disease (use topical Terbinafine, Clotrimazole, or Miconazole only in pregnancy). Avoid Itraconazole in heart failure or with statins.",
+      "ar": "مضادات الفطريات الفموية (تيربينافين، فلوكونازول، إيتراكونازول) ممنوعة أثناء الحمل والرضاعة وأمراض الكبد النشطة (يُكتفى بالدهانات الموضعية في الحمل). يُتجنب الإيتراكونازول في مرضى ضعف عضلة القلب أو مع أدوية الكوليسترول."
+    },
+    "redFlags": {
+      "en": [
+        "Deep boggy tender follicular nodules/pustules after topical steroid misuse (Majocchi granuloma — requires systemic therapy)",
+        "Spreading warmth, tenderness, purulence, and fever (Secondary bacterial cellulitis)",
+        "Extensive rapidly progressive lesions in diabetic or immunocompromised patients"
+      ],
+      "ar": [
+        "عقيدات أو بثور عميقة مؤلمة بعد استخدام الكورتيزون الموضعي (Majocchi granuloma — تستلزم علاجاً فموياً)",
+        "احمرار متمدد وسخونة وألم شديد مع حمى (التهاب خلوي بكتيري ثانوي)",
+        "انتشار سريع وواسع في مرضى السكري غير المنضبط أو نقص المناعة"
+      ]
+    },
+    "source": "Primary Care Dermatology & Egyptian Clinical Practice",
+    "lastReviewed": "2026-11",
+    "reviewStatus": "Verified"
+  },
+  {
+    "id": "derm-tinea-versicolor",
+    "sectionId": "dermatology",
+    "categoryId": "dermatology",
+    "subcategory": {
+      "en": "Fungal Skin Infections",
+      "ar": "العدوى الفطرية الجلدية"
+    },
+    "title": {
+      "en": "Tinea Versicolor (Pityriasis Versicolor)",
+      "ar": "التينيا الملونة (النخالية المبرقشة)"
+    },
+    "keywords": [
+      "tinea versicolor",
+      "pityriasis versicolor",
+      "malassezia",
+      "ketoconazole shampoo",
+      "nizoral",
+      "nizapex",
+      "selenium sulfide",
+      "selsun blue",
+      "trosyd",
+      "canesten",
+      "dermatin",
+      "fluconazole",
+      "flucoral",
+      "diflucan",
+      "itrapex",
+      "تينيا ملونة",
+      "التينيا الملونة",
+      "نخالية مبرقشة",
+      "بقع بيضاء بالظهر",
+      "نيزابكس",
+      "نيزورال",
+      "تروسيد",
+      "فلوكورال"
+    ],
+    "definition": {
+      "en": "Superficial *Malassezia* yeast infection causing coalescing **hypopigmented, hyperpigmented, or fawn/salmon-colored macules with fine branny scale** on the upper chest, back, neck, and shoulders. **Reassure patients upfront that uneven skin color persists for weeks to months after yeast eradication and does NOT indicate treatment failure.**",
+      "ar": "عدوى سطحية بخميرة الملاسيزية تسبب **بقعاً فاتحة أو داكنة أو وردية بنية ذات قشور ناعمة دقيقة** على أعلى الصدر والظهر والرقبة والكتفين. **يجب طمأنة المريض مسبقاً أن عودة لون الجلد الطبيعي تستغرق عدة أسابيع إلى شهور بعد القضاء على الفطر ولا تعني فشل العلاج.**"
+    },
+    "dx": {
+      "en": "Pityriasis (Tinea) Versicolor",
+      "ar": "التينيا الملونة (النخالية المبرقشة)"
+    },
+    "patientVariants": [
+      {
+        "id": "topical",
+        "label": {
+          "en": "First-Line Wash + Topical",
+          "ar": "علاج موضعي وغسول (الخط الأول)"
+        },
+        "drugs": [
+          {
+            "name": {
+              "en": "Ketoconazole 2% Medicated Wash / Shampoo (or Selenium Sulfide 2.5%)",
+              "ar": "كيتوكونازول 2% شامبو طبي كغسول للجسم (أو سيلينيوم سلفايد 2.5%)"
+            },
+            "tradeName": {
+              "en": "Nizapex or Nizoral 2% Shampoo (or Selsun Blue Suspension)",
+              "ar": "نيزابكس أو نيزورال 2% شامبو (أو سيلسن بلو غسول)"
+            },
+            "strength": {
+              "en": "2%",
+              "ar": "2%"
+            },
+            "form": {
+              "en": "Medicated Wash / Shampoo",
+              "ar": "شامبو / غسول طبي"
+            },
+            "dose": {
+              "en": "Lather onto damp skin from neck to waist (and scalp), leave on for 5–10 minutes, then rinse thoroughly",
+              "ar": "يُرغّى على الجلد المبلل من الرقبة حتى الوسط وفروة الرأس، ويُترك 5–10 دقائق قبل الشطف"
+            },
+            "frequency": {
+              "en": "once daily",
+              "ar": "مرة واحدة يومياً"
+            },
+            "duration": {
+              "en": "for 5–7 consecutive days (then once every 1–2 weeks in summer as prophylaxis)",
+              "ar": "لمدة 5–7 أيام متتالية (ثم مرة كل أسبوعين صيفاً للوقاية من التكرار)"
+            }
+          },
+          {
+            "name": {
+              "en": "Topical Azole Spray / Cream (For Localized Patches)",
+              "ar": "مضاد فطريات موضعي بخاخ أو كريم"
+            },
+            "tradeName": {
+              "en": "Trosyd 1% Spray/Cream or Canesten / Dermatin 1% Cream/Solution",
+              "ar": "تروسيد 1% بخاخ/كريم أو كانستين / ديرماتين 1% كريم أو محلول"
+            },
+            "strength": {
+              "en": "1%",
+              "ar": "1%"
+            },
+            "form": {
+              "en": "Topical Spray / Cream",
+              "ar": "بخاخ أو كريم موضعي"
+            },
+            "dose": {
+              "en": "Apply thin layer over affected patches",
+              "ar": "طبقة رقيقة على المناطق المصابة"
+            },
+            "frequency": {
+              "en": "twice daily",
+              "ar": "مرتين يومياً"
+            },
+            "duration": {
+              "en": "for 2 weeks",
+              "ar": "لمدة أسبوعين"
+            }
+          }
+        ],
+        "basicNotes": {
+          "en": "Topical therapy is first-line for all patients including pregnancy and children; leaving Ketoconazole 2% wash on the skin for 5–10 minutes before rinsing is essential for efficacy.",
+          "ar": "العلاج الموضعي هو الخط الأول والأكثر أماناً؛ ترك رغوة نيزابكس على الجلد لمدة 5–10 دقائق قبل الشطف خطوة أساسية لنجاح العلاج."
+        }
+      },
+      {
+        "id": "extensive-recurrent",
+        "label": {
+          "en": "Widespread / Recurrent Adult",
+          "ar": "منتشرة أو متكررة (للبالغين)"
+        },
+        "drugs": [
+          {
+            "name": {
+              "en": "Oral Fluconazole 150 mg (Short Systemic Regimen)",
+              "ar": "فلوكونازول 150 مجم كبسول (علاج جهازي قصير)"
+            },
+            "tradeName": {
+              "en": "Flucoral or Diflucan 150 mg Cap (Alt: Itrapex 100 mg Cap, 2 caps OD with food x 5–7 days)",
+              "ar": "فلوكورال أو ديفلوكان 150 مجم كبسول (بديل: إيترابيكس 100 مجم كبسولتان يومياً وسط الأكل لمدة 5–7 أيام)"
+            },
+            "strength": {
+              "en": "150 mg",
+              "ar": "150 مجم"
+            },
+            "form": {
+              "en": "Capsule",
+              "ar": "كبسولات"
+            },
+            "dose": {
+              "en": "2 capsules (300 mg) taken together",
+              "ar": "كبسولتان معاً (300 مجم)"
+            },
+            "frequency": {
+              "en": "once weekly",
+              "ar": "مرة واحدة أسبوعياً"
+            },
+            "duration": {
+              "en": "for 2 weeks (2 doses total: Day 1 & Day 8)",
+              "ar": "لمدة أسبوعين (جرعتان فقط: اليوم الأول واليوم الثامن)"
+            }
+          },
+          {
+            "name": {
+              "en": "Ketoconazole 2% Wash (Adjunct & Relapse Prophylaxis)",
+              "ar": "كيتوكونازول 2% غسول (مساعد وللوقاية من الانتكاس)"
+            },
+            "tradeName": {
+              "en": "Nizapex or Nizoral 2% Shampoo",
+              "ar": "نيزابكس أو نيزورال 2% شامبو"
+            },
+            "strength": {
+              "en": "2%",
+              "ar": "2%"
+            },
+            "form": {
+              "en": "Shampoo / Body Wash",
+              "ar": "شامبو / غسول"
+            },
+            "dose": {
+              "en": "Leave foam on trunk/neck for 5–10 minutes before rinsing",
+              "ar": "تُترك الرغوة على الجذع والرقبة 5–10 دقائق قبل الشطف"
+            },
+            "frequency": {
+              "en": "once daily for 5 days, then once every 2 weeks in hot months",
+              "ar": "يومياً لمدة 5 أيام، ثم مرة كل أسبوعين خلال شهور الصيف"
+            },
+            "duration": {
+              "en": "Summer maintenance",
+              "ar": "وقاية صيفية"
+            }
+          }
+        ],
+        "basicNotes": {
+          "en": "IMPORTANT: Oral Terbinafine (Lamisil tablets) is INEFFECTIVE in Tinea versicolor (though topical Terbinafine spray works). NEVER prescribe oral Ketoconazole tablets due to severe hepatotoxicity.",
+          "ar": "تنبيه هام: أقراص التيربينافين (لاميزيل أقراص) غير فعالة في التينيا الملونة، كما يُحظر تماماً وصف الكيتوكونازول الفموي لسميته الشديدة على الكبد."
+        }
+      }
+    ],
+    "drugs": [
+      {
+        "name": {
+          "en": "Ketoconazole 2% Wash + Tioconazole / Clotrimazole Topical",
+          "ar": "كيتوكونازول 2% غسول + مضاد فطريات موضعي"
+        },
+        "tradeName": {
+          "en": "Nizapex 2% Shampoo + Trosyd 1% Spray or Canesten Cream",
+          "ar": "نيزابكس 2% شامبو + تروسيد 1% بخاخ أو كانستين كريم"
+        },
+        "strength": {
+          "en": "2% / 1%",
+          "ar": "2% / 1%"
+        },
+        "form": {
+          "en": "Wash + Spray/Cream",
+          "ar": "غسول + بخاخ/كريم"
+        },
+        "dose": {
+          "en": "Wash: leave 5–10 min OD x 5–7d | Spray/Cream: apply thin layer BID x 14d",
+          "ar": "الغسول: يُترك 5–10 دقائق يومياً لمدة 5–7 أيام | الدهان: مرتين يومياً لمدة أسبوعين"
+        },
+        "frequency": {
+          "en": "Daily wash + BID topical",
+          "ar": "غسول يومي + دهان مرتين"
+        },
+        "duration": {
+          "en": "2 weeks",
+          "ar": "أسبوعان"
+        }
+      }
+    ],
+    "investigations": {
+      "en": [
+        "Clinical diagnosis (evoke fine scale by gentle stretching/scraping — \"evoked scale sign\")",
+        "KOH prep (\"spaghetti and meatballs\" hyphae + spores) or Wood’s lamp yellow-gold fluorescence if uncertain (rule out vitiligo or pityriasis alba)"
+      ],
+      "ar": [
+        "التشخيص إكلينيكي (ظهور قشور ناعمة عند شد الجلد برفق)",
+        "فحص القشور بـ KOH أو أشعة وود (Wood’s lamp) عند الحاجة للتفريق عن البهاق أو النخالية البيضاء"
+      ]
+    },
+    "advice": {
+      "en": [
+        "Absence of fine scaling confirms cure even while pale hypopigmented spots remain — normal melanin repigmentation takes 1–3 months",
+        "Wear breathable cotton shirts, shower promptly after heavy sweating, and avoid oily body lotions",
+        "Use Ketoconazole 2% wash once every 1–2 weeks during warm humid summer months to prevent recurrence"
+      ],
+      "ar": [
+        "اختفاء القشور الدقيقة يعني الشفاء التام حتى مع بقاء اللون الفاتح مؤقتاً، ويعود اللون الطبيعي تدريجياً خلال 1–3 أشهر",
+        "ارتداء ملابس قطنية جيدة التهوية والاستحمام بعد التعرق وتجنب الزيوت الثقيلة على الجسم",
+        "استخدام شامبو نيزابكس كغسول للجسم مرة كل أسبوع إلى أسبوعين صيفاً لمنع تكرار الإصابة"
+      ]
+    },
+    "followUp": {
+      "en": "Review in 4 weeks only if active scaling or new lesions continue to appear.",
+      "ar": "متابعة بعد 4 أسابيع فقط إذا استمر ظهور قشور نشطة أو بقع جديدة."
+    },
+    "basicNotes": {
+      "en": "Differentiate from Vitiligo: vitiligo macules are chalk-white, completely non-scaly, sharply depigmented, and often affect acral/periorificial sites.",
+      "ar": "يُفرّق عن البهاق بأن البهاق ناصع البياض تماماً وبدون أي قشور ويصيب غالباً الأطراف وحول الفتحات."
+    },
+    "ifNoResponse": {
+      "en": "Verify adherence to 5–10 min wash contact time, give 2-dose weekly oral Fluconazole 300 mg (if non-pregnant adult), or refer to Dermatology to exclude vitiligo, pityriasis rosea, or mycosis fungoides.",
+      "ar": "التأكد من ترك الغسول 5–10 دقائق، أو إعطاء فلوكونازول 300 مجم أسبوعياً لجرعتين للبالغين غير الحوامل، أو الإحالة للجلدية."
+    },
+    "contraindications": {
+      "en": "Oral Fluconazole / Itraconazole CONTRAINDICATED in pregnancy, lactation, and liver disease; check QT-prolonging / statin / warfarin drug interactions. NEVER use oral Ketoconazole or oral Terbinafine.",
+      "ar": "يُمنع الفلوكونازول والإيتراكونازول الفموي في الحمل والرضاعة وأمراض الكبد، مع مراجعة التداخلات الدوائية (أدوية الكوليسترول والسيولة). يُحظر الكيتوكونازول الفموي تماماً."
+    },
+    "redFlags": {
+      "en": [
+        "Complete chalk-white depigmentation without scale on hands, face, or genitalia (Vitiligo — refer to Dermatology)",
+        "Persistent indurated/poikilodermatous patches in sun-protected bathing-trunk areas unresponsive to antifungals (biopsy to exclude early cutaneous T-cell lymphoma)",
+        "Jaundice, dark urine, or anorexia during systemic azole therapy (Hepatotoxicity — stop drug immediately)"
+      ],
+      "ar": [
+        "بقع ناصعة البياض تماماً خالية من القشور حول الفم أو العين أو الأصابع (بهاق — يُحوّل للجلدية)",
+        "بقع مزمنة متصلبة في مناطق غير معرضة للشمس لا تستجيب للعلاج (تستلزم فحص الجلدية لاستبعاد الأسباب المناعية)",
+        "اصفرار العين أو تغير لون البول أثناء تناول مضادات الفطريات الفموية (سمية كبدية — إيقاف فوري للدواء)"
+      ]
+    },
+    "source": "Primary Care Dermatology & Egyptian Clinical Practice",
+    "lastReviewed": "2026-11",
+    "reviewStatus": "Verified"
+  },
+  {
+    "id": "derm-contact-dermatitis-eczema",
+    "sectionId": "dermatology",
+    "categoryId": "dermatology",
+    "subcategory": {
+      "en": "Eczema & Allergic Dermatoses",
+      "ar": "الإكزيما والالتهابات التحسسية"
+    },
+    "title": {
+      "en": "Acute Contact Dermatitis / Eczema Flare",
+      "ar": "التهاب الجلد التماسي الحاد ونوبة الإكزيما"
+    },
+    "keywords": [
+      "contact dermatitis",
+      "allergic contact dermatitis",
+      "irritant dermatitis",
+      "eczema",
+      "atopic dermatitis",
+      "eczema flare",
+      "elocom",
+      "borgasone",
+      "mometasone",
+      "betnovate",
+      "betamethasone",
+      "micort",
+      "hydrocortisone",
+      "panthenol",
+      "shan",
+      "atarax",
+      "اكزيما",
+      "إكزيما",
+      "حساسية تلامسية",
+      "التهاب الجلد التماسي",
+      "اليكوم",
+      "بيتنوفيت",
+      "ميكورت",
+      "بانثينول"
+    ],
+    "definition": {
+      "en": "Acute or subacute eczematous inflammation presenting with intensely pruritic erythema, papulovesicles, weeping/crusting, or dry scaling plaques triggered by irritants/allergens or atopic flare. **Match topical steroid potency strictly to anatomical site — NEVER apply potent steroids on the face, eyelids, groin, or infant diaper area.**",
+      "ar": "التهاب جلدي تحسسي أو إكزيمي يظهر باحمرار وحكة شديدة وحويصلات دقيقة أو جفاف وتقشر نتيجة ملامسة مهيجات/مسببات حساسية أو نوبة إكزيما تأتبية. **يجب اختيار قوة الكورتيزون الموضعي حسب المكان بدقة — ويُمنع وضع الكورتيزون القوي على الوجه أو الجفون أو الثنايا أو منطقة الحفاض.**"
+    },
+    "dx": {
+      "en": "Acute Contact Dermatitis / Acute Eczematous Flare",
+      "ar": "التهاب جلد تماسي حاد / نوبة إكزيما نشطة"
+    },
+    "patientVariants": [
+      {
+        "id": "adult-trunk-limbs",
+        "label": {
+          "en": "Adult Trunk & Limbs",
+          "ar": "الجذع والأطراف (للبالغين)"
+        },
+        "drugs": [
+          {
+            "name": {
+              "en": "Mometasone Furoate 0.1% or Betamethasone Valerate 0.1% (Medium–Potent Topical Steroid)",
+              "ar": "موميتازون فيوروات 0.1% أو بيتاميثازون فاليرات 0.1% (كورتيزون موضعي متوسط–قوي)"
+            },
+            "tradeName": {
+              "en": "Elocom / Borgasone 0.1% Cream/Ointment (OD) or Betnovate 0.1% Cream/Ointment (BID)",
+              "ar": "إليكوم / بورجاسون 0.1% كريم/مرهم (مرة يومياً) أو بيتنوفيت 0.1% كريم/مرهم (مرتين)"
+            },
+            "strength": {
+              "en": "0.1%",
+              "ar": "0.1%"
+            },
+            "form": {
+              "en": "Cream (for weeping/acute) or Ointment (for dry/lichenified)",
+              "ar": "كريم (للرشح الحاد) أو مرهم (للجفاف الشديد)"
+            },
+            "dose": {
+              "en": "Apply thin layer (fingertip unit) to active inflamed plaques on trunk/limbs ONLY",
+              "ar": "طبقة رقيقة على البقع الملتهبة بالجذع والأطراف فقط (بعيداً عن الوجه والثنايا)"
+            },
+            "frequency": {
+              "en": "once daily (Mometasone) or twice daily (Betamethasone)",
+              "ar": "مرة يومياً (موميتازون) أو مرتين يومياً (بيتاميثازون)"
+            },
+            "duration": {
+              "en": "for 7–14 days, then step down to emollient maintenance",
+              "ar": "لمدة 7–14 يوماً ثم يُوقف تدريجياً مع الاستمرار على المرطب"
+            }
+          },
+          {
+            "name": {
+              "en": "Fragrance-Free Barrier Emollient",
+              "ar": "مرطب طبي خالٍ من العطور لترميم حاجز الجلد"
+            },
+            "tradeName": {
+              "en": "Shan Cream / Panthenol Cream (or White Vaseline for very dry hands)",
+              "ar": "شان كريم / بانثينول كريم (أو فازلين طبي نقي للجفاف الشديد)"
+            },
+            "strength": {
+              "en": "5%",
+              "ar": "5%"
+            },
+            "form": {
+              "en": "Moisturizing Cream / Ointment",
+              "ar": "كريم / مرهم مرطب"
+            },
+            "dose": {
+              "en": "Apply liberally across affected & dry skin (wait 20–30 min after steroid)",
+              "ar": "يدهن بسخاء على الجلد الجاف والمصاب (بعد الكورتيزون بـ 20–30 دقيقة)"
+            },
+            "frequency": {
+              "en": "3–4 times daily (especially right after washing)",
+              "ar": "3–4 مرات يومياً (خصوصاً فور التجفيف بعد الغسيل)"
+            },
+            "duration": {
+              "en": "Daily ongoing barrier care",
+              "ar": "يومياً باستمرار لحماية الجلد"
+            }
+          },
+          {
+            "name": {
+              "en": "Oral Antihistamine (Daytime Non-Sedating or Nighttime Antipruritic)",
+              "ar": "مضاد هيستامين فموي لتهدئة الحكة"
+            },
+            "tradeName": {
+              "en": "Telfast 180 mg Tab (morning) or Zyrtec 10 mg / Atarax 10–25 mg Tab (bedtime if severe nocturnal itch)",
+              "ar": "تلفاست 180 مجم صباحاً أو زيرتك 10 مجم / أتاراكس 10–25 مجم مساءً للحكة الليلية"
+            },
+            "strength": {
+              "en": "180 mg / 10 mg",
+              "ar": "180 مجم / 10 مجم"
+            },
+            "form": {
+              "en": "Tablet",
+              "ar": "أقراص"
+            },
+            "dose": {
+              "en": "1 tablet",
+              "ar": "قرص واحد"
+            },
+            "frequency": {
+              "en": "once daily",
+              "ar": "مرة واحدة يومياً"
+            },
+            "duration": {
+              "en": "for 7–10 days",
+              "ar": "لمدة 7–10 أيام"
+            }
+          }
+        ],
+        "basicNotes": {
+          "en": "Choose vehicle wisely: use Cream (plus saline wet wraps) for acute weeping/vesicular lesions, and Ointment for dry, cracked, chronic/hand eczema.",
+          "ar": "اختر القاعدة المناسبة: الكريم للالتهاب الحاد المصحوب برشح، والمرهم للإكزيما الجافة المتشققة المزمنة مثل إكزيما اليدين."
+        }
+      },
+      {
+        "id": "face-flexures-peds",
+        "label": {
+          "en": "Face, Flexures & Pediatrics",
+          "ar": "الوجه والثنايا والأطفال"
+        },
+        "drugs": [
+          {
+            "name": {
+              "en": "Hydrocortisone Acetate 1% (Mild Low-Potency Topical Steroid)",
+              "ar": "هيدروكورتيزون أسيتات 1% (كورتيزون موضعي خفيف آمن للوجه والأطفال)"
+            },
+            "tradeName": {
+              "en": "Micort 1% Cream or Hydrocort 1% Cream",
+              "ar": "ميكورت 1% كريم أو هيدروكورت 1% كريم"
+            },
+            "strength": {
+              "en": "1%",
+              "ar": "1%"
+            },
+            "form": {
+              "en": "Topical Cream",
+              "ar": "كريم موضعي"
+            },
+            "dose": {
+              "en": "Apply a very thin film to inflamed patches",
+              "ar": "طبقة رقيقة جداً على الأماكن الملتهبة فقط"
+            },
+            "frequency": {
+              "en": "once to twice daily",
+              "ar": "مرة إلى مرتين يومياً"
+            },
+            "duration": {
+              "en": "for 5–7 days MAXIMUM on face/flexures/infants",
+              "ar": "لمدة 5–7 أيام كحد أقصى على الوجه أو الثنايا أو الأطفال"
+            }
+          },
+          {
+            "name": {
+              "en": "Bland Fragrance-Free Emollient",
+              "ar": "مرطب لطيف خالٍ من العطور"
+            },
+            "tradeName": {
+              "en": "Panthenol Cream or Shan Cream",
+              "ar": "بانثينول كريم أو شان كريم"
+            },
+            "strength": {
+              "en": "Standard",
+              "ar": "قياسي"
+            },
+            "form": {
+              "en": "Cream",
+              "ar": "كريم مرطب"
+            },
+            "dose": {
+              "en": "Apply generously within 3 minutes of lukewarm bath (\"soak and seal\")",
+              "ar": "يدهن بوفرة خلال 3 دقائق من الاستحمام بماء فاتر لحفظ الرطوبة"
+            },
+            "frequency": {
+              "en": "3–4 times daily",
+              "ar": "3–4 مرات يومياً"
+            },
+            "duration": {
+              "en": "Ongoing daily maintenance",
+              "ar": "عناية يومية مستمرة"
+            }
+          },
+          {
+            "name": {
+              "en": "Pediatric Oral Antihistamine (For Sleep-Disrupting Itch)",
+              "ar": "مضاد هيستامين شراب أو نقط للأطفال"
+            },
+            "tradeName": {
+              "en": "Zyrtec Drops/Syrup (> 6 mos) or Fenistil Drops (> 1 mo)",
+              "ar": "زيرتك نقط/شراب (فوق 6 شهور) أو فينيستيل نقط (فوق شهر)"
+            },
+            "strength": {
+              "en": "1 mg/ml",
+              "ar": "1 مجم/مل"
+            },
+            "form": {
+              "en": "Oral Drops / Syrup",
+              "ar": "نقط أو شراب"
+            },
+            "dose": {
+              "en": "Zyrtec: 2.5 mg (6m–5y) or 5–10 mg (≥6y) | Fenistil: 1 drop/kg/dose",
+              "ar": "زيرتك: 2.5 مجم (6 شهور–5 سنوات) أو 5 مجم (فوق 6 سنوات) مساءً"
+            },
+            "frequency": {
+              "en": "once at bedtime (Zyrtec)",
+              "ar": "مرة واحدة قبل النوم"
+            },
+            "duration": {
+              "en": "for 5–7 days",
+              "ar": "لمدة 5–7 أيام"
+            }
+          }
+        ],
+        "basicNotes": {
+          "en": "Never use Betnovate, Elocom, or Dermovate on facial skin, eyelids, or under occluded diapers (causes rapid atrophy, striae, and systemic adrenal suppression in infants).",
+          "ar": "يُمنع استخدام بيتنوفيت أو إليكوم أو ديرموفيت على الوجه أو الجفون أو تحت الحفاض لتجنب ضمور الجلد وامتصاص الكورتيزون."
+        }
+      }
+    ],
+    "drugs": [
+      {
+        "name": {
+          "en": "Mometasone 0.1% (Body) / Hydrocortisone 1% (Face) + Barrier Emollient + Cetirizine",
+          "ar": "كورتيزون موضعي مناسب للمنطقة + مرطب طبي + سيتريزين"
+        },
+        "tradeName": {
+          "en": "Elocom 0.1% Cream (Body) / Micort 1% Cream (Face) + Panthenol Cream + Zyrtec 10 mg Tab",
+          "ar": "إليكوم 0.1% (للجسم) / ميكورت 1% (للوجه) + بانثينول كريم + زيرتك 10 مجم"
+        },
+        "strength": {
+          "en": "0.1% / 1%",
+          "ar": "0.1% / 1%"
+        },
+        "form": {
+          "en": "Cream + Tablet",
+          "ar": "كريم + أقراص"
+        },
+        "dose": {
+          "en": "Steroid OD x 7d + Emollient QID + Zyrtec 1 tab nightly",
+          "ar": "الكورتيزون مرة يومياً لمدة أسبوع + المرطب 4 مرات + زيرتك قرص مساءً"
+        },
+        "frequency": {
+          "en": "Daily regimen",
+          "ar": "نظام يومي"
+        },
+        "duration": {
+          "en": "7–10 days",
+          "ar": "7–10 أيام"
+        }
+      }
+    ],
+    "investigations": {
+      "en": [
+        "Clinical diagnosis with careful exposure history (detergents, nickel jewelry, hair dye [PPD], cement, fragrances, topical medications)",
+        "Patch testing via Dermatology specialist if chronic or recurrent occupational/allergic contact dermatitis"
+      ],
+      "ar": [
+        "التشخيص إكلينيكي مع أخذ تاريخ دقيق للتعرض للمثيرات (المنظفات، الإكسسوارات المعدنية، صبغات الشعر، العطور، الأسمنت)",
+        "اختبار الرقعة للحساسية (Patch test) لدى أخصائي الجلدية في الحالات المزمنة أو المهنية المتكررة"
+      ]
+    },
+    "advice": {
+      "en": [
+        "Strictly identify and eliminate the offending irritant/allergen; wear cotton-lined protective gloves during dishwashing or wet work",
+        "Bathe briefly (5–10 min) with lukewarm water and syndet/glycerin soap (avoid harsh antiseptic soaps and loofahs), then apply emollient immediately",
+        "Keep fingernails short to break the itch–scratch cycle and prevent secondary bacterial infection"
+      ],
+      "ar": [
+        "تحديد السبب وتجنبه تماماً، مع ارتداء قفازات مبطنة بالقطن عند غسل الأطباق أو التعامل مع المنظفات",
+        "الاستحمام بماء فاتر وصابون جلسرين لطيف (مع منع الصابون المطهر القاسي والليفة الخشنة) والترطيب الفوري بعده",
+        "قص الأظافر لتقليل الخدش ومنع العدوى البكتيرية الثانوية"
+      ]
+    },
+    "followUp": {
+      "en": "Review in 7–14 days; if severe rhus/hair-dye allergic contact dermatitis covers > 20% BSA (without infection), a carefully tapered 10–14 day oral Prednisolone course prevents rebound.",
+      "ar": "مراجعة خلال 7–14 يوماً؛ وفي حالات حساسية الصبغات الشديدة المنتشرة قد يلزم شوط كورتيزون فموي متدرج السحب لمنع الارتداد."
+    },
+    "basicNotes": {
+      "en": "Abruptly stopping a ultra-short 3-day oral steroid burst in severe allergic contact dermatitis (e.g., hair dye / plant allergy) frequently causes severe rebound flare — either treat topically or taper oral steroids properly over 10–14 days when systemic therapy is truly warranted.",
+      "ar": "إيقاف الكورتيزون الفموي فجأة بعد يومين أو ثلاثة في حساسية التلامس الشديدة (مثل حساسية صبغة الشعر) يؤدي غالباً لانتكاسة عنيفة."
+    },
+    "ifNoResponse": {
+      "en": "Rule out missed fungal infection (Tinea incognito), scabies, or allergic contact dermatitis to the topical cream vehicle itself; refer to Dermatology for patch testing or calcineurin inhibitors (Tacrolimus / Pimecrolimus).",
+      "ar": "استبعاد العدوى الفطرية أو الجرب، والتحويل لأخصائي الجلدية لعمل اختبار حساسية أو وصف بدائل غير كورتيزونية (تاكروليمس / بيميكروليمس)."
+    },
+    "contraindications": {
+      "en": "Potent fluorinated topical steroids on face, eyelids (glaucoma/cataract risk), axillae, groin, or infant diaper area; topical steroids alone on viral (HSV/VZV), fungal, or untreated bacterial infections.",
+      "ar": "يُمنع وضع الكورتيزونات القوية على الوجه وحول العينين (خطر المياه الزرقاء والبيضاء) والثنايا ومنطقة الحفاض، كما يُمنع استخدامها منفردة على العدوى الفيروسية أو الفطرية أو البكتيرية."
+    },
+    "redFlags": {
+      "en": [
+        "Clustered painful monomorphic vesicles or punched-out erosions with fever on eczematous skin (Eczema herpeticum — urgent ER systemic Acyclovir!)",
+        "Spreading warmth, purulent honey-crusting, lymphangitis, or fever (Secondary bacterial superinfection / cellulitis)",
+        "Generalized exfoliative erythroderma (> 90% body surface area redness/scaling — inpatient emergency)",
+        "Facial/periorbital swelling with dyspnea, stridor, or tongue edema after allergen exposure (Anaphylaxis)"
+      ],
+      "ar": [
+        "حويصلات مؤلمة متجمعة أو تقرحات غائرة صغيرة مع حمى فوق جلد الإكزيما (Eczema herpeticum — طوارئ تستلزم أسيكلوفير فوري!)",
+        "قشور عسلية صديدية مع احمرار متمدد وسخونة وحمى (عدوى بكتيرية ثانوية / التهاب خلوي)",
+        "احمرار وتقشر يشمل معظم سطح الجسم أكثر من 90% (Erythroderma — طوارئ لدخول المستشفى)",
+        "تورم الوجه أو الشفتين المصحوب بضيق تنفس أو بحة صوت (حساسية مفرطة / Anaphylaxis)"
+      ]
+    },
+    "source": "Primary Care Dermatology & Egyptian Clinical Practice",
+    "lastReviewed": "2026-11",
+    "reviewStatus": "Verified"
+  },
+  {
+    "id": "derm-seborrheic-dermatitis",
+    "sectionId": "dermatology",
+    "categoryId": "dermatology",
+    "subcategory": {
+      "en": "Eczema & Allergic Dermatoses",
+      "ar": "الإكزيما والالتهابات التحسسية"
+    },
+    "title": {
+      "en": "Seborrheic Dermatitis (Scalp & Face)",
+      "ar": "الإكزيما الدهنية (فروة الرأس والوجه)"
+    },
+    "keywords": [
+      "seborrheic dermatitis",
+      "seborrhoeic dermatitis",
+      "dandruff",
+      "cradle cap",
+      "scalp scaling",
+      "nasolabial redness",
+      "nizapex",
+      "nizoral",
+      "selsun blue",
+      "diprosalic",
+      "keratella",
+      "elocom lotion",
+      "micort",
+      "اكزيما دهنية",
+      "الإكزيما الدهنية",
+      "قشرة الشعر",
+      "قشرة الرأس",
+      "قشرة الحواجب",
+      "نيزابكس",
+      "ديبروساليك"
+    ],
+    "definition": {
+      "en": "Chronic relapsing *Malassezia*-associated inflammatory dermatosis affecting sebaceous zones, characterized by **erythematous patches with greasy yellowish-white scales** on the scalp, hairline, eyebrows, glabella, nasolabial folds, beard, and retroauricular creases. **Control Malassezia long-term with antifungals and limit facial low-potency steroids strictly to ≤ 5–7 day flare bursts.**",
+      "ar": "التهاب جلدي مزمن متناوب مرتبط بخميرة الملاسيزية يصيب المناطق الغنية بالغدد الدهنية، ويظهر كـ **بقع حمراء تعلوها قشور دهنية صفراء أو بيضاء** في فروة الرأس والحواجب وجانبي الأنف والذقن وخلف الأذن. **يعتمد العلاج الأساسي على مضادات الفطريات الموضعية مع قصر الكورتيزون الخفيف للوجه على 5–7 أيام فقط وقت النوبة.**"
+    },
+    "dx": {
+      "en": "Seborrheic Dermatitis (Scalp & Seborrheic Facial Zones)",
+      "ar": "الإكزيما الدهنية بفروة الرأس والوجه"
+    },
+    "patientVariants": [
+      {
+        "id": "scalp",
+        "label": {
+          "en": "Scalp & Beard",
+          "ar": "فروة الرأس واللحية"
+        },
+        "drugs": [
+          {
+            "name": {
+              "en": "Ketoconazole 2% Medicated Shampoo (or Selenium Sulfide 2.5%)",
+              "ar": "كيتوكونازول 2% شامبو طبي (أو سيلينيوم سلفايد 2.5%)"
+            },
+            "tradeName": {
+              "en": "Nizapex or Nizoral 2% Shampoo (Alt: Selsun Blue Shampoo)",
+              "ar": "نيزابكس أو نيزورال 2% شامبو (بديل: سيلسن بلو)"
+            },
+            "strength": {
+              "en": "2%",
+              "ar": "2%"
+            },
+            "form": {
+              "en": "Medicated Shampoo",
+              "ar": "شامبو طبي"
+            },
+            "dose": {
+              "en": "Massage into wet scalp/beard, leave on for 5 minutes before rinsing",
+              "ar": "يُدلّك على فروة الرأس/اللحية المبللة ويُترك 5 دقائق كاملة قبل الشطف"
+            },
+            "frequency": {
+              "en": "2–3 times weekly for 4 weeks, then once weekly for maintenance",
+              "ar": "2–3 مرات أسبوعياً لمدة 4 أسابيع، ثم مرة أسبوعياً كوقاية مستمرة"
+            },
+            "duration": {
+              "en": "4 weeks active + weekly maintenance",
+              "ar": "4 أسابيع علاج + وقاية أسبوعية"
+            }
+          },
+          {
+            "name": {
+              "en": "Topical Scalp Corticosteroid ± Salicylic Acid Lotion (For Acute Itchy Flare)",
+              "ar": "لوشن كورتيزون لفروة الرأس (لتهدئة الحكة والقشور السميكة الحادة)"
+            },
+            "tradeName": {
+              "en": "Diprosalic / Keratella Scalp Lotion or Elocom Scalp Lotion",
+              "ar": "ديبروساليك / كيراتيلا لوشن أو إليكوم لوشن لفروة الرأس"
+            },
+            "strength": {
+              "en": "0.05% – 0.1%",
+              "ar": "0.05% – 0.1%"
+            },
+            "form": {
+              "en": "Scalp Lotion / Drops",
+              "ar": "لوشن / نقط لفروة الرأس"
+            },
+            "dose": {
+              "en": "Apply a few drops directly onto inflamed itchy scalp areas and rub gently",
+              "ar": "توضع بضع قطرات مباشرة على أماكن الالتهاب والحكة بفروة الرأس فقط"
+            },
+            "frequency": {
+              "en": "once nightly",
+              "ar": "مرة واحدة مساءً"
+            },
+            "duration": {
+              "en": "for 7–10 days ONLY during acute flare, then stop",
+              "ar": "لمدة 7–10 أيام فقط وقت النوبة الحادة ثم يُوقف"
+            }
+          }
+        ],
+        "basicNotes": {
+          "en": "Salicylic acid + Betamethasone lotion (Diprosalic) lifts adherent thick scalp scales rapidly in adults; use plain Elocom lotion if no thick scale.",
+          "ar": "يساعد ديبروساليك لوشن على إذابة القشور السميكة الملتصقة بفروة الرأس سريعاً لدى البالغين."
+        }
+      },
+      {
+        "id": "face-ears",
+        "label": {
+          "en": "Face, Eyebrows & Ears",
+          "ar": "الوجه والحواجب وخلف الأذن"
+        },
+        "drugs": [
+          {
+            "name": {
+              "en": "Ketoconazole 2% Cream (Non-Steroidal Anti-Malassezia)",
+              "ar": "كيتوكونازول 2% كريم (مضاد فطريات أساسي خالٍ من الكورتيزون)"
+            },
+            "tradeName": {
+              "en": "Nizapex or Nizoral 2% Cream",
+              "ar": "نيزابكس أو نيزورال 2% كريم"
+            },
+            "strength": {
+              "en": "2%",
+              "ar": "2%"
+            },
+            "form": {
+              "en": "Topical Cream",
+              "ar": "كريم موضعي"
+            },
+            "dose": {
+              "en": "Apply thin layer to nasolabial folds, eyebrows, glabella, and retroauricular creases (avoid eyelids/eyes)",
+              "ar": "طبقة رقيقة على جانبي الأنف والحواجب وخلف الأذن مع تجنب ملامسة العين"
+            },
+            "frequency": {
+              "en": "twice daily",
+              "ar": "مرتين يومياً"
+            },
+            "duration": {
+              "en": "for 2–4 weeks (then 1–2 times weekly to prevent relapse)",
+              "ar": "لمدة 2–4 أسابيع (ثم مرة أو مرتين أسبوعياً لمنع الانتكاس)"
+            }
+          },
+          {
+            "name": {
+              "en": "Hydrocortisone Acetate 1% Cream (Short Acute Flare Control ONLY)",
+              "ar": "هيدروكورتيزون 1% كريم خفيف (فترة قصيرة لتهدئة الاحمرار الحاد فقط)"
+            },
+            "tradeName": {
+              "en": "Micort 1% Cream or Hydrocort 1% Cream",
+              "ar": "ميكورت 1% كريم أو هيدروكورت 1% كريم"
+            },
+            "strength": {
+              "en": "1%",
+              "ar": "1%"
+            },
+            "form": {
+              "en": "Topical Cream",
+              "ar": "كريم موضعي"
+            },
+            "dose": {
+              "en": "Apply thin film to erythematous facial patches",
+              "ar": "طبقة خفيفة جداً على مناطق الاحمرار بالوجه"
+            },
+            "frequency": {
+              "en": "once daily",
+              "ar": "مرة واحدة يومياً"
+            },
+            "duration": {
+              "en": "for 5–7 days MAXIMUM, then discontinue steroid",
+              "ar": "لمدة 5–7 أيام بحد أقصى ثم يُوقف الكورتيزون تماماً"
+            }
+          }
+        ],
+        "basicNotes": {
+          "en": "For infant cradle cap: soften scales with baby oil / olive oil for 30 min, brush gently with soft baby brush, and wash with mild baby shampoo (add Nizapex 2% twice weekly only if persistent/inflamed).",
+          "ar": "في قشرة الرضع (Cradle cap): تُليّن القشور بزيت الأطفال قبل الحمام بـ 30 دقيقة مع تمشيط لطيف بفرشاة ناعمة وشامبو أطفال."
+        }
+      }
+    ],
+    "drugs": [
+      {
+        "name": {
+          "en": "Ketoconazole 2% Shampoo & Cream + Short Mild Topical Steroid",
+          "ar": "كيتوكونازول 2% شامبو وكريم + كورتيزون موضعي خفيف قصير الأمد"
+        },
+        "tradeName": {
+          "en": "Nizapex 2% Shampoo (Scalp) + Nizapex 2% Cream & Micort 1% Cream (Face)",
+          "ar": "نيزابكس 2% شامبو + نيزابكس 2% كريم وميكورت 1% كريم (للوجه 5 أيام فقط)"
+        },
+        "strength": {
+          "en": "2% / 1%",
+          "ar": "2% / 1%"
+        },
+        "form": {
+          "en": "Shampoo + Cream",
+          "ar": "شامبو + كريم"
+        },
+        "dose": {
+          "en": "Shampoo 3x/wk (leave 5 min) | Nizapex Cream BID x 3 wks | Micort OD x 5 days max",
+          "ar": "الشامبو 3 مرات أسبوعياً (5 دقائق) | نيزابكس كريم مرتين | ميكورت مرة لمدة 5 أيام فقط"
+        },
+        "frequency": {
+          "en": "Combined scalp & face care",
+          "ar": "عناية متكاملة للفروة والوجه"
+        },
+        "duration": {
+          "en": "2–4 weeks",
+          "ar": "2–4 أسابيع"
+        }
+      }
+    ],
+    "investigations": {
+      "en": [
+        "Clinical diagnosis based on characteristic seborrheic distribution and greasy yellowish scales",
+        "HIV serology if sudden-onset, severe, widespread, treatment-refractory seborrheic dermatitis in a young adult"
+      ],
+      "ar": [
+        "التشخيص إكلينيكي بناءً على التوزيع المميز وطبيعة القشور الدهنية الصفراء",
+        "فحص مناعي (بما فيه HIV) إذا ظهرت فجأة بصورة عنيفة ومنتشرة ومقاومة للعلاج في شاب بالغ"
+      ]
+    },
+    "advice": {
+      "en": [
+        "Explain clearly that seborrheic dermatitis is a chronic constitutional tendency (flares with stress, winter cold, and fatigue) — goal is easy control, not permanent cure",
+        "Leave medicated shampoo on the scalp (and beard/eyebrow foam briefly with eyes closed) for a full 5 minutes so the antifungal can work",
+        "Avoid heavy pomades/hair oils on the scalp, harsh alcohol toners, and repeated facial steroid refills"
+      ],
+      "ar": [
+        "توضيح أن الإكزيما الدهنية طبيعة جلدية متناوبة تنشط مع التوتر والشتاء والإجهاد، والهدف هو السيطرة الآمنة عليها",
+        "ترك رغوة الشامبو الطبي لمدة 5 دقائق كاملة على الفروة قبل الغسيل حتى يعمل مضاد الفطريات بكفاءة",
+        "تجنب الزيوت الثقيلة والكريمات الدهنية على فروة الرأس، وعدم تكرار الكورتيزون الموضعي على الوجه من تلقاء النفس"
+      ]
+    },
+    "followUp": {
+      "en": "Follow up in 3–4 weeks if facial redness or scalp scaling fails to settle.",
+      "ar": "مراجعة بعد 3–4 أسابيع في حال عدم استجابة الاحمرار أو القشور."
+    },
+    "basicNotes": {
+      "en": "Parkinsonism and neuroleptic medications increase sebum production and commonly cause brisk seborrheic dermatitis.",
+      "ar": "تزداد شدة الإكزيما الدهنية بشكل ملحوظ في مرضى الشلل الرعاش (باركنسون) وبعض الأدوية العصبية."
+    },
+    "ifNoResponse": {
+      "en": "Refer to Dermatology for topical calcineurin inhibitors (Pimecrolimus / Elidel 1% Cream — steroid-sparing facial maintenance) or to rule out psoriasis, rosacea, or lupus malar rash.",
+      "ar": "الإحالة لأخصائي الجلدية لوصف بدائل خالية من الكورتيزون للوجه (بيميكروليمس / إيليديل كريم) أو لاستبعاد الصدفية أو الوردية أو الذئبة الحمراء."
+    },
+    "contraindications": {
+      "en": "Prolonged (> 7 days) or potent steroids on the face (induces perioral dermatitis, steroid rosacea, telangiectasia, and glaucoma); salicylic acid lotions (`Diprosalic`) in infants/young children (risk of salicylate toxicity).",
+      "ar": "يُمنع إطالة استخدام الكورتيزون على الوجه لأكثر من 5–7 أيام أو استخدام كورتيزون قوي (يسبب الوردية الستيرويدية وتمدد الشعيرات)، كما يُمنع حمض الساليسيليك (ديبروساليك) في الرضع والأطفال الصغار."
+    },
+    "redFlags": {
+      "en": [
+        "Explosive severe generalized seborrheic dermatitis (Evaluate for underlying HIV / immunodeficiency)",
+        "Well-demarcated thick silvery-white plaques extending > 1–2 cm beyond frontal hairline with nail pitting or joint pain (Psoriasis)",
+        "Malar butterfly erythema sparing the nasolabial folds with photosensitivity/arthralgia (Systemic Lupus Erythematosus — note seborrheic dermatitis INVOLVES nasolabial folds)",
+        "Generalized erythroderma or oozing bacterial superinfection in infants (Leiner phenotype / immunodeficiency)"
+      ],
+      "ar": [
+        "ظهور مفاجئ وعنيف ومنتشر للإكزيما الدهنية (يستلزم تقييم المناعة واستبعاد نقص المناعة المكتسب)",
+        "لويحات سميكة محددة الحواف بقشور فضية تمتد خارج خط الشعر مع تنقير الأظافر أو آلام المفاصل (صدفية)",
+        "طفح الفراشة على الوجنتين مع سلامة ثنايا الأنف وحساسية الشمس وآلام المفاصل (الذئبة الحمراء — بينما الإكزيما الدهنية تصيب ثنايا الأنف)",
+        "احمرار وتقشر معمم بالجسم أو عدوى بكتيرية صديدية لدى الرضع"
+      ]
+    },
+    "source": "Primary Care Dermatology & Egyptian Clinical Practice",
+    "lastReviewed": "2026-11",
+    "reviewStatus": "Verified"
+  },
+  {
+    "id": "derm-impetigo",
+    "sectionId": "dermatology",
+    "categoryId": "dermatology",
+    "subcategory": {
+      "en": "Bacterial, Viral & Parasitic Infections",
+      "ar": "العدوى البكتيرية والفيروسية والطفيلية"
+    },
+    "title": {
+      "en": "Impetigo (Non-Bullous & Bullous)",
+      "ar": "الحصف الجلدي المعدي (قوباء البكتيريا العسلية)"
+    },
+    "keywords": [
+      "impetigo",
+      "bullous impetigo",
+      "honey colored crusts",
+      "mupirocin",
+      "bactroban",
+      "mupirax",
+      "fusidic acid",
+      "fucidin",
+      "cephalexin",
+      "ceporex",
+      "keflex",
+      "hibiotic",
+      "augmentin",
+      "حصف",
+      "الحصف",
+      "قشور عسلية",
+      "قوباء بكتيرية",
+      "عدوى بكتيرية حول الفم",
+      "فيوسيدين",
+      "موبيراكس",
+      "باكتروبان"
+    ],
+    "definition": {
+      "en": "Highly contagious superficial bacterial skin infection (*Staphylococcus aureus* and/or *Streptococcus pyogenes*) presenting with vesicles/pustules that rupture into classic **thick golden-yellow \"honey-colored\" crusts** on the face (perioral/perinasal) or extremities, or fragile flaccid bullae in bullous impetigo. **Use topical Mupirocin/Fusidic acid for limited localized plaques; use oral anti-staphylococcal antibiotics for bullous or widespread disease.**",
+      "ar": "عدوى بكتيرية سطحية شديدة العدوى (بالمكورات العنقودية أو السبحية) تظهر بحويصلات وبثور سرعان ما تنفجر مكونة **قشوراً صفراء ذهبية مميزة تشبه العسل** حول الفم والأنف أو بالأطراف، أو فقاعات رخوة في النوع الفقاعي. **يكفي المرهم الموضعي في الإصابات المحدودة، بينما يلزم مضاد حيوي فموي في الإصابات المنتشرة أو الفقاعية.**"
+    },
+    "dx": {
+      "en": "Superficial Bacterial Impetigo (Non-Bullous / Bullous)",
+      "ar": "الحصف البكتيري السطحي (غير الفقاعي / الفقاعي)"
+    },
+    "patientVariants": [
+      {
+        "id": "localized",
+        "label": {
+          "en": "Localized (≤ 3–5 Small Lesions)",
+          "ar": "إصابة موضعية محدودة (3–5 بؤر صغيرة)"
+        },
+        "drugs": [
+          {
+            "name": {
+              "en": "Mupirocin 2% Ointment or Fusidic Acid 2% Cream/Ointment (1st Line Topical)",
+              "ar": "موبيروسين 2% مرهم أو حمض الفيوسيديك 2% كريم/مرهم (علاج موضعي أولي)"
+            },
+            "tradeName": {
+              "en": "Mupirax / Bactroban 2% Ointment or Fucidin 2% Cream/Ointment",
+              "ar": "موبيراكس / باكتروبان 2% مرهم أو فيوسيدين 2% كريم/مرهم"
+            },
+            "strength": {
+              "en": "2%",
+              "ar": "2%"
+            },
+            "form": {
+              "en": "Topical Ointment / Cream",
+              "ar": "مرهم / كريم موضعي"
+            },
+            "dose": {
+              "en": "Gently soak off honey crusts with warm saline/water compress first, then apply thin layer to lesions",
+              "ar": "تُزال القشور العسلية برفق بكمادات ماء دافئ/محلول ملح أولاً ثم توضع طبقة رقيقة على البؤر"
+            },
+            "frequency": {
+              "en": "3 times daily",
+              "ar": "3 مرات يومياً"
+            },
+            "duration": {
+              "en": "for 5–7 days",
+              "ar": "لمدة 5–7 أيام"
+            }
+          }
+        ],
+        "basicNotes": {
+          "en": "Topical Mupirocin 2% TID for 5 days is as effective as oral antibiotics for localized non-bullous impetigo with fewer systemic side effects.",
+          "ar": "دهان موبيروسين 2% ثلاث مرات يومياً لمدة 5 أيام يماثل كفاءة المضاد الفموي في الحالات الموضعية المحدودة غير الفقاعية."
+        }
+      },
+      {
+        "id": "widespread-peds",
+        "label": {
+          "en": "Widespread / Bullous — Pediatric",
+          "ar": "منتشر أو فقاعي — أطفال"
+        },
+        "drugs": [
+          {
+            "name": {
+              "en": "Cephalexin / Cefadroxil OR Amoxicillin-Clavulanate Suspension",
+              "ar": "سيفالكسين / سيفادروكسيل أو أموكسيسيلين-كلافولانيك شراب"
+            },
+            "tradeName": {
+              "en": "Ceporex / Curisafe 250 mg/5ml Susp OR Hibiotic / Augmentin 457 mg/5ml Susp",
+              "ar": "سيبوركس / كيوريسيف 250 مجم/5 مل شراب أو هايبيوتك / أوجمنتين 457 مجم/5 مل شراب"
+            },
+            "strength": {
+              "en": "250 mg/5ml or 457 mg/5ml",
+              "ar": "250 مجم/5 مل أو 457 مجم/5 مل"
+            },
+            "form": {
+              "en": "Oral Suspension",
+              "ar": "شراب معلق"
+            },
+            "dose": {
+              "en": "Cephalexin: 25–50 mg/kg/day divided q8–12h | Augmentin/Hibiotic: 45 mg/kg/day divided q12h with meals",
+              "ar": "سيفالكسين: 25–50 مجم/كجم/يوم مقسمة كل 8–12 ساعة | هايبيوتك/أوجمنتين: 45 مجم/كجم/يوم كل 12 ساعة مع الأكل"
+            },
+            "frequency": {
+              "en": "Every 8–12 hours",
+              "ar": "كل 8–12 ساعة"
+            },
+            "duration": {
+              "en": "for 7 days",
+              "ar": "لمدة 7 أيام"
+            }
+          },
+          {
+            "name": {
+              "en": "Topical Mupirocin 2% or Fusidic Acid 2% (Local Crust & Nasal Carriage Care)",
+              "ar": "موبيراكس 2% أو فيوسيدين 2% موضعي (لتطهير البؤر وتقليل العدوى)"
+            },
+            "tradeName": {
+              "en": "Mupirax 2% Ointment or Fucidin 2% Cream",
+              "ar": "موبيراكس 2% مرهم أو فيوسيدين 2% كريم"
+            },
+            "strength": {
+              "en": "2%",
+              "ar": "2%"
+            },
+            "form": {
+              "en": "Ointment / Cream",
+              "ar": "مرهم / كريم"
+            },
+            "dose": {
+              "en": "Apply thin layer after warm saline soak",
+              "ar": "طبقة رقيقة بعد تليين القشور بمحلول ملح دافئ"
+            },
+            "frequency": {
+              "en": "twice to 3 times daily",
+              "ar": "مرتين إلى 3 مرات يومياً"
+            },
+            "duration": {
+              "en": "for 5–7 days",
+              "ar": "لمدة 5–7 أيام"
+            }
+          }
+        ],
+        "basicNotes": {
+          "en": "Plain Amoxicillin or Penicillin V alone is NOT adequate because S. aureus (now the predominant cause) produces beta-lactamase.",
+          "ar": "الأموكسيسيلين العادي منفرداً غير كافٍ لأن البكتيريا العنقودية المسببة للحصف تفرز إنزيم بيتا-لاكتاميز المقاوم له."
+        }
+      },
+      {
+        "id": "widespread-adult",
+        "label": {
+          "en": "Widespread / Bullous — Adult",
+          "ar": "منتشر أو فقاعي — بالغين"
+        },
+        "drugs": [
+          {
+            "name": {
+              "en": "Amoxicillin / Clavulanate 1 g OR Cephalexin / Cefadroxil 500 mg",
+              "ar": "أموكسيسيلين / كلافولانيك 1 جم أو سيفالكسين / سيفادروكسيل 500 مجم"
+            },
+            "tradeName": {
+              "en": "Hibiotic / Augmentin 1 gm Tab (q12h) OR Ceporex / Duricef 500 mg Cap (Alt if allergic: Dalacin C 300 mg Cap TID)",
+              "ar": "هايبيوتك / أوجمنتين 1 جم (كل 12 ساعة) أو سيبوركس / ديوريسيف 500 مجم (بديل لحساسية البنسلين: دالاسين سي 300 مجم 3 مرات)"
+            },
+            "strength": {
+              "en": "1 g or 500 mg",
+              "ar": "1 جم أو 500 مجم"
+            },
+            "form": {
+              "en": "Tablet / Capsule",
+              "ar": "أقراص / كبسولات"
+            },
+            "dose": {
+              "en": "Hibiotic 1 g q12h OR Duricef 500 mg q12h / Ceporex 500 mg q6–8h",
+              "ar": "هايبيوتك 1 جم كل 12 ساعة أو ديوريسيف 500 مجم كل 12 ساعة"
+            },
+            "frequency": {
+              "en": "Twice daily (q12h)",
+              "ar": "كل 12 ساعة"
+            },
+            "duration": {
+              "en": "for 7 days",
+              "ar": "لمدة 7 أيام"
+            }
+          },
+          {
+            "name": {
+              "en": "Mupirocin 2% Ointment",
+              "ar": "موبيروسين 2% مرهم"
+            },
+            "tradeName": {
+              "en": "Mupirax or Bactroban 2% Ointment",
+              "ar": "موبيراكس أو باكتروبان 2% مرهم"
+            },
+            "strength": {
+              "en": "2%",
+              "ar": "2%"
+            },
+            "form": {
+              "en": "Topical Ointment",
+              "ar": "مرهم موضعي"
+            },
+            "dose": {
+              "en": "Apply thin layer after gentle crust removal",
+              "ar": "طبقة رقيقة بعد تنظيف القشور برفق"
+            },
+            "frequency": {
+              "en": "3 times daily",
+              "ar": "3 مرات يومياً"
+            },
+            "duration": {
+              "en": "for 5–7 days",
+              "ar": "لمدة 5–7 أيام"
+            }
+          }
+        ],
+        "basicNotes": {
+          "en": "Always inspect underneath impetiginized lesions for primary scabies, pediculosis capitis (head lice), insect bites, or atopic eczema.",
+          "ar": "ابحث دائماً عن سبب أولي تحت الحصف مثل الجرب أو قمل الرأس أو لدغات الحشرات أو الإكزيما."
+        }
+      }
+    ],
+    "drugs": [
+      {
+        "name": {
+          "en": "Mupirocin 2% / Fusidic Acid 2% Topical (± Oral Cephalexin / Amoxicillin-Clavulanate if Widespread)",
+          "ar": "موبيراكس 2% / فيوسيدين 2% موضعي (± مضاد حيوي فموي في الحالات المنتشرة)"
+        },
+        "tradeName": {
+          "en": "Mupirax / Fucidin 2% Ointment (+ Hibiotic / Ceporex if > 3–5 lesions or bullous)",
+          "ar": "موبيراكس / فيوسيدين 2% مرهم (+ هايبيوتك أو سيبوركس عند الانتشار)"
+        },
+        "strength": {
+          "en": "2%",
+          "ar": "2%"
+        },
+        "form": {
+          "en": "Ointment ± Oral Antibiotic",
+          "ar": "مرهم ± مضاد فموي"
+        },
+        "dose": {
+          "en": "Topical TID x 5–7 days (± Oral x 7 days)",
+          "ar": "موضعي 3 مرات يومياً لمدة 5–7 أيام (± فموي 7 أيام)"
+        },
+        "frequency": {
+          "en": "TID topical / BID–TID oral",
+          "ar": "3 مرات موضعي / كل 12 ساعة فموي"
+        },
+        "duration": {
+          "en": "5–7 days",
+          "ar": "5–7 أيام"
+        }
+      }
+    ],
+    "investigations": {
+      "en": [
+        "Clinical diagnosis; bacterial wound swab & culture/sensitivity if MRSA suspected, recurrent episodes, or treatment failure",
+        "Urinalysis + BP check if dark/tea-colored urine or facial/periorbital puffiness develops 1–3 weeks post-infection"
+      ],
+      "ar": [
+        "التشخيص إكلينيكي؛ مزرعة وحساسية من الصديد في الحالات المتكررة أو غير المستجيبة للاشتباه في MRSA",
+        "تحليل بول وقياس الضغط إذا ظهر تورم حول العينين أو بول داكن بلون الشاي بعد 1–3 أسابيع"
+      ]
+    },
+    "advice": {
+      "en": [
+        "Exclude child from school/nursery until at least 24 hours after starting antibiotic treatment and cover exposed weeping lesions",
+        "Wash hands frequently, trim fingernails short, and use separate towels/pillowcases washed daily in hot water",
+        "Soak thick crusts gently with warm saline compresses rather than scrubbing forcefully (prevents bleeding and scarring)"
+      ],
+      "ar": [
+        "إبقاء الطفل بالمنزل بعيداً عن الحضانة أو المدرسة لمدة 24 ساعة على الأقل بعد بدء المضاد الحيوي وتغطية الجروح المكشوفة",
+        "غسل اليدين باستمرار وقص الأظافر وتخصيص مناشف وأكياس وسائد منفصلة تُغسل يومياً بماء ساخن",
+        "تليين القشور بكمادات ماء دافئ برفق وعدم نزعها بعنف لمنع النزف أو ترك أثر"
+      ]
+    },
+    "followUp": {
+      "en": "Reassess at 48–72 hours if lesions continue spreading or fever appears.",
+      "ar": "إعادة التقييم خلال 48–72 ساعة إذا استمر انتشار البؤر أو ظهرت حمى."
+    },
+    "basicNotes": {
+      "en": "Recurrent nasal/perioral staphylococcal impetigo often reflects anterior nares S. aureus carriage — treat intranasal carriage with Mupirocin 2% ointment inside both nostrils BID for 5 days.",
+      "ar": "تكرار الحصف حول الأنف والفم غالباً ما ينتج عن استعمار البكتيريا العنقودية لفتحتي الأنف، ويُعالج بدهان موبيراكس داخل فتحتي الأنف مرتين يومياً لمدة 5 أيام."
+    },
+    "ifNoResponse": {
+      "en": "Obtain swab culture and cover CA-MRSA with Clindamycin (Dalacin C) or Trimethoprim-Sulfamethoxazole (Sutrim / Septrin, plus Streptococcus coverage if non-bullous).",
+      "ar": "أخذ مسحة لمزرعة البكتيريا وتغطية البكتيريا المقاومة (MRSA) باستخدام كليندامايسين (دالاسين سي) أو سيبترين."
+    },
+    "contraindications": {
+      "en": "Avoid topical corticosteroids on impetigo; avoid plain Amoxicillin monotherapy; avoid Tetracyclines/Doxycycline in children < 8 years and pregnancy.",
+      "ar": "يُمنع وضع الكورتيزون الموضعي على الحصف، ولا يُستخدم الأموكسيسيلين منفرداً، وتُمنع التتراسيكلينات/الدوكسيسيكلين في الحمل والأطفال أقل من 8 سنوات."
+    },
+    "redFlags": {
+      "en": [
+        "Diffuse tender erythema, fever, irritability, and sheet-like skin sloughing / positive Nikolsky sign in infants (Staphylococcal Scalded Skin Syndrome [SSSS] — urgent inpatient IV therapy!)",
+        "Deep punched-out necrotic ulcers with violaceous indurated margins (Ecthyma)",
+        "Spreading warmth, induration, lymphangitic red streaks, or systemic toxicity (Cellulitis / Sepsis)",
+        "Periorbital edema, hypertension, and smoky/cola-colored hematuria 1–3 weeks later (Acute Post-Streptococcal Glomerulonephritis)"
+      ],
+      "ar": [
+        "احمرار مؤلم منتشر مع حمى وتسلخ طبقات الجلد لدى الرضع (متلازمة الجلد المسموط العنقودية SSSS — طوارئ لدخول المستشفى!)",
+        "قرح غائرة عميقة مغطاة بقشرة داكنة صلبة (Ecthyma)",
+        "تمدد الاحمرار والسخونة والتورم مع خطوط التهاب ليمفاوي أو حمى شديدة (التهاب خلوي / تسمم دموي)",
+        "تورم الجفون وارتفاع الضغط وبول داكن بلون الكولا بعد 1–3 أسابيع (التهاب كبيبات الكلى التالي للسبحيات)"
+      ]
+    },
+    "source": "Primary Care Dermatology & Egyptian Clinical Practice",
+    "lastReviewed": "2026-11",
+    "reviewStatus": "Verified"
+  },
+  {
+    "id": "derm-uncomplicated-cellulitis",
+    "sectionId": "dermatology",
+    "categoryId": "dermatology",
+    "subcategory": {
+      "en": "Bacterial, Viral & Parasitic Infections",
+      "ar": "العدوى البكتيرية والفيروسية والطفيلية"
+    },
+    "title": {
+      "en": "Uncomplicated Cellulitis",
+      "ar": "الالتهاب الخلوي الجلدي غير المعقد (Cellulitis)"
+    },
+    "keywords": [
+      "cellulitis",
+      "erysipelas",
+      "skin infection",
+      "soft tissue infection",
+      "cephalexin",
+      "ceporex",
+      "keflex",
+      "hibiotic",
+      "augmentin",
+      "clindamycin",
+      "dalacin c",
+      "clinidacin",
+      "necrotizing fasciitis",
+      "التهاب خلوي",
+      "الالتهاب الخلوي",
+      "حمرة",
+      "الحمرة",
+      "تورم واحمرار الساق",
+      "هايبيوتك",
+      "دالاسين",
+      "سيبوركس"
+    ],
+    "definition": {
+      "en": "Acute bacterial infection of the deep dermis and subcutaneous tissue (*beta-hemolytic Streptococci* and *S. aureus*) presenting with **unilateral spreading erythema, warmth, edema, and tenderness**—often entering via tinea pedis toe-web fissures or minor trauma. **Demarcate the erythema border with a surgical/skin pen at baseline and screen carefully for necrotizing fasciitis red flags.**",
+      "ar": "عدوى بكتيرية حادة تصيب الأدمة العميقة والأنسجة تحت الجلد (غالباً بالسبحيات أو العنقوديات) وتظهر بـ **احمرار وسخونة وتورم وألم في طرف واحد** وغالباً ما تدخل عبر تشققات تينيا القدمين أو الجروح البسيطة. **يجب تحديد حافة الاحمرار بقلم على الجلد عند أول فحص لمتابعة الانحسار خلال 24–48 ساعة واستبعاد الفاشية الناخرة.**"
+    },
+    "dx": {
+      "en": "Acute Uncomplicated Bacterial Cellulitis",
+      "ar": "التهاب خلوي بكتيري حاد غير مصحوب بمضاعفات"
+    },
+    "patientVariants": [
+      {
+        "id": "adult-nonpurulent",
+        "label": {
+          "en": "Non-Purulent Adult (1st Line)",
+          "ar": "غير صديدي — للبالغين (الخط الأول)"
+        },
+        "drugs": [
+          {
+            "name": {
+              "en": "Cephalexin 500 mg OR Amoxicillin / Clavulanate 1 g",
+              "ar": "سيفالكسين 500 مجم أو أموكسيسيلين / كلافولانيك 1 جم"
+            },
+            "tradeName": {
+              "en": "Ceporex / Keflex 500 mg Cap (q6h) OR Hibiotic / Augmentin 1 gm Tab (q12h)",
+              "ar": "سيبوركس / كيفلكس 500 مجم (كل 6 ساعات) أو هايبيوتك / أوجمنتين 1 جم (كل 12 ساعة)"
+            },
+            "strength": {
+              "en": "500 mg or 1 g",
+              "ar": "500 مجم أو 1 جم"
+            },
+            "form": {
+              "en": "Capsule / Tablet",
+              "ar": "كبسولات / أقراص"
+            },
+            "dose": {
+              "en": "Ceporex: 1 cap (500 mg) every 6 hours | Hibiotic/Augmentin: 1 tab (1 g) every 12 hours with food",
+              "ar": "سيبوركس: كبسولة كل 6 ساعات | هايبيوتك/أوجمنتين: قرص 1 جم كل 12 ساعة مع الطعام"
+            },
+            "frequency": {
+              "en": "q6h (Cephalexin) or q12h (Amox-Clav)",
+              "ar": "كل 6 ساعات أو كل 12 ساعة"
+            },
+            "duration": {
+              "en": "for 5–7 days (extend to 10 days if slow clinical resolution)",
+              "ar": "لمدة 5–7 أيام (تمتد إلى 10 أيام عند بطء الاستجابة)"
+            }
+          },
+          {
+            "name": {
+              "en": "Paracetamol 500–1000 mg (Analgesic / Antipyretic)",
+              "ar": "باراسيتامول 500–1000 مجم (مسكن وخافض للحرارة)"
+            },
+            "tradeName": {
+              "en": "Novaldol 1000 mg or Panadol 500 mg Tab",
+              "ar": "نوفالدول 1000 مجم أو بانادول 500 مجم أقراص"
+            },
+            "strength": {
+              "en": "1000 mg / 500 mg",
+              "ar": "1000 مجم / 500 مجم"
+            },
+            "form": {
+              "en": "Tablet",
+              "ar": "أقراص"
+            },
+            "dose": {
+              "en": "500–1000 mg (max 4 g/day)",
+              "ar": "500–1000 مجم (بحد أقصى 4 جم/يوم)"
+            },
+            "frequency": {
+              "en": "every 8 hours as needed",
+              "ar": "كل 8 ساعات عند اللزوم"
+            },
+            "duration": {
+              "en": "for 3–5 days",
+              "ar": "لمدة 3–5 أيام"
+            }
+          }
+        ],
+        "basicNotes": {
+          "en": "Prefer Paracetamol over NSAIDs in acute cellulitis because NSAIDs may mask fever and progressive deep pain of early necrotizing soft-tissue infection. Treat toe-web tinea pedis (Lamisil 1% cream) to prevent recurrence.",
+          "ar": "يُفضل الباراسيتامول على المسكنات غير الستيرويدية (NSAIDs) لأن الأخيرة قد تخفي علامات التدهور المبكر لعدوى الأنسجة العميقة. عالج تينيا أصابع القدم لمنع تكرار الالتهاب الخلوي."
+        }
+      },
+      {
+        "id": "purulent-or-penicillin-allergy",
+        "label": {
+          "en": "Purulent / MRSA Risk or Beta-Lactam Allergy",
+          "ar": "صديدي / اشتباه MRSA أو حساسية بنسلين"
+        },
+        "drugs": [
+          {
+            "name": {
+              "en": "Oral Clindamycin 300 mg (Covers Streptococci + CA-MRSA)",
+              "ar": "كليندامايسين 300 مجم فموياً (يغطي السبحيات و MRSA)"
+            },
+            "tradeName": {
+              "en": "Dalacin C or Clinidacin 300 mg Cap (Alt for MRSA: Sutrim / Septrin DS 800/160 mg Tab 1–2 tabs q12h)",
+              "ar": "دالاسين سي أو كلينيداسين 300 مجم كبسول (بديل لـ MRSA: سيبترين مزدوج القوة 1–2 قرص كل 12 ساعة)"
+            },
+            "strength": {
+              "en": "300 mg",
+              "ar": "300 مجم"
+            },
+            "form": {
+              "en": "Capsule",
+              "ar": "كبسولات"
+            },
+            "dose": {
+              "en": "1–2 capsules (300–450 mg) swallowed with a full glass of water while upright",
+              "ar": "كبسولة إلى كبسولتين (300–450 مجم) مع كوب ماء كامل في وضع الجلوس"
+            },
+            "frequency": {
+              "en": "every 8 hours (TID)",
+              "ar": "كل 8 ساعات (3 مرات يومياً)"
+            },
+            "duration": {
+              "en": "for 5–7 days",
+              "ar": "لمدة 5–7 أيام"
+            }
+          },
+          {
+            "name": {
+              "en": "Paracetamol 500–1000 mg",
+              "ar": "باراسيتامول 500–1000 مجم"
+            },
+            "tradeName": {
+              "en": "Novaldol 1000 mg or Panadol 500 mg Tab",
+              "ar": "نوفالدول 1000 مجم أو بانادول 500 مجم"
+            },
+            "strength": {
+              "en": "1000 mg",
+              "ar": "1000 مجم"
+            },
+            "form": {
+              "en": "Tablet",
+              "ar": "أقراص"
+            },
+            "dose": {
+              "en": "1 tablet",
+              "ar": "قرص واحد"
+            },
+            "frequency": {
+              "en": "every 8 hours PRN",
+              "ar": "كل 8 ساعات عند اللزوم"
+            },
+            "duration": {
+              "en": "for 3–5 days",
+              "ar": "لمدة 3–5 أيام"
+            }
+          }
+        ],
+        "basicNotes": {
+          "en": "If any fluctuant purulent abscess is palpable or seen on ultrasound, incision and drainage (I&D) is the primary definitive treatment alongside antibiotics.",
+          "ar": "في حال وجود تجمع صديدي متموج (خراج)، فإن الفتح والتصريف الجراحي هو الأساس العلاجي بجانب المضاد الحيوي."
+        }
+      },
+      {
+        "id": "pediatric",
+        "label": {
+          "en": "Pediatric (Mild Afebrile Extremity ONLY)",
+          "ar": "أطفال (حالات بسيطة بالأطراف فقط بدون تسمم)"
+        },
+        "drugs": [
+          {
+            "name": {
+              "en": "Amoxicillin / Clavulanate OR Cephalexin Suspension",
+              "ar": "أموكسيسيلين / كلافولانيك أو سيفالكسين شراب"
+            },
+            "tradeName": {
+              "en": "Hibiotic / Augmentin 457 mg/5ml Susp OR Ceporex 250 mg/5ml Susp",
+              "ar": "هايبيوتك / أوجمنتين 457 مجم/5 مل شراب أو سيبوركس 250 مجم/5 مل شراب"
+            },
+            "strength": {
+              "en": "457 mg/5ml or 250 mg/5ml",
+              "ar": "457 مجم/5 مل أو 250 مجم/5 مل"
+            },
+            "form": {
+              "en": "Oral Suspension",
+              "ar": "شراب معلق"
+            },
+            "dose": {
+              "en": "Augmentin/Hibiotic: 45 mg/kg/day ÷ q12h | Ceporex: 50 mg/kg/day ÷ q8h",
+              "ar": "هايبيوتك/أوجمنتين: 45 مجم/كجم/يوم مقسمة كل 12 ساعة | سيبوركس: 50 مجم/كجم/يوم كل 8 ساعات"
+            },
+            "frequency": {
+              "en": "q12h or q8h",
+              "ar": "كل 12 ساعة أو كل 8 ساعات"
+            },
+            "duration": {
+              "en": "for 7 days",
+              "ar": "لمدة 7 أيام"
+            }
+          }
+        ],
+        "basicNotes": {
+          "en": "Refer ALL infants < 3–6 months, facial/periorbital cellulitis, or febrile ill-appearing children immediately for inpatient IV antibiotics.",
+          "ar": "يُحوّل فوراً للمستشفى جميع الرضع أقل من 6 شهور، أو أي التهاب خلوي بالوجه أو حول العين، أو وجود حمى وإعياء عام."
+        }
+      }
+    ],
+    "drugs": [
+      {
+        "name": {
+          "en": "Cephalexin 500 mg or Amoxicillin-Clavulanate 1 g + Paracetamol",
+          "ar": "سيفالكسين 500 مجم أو أموكسيسيلين-كلافولانيك 1 جم + باراسيتامول"
+        },
+        "tradeName": {
+          "en": "Ceporex 500 mg Cap (q6h) or Hibiotic 1 gm Tab (q12h) + Novaldol 1000 mg Tab",
+          "ar": "سيبوركس 500 مجم أو هايبيوتك 1 جم + نوفالدول 1000 مجم"
+        },
+        "strength": {
+          "en": "500 mg / 1 g",
+          "ar": "500 مجم / 1 جم"
+        },
+        "form": {
+          "en": "Capsule / Tablet",
+          "ar": "كبسولات / أقراص"
+        },
+        "dose": {
+          "en": "Ceporex q6h or Hibiotic q12h x 5–7d",
+          "ar": "لمدة 5–7 أيام مع رفع الطرف المصاب"
+        },
+        "frequency": {
+          "en": "Every 6–12 hours",
+          "ar": "كل 6–12 ساعة"
+        },
+        "duration": {
+          "en": "5–7 days",
+          "ar": "5–7 أيام"
+        }
+      }
+    ],
+    "investigations": {
+      "en": [
+        "Clinical diagnosis in mild outpatient cases; CBC, CRP, random blood glucose, and renal function if diabetic, elderly, or systemic signs",
+        "Soft-tissue ultrasound (rule out occult abscess) or lower-limb venous Duplex if DVT cannot be excluded"
+      ],
+      "ar": [
+        "التشخيص إكلينيكي في الحالات البسيطة؛ صورة دم كاملة وCRP وسكر عشوائي ووظائف كلى في مرضى السكري أو كبار السن",
+        "سونار على الأنسجة الرخوة لاستبعاد خراج عميق، أو دوبلكس أوردة الساق لاستبعاد الجلطة الوريدية (DVT)"
+      ]
+    },
+    "advice": {
+      "en": [
+        "Elevate the affected limb above heart level whenever seated/lying down to accelerate edema drainage and antibiotic penetration",
+        "Trace the outer red margin with a pen (note date/time) — erythema may expand slightly in the first 24h from bacterial lysis, then must recede by 48h",
+        "Keep skin hydrated and treat any interdigital fungal fissures (Tinea pedis) to prevent recurrent cellulitis"
+      ],
+      "ar": [
+        "رفع الساق أو الذراع المصابة فوق مستوى القلب أثناء الجلوس والنوم لتقليل التورم وتسريع التحسن",
+        "رسم خط بالقلم حول حدود الاحمرار مع كتابة الوقت لمتابعة انحساره خلال 48 ساعة",
+        "علاج أي فطريات أو تشققات بين أصابع القدم لمنع تكرار الالتهاب الخلوي مستقبلاً"
+      ]
+    },
+    "followUp": {
+      "en": "Mandatory clinical re-evaluation within 24–48 hours to verify halt of erythema progression and absence of systemic toxicity.",
+      "ar": "مراجعة إكلينيكية إلزامية خلال 24–48 ساعة للتأكد من توقف تمدد الاحمرار وعدم ظهور مضاعفات."
+    },
+    "basicNotes": {
+      "en": "Bilateral symmetric lower-leg redness without fever is rarely bilateral bacterial cellulitis — strongly consider venous stasis dermatitis or lipodermatosclerosis.",
+      "ar": "الاحمرار المتماثل في كلتا الساقين معاً بدون حمى نادراً ما يكون التهاباً خلوياً بكتيرياً — فكّر أولاً في إكزيما الركود الوريدي (Stasis dermatitis)."
+    },
+    "ifNoResponse": {
+      "en": "If erythema expands past pen mark at 48h, fever develops, or oral therapy fails: add MRSA coverage / perform ultrasound for abscess, or refer to ER for parenteral IV Ceftriaxone/Vancomycin.",
+      "ar": "إذا تجاوز الاحمرار علامة القلم بعد 48 ساعة أو ظهرت حمى: عمل سونار لاستبعاد خراج أو التحويل للطوارئ لتلقي مضادات حيوية وريدية."
+    },
+    "contraindications": {
+      "en": "Outpatient oral management is CONTRAINDICATED in periorbital/orbital cellulitis, septic/hypotensive patients, immunocompromised hosts, diabetic foot deep infections, or suspected necrotizing fasciitis. Stop Clindamycin immediately if severe/bloody diarrhea occurs (*C. difficile*).",
+      "ar": "يُمنع العلاج المنزلي الفموي في التهاب محجر العين، القدم السكري العميق، نقص المناعة، أو اشتباه التهاب اللفافة الناخر. يُوقف الكليندامايسين فوراً إذا حدث إسهال شديد أو مدمم."
+    },
+    "redFlags": {
+      "en": [
+        "Severe pain out of proportion to skin exam, wooden-hard subcutaneous induration, crepitus, dusky/violaceous necrosis, hemorrhagic bullae, or cutaneous anesthesia (Necrotizing Fasciitis — IMMEDIATE surgical emergency!)",
+        "Systemic sepsis signs: high fever/rigors, tachycardia > 100, hypotension, confusion, or tachypnea",
+        "Periorbital / orbital involvement: painful or restricted extraocular movements, proptosis, or decreased visual acuity (Urgent IV antibiotics + Ophthalmology/ENT)",
+        "Hand flexor tenosynovitis (Kanavel signs), human/animal bite over a joint/tendon, or diabetic foot ulcer probing to bone"
+      ],
+      "ar": [
+        "ألم عنيف لا يتناسب مع الفحص الظاهري، تحجر تحت الجلد، طقطقة غازية، فقاعات دموية، أو اسوداد وتخدر الجلد (التهاب اللفافة الناخر Necrotizing fasciitis — طوارئ جراحية فورية!)",
+        "علامات التسمم الدموي: حمى شديدة ورعشة، تسارع نبض، هبوط ضغط، أو اضطراب الوعي",
+        "إصابة حول العين مع ألم عند حركة العين أو جحوظ أو ضعف الإبصار (التهاب الحجاج — طوارئ مستشفى فورية)",
+        "إصابة أوتار اليد أو عضات الحيوانات/الإنسان فوق المفاصل أو قرح القدم السكري العميقة"
+      ]
+    },
+    "source": "Primary Care Dermatology & Egyptian Clinical Practice",
+    "lastReviewed": "2026-11",
+    "reviewStatus": "Verified"
+  },
+  {
+    "id": "derm-herpes-zoster",
+    "sectionId": "dermatology",
+    "categoryId": "dermatology",
+    "subcategory": {
+      "en": "Bacterial, Viral & Parasitic Infections",
+      "ar": "العدوى البكتيرية والفيروسية والطفيلية"
+    },
+    "title": {
+      "en": "Herpes Zoster (Shingles)",
+      "ar": "الحزام الناري (الهربس العصبي النطاقي)"
+    },
+    "keywords": [
+      "herpes zoster",
+      "shingles",
+      "vzv",
+      "postherpetic neuralgia",
+      "phn",
+      "ramsay hunt",
+      "hutchinson sign",
+      "valacyclovir",
+      "valtrex",
+      "valysernex",
+      "acyclovir",
+      "zovirax",
+      "lovir",
+      "acivirax",
+      "pregabalin",
+      "lyrica",
+      "kemirica",
+      "gabapentin",
+      "conventin",
+      "حزام ناري",
+      "الحزام الناري",
+      "هربس عصبي",
+      "زوفيراكس",
+      "فالتريكس",
+      "فاليسيرنكس",
+      "ليريكا",
+      "كونفنتين"
+    ],
+    "definition": {
+      "en": "Reactivation of latent Varicella-Zoster Virus (VZV) producing burning/lancinating dermatomal pain followed by **grouped vesicles on an erythematous base in a single unilateral dermatome that stops sharply at the midline**. **Initiate oral antiviral therapy within 72 hours of rash onset (and STILL initiate after 72h if new vesicles are erupting, age > 50, trigeminal/ophthalmic/otic involvement, or immunocompromised).**",
+      "ar": "إعادة نشاط فيروس الجديري المائي الكامن بالعقد العصبية مسبباً ألماً حارقاً يتبعه **حويصلات متجمعة على قاعدة حمراء في مسار عصب واحد بجهة واحدة من الجسم لا تتخطى خط المنتصف**. **يُبدأ مضاد الفيروسات الفموي خلال 72 ساعة من ظهور الطفح (ويُعطى حتى بعد 72 ساعة إذا استمر ظهور حويصلات جديدة أو كان المريض فوق 50 عاماً أو بإصابة عينية/أذنية أو نقص مناعة).**"
+    },
+    "dx": {
+      "en": "Acute Herpes Zoster (Shingles)",
+      "ar": "الحزام الناري الحاد (الهربس النطاقي)"
+    },
+    "drugs": [
+      {
+        "name": {
+          "en": "Valacyclovir 1000 mg (Preferred TID Regimen) OR Acyclovir 800 mg (5x/Day Regimen)",
+          "ar": "فالاسيكلوفير 1000 مجم (مفضل لسهولة الجرعة) أو أسيكلوفير 800 مجم"
+        },
+        "tradeName": {
+          "en": "Valtrex / Valysernex 1000 mg Tab (TID) OR Zovirax / Lovir / Acivirax 800 mg Tab (5x/day)",
+          "ar": "فالتريكس / فاليسيرنكس 1000 مجم (كل 8 ساعات) أو زوفيراكس / لوفير / أسيفيراكس 800 مجم (5 مرات يومياً)"
+        },
+        "strength": {
+          "en": "1000 mg or 800 mg",
+          "ar": "1000 مجم أو 800 مجم"
+        },
+        "form": {
+          "en": "Tablet",
+          "ar": "أقراص"
+        },
+        "dose": {
+          "en": "Valacyclovir: 1 tab (1000 mg) every 8 hours | Acyclovir: 1 tab (800 mg) 5 times daily (every 4h while awake, e.g., 7am, 11am, 3pm, 7pm, 11pm) with ample water",
+          "ar": "فالاسيكلوفير: قرص 1000 مجم كل 8 ساعات | أسيكلوفير: قرص 800 مجم 5 مرات يومياً (كل 4 ساعات نهاراً) مع شرب الماء بكثرة"
+        },
+        "frequency": {
+          "en": "TID (Valacyclovir) or 5x/day (Acyclovir)",
+          "ar": "3 مرات (فالاسيكلوفير) أو 5 مرات (أسيكلوفير)"
+        },
+        "duration": {
+          "en": "for 7 days",
+          "ar": "لمدة 7 أيام كاملة"
+        },
+        "note": {
+          "en": "Adjust dose for CrCl in elderly / renal impairment",
+          "ar": "تُعدّل الجرعة حسب وظائف الكلى في كبار السن ومرضى الكلى"
+        }
+      },
+      {
+        "name": {
+          "en": "Paracetamol 1000 mg + Neuropathic Pain Agent (For Moderate–Severe Neuralgia)",
+          "ar": "باراسيتامول 1000 مجم + مهدئ للألم العصبي (في الألم العصبي المتوسط والشديد)"
+        },
+        "tradeName": {
+          "en": "Novaldol 1000 mg Tab + Conventin / Gaptin 300 mg Cap (or Kemirica / Lyrica 75 mg Cap)",
+          "ar": "نوفالدول 1000 مجم + كونفنتين / جابتين 300 مجم كبسول (أو كيميريكا / ليريكا 75 مجم)"
+        },
+        "strength": {
+          "en": "1000 mg / 300 mg or 75 mg",
+          "ar": "1000 مجم / 300 مجم أو 75 مجم"
+        },
+        "form": {
+          "en": "Tablet + Capsule",
+          "ar": "أقراص + كبسولات"
+        },
+        "dose": {
+          "en": "Novaldol 1 tab q8h PRN + Gabapentin 300 mg (or Pregabalin 50–75 mg) 1 cap at bedtime, titrate cautiously to BID if needed",
+          "ar": "نوفالدول قرص كل 8 ساعات + جابابنتين 300 مجم (أو بريجابالين 50–75 مجم) كبسولة مساءً مع التدرج الحذر"
+        },
+        "frequency": {
+          "en": "q8h PRN + Nightly/BID",
+          "ar": "مسكن نهاراً + كبسولة للألم العصبي مساءً"
+        },
+        "duration": {
+          "en": "for 1–2 weeks, taper off gradually",
+          "ar": "لمدة 1–2 أسبوع مع السحب التدريجي"
+        }
+      },
+      {
+        "name": {
+          "en": "Soothing Topical Drying Lotion (+ Topical Antibiotic on Ruptured Erosions)",
+          "ar": "لوشن ملطف ومجفف للحويصلات (+ مضاد بكتيري موضعي للقرح المفتوحة)"
+        },
+        "tradeName": {
+          "en": "Calamyl / Pringo Lotion (intact vesicles) + Fucidin 2% Cream (eroded crusts)",
+          "ar": "كالاميل / برينجو لوشن (للحويصلات السليمة) + فيوسيدين 2% كريم (للبثور المفتوحة)"
+        },
+        "strength": {
+          "en": "2%",
+          "ar": "2%"
+        },
+        "form": {
+          "en": "Lotion + Cream",
+          "ar": "لوشن + كريم"
+        },
+        "dose": {
+          "en": "Dab gently onto dermatomal rash",
+          "ar": "يوضع برفق على الطفح الجلدي"
+        },
+        "frequency": {
+          "en": "twice daily",
+          "ar": "مرتين يومياً"
+        },
+        "duration": {
+          "en": "for 7–10 days until crusted",
+          "ar": "لمدة 7–10 أيام حتى تجف القشور"
+        }
+      }
+    ],
+    "investigations": {
+      "en": [
+        "Clinical diagnosis based on unilateral dermatomal vesicular eruption",
+        "Serum creatinine / eGFR in elderly (> 65 yrs) or CKD patients to adjust antiviral & gabapentinoid dosing",
+        "Evaluate for underlying immunosuppression / HIV if multidermatomal, recurrent, or severe in young patients"
+      ],
+      "ar": [
+        "التشخيص إكلينيكي بناءً على التوزيع العصبي أحادي الجانب",
+        "قياس الكرياتينين ومعدل الترشيح الكلوي (CrCl) في كبار السن ومرضى الكلى لضبط جرعة مضاد الفيروسات والجابابنتين",
+        "تقييم المناعة عند تكرار الإصابة أو انتشارها في أكثر من قطاع عصبي"
+      ]
+    },
+    "advice": {
+      "en": [
+        "Drink 2+ liters of water daily while taking Acyclovir/Valacyclovir to protect the kidneys from crystal precipitation",
+        "Keep the rash clean, dry, and covered with loose cotton clothing — vesicular fluid can transmit chickenpox (varicella) to non-immune pregnant women, newborns, and immunosuppressed contacts until all lesions have crusted over",
+        "Beware dizziness/drowsiness with Gabapentin/Pregabalin (especially in elderly patients — fall precaution)"
+      ],
+      "ar": [
+        "شرب كميات وفيرة من الماء يومياً طوال فترة تناول الأسيكلوفير/فالاسيكلوفير لحماية الكلى",
+        "إبقاء الطفح نظيفاً ومغطى بملابس قطنية فضفاضة، وتجنب مخالطة الحوامل غير المحصنات وحديثي الولادة ومرضى نقص المناعة حتى تجف جميع الحويصلات تماماً لأن السائل قد ينقل الجديري المائي",
+        "الحذر من الدوخة أو النعاس مع أدوية العصب خصوصاً لدى كبار السن لتجنب السقوط"
+      ]
+    },
+    "followUp": {
+      "en": "Review within 1 week (sooner if eye/ear symptoms appear); manage persistent pain > 90 days as Post-Herpetic Neuralgia (PHN).",
+      "ar": "مراجعة خلال أسبوع (أو فوراً عند ظهور أي أعراض بالعين أو الأذن)؛ ويُتابع الألم المستمر لأكثر من 3 أشهر كألم عصبي تالٍ للهربس."
+    },
+    "basicNotes": {
+      "en": "Topical Acyclovir cream has negligible efficacy in Herpes Zoster and is NOT recommended — full-dose systemic oral antiviral therapy is required to shorten viral shedding, accelerate healing, and reduce acute/chronic zoster pain.",
+      "ar": "كريم الأسيكلوفير الموضعي ضعيف الفعالية ولا يغني أبداً عن الأقراص الفموية بالجرعة الكاملة في الحزام الناري."
+    },
+    "ifNoResponse": {
+      "en": "Refer urgently for IV Acyclovir (10 mg/kg IV q8h) if immunocompromised, disseminated, visceral, or severe ophthalmic/CNS disease; refer refractory PHN to Neurology / Pain Clinic.",
+      "ar": "التحويل للمستشفى لإعطاء أسيكلوفير وريدي في مرضى نقص المناعة أو الإصابة المنتشرة أو العينية الشديدة، أو لعيادة المخ والأعصاب والألم عند استمرار الألم العصبي."
+    },
+    "contraindications": {
+      "en": "Unadjusted high-dose Acyclovir/Valacyclovir or Gabapentin/Pregabalin in renal impairment (causes acute crystal nephropathy and encephalopathy/myoclonus); NEVER apply topical steroids to zoster lesions; Pregabalin/Gabapentin caution in pregnancy and elderly fall-risk patients.",
+      "ar": "يُحظر إعطاء الجرعة الكاملة من الأسيكلوفير/فالاسيكلوفير أو الجابابنتين دون تعديل في مرضى القصور الكلوي (يسبب سمية كلوية وعصبية وهذيان)، ويُمنع وضع الكورتيزون الموضعي على الطفح."
+    },
+    "redFlags": {
+      "en": [
+        "Hutchinson sign: vesicles on the tip, side, or root of the nose, V1 forehead/eyelid rash, ocular pain, redness, or visual blurring (Herpes Zoster Ophthalmicus — URGENT same-day Ophthalmology referral!)",
+        "Vesicles in external auditory canal/auricle/palate WITH ipsilateral facial nerve palsy, ear pain, tinnitus, or vertigo (Ramsay Hunt Syndrome — urgent ENT referral for antiviral + systemic corticosteroid)",
+        "Disseminated zoster (> 20 vesicles outside primary/adjacent dermatomes) or immunocompromised host (Requires inpatient IV Acyclovir)",
+        "Headache, neck stiffness, photophobia, confusion, or urinary retention / sacral S2–S4 zoster (VZV meningoencephalitis / Elsberg syndrome)"
+      ],
+      "ar": [
+        "علامة هاتشينسون: ظهور حويصلات على طرف أو جانب الأنف أو الجبهة/الجفن أو احمرار وألم بالعين أو زغللة (هربس العين — تحويل عاجل في نفس اليوم لطبيب الرمد!)",
+        "حويصلات بالأذن أو القناة السمعية مع ألم بالأذن وضعف عصب الوجه السابع أو دوار (متلازمة رامزي هانت — تحويل عاجل للأنف والأذن)",
+        "انتشار أكثر من 20 حويصلة خارج القطاع العصبي المصاب أو مريض نقص مناعة (يستلزم حجز بالمستشفى وأسيكلوفير وريدي)",
+        "صداع شديد وتيبس الرقبة أو تشوش الوعي أو احتباس البول في إصابة المنطقة العجزية"
+      ]
+    },
+    "source": "Primary Care Dermatology & Egyptian Clinical Practice",
+    "lastReviewed": "2026-11",
+    "reviewStatus": "Verified"
+  },
+  {
+    "id": "derm-scabies",
+    "sectionId": "dermatology",
+    "categoryId": "dermatology",
+    "subcategory": {
+      "en": "Bacterial, Viral & Parasitic Infections",
+      "ar": "العدوى البكتيرية والفيروسية والطفيلية"
+    },
+    "title": {
+      "en": "Scabies",
+      "ar": "الجرب الجلدي (Scabies)"
+    },
+    "keywords": [
+      "scabies",
+      "sarcoptes scabiei",
+      "nocturnal itching",
+      "night itch",
+      "finger web rash",
+      "permethrin",
+      "actomethrin",
+      "sulfur ointment",
+      "benzyl benzoate",
+      "benzanil",
+      "ivermectin",
+      "ivermect",
+      "جرب",
+      "الجرب",
+      "حكة ليلية",
+      "هرش بالليل",
+      "اكتوميثرين",
+      "أكتوميثرين",
+      "مرهم كبريت",
+      "ايفرمكتين"
+    ],
+    "definition": {
+      "en": "Contagious *Sarcoptes scabiei* infestation presenting with **severe pruritus markedly worse at night and often affecting household contacts**, with excoriated papules/burrows in **interdigital finger webs, flexor wrists, axillae, periumbilical skin, beltline, buttocks, and male genitalia** (plus scalp/palms/soles in infants). **ALL household members and close contacts MUST be treated simultaneously on the same night—even if completely asymptomatic.**",
+      "ar": "عدوى طفيلية معدية تسبب **حكة عنيفة تشتد ليلاً وتصيب غالباً أكثر من فرد بالأسرة**، مع حبيبات متسحجة وأنفاق دقيقة **بين أصابع اليدين، باطن الرسغين، الإبطين، حول السرة، الخصر، الأرداف، والأعضاء التناسلية الذكرية** (وتشمل الرأس والكفين والقدمين في الرضع). **يفشل العلاج حتماً ما لم يُعالج جميع أفراد المنزل والمخالطين في نفس الليلة معاً حتى لو لم تظهر عليهم أعراض.**"
+    },
+    "dx": {
+      "en": "Classic Cutaneous Scabies Infestation",
+      "ar": "الإصابة بالجرب الجلدي"
+    },
+    "patientVariants": [
+      {
+        "id": "adults-children-over-2m",
+        "label": {
+          "en": "Adults & Children ≥ 2 Months (1st Line)",
+          "ar": "البالغون والأطفال ≥ شهرين (الخط الأول)"
+        },
+        "drugs": [
+          {
+            "name": {
+              "en": "Permethrin 5% Cream / Lotion (1st Line Scabicide — 2-Dose Regimen)",
+              "ar": "بيرميثرين 5% كريم أو لوشن (الخط الأول — على جرعتين بينهم أسبوع)"
+            },
+            "tradeName": {
+              "en": "Actomethrin 5% Cream or Lotion",
+              "ar": "أكتوميثرين 5% كريم أو لوشن"
+            },
+            "strength": {
+              "en": "5%",
+              "ar": "5%"
+            },
+            "form": {
+              "en": "Topical Cream / Lotion",
+              "ar": "كريم / لوشن موضعي"
+            },
+            "dose": {
+              "en": "Apply thoroughly onto cool dry skin from chin/neck down to soles of feet (including finger/toe webs, under trimmed nails, umbilicus, groin, buttocks; include scalp/face/ears sparing eyes/mouth in children < 2 yrs)",
+              "ar": "يدهن الجسم بالكامل على جلد جاف وبارد من الرقبة حتى باطن القدمين (شاملاً بين الأصابع وتحت الأظافر والسرة والثنايا؛ ويشمل فروة الرأس والوجه بعيداً عن العين والفم في الأطفال أقل من سنتين)"
+            },
+            "frequency": {
+              "en": "Leave on for 8–14 hours overnight, wash off in morning, and REPEAT a 2nd full application on Day 7",
+              "ar": "يُترك طوال الليل (8–14 ساعة) ثم يُغسل صباحاً، وتُكرر دهنة ثانية كاملة بعد 7 أيام بالضبط"
+            },
+            "duration": {
+              "en": "Day 1 and Day 8 (simultaneously for patient + ALL household contacts)",
+              "ar": "اليوم الأول واليوم الثامن (للمريض ولجميع أفراد المنزل في نفس الليلة)"
+            }
+          },
+          {
+            "name": {
+              "en": "Antihistamine + Bland Emollient (For Nocturnal & Post-Scabietic Pruritus)",
+              "ar": "مضاد هيستامين + مرطب مهدئ (للحكة الليلية وحكة ما بعد العلاج)"
+            },
+            "tradeName": {
+              "en": "Zyrtec 10 mg / Atarax 10–25 mg Tab (Adult) or Zyrtec Drops/Syrup (Ped) + Calamyl / Panthenol",
+              "ar": "زيرتك 10 مجم / أتاراكس 10–25 مجم مساءً (للبالغين) أو زيرتك نقط/شراب (للأطفال) + كالاميل / بانثينول"
+            },
+            "strength": {
+              "en": "10 mg",
+              "ar": "10 مجم"
+            },
+            "form": {
+              "en": "Tablet / Syrup + Lotion",
+              "ar": "أقراص / شراب + لوشن"
+            },
+            "dose": {
+              "en": "Oral antihistamine at bedtime + soothing lotion during daytime (NOT at the same time as overnight Permethrin)",
+              "ar": "مضاد الهيستامين قبل النوم + اللوشن المرطب نهاراً (وليس وقت وضع الأكتوميثرين ليلاً)"
+            },
+            "frequency": {
+              "en": "Nightly oral + daytime topical",
+              "ar": "مساءً بالفم + نهاراً موضعياً"
+            },
+            "duration": {
+              "en": "for 10–14 days",
+              "ar": "لمدة 10–14 يوماً"
+            }
+          }
+        ],
+        "basicNotes": {
+          "en": "The Day-7 repeat application of Permethrin 5% is MANDATORY because Day-1 kills live mites while newly hatched nymphs from surviving eggs emerge over the next few days.",
+          "ar": "إعادة دهان الأكتوميثرين بعد 7 أيام إلزامية للقضاء على اليرقات الحديثة التي تفقس من البيض بعد الدهنة الأولى."
+        }
+      },
+      {
+        "id": "pregnancy-lactation-neonates",
+        "label": {
+          "en": "Pregnancy, Lactation & Infants < 2 Months",
+          "ar": "الحمل والرضاعة والرضع أقل من شهرين"
+        },
+        "drugs": [
+          {
+            "name": {
+              "en": "Permethrin 5% Cream (Pregnancy / Lactation Choice) OR Precipitated Sulfur 5%–10% Ointment (Infants < 2m / Alt)",
+              "ar": "بيرميثرين 5% كريم (آمن للحمل والرضاعة) أو مرهم الكبريت المترسب 5%–10% (للرضع < شهرين أو كبديل)"
+            },
+            "tradeName": {
+              "en": "Actomethrin 5% Cream (Pregnancy/Lactation) OR Sulfur 5%–6% Ointment in Vaseline (Infants < 2 mos; 8%–10% in Adults)",
+              "ar": "أكتوميثرين 5% كريم (للحمل والرضاعة) أو تركيبة مرهم كبريت 5%–6% في فازلين (للرضع أقل من شهرين؛ 8%–10% للكبار)"
+            },
+            "strength": {
+              "en": "5% – 10%",
+              "ar": "5% – 10%"
+            },
+            "form": {
+              "en": "Topical Cream / Ointment",
+              "ar": "كريم / مرهم موضعي"
+            },
+            "dose": {
+              "en": "Permethrin (Pregnancy): apply neck-to-toes for 8–12h, wash off, repeat Day 7 (wipe nipple before breastfeeding, reapply after) | Sulfur Ointment (Infants < 2m): apply whole body nightly for 3 consecutive nights, wash off 24h after 3rd application",
+              "ar": "أكتوميثرين (الحمل): يُترك 8–12 ساعة ويُكرر بعد 7 أيام (مع غسل الحلمة قبل الرضاعة وإعادة وضع الكريم بعدها) | مرهم الكبريت (الرضع < شهرين): يدهن يومياً لـ 3 ليالٍ متتالية ويُغسل بعد 24 ساعة من الليلة الثالثة"
+            },
+            "frequency": {
+              "en": "Day 1 & Day 8 (Permethrin) OR 3 consecutive nights (Sulfur)",
+              "ar": "يوم 1 ويوم 8 (أكتوميثرين) أو 3 ليالٍ متتالية (مرهم الكبريت)"
+            },
+            "duration": {
+              "en": "Complete simultaneous household treatment",
+              "ar": "مع علاج جميع أفراد الأسرة في نفس الوقت"
+            }
+          }
+        ],
+        "basicNotes": {
+          "en": "Permethrin 5% is poorly absorbed (< 2%) and is the first-line safe treatment in pregnancy and lactation; Precipitated Sulfur 5%–6% in petrolatum is safest for neonates/infants < 2 months.",
+          "ar": "بيرميثرين 5% هو الاختيار الأول الآمن في الحمل والرضاعة لقلة امتصاصه، بينما يُفضل مرهم الكبريت 5%–6% في الرضع أقل من شهرين."
+        }
+      }
+    ],
+    "drugs": [
+      {
+        "name": {
+          "en": "Permethrin 5% Cream/Lotion (Day 1 & Day 8) + Nighttime Antihistamine",
+          "ar": "بيرميثرين 5% كريم/لوشن (اليوم 1 واليوم 8) + مضاد هيستامين ليلي"
+        },
+        "tradeName": {
+          "en": "Actomethrin 5% Cream/Lotion + Zyrtec 10 mg Tab + Calamyl Lotion",
+          "ar": "أكتوميثرين 5% كريم/لوشن + زيرتك 10 مجم + كالاميل لوشن"
+        },
+        "strength": {
+          "en": "5%",
+          "ar": "5%"
+        },
+        "form": {
+          "en": "Cream/Lotion + Tablet",
+          "ar": "كريم/لوشن + أقراص"
+        },
+        "dose": {
+          "en": "Actomethrin neck-to-toes overnight x 8–14h on Day 1 & Day 8 (ALL contacts) + Zyrtec nightly",
+          "ar": "أكتوميثرين من الرقبة للقدمين طوال الليل يوم 1 ويوم 8 لجميع المخالطين + زيرتك مساءً"
+        },
+        "frequency": {
+          "en": "2 weekly applications + nightly antihistamine",
+          "ar": "دهنتان بفاصل أسبوع + قرص مساءً"
+        },
+        "duration": {
+          "en": "2 weeks",
+          "ar": "أسبوعان"
+        }
+      }
+    ],
+    "investigations": {
+      "en": [
+        "Clinical diagnosis based on classic nocturnal pruritus, contact history, and web-space/flexural/genital papules or burrows (pathognomonic nodular scabies on scrotum/glans)",
+        "Dermoscopy (\"delta-wing jet\" sign) or mineral-oil burrow scraping microscopy if atypical"
+      ],
+      "ar": [
+        "التشخيص إكلينيكي بناءً على الحكة الليلية وإصابة المخالطين وتوزيع البثور بين الأصابع والرسغين وحول السرة (والعقيدات الحاكّة بكيس الصفن)",
+        "المنظار الجلدي (Dermoscopy) أو كشط الأنفاق الفحصي في الحالات غير النمطية"
+      ]
+    },
+    "advice": {
+      "en": [
+        "CRITICAL: Every person living in the same house (even with ZERO itching, as incubation takes 4–6 weeks) MUST apply treatment on the exact same night",
+        "Next morning after washing off treatment: machine-wash all bedsheets, pillowcases, towels, and clothes worn in the past 3 days in HOT water (≥ 60°C) and hot-dry/iron; seal non-washable blankets/stuffed toys in a tied plastic bag for at least 72 hours",
+        "Post-scabietic itching normally continues for 2–4 weeks due to allergic reaction to dead mite antigens — do NOT keep applying Actomethrin daily (causes irritant dermatitis); soothe with emollients and antihistamines"
+      ],
+      "ar": [
+        "شرط أساسي للشفاء: علاج جميع أفراد المنزل في نفس الليلة دون استثناء حتى من لا يعاني من حكة (فترة الحضانة تصل لـ 4–6 أسابيع)",
+        "صباح اليوم التالي للدهان: غسل جميع الملاءات والمناشف والملابس المستخدمة آخر 3 أيام بماء ساخن (≥ 60 درجة) وكيّها، وحفظ البطاطين أو الأشياء غير القابلة للغسل في أكياس بلاستيكية محكمة الغلق لمدة 72 ساعة على الأقل",
+        "استمرار الحكة لمدة 2–4 أسابيع بعد القضاء على الطفيل أمر طبيعي (حساسية لبقايا الطفيل الميت) — يُحذر تكرار الأكتوميثرين يومياً، ويُكتفى بالمرطبات ومضاد الهيستامين"
+      ]
+    },
+    "followUp": {
+      "en": "Re-evaluate at 2–4 weeks; treat persistent scrotal/axillary post-scabietic nodules with medium-potency topical steroid or Dermatology tacrolimus after mites are eradicated.",
+      "ar": "مراجعة بعد 2–4 أسابيع؛ وتُعالج العقيدات التحسسية المتبقية (بعد القضاء على الجرب) بكريم مضاد للالتهاب تحت إشراف الطبيب."
+    },
+    "basicNotes": {
+      "en": "If the patient washes their hands during the night after applying Permethrin 5%, they MUST immediately reapply Permethrin to their hands and finger webs.",
+      "ar": "إذا اضطر المريض لغسل يديه أثناء الليل بعد وضع الأكتوميثرين، يجب إعادة دهان اليدين وبين الأصابع فوراً."
+    },
+    "ifNoResponse": {
+      "en": "Verify simultaneous household contact treatment and laundry decontamination; for refractory adult/child (> 15 kg) cases, Oral Ivermectin (Ivermect / Iverzine 6 mg Tab — 200 mcg/kg single dose on Day 1 and Day 8) + topical Permethrin 5% is highly effective.",
+      "ar": "التأكد من علاج جميع المخالطين وتطهير المفروشات؛ وفي الحالات المستعصية (لغير الحوامل وفوق وزن 15 كجم) يُعطى إيفرمكتين فموي (إيفرزين 6 مجم بجرعة 200 ميكروجرام/كجم يوم 1 ويوم 8) مع أكتوميثرين موضعي."
+    },
+    "contraindications": {
+      "en": "Oral Ivermectin is CONTRAINDICATED in pregnancy, children < 15 kg, and breastfeeding < 1 week postpartum; AVOID Benzyl Benzoate (`Benzanil`) in infants/young children (severe irritation/neurotoxicity) and NEVER use Lindane. If secondary bacterial impetigo is present, add Mupirocin or oral Cephalexin/Hibiotic.",
+      "ar": "يُمنع الإيفرمكتين الفموي في الحمل والأطفال أقل من 15 كجم؛ ويُتجنب بنزوات البنزيل (بنزانيل) في الرضع والأطفال الصغار لشدة تهييجه وسميته العصبية. عند وجود تقيح بكتيري ثانوي يُضاف مضاد حيوي مناسب."
+    },
+    "redFlags": {
+      "en": [
+        "Thick, scaly, hyperkeratotic psoriasiform crusts on palms, soles, scalp, and elbows in elderly, debilitated, or immunocompromised patients (Crusted / Norwegian Scabies — millions of mites, high outbreak risk, urgent Dermatology referral for multi-dose oral Ivermectin + topical Permethrin + keratolytic!)",
+        "Spreading erythema, purulence, fever, or lymphangitis from scratching (Secondary bacterial cellulitis / impetigo — carries acute post-streptococcal glomerulonephritis & rheumatic fever risk in children)"
+      ],
+      "ar": [
+        "قشور سميكة متقرنة كثيفة على الكفين والقدمين وفروة الرأس في كبار السن أو ضعيفي المناعة (الجرب القشري النرويجي — شديد العدوى للغاية ويستلزم عزل وإحالة عاجلة للجلدية!)",
+        "تقيح صديدي شديد أو التهاب خلوي متمدد مع حمى نتيجة الحك (يستلزم مضاداً حيوياً فوراً لمنع مضاعفات الكلى والحمى الروماتيزمية في الأطفال)"
+      ]
+    },
+    "source": "Primary Care Dermatology & Egyptian Clinical Practice",
+    "lastReviewed": "2026-11",
+    "reviewStatus": "Verified"
+  },
+  {
+    "id": "derm-acne-vulgaris",
+    "sectionId": "dermatology",
+    "categoryId": "dermatology",
+    "subcategory": {
+      "en": "Acne & Pilosebaceous Disorders",
+      "ar": "حب الشباب واضطرابات الغدد الدهنية"
+    },
+    "title": {
+      "en": "Acne Vulgaris (Mild to Moderate)",
+      "ar": "حب الشباب (البسيط والمتوسط)"
+    },
+    "keywords": [
+      "acne",
+      "acne vulgaris",
+      "pimples",
+      "comedones",
+      "blackheads",
+      "whiteheads",
+      "adapalene",
+      "marpalene",
+      "acretin",
+      "tretinoin",
+      "benzoyl peroxide",
+      "acne-free",
+      "clindamycin gel",
+      "clindasol",
+      "doxycycline",
+      "vibramycin",
+      "tabocine",
+      "doxymycin",
+      "azaderm",
+      "azelaic acid",
+      "حب الشباب",
+      "حبوب الوجه",
+      "رؤوس سوداء",
+      "ادابالين",
+      "ماربالين",
+      "اكريتين",
+      "كلينداسول",
+      "فيبراميسين",
+      "تابوسين",
+      "ازاديرم"
+    ],
+    "definition": {
+      "en": "Chronic inflammatory pilosebaceous disorder of the face, chest, and upper back presenting with open/closed **comedones** (mild comedonal) and erythematous **papules/pustules** (mild-to-moderate inflammatory). **NEVER prescribe topical or oral antibiotics as monotherapy — ALWAYS pair with Benzoyl Peroxide and a topical retinoid to prevent *Cutibacterium acnes* resistance.**",
+      "ar": "اضطراب التهابي مزمن بالوحدات الدهنية يظهر بالوجه والصدر وأعلى الظهر في صورة **رؤوس سوداء وبيضاء** (بسيط) و**حبوب حمراء وبثور** (التهابي بسيط إلى متوسط). **يُحظر تماماً وصف المضادات الحيوية الموضعية أو الفموية منفردة — ويجب دمجها دائماً مع بنزويل بيروكسايد وريتينويد موضعي لمنع مقاومة البكتيريا.**"
+    },
+    "dx": {
+      "en": "Mild-to-Moderate Comedonal / Papulopustular Acne Vulgaris",
+      "ar": "حب الشباب البسيط إلى المتوسط"
+    },
+    "patientVariants": [
+      {
+        "id": "mild-comedonal-papular",
+        "label": {
+          "en": "Mild Comedonal / Mild Inflammatory",
+          "ar": "بسيط (رؤوس سوداء/بيضاء وحبوب محدودة)"
+        },
+        "drugs": [
+          {
+            "name": {
+              "en": "Adapalene 0.1% Gel (Nighttime Topical Retinoid — Backbone Therapy)",
+              "ar": "أدابالين 0.1% جل (ريتينويد موضعي مسائي — حجر الأساس)"
+            },
+            "tradeName": {
+              "en": "Marpalene 0.1% Gel or Adapalene 0.1% Gel",
+              "ar": "ماربالين 0.1% جل أو أدابالين 0.1% جل"
+            },
+            "strength": {
+              "en": "0.1%",
+              "ar": "0.1%"
+            },
+            "form": {
+              "en": "Topical Gel (Cream if sensitive dry skin)",
+              "ar": "جل موضعي (أو كريم للبشرة الحساسة الجافة)"
+            },
+            "dose": {
+              "en": "Apply a single PEA-SIZED dot spread thinly over the entire acne-prone facial zones 20 min after gentle washing (avoid eyelids, corners of nose, and lips)",
+              "ar": "كمية بحجم حبة البازلاء تُوزع بطبقة رقيقة على كامل المناطق المعرضة للحبوب بعد الغسيل والتجفيف بـ 20 دقيقة (بعيداً عن حول العينين والفم وزوايا الأنف)"
+            },
+            "frequency": {
+              "en": "every other night for 2 weeks, then once nightly at bedtime",
+              "ar": "ليلة بعد ليلة أول أسبوعين للتأقلم، ثم مرة يومياً مساءً بعيداً عن الضوء"
+            },
+            "duration": {
+              "en": "for 8–12 weeks minimum (then continue for maintenance)",
+              "ar": "لمدة 8–12 أسبوعاً على الأقل (ثم يُستكمل للوقاية)"
+            }
+          },
+          {
+            "name": {
+              "en": "Benzoyl Peroxide 2.5%–5% Gel (± Clindamycin 1% for Inflammatory Papules)",
+              "ar": "بنزويل بيروكسايد 2.5%–5% جل (± كليندامايسين 1% للحبوب الملتهبة)"
+            },
+            "tradeName": {
+              "en": "Acne-Free 2.5%/5% Gel (+ Clindasol 1% Gel/Solution on active red papules)",
+              "ar": "أكني فري جل (+ كلينداسول 1% جل/محلول على الحبوب الحمراء الملتهبة)"
+            },
+            "strength": {
+              "en": "2.5% – 5% / 1%",
+              "ar": "2.5% – 5% / 1%"
+            },
+            "form": {
+              "en": "Topical Gel",
+              "ar": "جل موضعي"
+            },
+            "dose": {
+              "en": "Apply thin film to inflammatory lesions + follow with oil-free non-comedogenic moisturizer & SPF 50+ sunscreen",
+              "ar": "طبقة خفيفة على أماكن الحبوب متبوعة بمرطب خفيف خالٍ من الزيوت وواقي شمس نهاري"
+            },
+            "frequency": {
+              "en": "once daily in the morning",
+              "ar": "مرة واحدة صباحاً"
+            },
+            "duration": {
+              "en": "for 8–12 weeks",
+              "ar": "لمدة 8–12 أسبوعاً"
+            }
+          }
+        ],
+        "basicNotes": {
+          "en": "In pregnancy or lactation (where retinoids are strictly contraindicated), use Azelaic Acid 20% Cream (Azaderm Cream) BID — safe in pregnancy and treats both acne and post-inflammatory hyperpigmentation.",
+          "ar": "في الحمل أو التخطيط للحمل (حيث تُمنع الريتينويدات تماماً)، يُستخدم حمض الأزيليك 20% (أزاديرم كريم) مرتين يومياً بأمان لعلاج الحبوب وآثارها التصبغية."
+        }
+      },
+      {
+        "id": "moderate-inflammatory",
+        "label": {
+          "en": "Moderate Papulopustular (Oral + Topical)",
+          "ar": "التهابي متوسط أو بالظهر والصدر"
+        },
+        "drugs": [
+          {
+            "name": {
+              "en": "Oral Doxycycline 100 mg (Anti-Inflammatory Tetracycline)",
+              "ar": "دوكسيسيكلين 100 مجم فموياً (مضاد حيوي ومضاد للالتهاب)"
+            },
+            "tradeName": {
+              "en": "Tabocine, Vibramycin, or Doxymycin 100 mg Cap",
+              "ar": "تابوسين أو فيبراميسين أو دوكسيميسين 100 مجم كبسول"
+            },
+            "strength": {
+              "en": "100 mg",
+              "ar": "100 مجم"
+            },
+            "form": {
+              "en": "Capsule",
+              "ar": "كبسولات"
+            },
+            "dose": {
+              "en": "1 capsule swallowed after a meal with a FULL glass of water; remain upright for ≥ 30 minutes (prevents pill esophagitis)",
+              "ar": "كبسولة بعد الأكل مع كوب ماء كامل، والبقاء جالساً/قائماً لمدة 30 دقيقة على الأقل لمنع تقرح المريء"
+            },
+            "frequency": {
+              "en": "once or twice daily",
+              "ar": "مرة إلى مرتين يومياً"
+            },
+            "duration": {
+              "en": "for 6–12 weeks MAXIMUM (always discontinue oral antibiotic by 12 weeks and maintain on Adapalene)",
+              "ar": "لمدة 6–12 أسبوعاً بحد أقصى (ثم يُوقف المضاد الفموي ويُستمر على الأدابالين الموضعي)"
+            }
+          },
+          {
+            "name": {
+              "en": "Nighttime Adapalene 0.1% Gel + Morning Benzoyl Peroxide Gel",
+              "ar": "أدابالين 0.1% جل مساءً + بنزويل بيروكسايد جل صباحاً (إلزامي مع الدوكسيسيكلين)"
+            },
+            "tradeName": {
+              "en": "Marpalene 0.1% Gel (Night) + Acne-Free Gel (Morning)",
+              "ar": "ماربالين 0.1% جل (مساءً) + أكني فري جل (صباحاً)"
+            },
+            "strength": {
+              "en": "0.1% / 2.5%–5%",
+              "ar": "0.1% / 2.5%–5%"
+            },
+            "form": {
+              "en": "Topical Gels",
+              "ar": "جل موضعي"
+            },
+            "dose": {
+              "en": "Pea-sized Adapalene nightly + thin Benzoyl Peroxide morning + SPF 50+ oil-free sunscreen",
+              "ar": "طبقة بحجم البازلاء من ماربالين ليلاً + أكني فري صباحاً + واقي شمس غير دهني"
+            },
+            "frequency": {
+              "en": "Morning & Night",
+              "ar": "صباحاً ومساءً"
+            },
+            "duration": {
+              "en": "12 weeks, then continue Adapalene maintenance",
+              "ar": "12 أسبوعاً ثم الاستمرار على ماربالين للوقاية"
+            }
+          }
+        ],
+        "basicNotes": {
+          "en": "Combining Benzoyl Peroxide + Adapalene alongside oral Doxycycline prevents bacterial resistance and sustains clearance once Doxycycline stops.",
+          "ar": "إضافة بنزويل بيروكسايد وأدابالين بجانب الدوكسيسيكلين ضرورية لمنع المقاومة البكتيرية ومنع انتكاس الحبوب بعد إيقاف الكبسولات."
+        }
+      }
+    ],
+    "drugs": [
+      {
+        "name": {
+          "en": "Adapalene 0.1% Gel (Night) + Benzoyl Peroxide Gel (Morning) ± Oral Doxycycline 100 mg (If Moderate)",
+          "ar": "أدابالين 0.1% جل مساءً + بنزويل بيروكسايد صباحاً (± دوكسيسيكلين 100 مجم للحالات المتوسطة)"
+        },
+        "tradeName": {
+          "en": "Marpalene 0.1% Gel + Acne-Free Gel (± Tabocine / Vibramycin 100 mg Cap)",
+          "ar": "ماربالين 0.1% جل + أكني فري جل (± تابوسين / فيبراميسين 100 مجم كبسول)"
+        },
+        "strength": {
+          "en": "0.1% / 100 mg",
+          "ar": "0.1% / 100 مجم"
+        },
+        "form": {
+          "en": "Topical Gel ± Capsule",
+          "ar": "جل موضعي ± كبسولات"
+        },
+        "dose": {
+          "en": "Pea-sized nightly + BPO AM (± Doxycycline 100 mg OD–BID with water)",
+          "ar": "دهان ليلي ونهاري (± كبسولة يومياً مع كوب ماء)"
+        },
+        "frequency": {
+          "en": "Daily regimen",
+          "ar": "نظام يومي"
+        },
+        "duration": {
+          "en": "8–12 weeks",
+          "ar": "8–12 أسبوعاً"
+        }
+      }
+    ],
+    "investigations": {
+      "en": [
+        "Clinical diagnosis (grade comedones, papules/pustules, nodules, truncal extent, and scarring)",
+        "Pelvic ultrasound + Free/Total Testosterone, DHEA-S, LH/FSH, Prolactin ONLY in females with irregular menses, hirsutism, or abrupt treatment-resistant lower-face acne (PCOS / hyperandrogenism)"
+      ],
+      "ar": [
+        "التشخيص إكلينيكي وتحديد الدرجة (كوميدونات، بثور التهابية، عقيدات، أو ندبات)",
+        "سونار حوض وتحاليل هرمونات (تستوستيرون، LH/FSH، برولاكتين) فقط للسيدات المصابات باضطراب الدورة أو زيادة الشعر (متلازمة تكيس المبايض PCOS)"
+      ]
+    },
+    "advice": {
+      "en": [
+        "Set realistic expectations: visible acne improvement takes 6–8 weeks, with mild dryness/purging possible in weeks 2–3",
+        "Wash face gently twice daily with a mild foaming cleanser; NEVER squeeze or pick pimples (primary preventable cause of permanent pitting scars and dark spots)",
+        "Use exclusively \"non-comedogenic / oil-free\" moisturizers, sunscreens (mandatory with retinoids & Doxycycline due to photosensitivity), and cosmetics; note Benzoyl Peroxide bleaches colored towels/pillowcases"
+      ],
+      "ar": [
+        "توضيح أن التحسن الملحوظ في حب الشباب يبدأ بعد 6–8 أسابيع من الانتظام على العلاج، مع احتمال حدوث جفاف خفيف أول أسبوعين",
+        "غسل الوجه بلطف مرتين يومياً بغسول مناسب، والامتناع التام عن عصر أو العبث بالحبوب لتفادي الندبات الدائمة والتصبغات",
+        "استخدام مرطب وواقي شمس مكتوب عليهما (Oil-free / Non-comedogenic) يومياً لتجنب حساسية الشمس، مع الانتباه أن بنزويل بيروكسايد قد يبهت ألوان المناشف وأكياس الوسائد"
+      ]
+    },
+    "followUp": {
+      "en": "Reassess at 6–8 weeks; stop oral antibiotic by 12 weeks and maintain long-term clearance on nightly Adapalene.",
+      "ar": "مراجعة بعد 6–8 أسابيع؛ يُوقف المضاد الحيوي الفموي بحلول الأسبوع 12 مع الاستمرار الوقائي على ماربالين مساءً."
+    },
+    "basicNotes": {
+      "en": "Check medication list for drug-induced acneiform eruptions: systemic/topical corticosteroids, high-dose Vitamin B12 injections (`Betolvex` / `Depovit` — very common in Egypt!), anabolic steroids, lithium, and phenytoin.",
+      "ar": "راجع الأدوية المسببة لطفح شبيه بحب الشباب وأشهرها في مصر: حقن فيتامين ب12 المتكررة بجرعات عالية (بيتولفكس / ديبوفيت)، الكورتيزون، والهرمونات البنائية."
+    },
+    "ifNoResponse": {
+      "en": "Refer to Dermatology for supervised oral Isotretinoin (`Netlook` / `Roaccutane` — requires baseline & periodic lipid panel, LFTs, and strict pregnancy prevention) or hormonal anti-androgen therapy (`Yasmin` / Spironolactone) in females.",
+      "ar": "الإحالة لأخصائي الجلدية لتقييم العلاج بـ الإيزوتريتينوين الفموي (نت لوك / رواكيوتان — تحت متابعة تحاليل الدهون والكبد ومنع الحمل الصارم) أو العلاج الهرموني للسيدات."
+    },
+    "contraindications": {
+      "en": "PREGNANCY CONTRAINDICATION: Topical retinoids (`Adapalene`, `Marpalene`, `Acretin`), oral `Doxycycline`, and oral `Isotretinoin` are STRICTLY CONTRAINDICATED in pregnancy and women planning pregnancy. NEVER co-prescribe oral `Doxycycline`/Tetracyclines with oral `Isotretinoin` (causes pseudotumor cerebri / benign intracranial hypertension). Avoid Doxycycline in children < 8 years and take with calcium/iron separated by ≥ 2 hours.",
+      "ar": "تحذير صارم في الحمل: تُمنع الريتينويدات الموضعية (ماربالين، أكريتين) والدوكسيسيكلين والإيزوتريتينوين الفموي منعاً باتاً في الحمل أو التخطيط له. كما يُحظر الجمع بين الدوكسيسيكلين والإيزوتريتينوين نهائياً (خطر ارتفاع ضغط المخ الحميد)، ويُفصل الدوكسيسيكلين عن الكالسيوم والحديد بساعتين."
+    },
+    "redFlags": {
+      "en": [
+        "Deep painful nodules (> 5 mm), fluctuant cysts, sinus tracts, or active atrophic/keloid scarring (Severe Nodulocystic Acne — refer promptly to Dermatology to prevent permanent facial scarring)",
+        "Abrupt ulcerative necrotic plaques on chest/back with fever, leukocytosis, and arthralgia (Acne fulminans — urgent Dermatology care)",
+        "Rapidly progressive virilization, voice deepening, or severe hirsutism in a female (Screen for androgen-secreting ovarian/adrenal tumor)",
+        "Severe headache, pulsatile tinnitus, or transient visual obscurations on Tetracycline/Retinoid therapy (Idiopathic Intracranial Hypertension — stop drugs immediately!)"
+      ],
+      "ar": [
+        "عقيدات عميقة مؤلمة أو تكيسات أو بداية تكوّن حفر وندبات دائمة بالوجه (حب شباب تكيسي شديد — يُحوّل مبكراً لأخصائي الجلدية)",
+        "تقرحات حادة مفاجئة بالصدر والظهر مصحوبة بحمى وآلام شديدة بالمفاصل (Acne fulminans — طوارئ جلدية)",
+        "ظهور سريع لعلامات الذكورة أو خشونة الصوت والشعرانية الشديدة لدى الإناث (استبعاد أورام الغدة الكظرية أو المبيض)",
+        "صداع شديد مع زغللة أو طنين نابض أثناء تناول التتراسيكلينات أو مشتقات فيتامين أ (ارتفاع ضغط المخ — إيقاف فوري للدواء!)"
+      ]
+    },
+    "source": "Primary Care Dermatology & Egyptian Clinical Practice",
+    "lastReviewed": "2026-11",
+    "reviewStatus": "Verified"
+  },
+  {
+    "id": "derm-acute-urticaria",
+    "sectionId": "dermatology",
+    "categoryId": "dermatology",
+    "subcategory": {
+      "en": "Eczema & Allergic Dermatoses",
+      "ar": "الإكزيما والالتهابات التحسسية"
+    },
+    "title": {
+      "en": "Acute Urticaria (Hives)",
+      "ar": "الأرتكاريا الحادة (طفح الشرى التحسسي)"
+    },
+    "keywords": [
+      "acute urticaria",
+      "urticaria",
+      "hives",
+      "wheals",
+      "angioedema",
+      "allergic rash",
+      "fexofenadine",
+      "telfast",
+      "fexon",
+      "cetirizine",
+      "zyrtec",
+      "alerid",
+      "loratadine",
+      "claritine",
+      "lorano",
+      "desloratadine",
+      "aerius",
+      "desa",
+      "solupred",
+      "predsol",
+      "pringo",
+      "ارتكاريا",
+      "أرتكاريا",
+      "حساسية جلدية",
+      "شري",
+      "درن جلدية",
+      "تلفاست",
+      "زيرتك",
+      "كلاريتين",
+      "سولوبريد",
+      "برينجو"
+    ],
+    "definition": {
+      "en": "Acute mast-cell–mediated eruption (< 6 weeks duration) characterized by **pruritic, erythematous, edematous wheals (hives) that blanch on diascopy and migrate—with each individual wheal resolving completely within < 24 hours without bruising**. **Check airway, breathing, voice, tongue/lips, and blood pressure FIRST to rule out life-threatening anaphylaxis.**",
+      "ar": "طفح تحسسي حاد (أقل من 6 أسابيع) يتميز بظهور **انتفاخات جلدية حمراء شديدة الحكة (درن/شَرَى) تبهت بالضغط وتتنقل، بحيث تختفي كل بقعة منفردة خلال أقل من 24 ساعة دون ترك كدمات**. **يجب فحص مجرى الهواء والصوت واللسان وضغط الدم فوراً في البداية لاستبعاد الحساسية المفرطة (Anaphylaxis).**"
+    },
+    "dx": {
+      "en": "Acute Uncomplicated Urticaria (Without Anaphylaxis)",
+      "ar": "أرتكاريا حادة غير مصحوبة بصدمة تحسسية"
+    },
+    "patientVariants": [
+      {
+        "id": "adult",
+        "label": {
+          "en": "Adult",
+          "ar": "البالغين"
+        },
+        "drugs": [
+          {
+            "name": {
+              "en": "2nd-Generation Non-Sedating H1 Antihistamine (1st Line Regular Therapy)",
+              "ar": "مضاد هيستامين الجيل الثاني غير المسبب للنعاس (العلاج الأساسي بانتظام)"
+            },
+            "tradeName": {
+              "en": "Telfast / Fexon 180 mg Tab OR Zyrtec / Alerid 10 mg Tab OR Claritine / Lorano 10 mg Tab",
+              "ar": "تلفاست / فيكسون 180 مجم أو زيرتك / أليريد 10 مجم أو كلاريتين / لورانو 10 مجم أقراص"
+            },
+            "strength": {
+              "en": "180 mg or 10 mg",
+              "ar": "180 مجم أو 10 مجم"
+            },
+            "form": {
+              "en": "Tablet",
+              "ar": "أقراص"
+            },
+            "dose": {
+              "en": "1 tablet scheduled daily (not just PRN; may increase up to 2x daily [e.g., morning & evening] if wheals persist)",
+              "ar": "قرص واحد يومياً بانتظام (وليس عند اللزوم فقط؛ ويمكن مضاعفة الجرعة لمرتين يومياً في الحالات المقاومة)"
+            },
+            "frequency": {
+              "en": "once daily (up to BID if refractory)",
+              "ar": "مرة يومياً (وحتى مرتين عند الحاجة)"
+            },
+            "duration": {
+              "en": "for 7–14 days",
+              "ar": "لمدة 7–14 يوماً"
+            }
+          },
+          {
+            "name": {
+              "en": "Short Oral Prednisolone Rescue (ONLY for Severe Widespread Acute Flare / Lip Edema Without Airway Compromise)",
+              "ar": "بريدنيزولون فموي قصير (فقط للنوبات الحادة الشديدة المنتشرة بدون ضيق تنفس)"
+            },
+            "tradeName": {
+              "en": "Solupred 20 mg Orodispersible Tab (or Hostacortin-H 5 mg Tab)",
+              "ar": "سولوبريد 20 مجم أقراص قابلة للذوبان"
+            },
+            "strength": {
+              "en": "20 mg",
+              "ar": "20 مجم"
+            },
+            "form": {
+              "en": "Tablet",
+              "ar": "أقراص"
+            },
+            "dose": {
+              "en": "1–2 tablets (20–40 mg) dissolved in water after breakfast",
+              "ar": "قرص إلى قرصين (20–40 مجم) صباحاً بعد الإفطار"
+            },
+            "frequency": {
+              "en": "once daily in the morning",
+              "ar": "مرة واحدة صباحاً"
+            },
+            "duration": {
+              "en": "for 3–5 days ONLY (no taper needed for ≤ 5 days)",
+              "ar": "لمدة 3–5 أيام فقط (لا يحتاج لسحب تدريجي خلال هذه المدة القصيرة)"
+            }
+          },
+          {
+            "name": {
+              "en": "Cooling Antipruritic Lotion",
+              "ar": "لوشن ملطف ومبرد للحكة"
+            },
+            "tradeName": {
+              "en": "Pringo Lotion or Calamyl Lotion",
+              "ar": "برينجو لوشن أو كالاميل لوشن"
+            },
+            "strength": {
+              "en": "Standard",
+              "ar": "قياسي"
+            },
+            "form": {
+              "en": "Topical Lotion",
+              "ar": "لوشن موضعي"
+            },
+            "dose": {
+              "en": "Apply thin cooling layer over itchy areas",
+              "ar": "طبقة خفيفة على أماكن الحكة"
+            },
+            "frequency": {
+              "en": "2–3 times daily PRN",
+              "ar": "2–3 مرات يومياً عند اللزوم"
+            },
+            "duration": {
+              "en": "for 5–7 days",
+              "ar": "لمدة 5–7 أيام"
+            }
+          }
+        ],
+        "basicNotes": {
+          "en": "EAACI/WAO guidelines recommend regular daily 2nd-generation H1 antihistamines (with up-dosing up to 4-fold if needed) rather than sedating 1st-gen antihistamines or prolonged steroids.",
+          "ar": "توصي الإرشادات العالمية بالانتظام اليومي على مضادات الهيستامين من الجيل الثاني بدلاً من الجيل الأول المسبب للنعاس أو الكورتيزون المطول."
+        }
+      },
+      {
+        "id": "pediatric",
+        "label": {
+          "en": "Pediatric",
+          "ar": "الأطفال"
+        },
+        "drugs": [
+          {
+            "name": {
+              "en": "Pediatric 2nd-Gen Antihistamine (Cetirizine or Desloratadine)",
+              "ar": "مضاد هيستامين الجيل الثاني للأطفال (سيتريزين أو ديسلوراتادين)"
+            },
+            "tradeName": {
+              "en": "Zyrtec / Histazine-1 Drops or Syrup (≥ 6 mos) OR Aerius / Desa Syrup (≥ 1 yr)",
+              "ar": "زيرتك / هيستازين-1 نقط أو شراب (فوق 6 شهور) أو إيريوس / ديسا شراب (فوق سنة)"
+            },
+            "strength": {
+              "en": "1 mg/ml (Zyrtec) or 2.5 mg/5ml (Aerius)",
+              "ar": "1 مجم/مل أو 2.5 مجم/5 مل"
+            },
+            "form": {
+              "en": "Oral Drops / Syrup",
+              "ar": "نقط أو شراب"
+            },
+            "dose": {
+              "en": "Zyrtec: 2.5 ml [2.5 mg] OD (6m–2y), 2.5 ml BID or 5 ml OD (2–6y), 5–10 ml OD (>6y) | Aerius: 2.5 ml OD (1–5y), 5 ml OD (6–11y)",
+              "ar": "زيرتك: 2.5 مل مرة يومياً (6 شهور–سنتين)، 5 مل يومياً (2–6 سنوات)، 5–10 مل يومياً (فوق 6 سنوات)"
+            },
+            "frequency": {
+              "en": "Once daily (regularly)",
+              "ar": "مرة يومياً بانتظام"
+            },
+            "duration": {
+              "en": "for 5–10 days",
+              "ar": "لمدة 5–10 أيام"
+            }
+          },
+          {
+            "name": {
+              "en": "Oral Prednisolone Syrup (ONLY for Severe Generalized Flare Without Anaphylaxis) + Pringo Lotion",
+              "ar": "بريدنيزولون شراب (للنوبات الشديدة المنتشرة فقط) + برينجو لوشن"
+            },
+            "tradeName": {
+              "en": "Predsol or Xilone Syrup (5 mg/5ml) + Pringo Lotion",
+              "ar": "بريدسول أو زيلون شراب (5 مجم/5 مل) + برينجو لوشن"
+            },
+            "strength": {
+              "en": "5 mg/5ml",
+              "ar": "5 مجم/5 مل"
+            },
+            "form": {
+              "en": "Syrup + Lotion",
+              "ar": "شراب + لوشن"
+            },
+            "dose": {
+              "en": "Prednisolone: 1 mg/kg once daily in morning after food (max 40 mg/day) if severe | Pringo Lotion BID–TID",
+              "ar": "بريدنيزولون: 1 مجم/كجم مرة صباحاً بعد الأكل (بحد أقصى 40 مجم) عند الشدة فقط | برينجو لوشن مرتين"
+            },
+            "frequency": {
+              "en": "Once morning (steroid) + BID lotion",
+              "ar": "مرة صباحاً + لوشن مرتين"
+            },
+            "duration": {
+              "en": "3 days max for steroid",
+              "ar": "3 أيام بحد أقصى للكورتيزون"
+            }
+          }
+        ],
+        "basicNotes": {
+          "en": "In children, viral upper respiratory or gastrointestinal infections are the #1 cause of acute urticaria (often misattributed to food unless reproducible within 1–2h of ingestion).",
+          "ar": "العدوى الفيروسية البسيطة (نزلات البرد أو النزلات المعوية) هي السبب رقم 1 للأرتكاريا الحادة في الأطفال."
+        }
+      }
+    ],
+    "drugs": [
+      {
+        "name": {
+          "en": "2nd-Generation H1 Antihistamine + Soothing Lotion (± 3–5 Day Oral Prednisolone if Severe)",
+          "ar": "مضاد هيستامين الجيل الثاني + لوشن ملطف (± بريدنيزولون 3–5 أيام عند الشدة)"
+        },
+        "tradeName": {
+          "en": "Telfast 180 mg / Zyrtec 10 mg Tab + Pringo Lotion (± Solupred 20 mg Tab x 3–5d)",
+          "ar": "تلفاست 180 مجم / زيرتك 10 مجم + برينجو لوشن (± سولوبريد 20 مجم لمدة 3–5 أيام)"
+        },
+        "strength": {
+          "en": "180 mg / 10 mg",
+          "ar": "180 مجم / 10 مجم"
+        },
+        "form": {
+          "en": "Tablet + Lotion",
+          "ar": "أقراص + لوشن"
+        },
+        "dose": {
+          "en": "Antihistamine OD–BID x 7–14d + Pringo BID",
+          "ar": "قرص يومياً لمدة 7–14 يوماً + لوشن مرتين"
+        },
+        "frequency": {
+          "en": "Daily scheduled",
+          "ar": "يومياً بانتظام"
+        },
+        "duration": {
+          "en": "7–14 days",
+          "ar": "7–14 يوماً"
+        }
+      }
+    ],
+    "investigations": {
+      "en": [
+        "NO routine blood tests or extensive food allergy panels are indicated for a single episode of acute uncomplicated urticaria (< 6 weeks)",
+        "Focused history for triggers: recent viral infection, NSAIDs/antibiotics, insect stings, or immediate (< 2h) IgE food reaction; CBC + ESR/CRP + TSH only if chronic (> 6 weeks) or vasculitic features"
+      ],
+      "ar": [
+        "لا داعي لعمل تحاليل حساسية موسعة أو فحوصات معملية روتينية في النوبة الحادة البسيطة (أقل من 6 أسابيع)",
+        "مراجعة التاريخ المرضي للمحفزات (عدوى فيروسية، مسكنات ومضادات حيوية، لدغ حشرات، أو أطعمة حديثة خلال ساعتين)؛ وتُطلب صورة دم وسرعة ترسيب وغدة درقية فقط إذا أصبحت مزمنة (> 6 أسابيع)"
+      ]
+    },
+    "advice": {
+      "en": [
+        "Take the antihistamine on a regular daily schedule for 7–14 days rather than waiting for new hives to erupt",
+        "Strictly avoid NSAIDs (`Brufen`, `Cataflam`, `Voltaren`, `Aspirin` — use `Paracetamol` cautiously if needed for fever/pain), hot showers, tight clothing, and alcohol/stress triggers",
+        "Go to the nearest ER immediately if lip/tongue/throat swelling, voice change, breathing difficulty, or dizziness occurs"
+      ],
+      "ar": [
+        "تناول مضاد الهيستامين بانتظام يومياً وليس عند ظهور الطفح فقط لمنع خروج الهيستامين الجديد",
+        "الامتناع التام عن المسكنات غير الستيرويدية (بروفين، كتافلام، فولتارين، أسبرين) لأنها تزيد الأرتكاريا وتورم الوجه بشدة، وتجنب الحمامات الساخنة والملابس الضيقة",
+        "التوجه للطوارئ فوراً في حال حدوث تورم بالشفتين أو اللسان أو بحة بالصوت أو ضيق تنفس أو دوخة"
+      ]
+    },
+    "followUp": {
+      "en": "Follow up if symptoms persist beyond 2 weeks; classify as Chronic Spontaneous Urticaria if wheals recur for ≥ 6 weeks and refer to Dermatology / Allergy.",
+      "ar": "متابعة إذا استمر الطفح لأكثر من أسبوعين؛ وإذا تجاوز 6 أسابيع تُصنف كأرتكاريا مزمنة وتُحوّل لأخصائي الجلدية والمناعة."
+    },
+    "basicNotes": {
+      "en": "Isolated angioedema (lip/tongue swelling) WITHOUT itchy hives in a patient taking an ACE inhibitor (`Capoten`, `Tritace`, `Coveram`, `Zestril`) is bradykinin-mediated — STOP the ACE inhibitor permanently!",
+      "ar": "تورم الشفتين أو اللسان بدون طفح أرتكاريا حاكّ في مريض يتناول مثبطات الإنزيم المحول (مثل كابوتين، تريتاس، كوفيرام) سببه البراديكينين — يجب إيقاف الدواء نهائياً واستبداله ببديل آمن."
+    },
+    "ifNoResponse": {
+      "en": "Up-dose standard 2nd-generation antihistamine (e.g., Cetirizine 10 mg BID or Fexofenadine 180 mg BID) and refer chronic/refractory cases (> 6 weeks) to Dermatology/Allergy.",
+      "ar": "رفع جرعة مضاد الهيستامين من الجيل الثاني لمرتين يومياً، وتحويل الحالات المستمرة لأكثر من 6 أسابيع لأخصائي الجلدية والحساسية."
+    },
+    "contraindications": {
+      "en": "AVOID NSAIDs/Aspirin and ACE inhibitors in urticaria/angioedema; avoid long-term or repeated IM depot corticosteroids (`Diprofos` / `Kenacort`) for benign urticaria. Note: Cetirizine and Loratadine are preferred antihistamines when needed in pregnancy.",
+      "ar": "تُمنع المسكنات (NSAIDs) والأسبرين ومثبطات ACE، كما يُحذر استخدام حقن الكورتيزون طويلة المفعول (ديبروفوس / كيناكورت) في الأرتكاريا. السيتريزين واللوراتادين هما الأكثر أماناً عند الضرورة أثناء الحمل."
+    },
+    "redFlags": {
+      "en": [
+        "ANAPHYLAXIS: Stridor, hoarse voice, tongue/pharyngeal swelling, wheezing/dyspnea, hypotension, syncope, or persistent vomiting/cramps — GIVE IM ADRENALINE 1:1000 IMMEDIATELY into mid-outer thigh (Adult: 0.3–0.5 mg; Child: 0.01 mg/kg)!",
+        "Individual lesions lasting > 24 hours in the exact same spot, painful/burning rather than itchy, or resolving with residual purpura/bruising (Urticarial Vasculitis — refer for biopsy & autoimmune workup)",
+        "High fever, arthralgia, lymphadenopathy, or recent drug start 1–6 weeks prior with facial edema & eosinophilia (Serum sickness–like reaction / DRESS syndrome — stop culprit drug immediately!)"
+      ],
+      "ar": [
+        "الحساسية المفرطة (Anaphylaxis): بحة الصوت، اختناق، تورم اللسان أو الحلق، تزييق بالصدر، هبوط الضغط أو الإغماء — يُعطى أدرينالين عضل في الفخذ فوراً (1:1000 بجرعة 0.3–0.5 مجم للبالغ؛ 0.01 مجم/كجم للطفل)!",
+        "بقاء البقعة الواحدة في نفس مكانها لأكثر من 24 ساعة مع ألم حارق أو ترك كدمات وبقع أرجوانية مكانها (التهاب الأوعية الدموية الأرتكاري Urticarial vasculitis)",
+        "حمى شديدة وتضخم الغدد الليمفاوية وتورم الوجه بعد 1–6 أسابيع من بدء دواء جديد مثل أدوية الصرع أو النقرس (متلازمة DRESS الدوائية الخطيرة — إيقاف الدواء وتقييم مستشفى فوري!)"
+      ]
+    },
+    "source": "Primary Care Dermatology & Egyptian Clinical Practice",
+    "lastReviewed": "2026-11",
+    "reviewStatus": "Verified"
   }
 ]
