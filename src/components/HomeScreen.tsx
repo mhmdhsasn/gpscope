@@ -174,11 +174,11 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
       />
 
       {/* Body */}
-      <div className="max-w-xl mx-auto px-4 py-5 space-y-6">
+      <div className="max-w-xl mx-auto px-4 pt-2 pb-6 space-y-6">
         {normalizedQuery ? (
           /* Live Search Results */
           <section aria-label={t(UI_STRINGS.home.searchResultsHeading)} className="space-y-2">
-            <h2 className="text-[22px] font-bold text-[var(--ink)]">
+            <h2 className="text-lg font-semibold text-[var(--ink)]">
               {t(UI_STRINGS.home.searchResultsHeading)}
             </h2>
 
@@ -216,7 +216,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
                         aria-pressed={isSaved}
                         className={`min-h-[44px] min-w-[44px] inline-flex items-center justify-center rounded-[8px] shrink-0 ${
                           isSaved
-                            ? 'text-[var(--teal)]'
+                            ? 'text-[var(--teal)] dark:text-[var(--teal-deep)]'
                             : 'text-[var(--muted)] hover:text-[var(--ink)]'
                         }`}
                       >
@@ -232,7 +232,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
           <>
             {/* 1. Sections: Clean Single-Column Vertical List (No Chevrons) */}
             <section aria-labelledby="sections-heading" className="space-y-3">
-              <h2 id="sections-heading" className="text-[22px] font-bold text-[var(--ink)]">
+              <h2 id="sections-heading" className="text-lg font-semibold text-[var(--ink)]">
                 {t(UI_STRINGS.home.sectionsHeading)}
               </h2>
 
@@ -254,7 +254,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
                         aria-hidden="true"
                         className="w-5 h-5 text-[var(--teal-deep)] shrink-0"
                       />
-                      <span className="text-base font-bold leading-snug break-words">
+                      <span className="text-base font-semibold leading-snug break-words">
                         {getBranchName(section)}
                       </span>
                     </button>
@@ -268,7 +268,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
               <section aria-labelledby="recently-viewed-heading" className="space-y-2">
                 <h2
                   id="recently-viewed-heading"
-                  className="text-[20px] font-bold text-[var(--ink)]"
+                  className="text-lg font-semibold text-[var(--ink)]"
                 >
                   {t(UI_STRINGS.home.recentlyViewedHeading)}
                 </h2>

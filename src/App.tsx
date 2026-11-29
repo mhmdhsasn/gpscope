@@ -13,6 +13,7 @@ import { FavoritesScreen } from './components/FavoritesScreen';
 import { CalculatorsScreen } from './components/CalculatorsScreen';
 import { DrugsScreen } from './components/DrugsScreen';
 import { SettingsScreen } from './components/SettingsScreen';
+import { InstallPromptBanner } from './components/InstallPromptBanner';
 
 const CLINICAL_CASES = casesData as ClinicalCase[];
 
@@ -323,6 +324,8 @@ const GPScopeShell: React.FC = () => {
           </div>
         </div>
       )}
+
+      <InstallPromptBanner />
 
       <BottomNav
         activeTab={isSettingsOpen ? null : activeTab}

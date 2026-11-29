@@ -80,10 +80,10 @@ export const DrugsScreen: React.FC<DrugsScreenProps> = ({ onOpenSettings }) => {
   return (
     <div>
       {/* Teal Header with Settings Gear Icon & Instant Search Bar */}
-      <header className="bg-[var(--teal)] text-white px-4 pt-4 pb-5">
-        <div className="max-w-xl mx-auto space-y-3.5">
-          <div className="flex items-center justify-between gap-3">
-            <h1 className="text-[24px] font-bold leading-tight">
+      <header className="bg-[#0F766E] text-white px-4 pt-3 pb-4">
+        <div className="max-w-xl mx-auto space-y-3">
+          <div className="h-10 flex items-center justify-between gap-3">
+            <h1 className="text-[22px] font-semibold leading-tight">
               {t(UI_STRINGS.drugs.title)}
             </h1>
 
@@ -91,7 +91,7 @@ export const DrugsScreen: React.FC<DrugsScreenProps> = ({ onOpenSettings }) => {
               type="button"
               onClick={onOpenSettings}
               aria-label="Settings"
-              className="min-h-[44px] min-w-[44px] inline-flex items-center justify-center rounded-[8px] border border-white/35 text-white hover:bg-white/10 focus-visible:outline-white"
+              className="min-h-[44px] min-w-[44px] inline-flex items-center justify-center rounded-[10px] text-white hover:bg-white/10 focus-visible:bg-white/10 focus-visible:outline-white"
             >
               <Settings className="w-5 h-5" />
             </button>

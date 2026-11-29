@@ -35,9 +35,9 @@ export const FavoritesScreen: React.FC<FavoritesScreenProps> = ({
   return (
     <div>
       {/* Teal Header with Settings Gear Icon */}
-      <header className="bg-[var(--teal)] text-white px-4 py-4">
-        <div className="max-w-xl mx-auto flex items-center justify-between gap-3">
-          <h1 className="text-[24px] font-bold leading-tight">
+      <header className="h-16 bg-[#0F766E] text-white px-4 flex items-center">
+        <div className="w-full max-w-xl mx-auto flex items-center justify-between gap-3">
+          <h1 className="text-[22px] font-semibold leading-tight">
             {t(UI_STRINGS.favorites.title)}
           </h1>
 
@@ -45,7 +45,7 @@ export const FavoritesScreen: React.FC<FavoritesScreenProps> = ({
             type="button"
             onClick={onOpenSettings}
             aria-label="Settings"
-            className="min-h-[44px] min-w-[44px] inline-flex items-center justify-center rounded-[8px] border border-white/35 text-white hover:bg-white/10 focus-visible:outline-white"
+            className="min-h-[44px] min-w-[44px] inline-flex items-center justify-center rounded-[10px] text-white hover:bg-white/10 focus-visible:bg-white/10 focus-visible:outline-white"
           >
             <Settings className="w-5 h-5" />
           </button>
@@ -88,7 +88,7 @@ export const FavoritesScreen: React.FC<FavoritesScreenProps> = ({
                   onClick={() => handleRemove(condition.id)}
                   aria-label={t(UI_STRINGS.section.unsaveCondition)}
                   aria-pressed={true}
-                  className="min-h-[44px] min-w-[44px] inline-flex items-center justify-center rounded-[8px] text-[var(--teal)] shrink-0"
+                  className="min-h-[44px] min-w-[44px] inline-flex items-center justify-center rounded-[8px] text-[var(--teal)] dark:text-[var(--teal-deep)] shrink-0"
                 >
                   <Bookmark className="w-5 h-5 fill-current" />
                 </button>

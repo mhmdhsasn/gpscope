@@ -125,7 +125,7 @@ export const SectionScreen: React.FC<SectionScreenProps> = ({
           aria-pressed={isSaved}
           className={`min-h-[44px] min-w-[44px] inline-flex items-center justify-center rounded-[8px] shrink-0 ${
             isSaved
-              ? 'text-[var(--teal)]'
+              ? 'text-[var(--teal)] dark:text-[var(--teal-deep)]'
               : 'text-[var(--muted)] hover:text-[var(--ink)]'
           }`}
         >
@@ -154,7 +154,7 @@ export const SectionScreen: React.FC<SectionScreenProps> = ({
               type="button"
               onClick={onOpenSettings}
               aria-label="Settings"
-              className="min-h-[44px] min-w-[44px] inline-flex items-center justify-center rounded-[8px] border border-white/35 text-white hover:bg-white/10 focus-visible:outline-white"
+              className="min-h-[44px] min-w-[44px] inline-flex items-center justify-center rounded-[10px] text-white hover:bg-white/10 focus-visible:bg-white/10 focus-visible:outline-white"
             >
               <Settings className="w-5 h-5" />
             </button>
@@ -162,7 +162,7 @@ export const SectionScreen: React.FC<SectionScreenProps> = ({
 
           <div className="flex items-center gap-3">
             <BranchLogo section={section} size={34} />
-            <h1 className="text-[24px] font-bold leading-tight break-words">
+            <h1 className="text-[22px] font-semibold leading-tight break-words">
               {sectionName}
             </h1>
           </div>
@@ -190,7 +190,7 @@ export const SectionScreen: React.FC<SectionScreenProps> = ({
                 onClick={() => setSelectedSubcategoryKey('all')}
                 className={`min-h-[44px] px-3.5 py-2 rounded-full text-sm whitespace-nowrap shrink-0 inline-flex items-center gap-1.5 transition-colors duration-150 ${
                   activeSubcategoryKey === 'all'
-                    ? 'bg-[var(--teal)] text-white font-bold'
+                    ? 'bg-[var(--teal)] text-white font-semibold'
                     : 'bg-[var(--surface)] text-[var(--ink)] border border-[var(--line)] font-medium'
                 }`}
               >
@@ -217,7 +217,7 @@ export const SectionScreen: React.FC<SectionScreenProps> = ({
                     onClick={() => setSelectedSubcategoryKey(group.key)}
                     className={`min-h-[44px] px-3.5 py-2 rounded-full text-sm whitespace-nowrap shrink-0 inline-flex items-center gap-1.5 transition-colors duration-150 ${
                       isSelected
-                        ? 'bg-[var(--teal)] text-white font-bold'
+                        ? 'bg-[var(--teal)] text-white font-semibold'
                         : 'bg-[var(--surface)] text-[var(--ink)] border border-[var(--line)] font-medium'
                     }`}
                   >
@@ -243,10 +243,10 @@ export const SectionScreen: React.FC<SectionScreenProps> = ({
                   <section key={group.key} aria-labelledby={`subcat-heading-${idx}`}>
                     <h2
                       id={`subcat-heading-${idx}`}
-                      className="text-xs font-bold ltr:uppercase ltr:tracking-wider text-[var(--teal-deep)] bg-[var(--teal-tint-soft)] border border-[#0F766E]/20 dark:border-[#7FE3D9]/20 px-3 py-1.5 rounded-lg mb-2 mt-4 flex items-center justify-between gap-2"
+                      className="text-sm font-semibold text-[var(--teal-deep)] bg-[var(--teal-tint-soft)] border border-[#0F766E]/20 dark:border-[#7FE3D9]/20 px-3 py-1.5 rounded-lg mb-2 mt-4 flex items-center justify-between gap-2"
                     >
                       <span className="break-words">{t(group.label)}</span>
-                      <span className="text-[11px] font-semibold opacity-80 shrink-0">
+                      <span className="text-xs font-medium opacity-85 shrink-0">
                         ({group.items.length})
                       </span>
                     </h2>

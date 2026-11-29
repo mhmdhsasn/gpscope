@@ -53,6 +53,28 @@ export const UI_STRINGS = {
       ar: 'إغلاق الإشعارات',
     },
   },
+  installBanner: {
+    title: {
+      en: 'Install GP Scope',
+      ar: 'تثبيت تطبيق GP Scope',
+    },
+    subtitlePrompt: {
+      en: 'Add to your home screen for instant offline access.',
+      ar: 'أضفه للشاشة الرئيسية للفتح السريع بدون إنترنت.',
+    },
+    subtitleIOS: {
+      en: 'Tap Share (↑) then "Add to Home Screen" for offline access.',
+      ar: 'اضغط مشاركة (↑) ثم «إضافة إلى الشاشة الرئيسية» للعمل بدون إنترنت.',
+    },
+    installBtn: {
+      en: 'Install',
+      ar: 'تثبيت',
+    },
+    dismissAriaLabel: {
+      en: 'Dismiss install banner',
+      ar: 'إغلاق تنبيه التثبيت',
+    },
+  },
   nav: {
     home: { en: 'Home', ar: 'الرئيسية' },
     favorites: { en: 'Favorites', ar: 'المفضلة' },

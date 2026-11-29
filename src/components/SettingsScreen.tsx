@@ -41,7 +41,7 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({ onBack }) => {
             <span>{t(UI_STRINGS.section.back)}</span>
           </button>
 
-          <h1 className="text-[24px] font-bold leading-tight">
+          <h1 className="text-[22px] font-semibold leading-tight">
             {t(UI_STRINGS.settings.title)}
           </h1>
         </div>
@@ -52,7 +52,7 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({ onBack }) => {
         <section aria-labelledby="preferences-settings-heading" className="space-y-4">
           <h2
             id="preferences-settings-heading"
-            className="text-[22px] font-bold text-[var(--ink)]"
+            className="text-lg font-semibold text-[var(--ink)]"
           >
             {t(UI_STRINGS.settings.preferencesHeading)}
           </h2>
@@ -134,7 +134,7 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({ onBack }) => {
           <div>
             <h2
               id="letterhead-settings-heading"
-              className="text-[22px] font-bold text-[var(--ink)]"
+              className="text-lg font-semibold text-[var(--ink)]"
             >
               {t(UI_STRINGS.settings.letterheadHeading)}
             </h2>

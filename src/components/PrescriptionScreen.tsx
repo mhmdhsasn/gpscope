@@ -127,7 +127,7 @@ export const PrescriptionScreen: React.FC<PrescriptionScreenProps> = ({
                     : t(UI_STRINGS.section.saveCondition)
                 }
                 aria-pressed={isBookmarked}
-                className="min-h-[44px] min-w-[44px] inline-flex items-center justify-center rounded-[8px] border border-white/35 text-white hover:bg-white/10 focus-visible:outline-white"
+                className="min-h-[44px] min-w-[44px] inline-flex items-center justify-center rounded-[10px] text-white hover:bg-white/10 focus-visible:bg-white/10 focus-visible:outline-white"
               >
                 <Bookmark className={`w-5 h-5 ${isBookmarked ? 'fill-current' : ''}`} />
               </button>
@@ -136,14 +136,14 @@ export const PrescriptionScreen: React.FC<PrescriptionScreenProps> = ({
                 type="button"
                 onClick={onOpenSettings}
                 aria-label="Settings"
-                className="min-h-[44px] min-w-[44px] inline-flex items-center justify-center rounded-[8px] border border-white/35 text-white hover:bg-white/10 focus-visible:outline-white"
+                className="min-h-[44px] min-w-[44px] inline-flex items-center justify-center rounded-[10px] text-white hover:bg-white/10 focus-visible:bg-white/10 focus-visible:outline-white"
               >
                 <Settings className="w-5 h-5" />
               </button>
             </div>
           </div>
 
-          <h1 className="text-[22px] sm:text-[25px] font-bold leading-snug break-words">
+          <h1 className="text-[22px] font-semibold leading-snug break-words">
             {t(condition.title)}
           </h1>
         </div>

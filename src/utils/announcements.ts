@@ -1,7 +1,7 @@
 import type { AnnouncementItem, LocalizedText } from '../types/clinical';
 
 const READ_IDS_STORAGE_KEY = 'gp-scope-read-announcements';
-const CACHE_STORAGE_KEY = 'gp-scope-announcements-cache';
+const CACHE_STORAGE_KEY = 'gp-scope-announcements-cache-v2';
 
 export const SEED_ANNOUNCEMENTS: AnnouncementItem[] = [
   {
@@ -14,8 +14,8 @@ export const SEED_ANNOUNCEMENTS: AnnouncementItem[] = [
       ar: 'أهلاً بك في GP Scope — دليلك السريع في الاستقبال والعيادة',
     },
     message: {
-      en: 'تطبيق GP Scope معمول عشان يكون في إيدك بسرعة ومن غير نت وقت الزحمة:\n• ٨ أقسام إكلينيكية: روشتات وبروتوكولات جاهزة بالأسماء الموجودة في السوق المصري، مع التحاليل المهمة وعلامات الخطورة.\n• بحث ذكي وسريع: ابحث باسم الدواء العلمي أو التجاري أو بالعرض أو حتى باختصار زي MI وDKA وHTN، وحتى لو غلطت في حرف هيوصلك.\n• دليل الأدوية والحاسبات: جرعات الأطفال بالوزن، محاليل الأطفال (4-2-1)، غازات الدم (ABG)، ووظائف الكلى.\n• تخصيص ومفضلة: اكتب اسمك واسم عيادتك من الإعدادات، واحفظ الروشتات اللي بتحتاجها كتير في المفضلة.\n\nلو عندك أي اقتراح أو روشتة حابب نضيفها، ابعتلي على تليجرام: https://t.me/mhmddhasan (@mhmddhasan)',
-      ar: 'تطبيق GP Scope معمول عشان يكون في إيدك بسرعة ومن غير نت وقت الزحمة:\n• ٨ أقسام إكلينيكية: روشتات وبروتوكولات جاهزة بالأسماء الموجودة في السوق المصري، مع التحاليل المهمة وعلامات الخطورة.\n• بحث ذكي وسريع: ابحث باسم الدواء العلمي أو التجاري أو بالعرض أو حتى باختصار زي MI وDKA وHTN، وحتى لو غلطت في حرف هيوصلك.\n• دليل الأدوية والحاسبات: جرعات الأطفال بالوزن، محاليل الأطفال (4-2-1)، غازات الدم (ABG)، ووظائف الكلى.\n• تخصيص ومفضلة: اكتب اسمك واسم عيادتك من الإعدادات، واحفظ الروشتات اللي بتحتاجها كتير في المفضلة.\n\nلو عندك أي اقتراح أو روشتة حابب نضيفها، ابعتلي على تليجرام: https://t.me/mhmddhasan (@mhmddhasan)',
+      en: 'تطبيق GP Scope معمول عشان يكون في إيدك بسرعة ومن غير نت وقت الزحمة:\n• ٨ أقسام إكلينيكية: روشتات وبروتوكولات جاهزة بالأسماء الموجودة في السوق المصري، مع التحاليل المهمة وعلامات الخطورة.\n• بحث ذكي وسريع: ابحث باسم الدواء العلمي أو التجاري أو بالعرض أو حتى باختصار زي MI وDKA وHTN، وحتى لو غلطت في حرف هيوصلك.\n• دليل الأدوية والحاسبات: جرعات الأطفال بالوزن، محاليل الأطفال (4-2-1)، غازات الدم (ABG)، ووظائف الكلى.\n\nلو عندك أي اقتراح أو روشتة حابب نضيفها، ابعتلي على تليجرام: https://t.me/mhmddhasan (@mhmddhasan)',
+      ar: 'تطبيق GP Scope معمول عشان يكون في إيدك بسرعة ومن غير نت وقت الزحمة:\n• ٨ أقسام إكلينيكية: روشتات وبروتوكولات جاهزة بالأسماء الموجودة في السوق المصري، مع التحاليل المهمة وعلامات الخطورة.\n• بحث ذكي وسريع: ابحث باسم الدواء العلمي أو التجاري أو بالعرض أو حتى باختصار زي MI وDKA وHTN، وحتى لو غلطت في حرف هيوصلك.\n• دليل الأدوية والحاسبات: جرعات الأطفال بالوزن، محاليل الأطفال (4-2-1)، غازات الدم (ABG)، ووظائف الكلى.\n\nلو عندك أي اقتراح أو روشتة حابب نضيفها، ابعتلي على تليجرام: https://t.me/mhmddhasan (@mhmddhasan)',
     },
   },
   {
@@ -28,8 +28,8 @@ export const SEED_ANNOUNCEMENTS: AnnouncementItem[] = [
       ar: 'تثبيت GP Scope كتطبيق على الشاشة الرئيسية للموبايل',
     },
     message: {
-      en: 'Install GP Scope as a standalone app for instant fullscreen offline access during shifts:\n• Android (Chrome): Tap the browser menu (⋮) in the top corner → tap "Install app" or "Add to Home screen".\n• iPhone / iPad (Safari): Tap the "Share" button in the bottom bar → scroll down and tap "Add to Home Screen" → tap "Add".',
-      ar: 'ثبّت GP Scope كتطبيق مستقل على موبايلك ليفتح فوراً بملء الشاشة وبدون إنترنت وقت النوبتجيات:\n• أندرويد (متصفح Chrome): اضغط على قائمة المتصفح (⋮) أعلى الزاوية ← اختر "Install app" أو "Add to Home screen" (الإضافة إلى الشاشة الرئيسية).\n• آيفون / آيباد (متصفح Safari): اضغط على زر المشاركة (Share) بالأسفل ← اختر "Add to Home Screen" (إضافة إلى الشاشة الرئيسية) ← اضغط "Add".',
+      en: 'Install GP Scope as a standalone app for instant fullscreen offline access during shifts:\n• Android (Chrome): Tap the browser menu (⋮) in the top corner → select "Add to Home screen" or "Install app".\n• iPhone / iPad (Safari): Tap "Share" in the bottom bar → scroll down and tap "Add to Home Screen" → tap "Add".',
+      ar: 'ثبّت GP Scope كتطبيق مستقل على موبايلك ليفتح فوراً بملء الشاشة وبدون إنترنت وقت النوبتجيات:\n• أندرويد (Chrome): اضغط على قائمة المتصفح (⋮) أعلى الشاشة ← اختر "Add to Home screen" أو "Install app" (تثبيت التطبيق / الإضافة إلى الشاشة الرئيسية).\n• آيفون / آيباد (Safari): اضغط على زر المشاركة (Share) بالأسفل ← اختر "Add to Home Screen" (إضافة إلى الشاشة الرئيسية) ← اضغط "Add".',
     },
   },
 ];
@@ -62,7 +62,7 @@ export function getInitialAnnouncements(): AnnouncementItem[] {
     if (raw) {
       const parsed: unknown = JSON.parse(raw);
       if (Array.isArray(parsed) && parsed.length > 0) {
-        return sortAnnouncements(mergeById(SEED_ANNOUNCEMENTS, parsed as AnnouncementItem[]));
+        return sortAnnouncements(mergeById(parsed as AnnouncementItem[], SEED_ANNOUNCEMENTS));
       }
     }
   } catch {
@@ -147,15 +147,9 @@ function sortAnnouncements(items: AnnouncementItem[]): AnnouncementItem[] {
   });
 }
 
-/**
- * Loads announcements from `/announcements.json` and optionally merges rows
- * from Supabase (`VITE_SUPABASE_URL` + `VITE_SUPABASE_ANON_KEY`), falling back
- * seamlessly to cached `localStorage` and bundled seed announcements offline.
- */
 export async function fetchAnnouncements(): Promise<AnnouncementItem[]> {
   let merged = getInitialAnnouncements();
 
-  // 1. Local / precached public JSON
   try {
     const localRes = await fetch('/announcements.json');
     if (localRes.ok) {
@@ -177,7 +171,6 @@ export async function fetchAnnouncements(): Promise<AnnouncementItem[]> {
     // Offline fallback preserved
   }
 
-  // 2. Optional Supabase REST fetch when configured
   const supabaseUrl = (import.meta.env.VITE_SUPABASE_URL as string | undefined)?.trim();
   const supabaseAnonKey = (
     import.meta.env.VITE_SUPABASE_ANON_KEY as string | undefined
