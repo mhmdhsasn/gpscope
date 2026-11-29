@@ -53,31 +53,35 @@ interface NodeLikeResponse {
   end?: (chunk?: string) => void;
 }
 
-const GEMINI_PRIMARY_ENDPOINT =
-  'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent';
-const GEMINI_FALLBACK_ENDPOINT =
-  'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent';
+const GEMINI_MODELS = [
+  'gemini-2.5-flash',
+  'gemini-2.0-flash',
+  'gemini-flash-latest',
+] as const;
 
 const MAX_HISTORY_MESSAGES = 16;
 const MAX_MESSAGE_CHARS = 4000;
 const MAX_MATCHED_CASES = 6;
 const UPSTREAM_TIMEOUT_MS = 28000;
 
+function sanitizeEnvKey(raw: string | undefined): string | undefined {
+  if (typeof raw !== 'string') return undefined;
+  const cleaned = raw.trim().replace(/^['"]+|['"]+$/g, '').trim();
+  return cleaned.length > 0 ? cleaned : undefined;
+}
+
 function getGeminiApiKey(): string | undefined {
   const fromProcess =
     typeof process !== 'undefined' && process?.env
-      ? process.env.GEMINI_API_KEY
+      ? sanitizeEnvKey(process.env.GEMINI_API_KEY)
       : undefined;
-  if (typeof fromProcess === 'string' && fromProcess.trim().length > 0) {
-    return fromProcess.trim();
+  if (fromProcess) {
+    return fromProcess;
   }
   const globalProc = (
     globalThis as { process?: { env?: Record<string, string | undefined> } }
   ).process;
-  const fallback = globalProc?.env?.GEMINI_API_KEY;
-  return typeof fallback === 'string' && fallback.trim().length > 0
-    ? fallback.trim()
-    : undefined;
+  return sanitizeEnvKey(globalProc?.env?.GEMINI_API_KEY);
 }
 
 function isWebStandardRequest(
@@ -445,6 +449,40 @@ function buildAlternatingGeminiContents(messages: ChatMessageInput[]) {
   return contents;
 }
 
+async function parseGeminiUpstreamError(
+  response: Response,
+  apiKey: string
+): Promise<string> {
+  try {
+    const rawText = await response.text();
+    if (!rawText.trim()) {
+      return response.statusText || 'Empty error response from Gemini API.';
+    }
+
+    let extracted = '';
+    try {
+      const parsed = JSON.parse(rawText) as {
+        error?: { message?: string; status?: string } | string;
+        message?: string;
+      };
+      if (typeof parsed?.error === 'object' && parsed.error?.message) {
+        extracted = parsed.error.message;
+      } else if (typeof parsed?.error === 'string') {
+        extracted = parsed.error;
+      } else if (typeof parsed?.message === 'string') {
+        extracted = parsed.message;
+      }
+    } catch {
+      extracted = rawText.trim().slice(0, 300);
+    }
+
+    const message = (extracted || rawText.trim().slice(0, 300)).trim();
+    return apiKey ? message.split(apiKey).join('[REDACTED]') : message;
+  } catch {
+    return response.statusText || 'Unexpected error response from Gemini API.';
+  }
+}
+
 async function callGeminiChat(
   apiKey: string,
   systemPrompt: string,
@@ -452,16 +490,16 @@ async function callGeminiChat(
   signal: AbortSignal
 ): Promise<string> {
   const contents = buildAlternatingGeminiContents(messages);
-  const endpoints = [GEMINI_PRIMARY_ENDPOINT, GEMINI_FALLBACK_ENDPOINT];
+  let lastNotFoundError = '';
 
-  for (let i = 0; i < endpoints.length; i++) {
-    const endpoint = endpoints[i];
+  for (let i = 0; i < GEMINI_MODELS.length; i++) {
+    const model = GEMINI_MODELS[i];
+    const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`;
 
-    const response = await fetch(endpoint, {
+    const response = await fetch(url, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
-        'x-goog-api-key': apiKey,
       },
       body: JSON.stringify({
         systemInstruction: {
@@ -476,39 +514,30 @@ async function callGeminiChat(
       signal,
     });
 
-    if (response.status === 404 && i < endpoints.length - 1) {
-      continue;
-    }
-
-    if (response.status === 429) {
-      throw new UpstreamChatError(
-        'Rate limit reached on Google Gemini API. Please wait a few seconds and try again.',
-        429,
-        'RATE_LIMITED'
-      );
-    }
-
-    if (response.status === 401 || response.status === 403) {
-      throw new UpstreamChatError(
-        'Gemini API authentication failed. Please verify GEMINI_API_KEY in your server environment variables.',
-        502,
-        'INVALID_API_KEY'
-      );
-    }
-
-    if (response.status === 400) {
-      throw new UpstreamChatError(
-        'Invalid request or API key sent to Gemini API. Verify GEMINI_API_KEY and try again.',
-        400,
-        'BAD_UPSTREAM_REQUEST'
-      );
-    }
-
     if (!response.ok) {
+      const upstreamMsg = await parseGeminiUpstreamError(response, apiKey);
+
+      // Try next fallback model if current model returns 404 (not found / unsupported)
+      if (response.status === 404 && i < GEMINI_MODELS.length - 1) {
+        lastNotFoundError = `Gemini API (404) [${model}]: ${upstreamMsg}`;
+        continue;
+      }
+
+      const statusToReturn =
+        response.status >= 400 && response.status < 600 ? response.status : 502;
+      const errorCode =
+        response.status === 429
+          ? 'RATE_LIMITED'
+          : response.status === 401 || response.status === 403
+            ? 'INVALID_API_KEY'
+            : response.status === 404
+              ? 'MODEL_NOT_FOUND'
+              : 'GEMINI_API_ERROR';
+
       throw new UpstreamChatError(
-        `Gemini API returned an error (HTTP ${response.status}). Please try again shortly.`,
-        502,
-        'UPSTREAM_ERROR'
+        `Gemini API (${response.status}): ${upstreamMsg}`,
+        statusToReturn,
+        errorCode
       );
     }
 
@@ -536,7 +565,7 @@ async function callGeminiChat(
 
     if (!reply) {
       throw new UpstreamChatError(
-        'Received an empty response from Gemini. Please try rephrasing your clinical question.',
+        `Gemini API (200) [${model}]: Empty candidate response returned.`,
         502,
         'EMPTY_REPLY'
       );
@@ -546,9 +575,9 @@ async function callGeminiChat(
   }
 
   throw new UpstreamChatError(
-    'Unable to reach Google Gemini (`gemini-2.5-flash`).',
-    502,
-    'MODEL_UNAVAILABLE'
+    lastNotFoundError || 'Gemini API (404): Requested Gemini models were not found.',
+    404,
+    'MODEL_NOT_FOUND'
   );
 }
 

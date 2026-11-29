@@ -336,10 +336,12 @@ export const AiChatWidget: React.FC<AiChatWidgetProps> = ({
       if (!response.ok) {
         if (payload.code === 'MISSING_API_KEY') {
           setErrorMessage(t(UI_STRINGS.aiChat.missingKeyError));
+        } else if (payload.error) {
+          setErrorMessage(payload.error);
         } else if (response.status === 429 || payload.code === 'RATE_LIMITED') {
           setErrorMessage(t(UI_STRINGS.aiChat.rateLimitError));
         } else {
-          setErrorMessage(payload.error || t(UI_STRINGS.aiChat.genericError));
+          setErrorMessage(t(UI_STRINGS.aiChat.genericError));
         }
         setLastFailedMessages(conversation);
         return;

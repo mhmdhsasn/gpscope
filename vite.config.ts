@@ -6,18 +6,16 @@ function localApiChatPlugin(): Plugin {
   return {
     name: 'gp-scope-local-api-chat',
     configureServer(server) {
-      const env = loadEnv(server.config.mode, server.config.root, '');
-      const nodeProc = (
-        globalThis as { process?: { env?: Record<string, string | undefined> } }
-      ).process;
-      if (nodeProc?.env) {
-        if (env.GEMINI_API_KEY && !nodeProc.env.GEMINI_API_KEY) {
-          nodeProc.env.GEMINI_API_KEY = env.GEMINI_API_KEY;
-        }
-      }
-
       server.middlewares.use('/api/chat', async (req, res) => {
         try {
+          const env = loadEnv(server.config.mode, server.config.root, '');
+          const nodeProc = (
+            globalThis as { process?: { env?: Record<string, string | undefined> } }
+          ).process;
+          if (nodeProc?.env && env.GEMINI_API_KEY && !nodeProc.env.GEMINI_API_KEY) {
+            nodeProc.env.GEMINI_API_KEY = env.GEMINI_API_KEY;
+          }
+
           const mod = await server.ssrLoadModule('/api/chat.ts');
           if (typeof mod?.default === 'function') {
             await mod.default(req, res);
