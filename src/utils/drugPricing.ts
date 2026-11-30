@@ -132,7 +132,7 @@ export interface ResolvedPrescriptionDrugPricing {
   priceBadges: PrescriptionPriceBadge[];
 }
 
-function cleanShortBrandDisplay(segment: string): string {
+export function cleanShortBrandDisplay(segment: string): string {
   const withoutParens = segment.replace(/\([^)]*\)/g, ' ');
   const preserved = withoutParens.replace(PROTECTED_MULTIWORD_BRANDS, (m) =>
     m.replace(/\s+/g, '__SP__')
