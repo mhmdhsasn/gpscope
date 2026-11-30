@@ -1,6 +1,26 @@
 <!doctype html>
 <html lang="en" dir="ltr">
   <head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K8ZFHH2K"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      // Track PWA launch mode (installed standalone app vs browser)
+      var isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+      gtag('event', 'app_open_mode', {
+        launch_mode: isStandalone ? 'standalone_pwa' : 'browser'
+      });
+
+      // Track actual PWA installation event
+      window.addEventListener('appinstalled', function () {
+        gtag('event', 'pwa_installed', {
+          method: 'browser_install_prompt'
+        });
+      });
+    </script>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="theme-color" content="#0F766E" id="theme-color-meta" />
