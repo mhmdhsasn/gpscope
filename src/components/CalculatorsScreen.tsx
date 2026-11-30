@@ -52,7 +52,7 @@ export const CalculatorsScreen: React.FC<CalculatorsScreenProps> = ({
         <div
           role="tablist"
           aria-label={t(UI_STRINGS.calculators.title)}
-          className="flex items-center gap-2 overflow-x-auto pb-1"
+          className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1"
         >
           {CALCULATOR_TABS.map((tab) => {
             const isSelected = activeCalc === tab.id;

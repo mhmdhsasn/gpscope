@@ -130,7 +130,7 @@ export const DrugsScreen: React.FC<DrugsScreenProps> = ({ onOpenSettings }) => {
         <div
           role="tablist"
           aria-label="Drug category filters"
-          className="flex items-center gap-2 overflow-x-auto pb-1"
+          className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1"
         >
           <button
             type="button"

@@ -181,7 +181,7 @@ export const SectionScreen: React.FC<SectionScreenProps> = ({
             <div
               role="tablist"
               aria-label="Subcategory filters"
-              className="flex items-center gap-2 overflow-x-auto pt-4 pb-2"
+              className="flex items-center gap-2 overflow-x-auto no-scrollbar pt-4 pb-2"
             >
               <button
                 type="button"

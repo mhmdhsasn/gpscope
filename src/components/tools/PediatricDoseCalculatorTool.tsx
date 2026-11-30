@@ -1091,13 +1091,13 @@ export const PediatricDoseCalculatorTool: React.FC = () => {
               </span>
             </div>
 
-            <div className="flex flex-wrap gap-2">
+            <div className="flex flex-wrap gap-1.5">
               {QUICK_WEIGHTS.map((w) => (
                 <button
                   key={w}
                   type="button"
                   onClick={() => setWeightInput(w)}
-                  className={`min-h-[40px] min-w-[54px] px-3 py-1.5 text-sm rounded-[8px] border ${
+                  className={`px-2.5 py-1 text-xs rounded-full border transition-colors ${
                     weightInput === w
                       ? 'bg-[#0F766E] text-white border-[#0F766E] font-bold'
                       : 'bg-[var(--bg)] border-[var(--line)] text-[var(--ink)] font-medium'
@@ -1171,7 +1171,7 @@ export const PediatricDoseCalculatorTool: React.FC = () => {
             </div>
 
             {/* Quick Age Chips */}
-            <div className="flex flex-wrap gap-2">
+            <div className="flex flex-wrap gap-1.5">
               {quickAges.map((a) => (
                 <button
                   key={a}
@@ -1289,7 +1289,7 @@ export const PediatricDoseCalculatorTool: React.FC = () => {
         <div
           role="tablist"
           aria-label={lang === 'ar' ? 'تصنيفات أدوية الأطفال' : 'Pediatric drug categories'}
-          className="flex items-center gap-2 overflow-x-auto pb-1"
+          className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1"
         >
           {CATEGORY_CHIPS.map((chip) => {
             const isSelected = chip.id === selectedCategory;
@@ -1337,7 +1337,7 @@ export const PediatricDoseCalculatorTool: React.FC = () => {
             </div>
           </div>
 
-          <span className="inline-flex items-center gap-1 text-xs font-bold px-2.5 py-1.5 rounded-[8px] bg-[var(--teal)] text-white shrink-0">
+          <span className="inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-1 rounded-[7px] bg-white dark:bg-[var(--surface)] text-[var(--teal-deep)] border border-[var(--teal)]/35 shrink-0">
             <span>{showList ? (lang === 'ar' ? 'إغلاق' : 'Close') : lang === 'ar' ? 'تغيير' : 'Change'}</span>
             <ChevronDown
               className={`w-4 h-4 transition-transform duration-150 ${

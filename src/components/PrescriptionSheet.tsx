@@ -575,6 +575,23 @@ export function formatPrescriptionPlainText(
   return lines.join('\n');
 }
 
+export function renderHighlightedAvoid(text: string): React.ReactNode {
+  const parts = text.split(/\b(avoid|contraindicated)\b/gi);
+  if (parts.length === 1) return text;
+  return parts.map((part, i) =>
+    /^(avoid|contraindicated)$/i.test(part) ? (
+      <mark
+        key={i}
+        className="bg-red-100/90 dark:bg-red-900/50 text-red-700 dark:text-red-300 font-bold px-1 py-px rounded"
+      >
+        {part}
+      </mark>
+    ) : (
+      part
+    )
+  );
+}
+
 export const PrescriptionSheet: React.FC<PrescriptionSheetProps> = ({
   condition,
   section,
@@ -799,7 +816,7 @@ export const PrescriptionSheet: React.FC<PrescriptionSheetProps> = ({
                               />
                               <ul className="space-y-0.5">
                                 {details.warnings.map((w, wIdx) => (
-                                  <li key={wIdx}>{w}</li>
+                                  <li key={wIdx}>{renderHighlightedAvoid(w)}</li>
                                 ))}
                               </ul>
                             </div>

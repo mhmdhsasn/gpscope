@@ -1,3 +1,4 @@
+import { renderHighlightedAvoid } from './PrescriptionSheet';
 import React, { useEffect, useMemo, useState } from 'react';
 import { Bookmark, Check, ChevronLeft, Copy, Settings } from 'lucide-react';
 import { useApp } from '../context/AppContext';
@@ -217,7 +218,7 @@ export const PrescriptionScreen: React.FC<PrescriptionScreenProps> = ({
                     {t(UI_STRINGS.prescription.basicNoteCardTitle)}
                   </h2>
                   <p className="text-sm text-slate-800 dark:text-[var(--ink)] leading-relaxed break-words">
-                    {basicNotes}
+                    {renderHighlightedAvoid(basicNotes)}
                   </p>
                 </section>
               )}
@@ -229,7 +230,7 @@ export const PrescriptionScreen: React.FC<PrescriptionScreenProps> = ({
                     {t(UI_STRINGS.prescription.ifNoResponseCardTitle)}
                   </h2>
                   <p className="text-sm text-slate-800 dark:text-[var(--ink)] leading-relaxed break-words">
-                    {ifNoResponse}
+                    {renderHighlightedAvoid(ifNoResponse)}
                   </p>
                 </section>
               )}
