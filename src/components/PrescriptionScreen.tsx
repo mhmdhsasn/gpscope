@@ -67,7 +67,6 @@ export const PrescriptionScreen: React.FC<PrescriptionScreenProps> = ({
     activeVariant?.basicNotes ?? condition.basicNotes ?? condition.clinicalNotes
   ).trim();
   const ifNoResponse = t(condition.ifNoResponse).trim();
-  const contraindications = t(condition.contraindications).trim();
   const redFlags = tList(condition.redFlags);
   const formattedRedFlags = useMemo(
     () =>
@@ -209,7 +208,6 @@ export const PrescriptionScreen: React.FC<PrescriptionScreenProps> = ({
         <div className="pt-1">
           {(basicNotes ||
             ifNoResponse ||
-            contraindications ||
             formattedRedFlags.length > 0) && (
             <div className="space-y-3 mb-4">
               {/* 1. Basic note */}
@@ -236,17 +234,6 @@ export const PrescriptionScreen: React.FC<PrescriptionScreenProps> = ({
                 </section>
               )}
 
-              {/* 3. Contraindications */}
-              {contraindications && (
-                <section className="rounded-xl p-4 bg-orange-50/60 dark:bg-orange-950/30 border border-orange-200/90 dark:border-orange-800/50 space-y-1.5">
-                  <h2 className="text-sm font-bold text-orange-900 dark:text-orange-300">
-                    {t(UI_STRINGS.prescription.contraindicationsCardTitle)}
-                  </h2>
-                  <p className="text-sm text-slate-800 dark:text-[var(--ink)] leading-relaxed break-words">
-                    {contraindications}
-                  </p>
-                </section>
-              )}
 
               {/* 4. Red flags */}
               {formattedRedFlags.length > 0 && (

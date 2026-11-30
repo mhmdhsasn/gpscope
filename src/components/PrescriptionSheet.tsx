@@ -731,8 +731,8 @@ export const PrescriptionSheet: React.FC<PrescriptionSheetProps> = ({
                           {/* Row 1: Inline Generic / Active Ingredient */}
                           {details.activeIngredient && (
                             <div className="flex items-baseline gap-2 pb-2 border-b border-slate-200/80">
-                              <span className="shrink-0 text-[10.5px] font-bold uppercase tracking-wider text-[#0F766E] bg-[#0F766E]/10 px-1.5 py-0.5 rounded">
-                                {lang === 'ar' ? 'المادة' : 'Generic'}
+                              <span className="shrink-0 text-[11.5px] font-semibold text-slate-400">
+                                {lang === 'ar' ? 'المادة:' : 'Generic:'}
                               </span>
                               <p className="text-[13px] font-semibold text-slate-800 leading-snug">
                                 {details.activeIngredient}
@@ -744,7 +744,7 @@ export const PrescriptionSheet: React.FC<PrescriptionSheetProps> = ({
                           {(pricedWritten.length > 0 || details.alternatives.length > 0) && (
                             <div className={details.activeIngredient ? 'pt-2' : ''}>
                               {pricedWritten.length > 0 && (
-                                <div className="inline-flex flex-wrap items-center gap-1.5 bg-slate-200/85 text-slate-900 px-2.5 py-1 rounded-md text-[12px] font-semibold tabular-nums">
+                                <div className="inline-flex flex-wrap items-center gap-1.5 bg-slate-100/90 text-slate-700 px-2 py-0.5 rounded text-[12px] font-medium tabular-nums">
                                   {pricedWritten.map((b, bIdx) => (
                                     <React.Fragment key={b.brand}>
                                       {bIdx > 0 && (
