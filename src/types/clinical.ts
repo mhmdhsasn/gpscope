@@ -57,17 +57,22 @@ export interface StructuredDrug {
   frequency: LocalizedText;
   duration: LocalizedText;
   note?: LocalizedText;
+  warningLevel?: 'yellow' | 'red';
+  warningText?: LocalizedText;
 }
 
 export interface PatientVariant {
   id: string;
   label: LocalizedText;
+  target?: LocalizedText;
   drugs: StructuredDrug[];
+  details?: LocalizedText;
   dx?: LocalizedText;
   investigations?: LocalizedList;
   advice?: LocalizedList;
   followUp?: LocalizedText;
   basicNotes?: LocalizedText;
+  contraindications?: LocalizedText;
 }
 
 export interface PrescriptionItem {
@@ -90,6 +95,9 @@ export interface ClinicalCase {
   keywords?: string[];
   initialAction?: LocalizedText;
   definition?: LocalizedText;
+  clinicCriteria?: LocalizedText;
+  target?: LocalizedText;
+  details?: LocalizedText;
   patientVariants?: PatientVariant[];
   drugs?: StructuredDrug[];
   dx?: LocalizedText;

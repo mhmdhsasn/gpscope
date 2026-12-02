@@ -16,7 +16,7 @@ function getRenalStage(crCl: number): RenalStageInfo {
       tone: 'teal',
       stageBadge: {
         en: 'Normal renal function (Stage G1 · ≥ 90 ml/min)',
-        ar: 'وظائف كلى طبيعية (G1 · ≥ 90 مل/دقيقة)',
+        ar: 'Normal Renal Function (Stage G1 · ≥ 90 ml/min)',
       },
       dosingAdvice: {
         en: 'Standard adult drug dosing applies.',
@@ -159,7 +159,7 @@ export const RenalCalciumTool: React.FC = () => {
       };
       detail = {
         en: 'Check ECG (prolonged QT), Chvostek/Trousseau signs, serum Mg²⁺, PO4, PTH, and Vit D. Give slow IV Calcium Gluconate 10% over 10 min if symptomatic/tetany.',
-        ar: 'افحص رسم القلب (طول QT)، علامات التكزز (Tetany)، الماغنسيوم، والـ PTH. في حالة التكزز يُعطى كالسيوم جلوكونات 10% وريد ببطء شديد على 10 دقائق.',
+        ar: 'افحص الـ ECG (طول الـ QT)، علامات الـ Tetany، الـ Serum Magnesium، والـ PTH. في حالة الـ Tetany يُعطى IV Calcium Gluconate 10% ببطء شديد على 10 دقائق.',
       };
     } else if (corrected <= 10.5) {
       tone = 'teal';

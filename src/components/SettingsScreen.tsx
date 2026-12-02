@@ -10,11 +10,9 @@ interface SettingsScreenProps {
 
 export const SettingsScreen: React.FC<SettingsScreenProps> = ({ onBack }) => {
   const {
-    lang,
     theme,
     doctorName,
     clinicName,
-    setLang,
     setTheme,
     setDoctorName,
     setClinicName,
@@ -48,7 +46,7 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({ onBack }) => {
       </header>
 
       <div className="max-w-xl mx-auto px-4 py-5 space-y-6">
-        {/* 1. Language Toggle + Dark Mode */}
+        {/* 1. Appearance / Dark Mode */}
         <section aria-labelledby="preferences-settings-heading" className="space-y-4">
           <h2
             id="preferences-settings-heading"
@@ -56,40 +54,6 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({ onBack }) => {
           >
             {t(UI_STRINGS.settings.preferencesHeading)}
           </h2>
-
-          {/* AR / EN Language Toggle */}
-          <div className="space-y-2">
-            <span className="block text-sm font-semibold text-[var(--ink)]">
-              {t(UI_STRINGS.settings.languageLabel)}
-            </span>
-            <div className="grid grid-cols-2 gap-2.5">
-              <button
-                type="button"
-                aria-pressed={lang === 'en'}
-                onClick={() => setLang('en')}
-                className={`min-h-[48px] px-4 py-2.5 rounded-[8px] text-base transition-colors duration-150 ${
-                  lang === 'en'
-                    ? 'bg-[var(--teal)] text-white font-bold'
-                    : 'bg-[var(--surface)] text-[var(--ink)] border border-[var(--line)] font-medium'
-                }`}
-              >
-                {t(UI_STRINGS.settings.englishOption)}
-              </button>
-
-              <button
-                type="button"
-                aria-pressed={lang === 'ar'}
-                onClick={() => setLang('ar')}
-                className={`min-h-[48px] px-4 py-2.5 rounded-[8px] text-base transition-colors duration-150 ${
-                  lang === 'ar'
-                    ? 'bg-[var(--teal)] text-white font-bold'
-                    : 'bg-[var(--surface)] text-[var(--ink)] border border-[var(--line)] font-medium'
-                }`}
-              >
-                {t(UI_STRINGS.settings.arabicOption)}
-              </button>
-            </div>
-          </div>
 
           {/* Dark Mode Toggle */}
           <div className="space-y-2">

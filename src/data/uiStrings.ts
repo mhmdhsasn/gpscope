@@ -247,8 +247,20 @@ export const UI_STRINGS = {
       ar: 'عند عدم الاستجابة',
     },
     contraindicationsCardTitle: {
-      en: 'Contraindications',
-      ar: 'موانع الاستعمال',
+      en: 'Avoid / Contraindicated',
+      ar: 'ممنوع / تجنّب (Avoid / Contraindicated)',
+    },
+    clinicVsRedFlagsTitle: {
+      en: 'Outpatient Clinic vs Red Flags',
+      ar: 'العيادة vs Red Flags',
+    },
+    outpatientStableLabel: {
+      en: 'Outpatient Clinic:',
+      ar: 'في العيادة:',
+    },
+    redFlagsUrgentLabel: {
+      en: 'Red Flags (Immediate ER Referral):',
+      ar: 'Red Flags (تحويل استقبال / مستشفى فوراً):',
     },
     redFlagsCardTitle: {
       en: 'Red flags',
@@ -362,20 +374,8 @@ export const UI_STRINGS = {
       ar: 'مثال: عيادة الباطنة العامة',
     },
     preferencesHeading: {
-      en: 'Language & appearance',
-      ar: 'اللغة والمظهر',
-    },
-    languageLabel: {
-      en: 'Language (AR / EN)',
-      ar: 'اللغة (AR / EN)',
-    },
-    englishOption: {
-      en: 'English (EN)',
-      ar: 'English (EN)',
-    },
-    arabicOption: {
-      en: 'العربية (AR)',
-      ar: 'العربية (AR)',
+      en: 'Appearance',
+      ar: 'المظهر',
     },
     themeLabel: {
       en: 'Dark mode',

@@ -23,11 +23,24 @@ export interface WeekDayTrackerCell {
   dateKey: string;
   dayShort: string;
   dayNumber: number;
+  cycleDayNumber: number;
   status: 'completed' | 'today-pending' | 'missed' | 'upcoming';
   isToday: boolean;
+  isCorrect: boolean | null;
+}
+
+export interface CycleProgressSummary {
+  cycleStartKey: string;
+  cycleNumber: number;
+  solvedCount: number;
+  correctCount: number;
+  accuracyPct: number;
+  isCycleComplete: boolean;
+  hasBrokenStreak: boolean;
 }
 
 const STORAGE_KEY = 'gp-scope-daily-shift-trap-v1';
+const CYCLE_START_STORAGE_KEY = 'gp_scope_streak_cycle_start';
 
 /**
  * 30 high-yield primary-care & emergency clinical traps tailored for GP and intern shifts in Egypt.
@@ -577,25 +590,139 @@ export function computeShiftStreak(
   return streak;
 }
 
-const WEEK_LABELS_SAT_FRI = ['Sat', 'Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri'] as const;
+function parseDateKey(dateKey: string): Date {
+  const [y, m, d] = dateKey.split('-').map((n) => Number(n));
+  return new Date(y || 2026, (m || 1) - 1, d || 1, 12, 0, 0, 0);
+}
+
+function diffLocalDays(startKey: string, endKey: string): number {
+  const start = parseDateKey(startKey);
+  const end = parseDateKey(endKey);
+  const utcStart = Date.UTC(start.getFullYear(), start.getMonth(), start.getDate());
+  const utcEnd = Date.UTC(end.getFullYear(), end.getMonth(), end.getDate());
+  return Math.round((utcEnd - utcStart) / 86_400_000);
+}
+
+function loadCycleStartKey(): string | null {
+  if (typeof window === 'undefined') return null;
+  try {
+    const raw = localStorage.getItem(CYCLE_START_STORAGE_KEY);
+    return raw && /^\d{4}-\d{2}-\d{2}$/.test(raw) ? raw : null;
+  } catch {
+    return null;
+  }
+}
+
+function saveCycleStartKey(dateKey: string): void {
+  try {
+    localStorage.setItem(CYCLE_START_STORAGE_KEY, dateKey);
+  } catch {
+    // Ignore storage quota or private-mode restrictions
+  }
+}
+
+const SHORT_WEEKDAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'] as const;
 
 /**
- * Builds the 7-day `Sat–Fri` weekly tracker cells for the current calendar week.
+ * Resolves the active 7-day cycle start date (`YYYY-MM-DD`) and whether
+ * the previous cycle was broken before today.
  */
-export function buildCurrentWeekCells(
+function resolveActiveCycle(
   history: ShiftTrapHistoryMap,
+  storedCycleStart: string | null,
+  streak: number,
   now: Date = new Date()
-): WeekDayTrackerCell[] {
+): {
+  cycleStartKey: string;
+  cycleNumber: number;
+  hasBrokenStreak: boolean;
+} {
   const todayKey = getLocalDateKey(now);
-  // Saturday = 6 -> offset 0; Sunday = 0 -> offset 1; ... Friday = 5 -> offset 6
-  const offsetSinceSaturday = (now.getDay() + 1) % 7;
-  const saturday = addLocalDays(now, -offsetSinceSaturday);
+  const yesterdayKey = getLocalDateKey(addLocalDays(now, -1));
+  const isAnsweredToday = Boolean(history[todayKey]);
 
-  return WEEK_LABELS_SAT_FRI.map((dayShort, idx) => {
-    const cellDate = addLocalDays(saturday, idx);
+  // If streak is 0 and today isn't answered yet:
+  // If a prior cycle exists with missed days, keep it visible until user answers today (which resets Day 1 to today).
+  if (streak === 0 && !isAnsweredToday) {
+    if (storedCycleStart && storedCycleStart < todayKey) {
+      const daysElapsed = diffLocalDays(storedCycleStart, todayKey);
+      if (daysElapsed >= 1 && daysElapsed < 7) {
+        return {
+          cycleStartKey: storedCycleStart,
+          cycleNumber: 1,
+          hasBrokenStreak: true,
+        };
+      }
+    }
+    return {
+      cycleStartKey: todayKey,
+      cycleNumber: 1,
+      hasBrokenStreak: false,
+    };
+  }
+
+  // Active streak (> 0):
+  const effectiveStreak = Math.max(streak, isAnsweredToday ? 1 : 0);
+  const latestDoneDate = isAnsweredToday ? now : parseDateKey(yesterdayKey);
+  const streakOriginKey = getLocalDateKey(
+    addLocalDays(latestDoneDate, -(effectiveStreak - 1))
+  );
+
+  // If user has a stored cycle start that aligns with the current unbroken streak, preserve it;
+  // otherwise anchor to the start of the current 7-day block within the unbroken streak.
+  let cycleNumber = Math.floor((effectiveStreak - 1) / 7) + 1;
+  let cycleStartKey = getLocalDateKey(
+    addLocalDays(parseDateKey(streakOriginKey), (cycleNumber - 1) * 7)
+  );
+
+  const tomorrowKey = getLocalDateKey(addLocalDays(now, 1));
+  if (
+    storedCycleStart &&
+    storedCycleStart >= streakOriginKey &&
+    storedCycleStart <= tomorrowKey
+  ) {
+    const offsetFromStored = diffLocalDays(storedCycleStart, todayKey);
+    if (offsetFromStored >= -1 && offsetFromStored < 7) {
+      cycleStartKey = storedCycleStart;
+      const daysSinceOrigin = diffLocalDays(streakOriginKey, cycleStartKey);
+      cycleNumber = Math.max(1, Math.floor(daysSinceOrigin / 7) + 1);
+    }
+  }
+
+  return {
+    cycleStartKey,
+    cycleNumber,
+    hasBrokenStreak: false,
+  };
+}
+
+/**
+ * Builds the dynamic 7-day tracker cells starting on the user's current cycle start date.
+ */
+export function buildDynamicWeekCells(
+  history: ShiftTrapHistoryMap,
+  cycleStartKey: string,
+  cycleNumber: number,
+  now: Date = new Date()
+): { cells: WeekDayTrackerCell[]; summary: Omit<CycleProgressSummary, 'hasBrokenStreak'> } {
+  const todayKey = getLocalDateKey(now);
+  const startDate = parseDateKey(cycleStartKey);
+  const dayOffsetBase = (cycleNumber - 1) * 7;
+
+  let solvedCount = 0;
+  let correctCount = 0;
+
+  const cells: WeekDayTrackerCell[] = Array.from({ length: 7 }, (_, idx) => {
+    const cellDate = addLocalDays(startDate, idx);
     const dateKey = getLocalDateKey(cellDate);
     const isToday = dateKey === todayKey;
-    const isDone = Boolean(history[dateKey]);
+    const attempt = history[dateKey] ?? null;
+    const isDone = attempt !== null;
+
+    if (isDone) {
+      solvedCount += 1;
+      if (attempt.isCorrect) correctCount += 1;
+    }
 
     let status: WeekDayTrackerCell['status'];
     if (isDone) {
@@ -610,16 +737,34 @@ export function buildCurrentWeekCells(
 
     return {
       dateKey,
-      dayShort,
+      dayShort: SHORT_WEEKDAYS[cellDate.getDay()],
       dayNumber: cellDate.getDate(),
+      cycleDayNumber: dayOffsetBase + idx + 1,
       status,
       isToday,
+      isCorrect: attempt ? attempt.isCorrect : null,
     };
   });
+
+  const accuracyPct =
+    solvedCount > 0 ? Math.round((correctCount / solvedCount) * 100) : 0;
+
+  return {
+    cells,
+    summary: {
+      cycleStartKey,
+      cycleNumber,
+      solvedCount,
+      correctCount,
+      accuracyPct,
+      isCycleComplete: solvedCount === 7,
+    },
+  };
 }
 
 // Lightweight reactive store so TopHeader and DailyShiftTrapModal update simultaneously
 let sharedHistory: ShiftTrapHistoryMap = loadShiftTrapHistory();
+let sharedCycleStartKey: string | null = loadCycleStartKey();
 const listeners = new Set<() => void>();
 
 function emitHistoryChange(): void {
@@ -628,11 +773,15 @@ function emitHistoryChange(): void {
 
 export function useShiftTrapProgress() {
   const [history, setHistory] = useState<ShiftTrapHistoryMap>(() => sharedHistory);
+  const [storedCycleStart, setStoredCycleStart] = useState<string | null>(
+    () => sharedCycleStartKey
+  );
   const [todayKey, setTodayKey] = useState<string>(() => getLocalDateKey());
 
   useEffect(() => {
     const sync = () => {
       setHistory({ ...sharedHistory });
+      setStoredCycleStart(sharedCycleStartKey);
       setTodayKey(getLocalDateKey());
     };
     listeners.add(sync);
@@ -655,30 +804,61 @@ export function useShiftTrapProgress() {
   const todayAttempt = history[todayKey] ?? null;
   const isAnsweredToday = todayAttempt !== null;
   const streak = computeShiftStreak(history);
-  const weekCells = buildCurrentWeekCells(history);
 
-  const submitTodayAnswer = useCallback(
-    (selectedIndex: number) => {
-      const activeDateKey = getLocalDateKey();
-      if (sharedHistory[activeDateKey]) return;
-
-      const trap = getTrapForDateKey(activeDateKey);
-      const attempt: ShiftTrapAttempt = {
-        selectedIndex,
-        isCorrect: selectedIndex === trap.correctIndex,
-        trapId: trap.id,
-        answeredAt: Date.now(),
-      };
-
-      sharedHistory = {
-        ...sharedHistory,
-        [activeDateKey]: attempt,
-      };
-      saveShiftTrapHistory(sharedHistory);
-      emitHistoryChange();
-    },
-    []
+  const resolvedCycle = resolveActiveCycle(history, storedCycleStart, streak);
+  const { cells: weekCells, summary } = buildDynamicWeekCells(
+    history,
+    resolvedCycle.cycleStartKey,
+    resolvedCycle.cycleNumber
   );
+
+  const cycleSummary: CycleProgressSummary = {
+    ...summary,
+    hasBrokenStreak: resolvedCycle.hasBrokenStreak,
+  };
+
+  const submitTodayAnswer = useCallback((selectedIndex: number) => {
+    const activeDateKey = getLocalDateKey();
+    if (sharedHistory[activeDateKey]) return;
+
+    const trap = getTrapForDateKey(activeDateKey);
+    const attempt: ShiftTrapAttempt = {
+      selectedIndex,
+      isCorrect: selectedIndex === trap.correctIndex,
+      trapId: trap.id,
+      answeredAt: Date.now(),
+    };
+
+    const prevStreak = computeShiftStreak(sharedHistory);
+    sharedHistory = {
+      ...sharedHistory,
+      [activeDateKey]: attempt,
+    };
+    saveShiftTrapHistory(sharedHistory);
+
+    // Start fresh cycle today if previous streak was broken or uninitialized,
+    // or roll forward cleanly after a completed 7-day cycle.
+    const nextStreak = computeShiftStreak(sharedHistory);
+    if (prevStreak === 0 || !sharedCycleStartKey) {
+      sharedCycleStartKey = activeDateKey;
+      saveCycleStartKey(sharedCycleStartKey);
+    } else {
+      const daysSinceStored = diffLocalDays(sharedCycleStartKey, activeDateKey);
+      if (daysSinceStored >= 7 || nextStreak === 1) {
+        sharedCycleStartKey = activeDateKey;
+        saveCycleStartKey(sharedCycleStartKey);
+      }
+    }
+
+    emitHistoryChange();
+  }, []);
+
+  const advanceToNextCycle = useCallback(() => {
+    const tomorrowKey = getLocalDateKey(addLocalDays(new Date(), 1));
+    sharedCycleStartKey = tomorrowKey;
+    saveCycleStartKey(tomorrowKey);
+    emitHistoryChange();
+  }, []);
 
   return {
     todayKey,
@@ -687,6 +867,8 @@ export function useShiftTrapProgress() {
     isAnsweredToday,
     streak,
     weekCells,
+    cycleSummary,
     submitTodayAnswer,
+    advanceToNextCycle,
   };
 }

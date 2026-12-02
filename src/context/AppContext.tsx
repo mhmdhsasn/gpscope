@@ -16,8 +16,6 @@ interface AppContextValue {
   doctorName: string;
   clinicName: string;
   toastMessage: string | null;
-  toggleLang: () => void;
-  setLang: (lang: Language) => void;
   toggleTheme: () => void;
   setTheme: (theme: ThemeMode) => void;
   setDoctorName: (name: string) => void;
@@ -29,20 +27,12 @@ interface AppContextValue {
 
 const AppContext = createContext<AppContextValue | undefined>(undefined);
 
-const LANG_STORAGE_KEY = 'gp-scope-lang';
 const THEME_STORAGE_KEY = 'gp-scope-theme';
 const DOCTOR_NAME_KEY = 'quick-rx-doctor-name';
 const CLINIC_NAME_KEY = 'quick-rx-clinic-name';
 
 export function AppProvider({ children }: { children: React.ReactNode }) {
-  const [lang, setLangState] = useState<Language>(() => {
-    try {
-      const saved = localStorage.getItem(LANG_STORAGE_KEY);
-      return saved === 'ar' ? 'ar' : 'en';
-    } catch {
-      return 'en';
-    }
-  });
+  const lang = 'en' as Language;
 
   const [theme, setThemeState] = useState<ThemeMode>(() => {
     try {
@@ -73,14 +63,9 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     const root = document.documentElement;
-    root.setAttribute('lang', lang);
-    root.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
-    try {
-      localStorage.setItem(LANG_STORAGE_KEY, lang);
-    } catch {
-      // Ignore storage errors
-    }
-  }, [lang]);
+    root.setAttribute('lang', 'en');
+    root.setAttribute('dir', 'ltr');
+  }, []);
 
   useEffect(() => {
     const root = document.documentElement;
@@ -98,14 +83,6 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       // Ignore storage errors
     }
   }, [theme]);
-
-  const setLang = useCallback((nextLang: Language) => {
-    setLangState(nextLang);
-  }, []);
-
-  const toggleLang = useCallback(() => {
-    setLangState((prev) => (prev === 'en' ? 'ar' : 'en'));
-  }, []);
 
   const setTheme = useCallback((nextTheme: ThemeMode) => {
     setThemeState(nextTheme);
@@ -161,13 +138,11 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   const value = useMemo<AppContextValue>(
     () => ({
       lang,
-      isRTL: lang === 'ar',
+      isRTL: false,
       theme,
       doctorName,
       clinicName,
       toastMessage,
-      toggleLang,
-      setLang,
       toggleTheme,
       setTheme,
       setDoctorName,
@@ -182,8 +157,6 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       doctorName,
       clinicName,
       toastMessage,
-      toggleLang,
-      setLang,
       toggleTheme,
       setTheme,
       setDoctorName,

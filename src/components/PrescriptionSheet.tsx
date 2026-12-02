@@ -90,6 +90,7 @@ export interface PrescriptionSheetProps {
   condition: ClinicalCase;
   section: BranchSection;
   variant?: PatientVariant | null;
+  hideClinicalFooter?: boolean;
 }
 
 /* ------------------------------------------------------------------ */
@@ -98,7 +99,7 @@ export interface PrescriptionSheetProps {
 
 /** Conditions a doctor actually writes on the Rx line (kept on the sig). */
 const SIG_CONDITION_REGEX =
-  /\b(?:only\s+if|only\s+after|halve\s+if|stop\s+immediately|do\s+not\s+swallow)\b|(?:فقط\s+إذا|فقط\s+بعد|بشرط)/i;
+  /\b(?:only\s+if|only\s+after|halve\s+if|stop\s+immediately|do\s+not\s+swallow|when\s+[^)]*contraindicated)\b|(?:فقط\s+إذا|فقط\s+بعد|بشرط)/i;
 
 /** Clinical warnings / contraindications moved into the Details drawer. */
 const WARNING_REGEX =
@@ -234,10 +235,10 @@ function buildConciseStrengthForm(
   }
 
   const tradeHasFormHint =
-    /\b(?:tab|tabs|tablet|cap|caps|amp|amps|vial|syrup|susp|suspension|drops|gel|spray|cream|ointment|oint|lotion|patch|mouthwash|solution|inhaler|sachets?|supp|shampoo)\b/i.test(
+    /\b(?:tab|tabs|tablet|cap|caps|amp|amps|vial|syrup|susp|suspension|drops|gel|spray|cream|ointment|oint|lotion|patch|mouthwash|solution|inhaler|sachets?|eff|effervescent|supp|shampoo)\b/i.test(
       tradeText
     ) ||
-    /(?:أقراص|قرص|كبسول|أمبول|فيال|شراب|معلق|نقط|جل|بخاخ|كريم|مرهم|لوسيون|لاصقة|مضمضة|محلول|لبوس|أكياس|شامبو)/.test(
+    /(?:أقراص|قرص|كبسول|أمبول|فيال|شراب|معلق|نقط|جل|بخاخ|كريم|مرهم|لوسيون|لاصقة|مضمضة|محلول|لبوس|أكياس|فوار|شامبو)/.test(
       tradeText
     );
 
@@ -399,11 +400,16 @@ interface DrugDetailsData {
 }
 
 function splitBrandSegments(source: string): string[] {
-  return source
-    .replace(/\([^)]*\)/g, ' ')
-    .split(/\s*(?:\+|\/|,|\bor\b|\band\b)\s*/i)
-    .map((s) => s.trim())
+  const outer = source.replace(/\([^)]*\)/g, ' ');
+  const innerMatches = [...source.matchAll(/\(([^)]+)\)/g)].map((m) => m[1]);
+  const combined = [outer, ...innerMatches]
+    .flatMap((chunk) =>
+      chunk
+        .split(/\s*(?:\+|\/|,|\bor\b|\band\b)\s*/i)
+        .map((s) => s.replace(/^(?:alt:\s*|in\s+er\b)/i, '').trim())
+    )
     .filter(Boolean);
+  return combined;
 }
 
 function buildDrugDetails(
@@ -477,9 +483,18 @@ function buildDrugDetails(
     alternatives = sortTradeNamesByPrice(altNames).slice(0, 6);
   }
 
-  // 4. Warnings / contraindications (from protocol sig + Drug Index safety notes)
-  const warnings = [...sigWarnings];
-  if (!isCombination) {
+  // 4. Warnings / contraindications (from explicit drug warningText, protocol sig, + Drug Index safety notes)
+  const warnings: string[] = [];
+  const explicitWarning = resolveText(drug.warningText, lang).trim();
+  if (explicitWarning) {
+    warnings.push(explicitWarning);
+  }
+  for (const sw of sigWarnings) {
+    if (!warnings.some((w) => w.toLowerCase() === sw.toLowerCase())) {
+      warnings.push(sw);
+    }
+  }
+  if (!isCombination && !explicitWarning) {
     for (const item of matchedItems) {
       const note = resolveText(item.notes, lang).trim();
       if (
@@ -492,7 +507,12 @@ function buildDrugDetails(
     }
   }
 
-  const hasStrictWarning = warnings.some((w) => STRICT_CONTRAINDICATION_REGEX.test(w));
+  const hasStrictWarning =
+    drug.warningLevel === 'red'
+      ? true
+      : drug.warningLevel === 'yellow'
+        ? false
+        : warnings.some((w) => STRICT_CONTRAINDICATION_REGEX.test(w));
 
   return { activeIngredient, writtenBrands, alternatives, warnings, hasStrictWarning };
 }
@@ -515,7 +535,7 @@ export function formatPrescriptionPlainText(
 ): string {
   const sectionTitle = lang === 'ar' ? section.nameAr || section.name : section.name;
   const drugs: StructuredDrug[] = variant?.drugs ?? condition.drugs ?? [];
-  const dx = resolveText(variant?.dx ?? condition.dx ?? condition.title, lang);
+  const dx = resolveText(variant?.dx ?? condition.dx ?? condition.title, 'en');
   const investigations = resolveList(
     variant?.investigations ?? condition.investigations,
     lang
@@ -575,19 +595,69 @@ export function formatPrescriptionPlainText(
   return lines.join('\n');
 }
 
+const SHEET_LTR_REGEX =
+  /(\([A-Za-z<>≤≥][^)]*\)|(?:\d+(?:[.\-–/]\d+)?\s*(?:[A-Za-z][A-Za-z0-9'’.\-–/%]*)(?:\s*(?:[+/&]|[-–]|[<>≤≥]|vs\.?|and|or|,|:)\s*(?:[A-Za-z0-9%<>≤≥'’.\-–/]+|\([^)]+\))|\s+[A-Za-z][A-Za-z0-9'’.\-–/%]*|\s+\d+(?:[.\-–/]\d+)?\s*(?:%|mmHg|mm|mg|mcg|gm|g|ml|L|hrs?|h|min|IU)?)*)|(?:[A-Za-z][A-Za-z0-9'’.\-–/]*(?:\s*(?:[+/&]|[-–]|[<>≤≥]|vs\.?|and|or|,|:)\s*(?:[A-Za-z0-9%<>≤≥'’.\-–/]+|\([^)]+\))|\s+[A-Za-z][A-Za-z0-9'’.\-–/%]*|\s+\d+(?:[.\-–/]\d+)?\s*(?:%|mmHg|mm|mg|mcg|gm|g|ml|L|hrs?|h|min|IU)?)*)|(?:[<>≤≥]\s*\d+(?:[.\-–/]\d+)?(?:\s*(?:%|mmHg|mm|mg|mcg|gm|g|ml|L|hrs?|h|min|IU))?)|(?:\d+(?:[.\-–/]\d+)?\s*(?:%|mmHg|mm|mg|mcg|gm|g|ml|L|hrs?|h|min|IU)(?![\u0600-\u06FF])))/g;
+
+const HAS_ARABIC_REGEX = /[\u0600-\u06FF]/;
+
+export function renderBidiText(text: string): React.ReactNode {
+  if (!text) return text;
+  const nodes: React.ReactNode[] = [];
+  let lastIdx = 0;
+  let keyCounter = 0;
+
+  for (const match of text.matchAll(SHEET_LTR_REGEX)) {
+    const start = match.index ?? 0;
+    if (start > lastIdx) {
+      nodes.push(
+        <React.Fragment key={`t-${keyCounter++}`}>
+          {text.slice(lastIdx, start)}
+        </React.Fragment>
+      );
+    }
+
+    let token = match[0];
+    let trailing = '';
+    while (/[.,;:]$/.test(token)) {
+      trailing = token.slice(-1) + trailing;
+      token = token.slice(0, -1);
+    }
+    if (token) {
+      nodes.push(
+        <bdi key={`ltr-${keyCounter++}`} dir="ltr">
+          {token}
+        </bdi>
+      );
+    }
+    if (trailing) {
+      nodes.push(
+        <React.Fragment key={`tr-${keyCounter++}`}>{trailing}</React.Fragment>
+      );
+    }
+    lastIdx = start + match[0].length;
+  }
+
+  if (lastIdx < text.length) {
+    nodes.push(
+      <React.Fragment key={`tail-${keyCounter++}`}>
+        {text.slice(lastIdx)}
+      </React.Fragment>
+    );
+  }
+
+  return nodes.length > 0 ? nodes : text;
+}
+
 export function renderHighlightedAvoid(text: string): React.ReactNode {
   const parts = text.split(/\b(avoid|contraindicated)\b/gi);
-  if (parts.length === 1) return text;
+  if (parts.length === 1) return renderBidiText(text);
   return parts.map((part, i) =>
     /^(avoid|contraindicated)$/i.test(part) ? (
-      <mark
-        key={i}
-        className="bg-red-100/90 dark:bg-red-900/50 text-red-700 dark:text-red-300 font-bold px-1 py-px rounded"
-      >
-        {part}
-      </mark>
+      <strong key={i} className="font-bold text-[var(--red-ink)]">
+        <bdi dir="ltr">{part}</bdi>
+      </strong>
     ) : (
-      part
+      <React.Fragment key={i}>{renderBidiText(part)}</React.Fragment>
     )
   );
 }
@@ -596,6 +666,7 @@ export const PrescriptionSheet: React.FC<PrescriptionSheetProps> = ({
   condition,
   section,
   variant,
+  hideClinicalFooter = false,
 }) => {
   const { lang, doctorName, t, tList } = useApp();
   const [expandedDrugs, setExpandedDrugs] = useState<Record<number, boolean>>({});
@@ -616,8 +687,10 @@ export const PrescriptionSheet: React.FC<PrescriptionSheetProps> = ({
     Stethoscope;
 
   const sectionTitle = lang === 'ar' ? section.nameAr || section.name : section.name;
+  const targetText = t(variant?.target ?? condition.target).trim();
+  const protocolDetails = t(variant?.details ?? condition.details).trim();
   const activeDrugs: StructuredDrug[] = variant?.drugs ?? condition.drugs ?? [];
-  const dx = t(variant?.dx ?? condition.dx ?? condition.title);
+  const dx = resolveText(variant?.dx ?? condition.dx ?? condition.title, 'en');
   const investigations = tList(variant?.investigations ?? condition.investigations);
   const advice = tList(variant?.advice ?? condition.advice ?? condition.emergencySteps);
   const followUp = t(variant?.followUp ?? condition.followUp);
@@ -625,7 +698,6 @@ export const PrescriptionSheet: React.FC<PrescriptionSheetProps> = ({
   const labels = {
     details: lang === 'ar' ? 'التفاصيل' : 'Details',
     activeIngredient: lang === 'ar' ? 'المادة الفعالة' : 'Active ingredient',
-    marketPrices: lang === 'ar' ? 'الأسعار في السوق المصري' : 'Egyptian market prices',
     alternatives: lang === 'ar' ? 'بدائل تجارية' : 'Alternatives',
     or: lang === 'ar' ? 'أو' : 'or',
     warnings: lang === 'ar' ? 'موانع الاستعمال والتحذيرات' : 'Contraindications & warnings',
@@ -653,8 +725,20 @@ export const PrescriptionSheet: React.FC<PrescriptionSheetProps> = ({
         )}
       </header>
 
-      {/* 2. Authentic Rx Surface: trade name + dosage only */}
+      {/* 2. Authentic Rx Surface: target + trade name & dosage */}
       <div className="px-4 sm:px-5 pt-3 pb-4">
+        {targetText && (
+          <div
+            dir={HAS_ARABIC_REGEX.test(targetText) ? 'rtl' : undefined}
+            className="mb-3 pb-2.5 border-b border-[var(--paper-line)] font-display text-[13px] leading-relaxed text-slate-800 break-words text-start"
+          >
+            <strong className="font-bold text-[#0F766E] me-1.5">
+              <bdi dir="ltr">Target:</bdi>
+            </strong>
+            <span>{renderBidiText(targetText)}</span>
+          </div>
+        )}
+
         <div
           dir="ltr"
           className="text-[26px] font-bold text-[#C0392B] leading-none mb-2.5 select-none"
@@ -662,7 +746,7 @@ export const PrescriptionSheet: React.FC<PrescriptionSheetProps> = ({
           ℞
         </div>
 
-        <ol className="space-y-3.5">
+        <ol dir="ltr" className="space-y-3.5 text-left">
           {activeDrugs.map((drug, idx) => {
             const { displayDrugName } = resolvePrescriptionDrugPricing(drug, lang);
             const { tradeText, genericText, sigNotes } = parseDrugTitle(
@@ -686,7 +770,7 @@ export const PrescriptionSheet: React.FC<PrescriptionSheetProps> = ({
             const pricedWritten = details.writtenBrands.filter((b) => Boolean(b.price));
             const hasDetails =
               Boolean(details.activeIngredient) ||
-              details.writtenBrands.length > 0 ||
+              pricedWritten.length > 0 ||
               details.alternatives.length > 0 ||
               details.warnings.length > 0;
             const isExpanded = Boolean(expandedDrugs[idx]);
@@ -699,18 +783,18 @@ export const PrescriptionSheet: React.FC<PrescriptionSheetProps> = ({
                   <span dir="ltr" className="me-1.5">
                     {idx + 1}.
                   </span>
-                  <span>{tradeText}</span>
-                  {conciseSpec && <span> {conciseSpec}</span>}
+                  <span>{renderBidiText(tradeText)}</span>
+                  {conciseSpec && <span> {renderBidiText(conciseSpec)}</span>}
                 </div>
 
                 {/* Line 2: Dosage / Sig */}
                 {dosageLine && (
                   <div className="ps-5 mt-0.5 font-['Kalam',cursive] text-[16.5px] sm:text-[17px] leading-snug text-slate-700">
-                    {dosageLine}
+                    {renderBidiText(dosageLine)}
                   </div>
                 )}
 
-                {/* Details toggle + reference drawer */}
+                {/* Details toggle + clean reference drawer (no market prices) */}
                 {hasDetails && (
                   <div className="print:hidden ps-5 mt-0.5">
                     <button
@@ -725,7 +809,7 @@ export const PrescriptionSheet: React.FC<PrescriptionSheetProps> = ({
                         <span
                           aria-hidden="true"
                           className={`w-1.5 h-1.5 rounded-full ${
-                            details.hasStrictWarning ? 'bg-rose-400' : 'bg-amber-400'
+                            details.hasStrictWarning ? 'bg-rose-500' : 'bg-amber-500'
                           }`}
                         />
                       )}
@@ -744,24 +828,24 @@ export const PrescriptionSheet: React.FC<PrescriptionSheetProps> = ({
                       }`}
                     >
                       <div className="overflow-hidden">
-                        <div className="rounded-[8px] border border-slate-200 bg-slate-50/80 px-3 py-2.5 font-display text-[12px] leading-relaxed text-slate-700">
+                        <div className="rounded-[8px] border border-slate-200 bg-slate-50 px-3 py-2.5 font-display text-[12px] leading-relaxed text-slate-700 space-y-2">
                           {/* Row 1: Inline Generic / Active Ingredient */}
                           {details.activeIngredient && (
-                            <div className="flex items-baseline gap-2 pb-2 border-b border-slate-200/80">
-                              <span className="shrink-0 text-[11.5px] font-semibold text-slate-400">
+                            <div className="flex items-baseline gap-2">
+                              <span className="shrink-0 text-[11.5px] font-semibold text-slate-500">
                                 {lang === 'ar' ? 'المادة:' : 'Generic:'}
                               </span>
                               <p className="text-[13px] font-semibold text-slate-800 leading-snug">
-                                {details.activeIngredient}
+                                {renderBidiText(details.activeIngredient)}
                               </p>
                             </div>
                           )}
 
-                          {/* Row 2: Highlighted Price Chip + Inline Alternatives */}
+                          {/* Row 2: Drugs DB Prices (Brand ~XX EGP) + Alternatives (Alt: ... ~XX EGP) */}
                           {(pricedWritten.length > 0 || details.alternatives.length > 0) && (
-                            <div className={details.activeIngredient ? 'pt-2' : ''}>
+                            <div className={details.activeIngredient ? 'border-t border-slate-200 pt-2 space-y-1.5' : 'space-y-1.5'}>
                               {pricedWritten.length > 0 && (
-                                <div className="inline-flex flex-wrap items-center gap-1.5 bg-slate-100/90 text-slate-700 px-2 py-0.5 rounded text-[12px] font-medium tabular-nums">
+                                <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[12px] font-medium text-slate-800 tabular-nums">
                                   {pricedWritten.map((b, bIdx) => (
                                     <React.Fragment key={b.brand}>
                                       {bIdx > 0 && (
@@ -770,7 +854,10 @@ export const PrescriptionSheet: React.FC<PrescriptionSheetProps> = ({
                                         </span>
                                       )}
                                       <span>
-                                        <bdi>{b.brand}</bdi> {formatBrandPrice(b.price, lang)}
+                                        <bdi dir="ltr">{b.brand}</bdi>{' '}
+                                        <bdi dir="ltr" className="text-[#0F766E] font-semibold">
+                                          {formatBrandPrice(b.price, lang)}
+                                        </bdi>
                                       </span>
                                     </React.Fragment>
                                   ))}
@@ -778,8 +865,8 @@ export const PrescriptionSheet: React.FC<PrescriptionSheetProps> = ({
                               )}
 
                               {details.alternatives.length > 0 && (
-                                <div className="mt-2 flex items-baseline gap-1.5 text-[11.5px] text-slate-500 tabular-nums leading-snug">
-                                  <span className="shrink-0 text-[10.5px] font-semibold text-slate-400">
+                                <div className="flex items-baseline gap-1.5 text-[11.5px] text-slate-600 tabular-nums leading-snug">
+                                  <span className="shrink-0 text-[11px] font-semibold text-slate-500">
                                     {lang === 'ar' ? 'بدائل:' : 'Alt:'}
                                   </span>
                                   <p>
@@ -788,8 +875,15 @@ export const PrescriptionSheet: React.FC<PrescriptionSheetProps> = ({
                                       return (
                                         <React.Fragment key={b.brand}>
                                           {aIdx > 0 && <span aria-hidden="true"> · </span>}
-                                          <bdi className="font-medium text-slate-700">{b.brand}</bdi>
-                                          {priceText && <span> {priceText}</span>}
+                                          <bdi dir="ltr" className="font-medium text-slate-700">
+                                            {b.brand}
+                                          </bdi>
+                                          {priceText && (
+                                            <bdi dir="ltr" className="text-slate-500">
+                                              {' '}
+                                              {priceText}
+                                            </bdi>
+                                          )}
                                         </React.Fragment>
                                       );
                                     })}
@@ -799,19 +893,19 @@ export const PrescriptionSheet: React.FC<PrescriptionSheetProps> = ({
                             </div>
                           )}
 
-                          {/* Contraindications / warnings — only when present, no header */}
+                          {/* Contraindications / warnings — yellow caution or red contraindication box */}
                           {details.warnings.length > 0 && (
                             <div
-                              className={`mt-2 rounded-[6px] border px-2.5 py-1.5 flex items-start gap-1.5 text-[11.5px] leading-snug ${
+                              className={`rounded-[6px] border px-2.5 py-2 flex items-start gap-1.5 text-[12px] leading-snug ${
                                 details.hasStrictWarning
-                                  ? 'border-rose-200 bg-rose-50/70 text-rose-900'
-                                  : 'border-amber-200 bg-amber-50/70 text-amber-900'
+                                  ? 'border-rose-300 bg-rose-50 text-rose-900'
+                                  : 'border-amber-300 bg-amber-50 text-amber-950'
                               }`}
                             >
                               <AlertTriangle
                                 aria-hidden="true"
-                                className={`w-3.5 h-3.5 shrink-0 mt-px ${
-                                  details.hasStrictWarning ? 'text-rose-600' : 'text-amber-600'
+                                className={`w-3.5 h-3.5 shrink-0 mt-0.5 ${
+                                  details.hasStrictWarning ? 'text-rose-700' : 'text-amber-700'
                                 }`}
                               />
                               <ul className="space-y-0.5">
@@ -830,66 +924,86 @@ export const PrescriptionSheet: React.FC<PrescriptionSheetProps> = ({
             );
           })}
         </ol>
+
+        {protocolDetails && (
+          <div className="mt-3.5 pt-2.5 border-t border-dashed border-[var(--paper-line)] font-display text-[12.5px] leading-relaxed text-slate-700 break-words">
+            <strong className="font-bold text-[#0F766E] me-1.5">
+              <bdi dir="ltr">Details:</bdi>
+            </strong>
+            <span>{renderBidiText(protocolDetails)}</span>
+          </div>
+        )}
       </div>
 
       {/* 3. Clean Clinical Sans-Serif Footer + Signature */}
-      <div className="px-4 sm:px-5 pt-3.5 pb-24 print:pb-5 border-t border-[var(--paper-line)] font-display">
-        {(dx || investigations.length > 0 || advice.length > 0 || followUp) && (
-          <div className="space-y-1.5 text-[13.5px] leading-relaxed font-medium text-slate-800">
-            {dx && (
-              <div className="break-words">
-                <strong className="font-bold text-[#0F766E] me-1.5">
-                  {t(UI_STRINGS.prescription.dxLabel)}
-                </strong>
-                <span>{dx}</span>
-              </div>
-            )}
+      {!hideClinicalFooter && (
+        <div className="px-4 sm:px-5 pt-3.5 pb-6 print:pb-5 border-t border-[var(--paper-line)] font-display">
+          {(dx || investigations.length > 0 || advice.length > 0 || followUp) && (
+            <div className="space-y-1.5 text-[13.5px] leading-relaxed font-medium text-slate-800">
+              {dx && (
+                <div className="break-words">
+                  <strong className="font-bold text-[#0F766E] me-1.5">
+                    {t(UI_STRINGS.prescription.dxLabel)}
+                  </strong>
+                  <bdi dir="ltr">{dx}</bdi>
+                </div>
+              )}
 
-            {investigations.length > 0 && (
-              <div className="break-words">
-                <strong className="font-bold text-[#0F766E] me-1.5">
-                  {t(UI_STRINGS.prescription.investigationsLabel)}
-                </strong>
-                <span>{investigations.join(' — ')}</span>
-              </div>
-            )}
+              {investigations.length > 0 && (
+                <div
+                  dir={investigations.some((i) => HAS_ARABIC_REGEX.test(i)) ? 'rtl' : undefined}
+                  className="break-words text-start"
+                >
+                  <strong className="font-bold text-[#0F766E] me-1.5">
+                    <bdi dir="ltr">{t(UI_STRINGS.prescription.investigationsLabel)}</bdi>
+                  </strong>
+                  <span>{renderBidiText(investigations.join(' — '))}</span>
+                </div>
+              )}
 
-            {advice.length > 0 && (
-              <div className="break-words">
-                <strong className="font-bold text-[#0F766E] me-1.5">
-                  {t(UI_STRINGS.prescription.adviceLabel)}
-                </strong>
-                <span>{advice.join(' — ')}</span>
-              </div>
-            )}
+              {advice.length > 0 && (
+                <div
+                  dir={advice.some((a) => HAS_ARABIC_REGEX.test(a)) ? 'rtl' : undefined}
+                  className="break-words text-start"
+                >
+                  <strong className="font-bold text-[#0F766E] me-1.5">
+                    <bdi dir="ltr">{t(UI_STRINGS.prescription.adviceLabel)}</bdi>
+                  </strong>
+                  <span>{renderBidiText(advice.join(' — '))}</span>
+                </div>
+              )}
 
-            {followUp && (
-              <div className="break-words">
-                <strong className="font-bold text-[#0F766E] me-1.5">
-                  {t(UI_STRINGS.prescription.followUpLabel)}
-                </strong>
-                <span>{followUp}</span>
-              </div>
-            )}
-          </div>
-        )}
+              {followUp && (
+                <div
+                  dir={HAS_ARABIC_REGEX.test(followUp) ? 'rtl' : undefined}
+                  className="break-words text-start"
+                >
+                  <strong className="font-bold text-[#0F766E] me-1.5">
+                    <bdi dir="ltr">{t(UI_STRINGS.prescription.followUpLabel)}</bdi>
+                  </strong>
+                  <span>{renderBidiText(followUp)}</span>
+                </div>
+              )}
+            </div>
+          )}
 
-        {/* Signature Line */}
-        <div className="mt-6 flex justify-end">
-          <div className="min-w-[150px] text-center">
-            {cleanDocName ? (
-              <div className="font-['Kalam',cursive] text-[20px] font-bold text-[var(--pen-blue)] leading-snug">
-                {`${t(UI_STRINGS.prescription.doctorLabel)} ${cleanDocName}`}
+          {/* Signature Line */}
+          <div className="mt-6 flex justify-end">
+            <div className="min-w-[150px] text-center">
+              {cleanDocName ? (
+                <div className="font-['Kalam',cursive] text-[20px] font-bold text-[var(--pen-blue)] leading-snug">
+                  {`${t(UI_STRINGS.prescription.doctorLabel)} ${cleanDocName}`}
+                </div>
+              ) : (
+                <div className="h-[28px]" />
+              )}
+              <div className="border-t border-[var(--paper-line)] pt-0.5 font-sans text-xs text-[var(--paper-muted)]">
+                {t(UI_STRINGS.prescription.signatureLabel)}
               </div>
-            ) : (
-              <div className="h-[28px]" />
-            )}
-            <div className="border-t border-[var(--paper-line)] pt-0.5 font-sans text-xs text-[var(--paper-muted)]">
-              {t(UI_STRINGS.prescription.signatureLabel)}
             </div>
           </div>
         </div>
-      </div>
+      )}
     </article>
   );
 };

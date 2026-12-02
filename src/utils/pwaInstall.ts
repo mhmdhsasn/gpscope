@@ -9,6 +9,26 @@ export interface BeforeInstallPromptEvent extends Event {
   prompt(): Promise<void>;
 }
 
+const PWA_INSTALLED_STORAGE_KEY = 'gp_scope_pwa_installed';
+
+function readPersistedInstalledFlag(): boolean {
+  if (typeof window === 'undefined') return false;
+  try {
+    return window.localStorage.getItem(PWA_INSTALLED_STORAGE_KEY) === 'true';
+  } catch {
+    return false;
+  }
+}
+
+function persistInstalledFlag(): void {
+  if (typeof window === 'undefined') return;
+  try {
+    window.localStorage.setItem(PWA_INSTALLED_STORAGE_KEY, 'true');
+  } catch {
+    // Ignore storage restrictions
+  }
+}
+
 export function isRunningStandalone(): boolean {
   if (typeof window === 'undefined') return false;
   const displayStandalone =
@@ -16,6 +36,10 @@ export function isRunningStandalone(): boolean {
   const iosStandalone =
     (window.navigator as Navigator & { standalone?: boolean }).standalone === true;
   return displayStandalone || iosStandalone;
+}
+
+export function isPwaInstalled(): boolean {
+  return isRunningStandalone() || readPersistedInstalledFlag();
 }
 
 export function detectIOSSafari(): boolean {
@@ -32,12 +56,14 @@ export function detectIOSSafari(): boolean {
 interface PwaInstallSnapshot {
   deferredPrompt: BeforeInstallPromptEvent | null;
   isStandalone: boolean;
+  isInstalled: boolean;
   isIOSSafari: boolean;
 }
 
 let currentSnapshot: PwaInstallSnapshot = {
   deferredPrompt: null,
   isStandalone: isRunningStandalone(),
+  isInstalled: isPwaInstalled(),
   isIOSSafari: detectIOSSafari(),
 };
 
@@ -52,9 +78,15 @@ export function initPwaInstallListeners(): void {
   if (listenersInitialized || typeof window === 'undefined') return;
   listenersInitialized = true;
 
+  const standalone = isRunningStandalone();
+  if (standalone) {
+    persistInstalledFlag();
+  }
+
   currentSnapshot = {
     ...currentSnapshot,
-    isStandalone: isRunningStandalone(),
+    isStandalone: standalone,
+    isInstalled: standalone || readPersistedInstalledFlag(),
     isIOSSafari: detectIOSSafari(),
   };
 
@@ -68,10 +100,12 @@ export function initPwaInstallListeners(): void {
   });
 
   window.addEventListener('appinstalled', () => {
+    persistInstalledFlag();
     currentSnapshot = {
       ...currentSnapshot,
       deferredPrompt: null,
       isStandalone: true,
+      isInstalled: true,
     };
     notifySubscribers();
   });
@@ -79,10 +113,12 @@ export function initPwaInstallListeners(): void {
   const mediaQuery = window.matchMedia?.('(display-mode: standalone)');
   mediaQuery?.addEventListener?.('change', (e: MediaQueryListEvent) => {
     if (e.matches) {
+      persistInstalledFlag();
       currentSnapshot = {
         ...currentSnapshot,
         deferredPrompt: null,
         isStandalone: true,
+        isInstalled: true,
       };
       notifySubscribers();
     }
@@ -118,11 +154,15 @@ export function usePwaInstall() {
     try {
       await promptEvent.prompt();
       const choice = await promptEvent.userChoice;
+      const accepted = choice.outcome === 'accepted';
+      if (accepted) {
+        persistInstalledFlag();
+      }
       currentSnapshot = {
         ...currentSnapshot,
         deferredPrompt: null,
-        isStandalone:
-          choice.outcome === 'accepted' ? true : currentSnapshot.isStandalone,
+        isStandalone: accepted ? true : currentSnapshot.isStandalone,
+        isInstalled: accepted ? true : currentSnapshot.isInstalled,
       };
       notifySubscribers();
       return choice.outcome;
@@ -140,6 +180,7 @@ export function usePwaInstall() {
     deferredPrompt: snapshot.deferredPrompt,
     canPromptInstall: snapshot.deferredPrompt !== null,
     isStandalone: snapshot.isStandalone,
+    isInstalled: snapshot.isInstalled,
     isIOSSafari: snapshot.isIOSSafari,
     promptInstall,
   };

@@ -1,9 +1,22 @@
 [
   {
     "id": "amoxicillin-clavulanate",
-    "category": { "en": "Antibiotics (Penicillins)", "ar": "المضادات الحيوية (البنسيلينات)" },
-    "genericName": { "en": "Amoxicillin / Clavulanic Acid", "ar": "أموكسيسيلين / حمض الكلافولانيك" },
-    "tradeNames": ["Augmentin", "Hibiotic", "Megamox", "Curam", "Magnabiotic", "Emoxclav"],
+    "category": {
+      "en": "Antibiotics (Penicillins)",
+      "ar": "المضادات الحيوية (البنسيلينات)"
+    },
+    "genericName": {
+      "en": "Amoxicillin / Clavulanic Acid",
+      "ar": "أموكسيسيلين / حمض الكلافولانيك"
+    },
+    "tradeNames": [
+      "Augmentin",
+      "Hibiotic",
+      "Megamox",
+      "Curam",
+      "Magnabiotic",
+      "Emoxclav"
+    ],
     "forms": {
       "en": "Tab: 375, 625, 1000 mg | Susp: 156, 228, 312, 457, 600 mg/5ml | IV Vial: 600, 1200 mg",
       "ar": "أقراص: ٣٧٥، ٦٢٥، ١٠٠٠ مجم | شراب: ١٥٦، ٢٢٨، ٣١٢، ٤٥٧، ٦٠٠ مجم | حقن وريد: ٦٠٠، ١٢٠٠ مجم"
@@ -23,9 +36,22 @@
   },
   {
     "id": "ampicillin-sulbactam",
-    "category": { "en": "Antibiotics (Penicillins)", "ar": "المضادات الحيوية (البنسيلينات)" },
-    "genericName": { "en": "Ampicillin / Sulbactam", "ar": "أمبيسيلين / سولباكتام" },
-    "tradeNames": ["Unasyn", "Unictam", "Sulbin", "Ampictam", "Sigmacyn", "Ultracillin"],
+    "category": {
+      "en": "Antibiotics (Penicillins)",
+      "ar": "المضادات الحيوية (البنسيلينات)"
+    },
+    "genericName": {
+      "en": "Ampicillin / Sulbactam",
+      "ar": "أمبيسيلين / سولباكتام"
+    },
+    "tradeNames": [
+      "Unasyn",
+      "Unictam",
+      "Sulbin",
+      "Ampictam",
+      "Sigmacyn",
+      "Ultracillin"
+    ],
     "forms": {
       "en": "Tab: 375 mg | Susp: 250 mg/5ml | Vial (IM/IV): 375, 750, 1500, 3000 mg",
       "ar": "أقراص: ٣٧٥ مجم | شراب: ٢٥٠ مجم/٥ مل | حقن (عضل/وريد): ٣٧٥، ٧٥٠، ١٥٠٠، ٣٠٠٠ مجم"
@@ -45,9 +71,21 @@
   },
   {
     "id": "benzathine-penicillin",
-    "category": { "en": "Antibiotics (Penicillins)", "ar": "المضادات الحيوية (البنسيلينات)" },
-    "genericName": { "en": "Benzathine Penicillin G", "ar": "بنزاثين بنسيلين طويل المفعول" },
-    "tradeNames": ["Depopen", "Durapen-S", "Retarpen", "Lastipen", "Pencitard"],
+    "category": {
+      "en": "Antibiotics (Penicillins)",
+      "ar": "المضادات الحيوية (البنسيلينات)"
+    },
+    "genericName": {
+      "en": "Benzathine Penicillin G",
+      "ar": "بنزاثين بنسيلين طويل المفعول"
+    },
+    "tradeNames": [
+      "Depopen",
+      "Durapen-S",
+      "Retarpen",
+      "Lastipen",
+      "Pencitard"
+    ],
     "forms": {
       "en": "Deep IM Vial: 1.2 Million IU",
       "ar": "فيال حقن عضل عميق فقط: ١.٢ مليون وحدة"
@@ -67,9 +105,22 @@
   },
   {
     "id": "azithromycin",
-    "category": { "en": "Antibiotics (Macrolides)", "ar": "المضادات الحيوية (الماكروليد)" },
-    "genericName": { "en": "Azithromycin", "ar": "أزيثروميسين" },
-    "tradeNames": ["Zithromax", "Zithrokan", "Xithrone", "Zisrocin", "Azrolid", "Azi-Once"],
+    "category": {
+      "en": "Antibiotics (Macrolides)",
+      "ar": "المضادات الحيوية (الماكروليد)"
+    },
+    "genericName": {
+      "en": "Azithromycin",
+      "ar": "أزيثروميسين"
+    },
+    "tradeNames": [
+      "Zithromax",
+      "Zithrokan",
+      "Xithrone",
+      "Zisrocin",
+      "Azrolid",
+      "Azi-Once"
+    ],
     "forms": {
       "en": "Tab/Cap: 250, 500 mg | Susp: 100, 200 mg/5ml | Vial: 500 mg",
       "ar": "أقراص/كبسول: ٢٥٠، ٥٠٠ مجم | شراب: ١٠٠، ٢٠٠ مجم/٥ مل | فيال: ٥٠٠ مجم"
@@ -89,9 +140,21 @@
   },
   {
     "id": "clarithromycin",
-    "category": { "en": "Antibiotics (Macrolides)", "ar": "المضادات الحيوية (الماكروليد)" },
-    "genericName": { "en": "Clarithromycin", "ar": "كلاريثروميسين" },
-    "tradeNames": ["Klacid", "Klarimix", "Clarithro", "Clarikan", "Claribiotic"],
+    "category": {
+      "en": "Antibiotics (Macrolides)",
+      "ar": "المضادات الحيوية (الماكروليد)"
+    },
+    "genericName": {
+      "en": "Clarithromycin",
+      "ar": "كلاريثروميسين"
+    },
+    "tradeNames": [
+      "Klacid",
+      "Klarimix",
+      "Clarithro",
+      "Clarikan",
+      "Claribiotic"
+    ],
     "forms": {
       "en": "Tab/Cap: 250, 500 mg | Susp: 125, 250 mg/5ml",
       "ar": "أقراص/كبسول: ٢٥٠، ٥٠٠ مجم | شراب: ١٢٥، ٢٥٠ مجم/٥ مل"
@@ -111,9 +174,21 @@
   },
   {
     "id": "cefadroxil",
-    "category": { "en": "Antibiotics (1st Gen Cephalosporins)", "ar": "المضادات الحيوية (سيفالوسبورين الجيل الأول)" },
-    "genericName": { "en": "Cefadroxil", "ar": "سيفادروكسيل" },
-    "tradeNames": ["Duricef", "Curisafe", "Biodroxil", "Ibidroxil", "Longicef"],
+    "category": {
+      "en": "Antibiotics (1st Gen Cephalosporins)",
+      "ar": "المضادات الحيوية (سيفالوسبورين الجيل الأول)"
+    },
+    "genericName": {
+      "en": "Cefadroxil",
+      "ar": "سيفادروكسيل"
+    },
+    "tradeNames": [
+      "Duricef",
+      "Curisafe",
+      "Biodroxil",
+      "Ibidroxil",
+      "Longicef"
+    ],
     "forms": {
       "en": "Tab/Cap: 500, 1000 mg | Susp: 125, 250, 500 mg/5ml",
       "ar": "أقراص/كبسول: ٥٠٠، ١٠٠٠ مجم | شراب: ١٢٥، ٢٥٠، ٥٠٠ مجم/٥ مل"
@@ -133,9 +208,21 @@
   },
   {
     "id": "cefuroxime",
-    "category": { "en": "Antibiotics (2nd Gen Cephalosporins)", "ar": "المضادات الحيوية (سيفالوسبورين الجيل الثاني)" },
-    "genericName": { "en": "Cefuroxime", "ar": "سيفيوروكسيم" },
-    "tradeNames": ["Zinnat", "Zinacef", "Ceroxim", "Highcef", "Pancef"],
+    "category": {
+      "en": "Antibiotics (2nd Gen Cephalosporins)",
+      "ar": "المضادات الحيوية (سيفالوسبورين الجيل الثاني)"
+    },
+    "genericName": {
+      "en": "Cefuroxime",
+      "ar": "سيفيوروكسيم"
+    },
+    "tradeNames": [
+      "Zinnat",
+      "Zinacef",
+      "Ceroxim",
+      "Highcef",
+      "Pancef"
+    ],
     "forms": {
       "en": "Tab: 250, 500 mg | Susp: 125 mg/5ml | Vial (IM/IV): 750, 1500 mg",
       "ar": "أقراص: ٢٥٠، ٥٠٠ مجم | شراب: ١٢٥ مجم/٥ مل | حقن (عضل/وريد): ٧٥٠، ١٥٠٠ مجم"
@@ -155,9 +242,20 @@
   },
   {
     "id": "cefixime",
-    "category": { "en": "Antibiotics (3rd Gen Cephalosporins)", "ar": "المضادات الحيوية (سيفالوسبورين الجيل الثالث)" },
-    "genericName": { "en": "Cefixime", "ar": "سيفيكسيم" },
-    "tradeNames": ["Suprax", "Ximacef", "Hebixime", "Flavicef"],
+    "category": {
+      "en": "Antibiotics (3rd Gen Cephalosporins)",
+      "ar": "المضادات الحيوية (سيفالوسبورين الجيل الثالث)"
+    },
+    "genericName": {
+      "en": "Cefixime",
+      "ar": "سيفيكسيم"
+    },
+    "tradeNames": [
+      "Suprax",
+      "Ximacef",
+      "Hebixime",
+      "Flavicef"
+    ],
     "forms": {
       "en": "Cap: 200, 400 mg | Susp: 100, 200 mg/5ml",
       "ar": "كبسول: ٢٠٠، ٤٠٠ مجم | شراب: ١٠٠، ٢٠٠ مجم/٥ مل"
@@ -177,9 +275,22 @@
   },
   {
     "id": "cefotaxime",
-    "category": { "en": "Antibiotics (3rd Gen Cephalosporins)", "ar": "المضادات الحيوية (سيفالوسبورين الجيل الثالث)" },
-    "genericName": { "en": "Cefotaxime", "ar": "سيفوتاكسيم" },
-    "tradeNames": ["Claforan", "Cefotax", "Ceforan", "Cefaxim", "Xorin", "Rametax"],
+    "category": {
+      "en": "Antibiotics (3rd Gen Cephalosporins)",
+      "ar": "المضادات الحيوية (سيفالوسبورين الجيل الثالث)"
+    },
+    "genericName": {
+      "en": "Cefotaxime",
+      "ar": "سيفوتاكسيم"
+    },
+    "tradeNames": [
+      "Claforan",
+      "Cefotax",
+      "Ceforan",
+      "Cefaxim",
+      "Xorin",
+      "Rametax"
+    ],
     "forms": {
       "en": "Vial (IM/IV): 250, 500, 1000, 2000 mg",
       "ar": "فيال (عضل/وريد): ٢٥٠، ٥٠٠، ١٠٠٠، ٢٠٠٠ مجم"
@@ -199,9 +310,23 @@
   },
   {
     "id": "ceftriaxone",
-    "category": { "en": "Antibiotics (3rd Gen Cephalosporins)", "ar": "المضادات الحيوية (سيفالوسبورين الجيل الثالث)" },
-    "genericName": { "en": "Ceftriaxone", "ar": "سيفترياكسون" },
-    "tradeNames": ["Rocephin", "Ceftriaxone", "Cefaxone", "Epicephin", "Triaxone", "Wintriaxone", "Xoraxon"],
+    "category": {
+      "en": "Antibiotics (3rd Gen Cephalosporins)",
+      "ar": "المضادات الحيوية (سيفالوسبورين الجيل الثالث)"
+    },
+    "genericName": {
+      "en": "Ceftriaxone",
+      "ar": "سيفترياكسون"
+    },
+    "tradeNames": [
+      "Rocephin",
+      "Ceftriaxone",
+      "Cefaxone",
+      "Epicephin",
+      "Triaxone",
+      "Wintriaxone",
+      "Xoraxon"
+    ],
     "forms": {
       "en": "Vial (IM or IV): 250, 500, 1000, 2000 mg",
       "ar": "فيال (عضل أو وريد): ٢٥٠، ٥٠٠، ١٠٠٠، ٢٠٠٠ مجم"
@@ -221,9 +346,20 @@
   },
   {
     "id": "gentamicin",
-    "category": { "en": "Antibiotics (Aminoglycosides)", "ar": "المضادات الحيوية (الأمينوجليكوزيد)" },
-    "genericName": { "en": "Gentamicin", "ar": "جنتاميسين" },
-    "tradeNames": ["Garamycin", "Epigent", "Gentamicin", "Regaminol"],
+    "category": {
+      "en": "Antibiotics (Aminoglycosides)",
+      "ar": "المضادات الحيوية (الأمينوجليكوزيد)"
+    },
+    "genericName": {
+      "en": "Gentamicin",
+      "ar": "جنتاميسين"
+    },
+    "tradeNames": [
+      "Garamycin",
+      "Epigent",
+      "Gentamicin",
+      "Regaminol"
+    ],
     "forms": {
       "en": "Ampoule (IM/IV): 20, 40, 80 mg",
       "ar": "أمبول (عضل/وريد): ٢٠، ٤٠، ٨٠ مجم"
@@ -243,9 +379,21 @@
   },
   {
     "id": "doxycycline",
-    "category": { "en": "Antibiotics (Tetracyclines)", "ar": "المضادات الحيوية (التتراسيكلين)" },
-    "genericName": { "en": "Doxycycline", "ar": "دوكسيسيكلين" },
-    "tradeNames": ["Vibramycin", "Doxymycin", "Doxy MR", "Tabocine", "Doxycost"],
+    "category": {
+      "en": "Antibiotics (Tetracyclines)",
+      "ar": "المضادات الحيوية (التتراسيكلين)"
+    },
+    "genericName": {
+      "en": "Doxycycline",
+      "ar": "دوكسيسيكلين"
+    },
+    "tradeNames": [
+      "Vibramycin",
+      "Doxymycin",
+      "Doxy MR",
+      "Tabocine",
+      "Doxycost"
+    ],
     "forms": {
       "en": "Cap/Tab: 100, 200 mg",
       "ar": "كبسول/أقراص: ١٠٠، ٢٠٠ مجم"
@@ -265,9 +413,22 @@
   },
   {
     "id": "ciprofloxacin",
-    "category": { "en": "Antibiotics (Fluoroquinolones)", "ar": "المضادات الحيوية (الفلوروكينولون)" },
-    "genericName": { "en": "Ciprofloxacin", "ar": "سيبروفلوكساسين" },
-    "tradeNames": ["Ciprobay", "Ciprofar", "Cipro", "Cipromax", "Ciprocin", "Ciprinol"],
+    "category": {
+      "en": "Antibiotics (Fluoroquinolones)",
+      "ar": "المضادات الحيوية (الفلوروكينولون)"
+    },
+    "genericName": {
+      "en": "Ciprofloxacin",
+      "ar": "سيبروفلوكساسين"
+    },
+    "tradeNames": [
+      "Ciprobay",
+      "Ciprofar",
+      "Cipro",
+      "Cipromax",
+      "Ciprocin",
+      "Ciprinol"
+    ],
     "forms": {
       "en": "Tab: 250, 500, 750 mg | IV Vial: 200, 400 mg",
       "ar": "أقراص: ٢٥٠، ٥٠٠، ٧٥٠ مجم | فيال وريد: ٢٠٠، ٤٠٠ مجم"
@@ -282,14 +443,27 @@
     },
     "notes": {
       "en": "Contraindicated in pregnancy, lactation, < 18 yrs, and epilepsy. Separate by 2h from dairy/iron/calcium/antacids.",
-      "ar": "ممنوع في الحمل والرضاعة وأقل من ١٨ سنة ومرضى الصرع. يُفصل بساعتين عن منتجات الألبان والحديد والكالسيوم."
+      "ar": "ممنوع في الحمل والرضاعة وأقل من ١٨ سنة ومرضى الصرع. يُفصل بساعتين عن منتجات الألبان و Iron & Calcium."
     }
   },
   {
     "id": "levofloxacin",
-    "category": { "en": "Antibiotics (Fluoroquinolones)", "ar": "المضادات الحيوية (الفلوروكينولون)" },
-    "genericName": { "en": "Levofloxacin", "ar": "ليفوفلوكساسين" },
-    "tradeNames": ["Tavanic", "Leeflox", "Levoxin", "Levanic", "Tavacin", "Floxabact"],
+    "category": {
+      "en": "Antibiotics (Fluoroquinolones)",
+      "ar": "المضادات الحيوية (الفلوروكينولون)"
+    },
+    "genericName": {
+      "en": "Levofloxacin",
+      "ar": "ليفوفلوكساسين"
+    },
+    "tradeNames": [
+      "Tavanic",
+      "Leeflox",
+      "Levoxin",
+      "Levanic",
+      "Tavacin",
+      "Floxabact"
+    ],
     "forms": {
       "en": "Tab: 250, 500, 750 mg | IV Vial: 500 mg",
       "ar": "أقراص: ٢٥٠، ٥٠٠، ٧٥٠ مجم | فيال وريد: ٥٠٠ مجم"
@@ -309,9 +483,19 @@
   },
   {
     "id": "nitrofurantoin",
-    "category": { "en": "Urinary Antiseptics", "ar": "مطهر للمسالك البولية" },
-    "genericName": { "en": "Nitrofurantoin", "ar": "نيتروفيورانتوين" },
-    "tradeNames": ["Uvamin Retard", "Macrofuran", "Mepafuran"],
+    "category": {
+      "en": "Urinary Antiseptics",
+      "ar": "مطهر للمسالك البولية"
+    },
+    "genericName": {
+      "en": "Nitrofurantoin",
+      "ar": "نيتروفيورانتوين"
+    },
+    "tradeNames": [
+      "Uvamin Retard",
+      "Macrofuran",
+      "Mepafuran"
+    ],
     "forms": {
       "en": "Cap: 50, 100 mg",
       "ar": "كبسول: ٥٠، ١٠٠ مجم"
@@ -326,14 +510,26 @@
     },
     "notes": {
       "en": "Contraindicated in G6PD deficiency (favism), neonates < 1 month, pregnancy at term (38–42 wks), and severe renal impairment.",
-      "ar": "ممنوع في أنيميا الفول، حديثي الولادة أقل من شهر، آخر شهر في الحمل (٣٨–٤٢ أسبوع)، وقصور الكلى الشديد."
+      "ar": "ممنوع في Anemia الفول، حديثي الولادة أقل من شهر، آخر شهر في الحمل (٣٨–٤٢ أسبوع)، وقصور الكلى الشديد."
     }
   },
   {
     "id": "metronidazole",
-    "category": { "en": "Antiprotozoal / Anaerobic", "ar": "مضاد للطفيليات والبكتيريا اللاهوائية" },
-    "genericName": { "en": "Metronidazole", "ar": "ميترونيدازول" },
-    "tradeNames": ["Flagyl", "Amrizole", "Flazol", "Dumozol", "Flagicure"],
+    "category": {
+      "en": "Antiprotozoal / Anaerobic",
+      "ar": "مضاد للطفيليات والبكتيريا اللاهوائية"
+    },
+    "genericName": {
+      "en": "Metronidazole",
+      "ar": "ميترونيدازول"
+    },
+    "tradeNames": [
+      "Flagyl",
+      "Amrizole",
+      "Flazol",
+      "Dumozol",
+      "Flagicure"
+    ],
     "forms": {
       "en": "Tab: 250, 500 mg | Susp: 125, 200 mg/5ml | IV Vial: 500 mg",
       "ar": "أقراص: ٢٥٠، ٥٠٠ مجم | شراب: ١٢٥، ٢٠٠ مجم/٥ مل | فيال وريد: ٥٠٠ مجم"
@@ -353,9 +549,20 @@
   },
   {
     "id": "albendazole",
-    "category": { "en": "Antiparasitic (Anthelmintic)", "ar": "مضاد للديدان والطفيليات" },
-    "genericName": { "en": "Albendazole", "ar": "ألبيندازول" },
-    "tradeNames": ["Alzental", "Bendax", "Vermizole", "Antizole"],
+    "category": {
+      "en": "Antiparasitic (Anthelmintic)",
+      "ar": "مضاد للديدان والطفيليات"
+    },
+    "genericName": {
+      "en": "Albendazole",
+      "ar": "ألبيندازول"
+    },
+    "tradeNames": [
+      "Alzental",
+      "Bendax",
+      "Vermizole",
+      "Antizole"
+    ],
     "forms": {
       "en": "Tab: 200 mg | Susp: 100 mg/5ml",
       "ar": "أقراص: ٢٠٠ مجم | شراب: ١٠٠ مجم/٥ مل"
@@ -375,9 +582,21 @@
   },
   {
     "id": "fluconazole",
-    "category": { "en": "Systemic Antifungals", "ar": "مضادات الفطريات الجهازية" },
-    "genericName": { "en": "Fluconazole", "ar": "فلوكونازول" },
-    "tradeNames": ["Diflucan", "Flucoral", "Treflucan", "Alkanazole", "Fungican"],
+    "category": {
+      "en": "Systemic Antifungals",
+      "ar": "مضادات الفطريات الجهازية"
+    },
+    "genericName": {
+      "en": "Fluconazole",
+      "ar": "فلوكونازول"
+    },
+    "tradeNames": [
+      "Diflucan",
+      "Flucoral",
+      "Treflucan",
+      "Alkanazole",
+      "Fungican"
+    ],
     "forms": {
       "en": "Cap: 50, 150, 200 mg | Susp: 50 mg/5ml | IV Vial: 2 mg/ml",
       "ar": "كبسول: ٥٠، ١٥٠، ٢٠٠ مجم | شراب: ٥٠ مجم/٥ مل | فيال وريد: ٢ مجم/مل"
@@ -397,9 +616,18 @@
   },
   {
     "id": "nystatin",
-    "category": { "en": "Antifungals (Oral Thrush)", "ar": "مضاد للفطريات (فطريات الفم)" },
-    "genericName": { "en": "Nystatin Oral Drops", "ar": "نيستاتين نقط للفم" },
-    "tradeNames": ["Mycostatin", "Fungistatin"],
+    "category": {
+      "en": "Antifungals (Oral Thrush)",
+      "ar": "مضاد للفطريات (فطريات الفم)"
+    },
+    "genericName": {
+      "en": "Nystatin Oral Drops",
+      "ar": "نيستاتين نقط للفم"
+    },
+    "tradeNames": [
+      "Mycostatin",
+      "Fungistatin"
+    ],
     "forms": {
       "en": "Oral Suspension Drops: 100,000 IU/ml",
       "ar": "نقط معلقة للفم: ١٠٠,٠٠٠ وحدة/مل"
@@ -419,9 +647,20 @@
   },
   {
     "id": "acyclovir",
-    "category": { "en": "Antivirals", "ar": "مضادات الفيروسات" },
-    "genericName": { "en": "Acyclovir", "ar": "أسيكلوفير" },
-    "tradeNames": ["Zovirax", "Novirus", "Virusat", "Acivirax"],
+    "category": {
+      "en": "Antivirals",
+      "ar": "مضادات الفيروسات"
+    },
+    "genericName": {
+      "en": "Acyclovir",
+      "ar": "أسيكلوفير"
+    },
+    "tradeNames": [
+      "Zovirax",
+      "Novirus",
+      "Virusat",
+      "Acivirax"
+    ],
     "forms": {
       "en": "Tab: 200, 400, 800 mg | Susp: 200 mg/5ml | Cream 5% | IV Vial: 250, 500 mg",
       "ar": "أقراص: ٢٠٠، ٤٠٠، ٨٠٠ مجم | شراب: ٢٠٠ مجم/٥ مل | كريم ٥٪ | فيال وريد: ٢٥٠، ٥٠٠ مجم"
@@ -441,9 +680,22 @@
   },
   {
     "id": "dexamethasone",
-    "category": { "en": "Corticosteroids", "ar": "الكورتيزون (مضادات الالتهاب والحساسية)" },
-    "genericName": { "en": "Dexamethasone", "ar": "ديكساميثازون" },
-    "tradeNames": ["Dexamethasone", "Dexonium", "Fortecortin", "Epidron", "Deltasone", "Orasone"],
+    "category": {
+      "en": "Corticosteroids",
+      "ar": "الكورتيزون (مضادات الالتهاب والحساسية)"
+    },
+    "genericName": {
+      "en": "Dexamethasone",
+      "ar": "ديكساميثازون"
+    },
+    "tradeNames": [
+      "Dexamethasone",
+      "Dexonium",
+      "Fortecortin",
+      "Epidron",
+      "Deltasone",
+      "Orasone"
+    ],
     "forms": {
       "en": "Amp (IM/Slow IV): 8 mg/2ml, 4 mg/ml | Tab: 0.5, 0.75 mg | Syrup: 0.5 mg/5ml",
       "ar": "أمبول (عضل/وريد ببطء): ٨ مجم/٢ مل، ٤ مجم/مل | أقراص: ٠.٥، ٠.٧٥ مجم | شراب: ٠.٥ مجم/٥ مل"
@@ -458,14 +710,24 @@
     },
     "notes": {
       "en": "Take oral doses after meals with PPI if prolonged; taper gradually if used > 7–10 days; caution in DM, HTN, and peptic ulcer.",
-      "ar": "يُؤخذ بعد الأكل مع دواء للمعدة؛ يجب السحب التدريجي إذا استُخدم أكثر من أسبوع؛ الحذر مع مرضى السكر والضغط وقرحة المعدة."
+      "ar": "يُؤخذ بعد الأكل مع دواء للمعدة؛ يجب السحب التدريجي إذا استُخدم أكثر من أسبوع؛ الحذر مع مرضى السكر والضغط و Peptic ulcer."
     }
   },
   {
     "id": "hydrocortisone",
-    "category": { "en": "Corticosteroids", "ar": "الكورتيزون (مضادات الالتهاب والحساسية)" },
-    "genericName": { "en": "Hydrocortisone Sodium Succinate", "ar": "هيدروكورتيزون" },
-    "tradeNames": ["Solu-Cortef", "Hydrocortisone", "Sigmacortin"],
+    "category": {
+      "en": "Corticosteroids",
+      "ar": "الكورتيزون (مضادات الالتهاب والحساسية)"
+    },
+    "genericName": {
+      "en": "Hydrocortisone Sodium Succinate",
+      "ar": "هيدروكورتيزون"
+    },
+    "tradeNames": [
+      "Solu-Cortef",
+      "Hydrocortisone",
+      "Sigmacortin"
+    ],
     "forms": {
       "en": "Vial (IM/Slow IV): 100 mg, 500 mg",
       "ar": "فيال (عضل/وريد ببطء): ١٠٠ مجم، ٥٠٠ مجم"
@@ -485,9 +747,23 @@
   },
   {
     "id": "prednisolone",
-    "category": { "en": "Corticosteroids", "ar": "الكورتيزون (مضادات الالتهاب والحساسية)" },
-    "genericName": { "en": "Prednisolone", "ar": "بريدنيزولون" },
-    "tradeNames": ["Solupred", "Hostacortin", "Predsol", "Predsol Forte", "Xilone", "Xilone Forte", "Pedicort"],
+    "category": {
+      "en": "Corticosteroids",
+      "ar": "الكورتيزون (مضادات الالتهاب والحساسية)"
+    },
+    "genericName": {
+      "en": "Prednisolone",
+      "ar": "بريدنيزولون"
+    },
+    "tradeNames": [
+      "Solupred",
+      "Hostacortin",
+      "Predsol",
+      "Predsol Forte",
+      "Xilone",
+      "Xilone Forte",
+      "Pedicort"
+    ],
     "forms": {
       "en": "Tab: 5, 20 mg | Syrup: 5 mg/5ml, 15 mg/5ml (Forte)",
       "ar": "أقراص: ٥، ٢٠ مجم | شراب: ٥ مجم/٥ مل، ١٥ مجم/٥ مل (فورت)"
@@ -507,9 +783,23 @@
   },
   {
     "id": "pseudoephedrine-combinations",
-    "category": { "en": "Respiratory (Decongestants & Cold)", "ar": "الجهاز التنفسي (مزيلات الاحتقان والبرد)" },
-    "genericName": { "en": "Pseudoephedrine (± Paracetamol / Antihistamine)", "ar": "سودوإيفيدرين (أدوية البرد واحتقان الأنف)" },
-    "tradeNames": ["Congestal", "Comtrex", "1-2-3 (One Two Three)", "Flurest", "Clarinase", "Panadol Cold & Flu", "Brufen Flu"],
+    "category": {
+      "en": "Respiratory (Decongestants & Cold)",
+      "ar": "الجهاز التنفسي (مزيلات الاحتقان والبرد)"
+    },
+    "genericName": {
+      "en": "Pseudoephedrine (± Paracetamol / Antihistamine)",
+      "ar": "سودوإيفيدرين (أدوية البرد واحتقان الأنف)"
+    },
+    "tradeNames": [
+      "Congestal",
+      "Comtrex",
+      "1-2-3 (One Two Three)",
+      "Flurest",
+      "Clarinase",
+      "Panadol Cold & Flu",
+      "Brufen Flu"
+    ],
     "forms": {
       "en": "Tab/Cap & Pediatric Syrup",
       "ar": "أقراص/كبسولات وشراب للأطفال"
@@ -529,9 +819,22 @@
   },
   {
     "id": "xylometazoline",
-    "category": { "en": "Respiratory (Nasal Drops)", "ar": "الجهاز التنفسي (نقط الأنف)" },
-    "genericName": { "en": "Xylometazoline / Oxymetazoline Nasal Drops", "ar": "زايلوميتازولين / أوكسيميتازولين نقط للأنف" },
-    "tradeNames": ["Otrivin Adult / Ped", "Balkis", "Nasostop", "Afrin", "Iliadin", "Oxymet"],
+    "category": {
+      "en": "Respiratory (Nasal Drops)",
+      "ar": "الجهاز التنفسي (نقط الأنف)"
+    },
+    "genericName": {
+      "en": "Xylometazoline / Oxymetazoline Nasal Drops",
+      "ar": "زايلوميتازولين / أوكسيميتازولين نقط للأنف"
+    },
+    "tradeNames": [
+      "Otrivin Adult / Ped",
+      "Balkis",
+      "Nasostop",
+      "Afrin",
+      "Iliadin",
+      "Oxymet"
+    ],
     "forms": {
       "en": "Nasal Drops/Spray: Adult (0.1%) & Pediatric (0.05%)",
       "ar": "نقط/بخاخ للأنف: كبار (٠.١٪) وأطفال (٠.٠٥٪)"
@@ -551,9 +854,19 @@
   },
   {
     "id": "dimethindene",
-    "category": { "en": "Antihistamines (1st Gen - Sedating)", "ar": "مضادات الهيستامين (الجيل الأول)" },
-    "genericName": { "en": "Dimethindene Maleate", "ar": "دايميثيندين ماليات" },
-    "tradeNames": ["Fenistil Drops", "Fenistil Syrup", "Fenistil Tab"],
+    "category": {
+      "en": "Antihistamines (1st Gen - Sedating)",
+      "ar": "مضادات الهيستامين (الجيل الأول)"
+    },
+    "genericName": {
+      "en": "Dimethindene Maleate",
+      "ar": "دايميثيندين ماليات"
+    },
+    "tradeNames": [
+      "Fenistil Drops",
+      "Fenistil Syrup",
+      "Fenistil Tab"
+    ],
     "forms": {
       "en": "Oral Drops: 1 mg/ml | Syrup: 0.5 mg/5ml | Tab: 1 mg",
       "ar": "نقط بالفم: ١ مجم/مل | شراب: ٠.٥ مجم/٥ مل | أقراص: ١ مجم"
@@ -573,9 +886,22 @@
   },
   {
     "id": "cetirizine",
-    "category": { "en": "Antihistamines (2nd Gen - Non-Sedating)", "ar": "مضادات الهيستامين (الجيل الثاني - لا تسبب النعاس)" },
-    "genericName": { "en": "Cetirizine", "ar": "سيتريزين" },
-    "tradeNames": ["Zyrtec", "Alerid", "Cetrak", "Histazine", "Cetritin", "Tomazine"],
+    "category": {
+      "en": "Antihistamines (2nd Gen - Non-Sedating)",
+      "ar": "مضادات الهيستامين (الجيل الثاني - لا تسبب النعاس)"
+    },
+    "genericName": {
+      "en": "Cetirizine",
+      "ar": "سيتريزين"
+    },
+    "tradeNames": [
+      "Zyrtec",
+      "Alerid",
+      "Cetrak",
+      "Histazine",
+      "Cetritin",
+      "Tomazine"
+    ],
     "forms": {
       "en": "Tab: 5, 10 mg | Syrup: 5 mg/5ml | Oral Drops: 10 mg/ml",
       "ar": "أقراص: ٥، ١٠ مجم | شراب: ٥ مجم/٥ مل | نقط بالفم: ١٠ مجم/مل"
@@ -595,9 +921,22 @@
   },
   {
     "id": "fexofenadine",
-    "category": { "en": "Antihistamines (3rd Gen - Non-Sedating)", "ar": "مضادات الهيستامين (الجيل الثالث - بدون نعاس)" },
-    "genericName": { "en": "Fexofenadine", "ar": "فيكسوفينادين" },
-    "tradeNames": ["Telfast", "Fexon", "Fastel", "Fexodine", "Fastofen", "Alertam"],
+    "category": {
+      "en": "Antihistamines (3rd Gen - Non-Sedating)",
+      "ar": "مضادات الهيستامين (الجيل الثالث - بدون نعاس)"
+    },
+    "genericName": {
+      "en": "Fexofenadine",
+      "ar": "فيكسوفينادين"
+    },
+    "tradeNames": [
+      "Telfast",
+      "Fexon",
+      "Fastel",
+      "Fexodine",
+      "Fastofen",
+      "Alertam"
+    ],
     "forms": {
       "en": "Tab: 60, 120, 180 mg | Susp: 30 mg/5ml",
       "ar": "أقراص: ٦٠، ١٢٠، ١٨٠ مجم | شراب: ٣٠ مجم/٥ مل"
@@ -617,9 +956,21 @@
   },
   {
     "id": "salbutamol",
-    "category": { "en": "Respiratory (Bronchodilators - SABA)", "ar": "الجهاز التنفسي (موسعات الشعب)" },
-    "genericName": { "en": "Salbutamol (Albuterol)", "ar": "سالبوتامول" },
-    "tradeNames": ["Ventolin", "Farcolin", "Vental", "Salbovent", "Bronchovent"],
+    "category": {
+      "en": "Respiratory (Bronchodilators - SABA)",
+      "ar": "الجهاز التنفسي (موسعات الشعب)"
+    },
+    "genericName": {
+      "en": "Salbutamol (Albuterol)",
+      "ar": "سالبوتامول"
+    },
+    "tradeNames": [
+      "Ventolin",
+      "Farcolin",
+      "Vental",
+      "Salbovent",
+      "Bronchovent"
+    ],
     "forms": {
       "en": "Inhaler: 100 mcg/puff | Respirator Sol: 5 mg/ml | Syrup: 2 mg/5ml | Tab: 2, 4 mg",
       "ar": "بخاخ: ١٠٠ ميكروجرام/بخة | محلول استنشاق: ٥ مجم/مل | شراب: ٢ مجم/٥ مل | أقراص: ٢، ٤ مجم"
@@ -634,14 +985,28 @@
     },
     "notes": {
       "en": "Side effects: fine tremors, tachycardia, and hypokalemia with high doses.",
-      "ar": "الأعراض الجانبية: رعشة خفيفة باليدين، تسارع ضربات القلب، ونقص البوتاسيوم مع الجرعات العالية."
+      "ar": "الأعراض الجانبية: رعشة خفيفة باليدين، تسارع ضربات القلب، و Hypokalemia مع الجرعات العالية."
     }
   },
   {
     "id": "montelukast",
-    "category": { "en": "Respiratory (Asthma & Allergy Prophylaxis)", "ar": "الجهاز التنفسي (الوقاية من الربو والحساسية)" },
-    "genericName": { "en": "Montelukast", "ar": "مونتيلوكاست" },
-    "tradeNames": ["Singulair", "Kokast", "Kast", "Montekal", "Clear Air", "Asmakast", "Sedokast"],
+    "category": {
+      "en": "Respiratory (Asthma & Allergy Prophylaxis)",
+      "ar": "الجهاز التنفسي (الوقاية من الربو والحساسية)"
+    },
+    "genericName": {
+      "en": "Montelukast",
+      "ar": "مونتيلوكاست"
+    },
+    "tradeNames": [
+      "Singulair",
+      "Kokast",
+      "Kast",
+      "Montekal",
+      "Clear Air",
+      "Asmakast",
+      "Sedokast"
+    ],
     "forms": {
       "en": "Chewable Tab: 4, 5 mg | Film-Coated Tab: 10 mg",
       "ar": "أقراص مضغ: ٤، ٥ مجم | أقراص بلع: ١٠ مجم"
@@ -661,9 +1026,21 @@
   },
   {
     "id": "dextromethorphan",
-    "category": { "en": "Respiratory (Dry Cough Antitussive)", "ar": "الجهاز التنفسي (مهدئات الكحة الجافة)" },
-    "genericName": { "en": "Dextromethorphan (or Pipazetate / Herbal)", "ar": "ديكستروميثورفان (أو بيبازيتات / أعشاب)" },
-    "tradeNames": ["Codaphen-N", "Rhinotus", "Tusskan", "Selgon (Pipazetate)", "Bronchicum / Sine Dry (Herbal)"],
+    "category": {
+      "en": "Respiratory (Dry Cough Antitussive)",
+      "ar": "الجهاز التنفسي (مهدئات الكحة الجافة)"
+    },
+    "genericName": {
+      "en": "Dextromethorphan (or Pipazetate / Herbal)",
+      "ar": "ديكستروميثورفان (أو بيبازيتات / أعشاب)"
+    },
+    "tradeNames": [
+      "Codaphen-N",
+      "Rhinotus",
+      "Tusskan",
+      "Selgon (Pipazetate)",
+      "Bronchicum / Sine Dry (Herbal)"
+    ],
     "forms": {
       "en": "Syrup, Drops & Suppositories",
       "ar": "شراب ونقط ولبوس"
@@ -683,9 +1060,23 @@
   },
   {
     "id": "ambroxol-bromhexine",
-    "category": { "en": "Respiratory (Mucolytics / Wet Cough)", "ar": "الجهاز التنفسي (مذيبات البلغم)" },
-    "genericName": { "en": "Ambroxol / Bromhexine", "ar": "أمبروكسول / برومهيكسين" },
-    "tradeNames": ["Muco", "Mucofar", "Mucosin", "Bronchopro", "Bisolvon", "Solvin", "Farcosolvin"],
+    "category": {
+      "en": "Respiratory (Mucolytics / Wet Cough)",
+      "ar": "الجهاز التنفسي (مذيبات البلغم)"
+    },
+    "genericName": {
+      "en": "Ambroxol / Bromhexine",
+      "ar": "أمبروكسول / برومهيكسين"
+    },
+    "tradeNames": [
+      "Muco",
+      "Mucofar",
+      "Mucosin",
+      "Bronchopro",
+      "Bisolvon",
+      "Solvin",
+      "Farcosolvin"
+    ],
     "forms": {
       "en": "Syrup: 15 mg/5ml (Ambroxol), 4 mg/5ml (Bromhexine) | Oral Drops | Tab/Cap",
       "ar": "شراب، نقط بالفم، أقراص وكبسولات"
@@ -705,9 +1096,22 @@
   },
   {
     "id": "omeprazole",
-    "category": { "en": "GIT (Proton Pump Inhibitors - PPI)", "ar": "الجهاز الهضمي (مثبطات مضخة البروتون)" },
-    "genericName": { "en": "Omeprazole", "ar": "أوميبرازول" },
-    "tradeNames": ["Omez", "Gastrazole", "Napizole", "Epiprazole", "Fastcure", "Pepzol"],
+    "category": {
+      "en": "GIT (Proton Pump Inhibitors - PPI)",
+      "ar": "الجهاز الهضمي (مثبطات مضخة البروتون)"
+    },
+    "genericName": {
+      "en": "Omeprazole",
+      "ar": "أوميبرازول"
+    },
+    "tradeNames": [
+      "Omez",
+      "Gastrazole",
+      "Napizole",
+      "Epiprazole",
+      "Fastcure",
+      "Pepzol"
+    ],
     "forms": {
       "en": "Cap: 10, 20, 40 mg",
       "ar": "كبسول: ١٠، ٢٠، ٤٠ مجم"
@@ -727,9 +1131,22 @@
   },
   {
     "id": "pantoprazole",
-    "category": { "en": "GIT (Proton Pump Inhibitors - PPI)", "ar": "الجهاز الهضمي (مثبطات مضخة البروتون)" },
-    "genericName": { "en": "Pantoprazole", "ar": "بانتوبرازول" },
-    "tradeNames": ["Controloc", "Pantazol", "Zurcal", "Antopral", "Perloc", "Protofix"],
+    "category": {
+      "en": "GIT (Proton Pump Inhibitors - PPI)",
+      "ar": "الجهاز الهضمي (مثبطات مضخة البروتون)"
+    },
+    "genericName": {
+      "en": "Pantoprazole",
+      "ar": "بانتوبرازول"
+    },
+    "tradeNames": [
+      "Controloc",
+      "Pantazol",
+      "Zurcal",
+      "Antopral",
+      "Perloc",
+      "Protofix"
+    ],
     "forms": {
       "en": "Tab: 20, 40 mg | IV Vial: 40 mg",
       "ar": "أقراص: ٢٠، ٤٠ مجم | فيال وريد: ٤٠ مجم"
@@ -749,9 +1166,21 @@
   },
   {
     "id": "famotidine",
-    "category": { "en": "GIT (H2 Receptor Blockers)", "ar": "الجهاز الهضمي (مضادات الحموضة H2)" },
-    "genericName": { "en": "Famotidine", "ar": "فاموتيدين" },
-    "tradeNames": ["Antodine", "Famotin", "Famotak", "Peptic", "Gastrodine"],
+    "category": {
+      "en": "GIT (H2 Receptor Blockers)",
+      "ar": "الجهاز الهضمي (مضادات الحموضة H2)"
+    },
+    "genericName": {
+      "en": "Famotidine",
+      "ar": "فاموتيدين"
+    },
+    "tradeNames": [
+      "Antodine",
+      "Famotin",
+      "Famotak",
+      "Peptic",
+      "Gastrodine"
+    ],
     "forms": {
       "en": "Tab: 20, 40 mg | Amp (IM/Slow IV): 20 mg/2ml | Eff Sachets: 20 mg",
       "ar": "أقراص: ٢٠، ٤٠ مجم | أمبول (عضل/وريد ببطء): ٢٠ مجم | فوار: ٢٠ مجم"
@@ -766,14 +1195,27 @@
     },
     "notes": {
       "en": "Safe in pregnancy and does not inhibit hepatic CYP enzymes.",
-      "ar": "آمن في الحمل ولا يتداخل مع إنزيمات الكبد."
+      "ar": "آمن في الحمل ولا يتداخل مع Liver Enzymes (AST, ALT)."
     }
   },
   {
     "id": "antacids",
-    "category": { "en": "GIT (Antacids & Alginates)", "ar": "الجهاز الهضمي (مضادات الحموضة الموضعية)" },
-    "genericName": { "en": "Aluminum/Magnesium Hydroxide & Alginates", "ar": "مضادات الحموضة الفورية" },
-    "tradeNames": ["Epicogel", "Mucogel", "Gaviscon", "Maalox Plus", "Rennie", "Fawar Fruit"],
+    "category": {
+      "en": "GIT (Antacids & Alginates)",
+      "ar": "الجهاز الهضمي (مضادات الحموضة الموضعية)"
+    },
+    "genericName": {
+      "en": "Aluminum/Magnesium Hydroxide & Alginates",
+      "ar": "مضادات الحموضة الفورية"
+    },
+    "tradeNames": [
+      "Epicogel",
+      "Mucogel",
+      "Gaviscon",
+      "Maalox Plus",
+      "Rennie",
+      "Fawar Fruit"
+    ],
     "forms": {
       "en": "Oral Suspension, Chewable Tab, Effervescent Sachets",
       "ar": "شراب معلق، أقراص للمضغ، أكياس فوارة"
@@ -788,14 +1230,25 @@
     },
     "notes": {
       "en": "Separate by at least 2 hours from Fluoroquinolones, Tetracyclines, Iron, and Warfarin.",
-      "ar": "يجب الفصل بساعتين على الأقل بينه وبين المضادات الحيوية والحديد وأدوية السيولة."
+      "ar": "يجب الفصل بساعتين على الأقل بينه وبين المضادات الحيوية والحديد و Anticoagulants."
     }
   },
   {
     "id": "ondansetron",
-    "category": { "en": "GIT (Antiemetics)", "ar": "الجهاز الهضمي (مضادات القيء)" },
-    "genericName": { "en": "Ondansetron", "ar": "أوندانسيترون" },
-    "tradeNames": ["Zofran", "Danset", "Danofran", "Emerest"],
+    "category": {
+      "en": "GIT (Antiemetics)",
+      "ar": "الجهاز الهضمي (مضادات القيء)"
+    },
+    "genericName": {
+      "en": "Ondansetron",
+      "ar": "أوندانسيترون"
+    },
+    "tradeNames": [
+      "Zofran",
+      "Danset",
+      "Danofran",
+      "Emerest"
+    ],
     "forms": {
       "en": "Amp (IM/Slow IV): 4 mg/2ml, 8 mg/4ml | ODT Tab: 4, 8 mg",
       "ar": "أمبول (عضل/وريد ببطء): ٤ مجم، ٨ مجم | أقراص سريعة الذوبان: ٤، ٨ مجم"
@@ -815,9 +1268,20 @@
   },
   {
     "id": "domperidone",
-    "category": { "en": "GIT (Prokinetics & Antiemetics)", "ar": "الجهاز الهضمي (منظمات حركة المعدة والقيء)" },
-    "genericName": { "en": "Domperidone", "ar": "دومبيريدون" },
-    "tradeNames": ["Motilium", "Motinorm", "Farcotilium", "Gastromotil"],
+    "category": {
+      "en": "GIT (Prokinetics & Antiemetics)",
+      "ar": "الجهاز الهضمي (منظمات حركة المعدة والقيء)"
+    },
+    "genericName": {
+      "en": "Domperidone",
+      "ar": "دومبيريدون"
+    },
+    "tradeNames": [
+      "Motilium",
+      "Motinorm",
+      "Farcotilium",
+      "Gastromotil"
+    ],
     "forms": {
       "en": "Tab: 10 mg | Susp: 5 mg/5ml | Supp: 10, 30, 60 mg",
       "ar": "أقراص: ١٠ مجم | شراب: ٥ مجم/٥ مل | لبوس: ١٠، ٣٠، ٦٠ مجم"
@@ -832,14 +1296,25 @@
     },
     "notes": {
       "en": "Contraindicated in GI bleeding, intestinal obstruction, and with QT-prolonging drugs (Erythromycin/Ketoconazole).",
-      "ar": "ممنوع في نزيف الجهاز الهضمي والانسداد المعوي ومع الإريثروميسين والكيتوكونازول."
+      "ar": "ممنوع في نزيف الجهاز الهضمي و Intestinal Obstruction ومع الإريثروميسين والكيتوكونازول."
     }
   },
   {
     "id": "hyoscine-butylbromide",
-    "category": { "en": "GIT (Antispasmodics)", "ar": "الجهاز الهضمي (مضادات التقلصات والمغص)" },
-    "genericName": { "en": "Hyoscine Butylbromide", "ar": "هيوسين بيوتيل بروميد" },
-    "tradeNames": ["Buscopan", "Spasmocin", "Butacid", "No-Spasm"],
+    "category": {
+      "en": "GIT (Antispasmodics)",
+      "ar": "الجهاز الهضمي (مضادات التقلصات والمغص)"
+    },
+    "genericName": {
+      "en": "Hyoscine Butylbromide",
+      "ar": "هيوسين بيوتيل بروميد"
+    },
+    "tradeNames": [
+      "Buscopan",
+      "Spasmocin",
+      "Butacid",
+      "No-Spasm"
+    ],
     "forms": {
       "en": "Tab: 10 mg | Amp (IM/Slow IV): 20 mg/ml | Supp: 15 mg",
       "ar": "أقراص: ١٠ مجم | أمبول (عضل/وريد ببطء): ٢٠ مجم/مل | لبوس: ١٥ مجم"
@@ -854,14 +1329,25 @@
     },
     "notes": {
       "en": "Safe during pregnancy; avoid in narrow-angle glaucoma and urinary retention (BPH).",
-      "ar": "آمن أثناء الحمل؛ يُتجنب في المياه الزرقاء واحتباس البول وتضخم البروستاتا."
+      "ar": "آمن أثناء الحمل؛ يُتجنب في المياه الزرقاء واحتباس البول و BPH."
     }
   },
   {
     "id": "tiemonium-methylsulfate",
-    "category": { "en": "GIT (Antispasmodics)", "ar": "الجهاز الهضمي (مضادات التقلصات والمغص)" },
-    "genericName": { "en": "Tiemonium Methylsulfate", "ar": "تيمونيوم ميثيل سلفات" },
-    "tradeNames": ["Visceralgine", "Spasmofree", "Viscera", "Timogen"],
+    "category": {
+      "en": "GIT (Antispasmodics)",
+      "ar": "الجهاز الهضمي (مضادات التقلصات والمغص)"
+    },
+    "genericName": {
+      "en": "Tiemonium Methylsulfate",
+      "ar": "تيمونيوم ميثيل سلفات"
+    },
+    "tradeNames": [
+      "Visceralgine",
+      "Spasmofree",
+      "Viscera",
+      "Timogen"
+    ],
     "forms": {
       "en": "Tab: 50 mg | Syrup: 10 mg/5ml | Amp (IM/Slow IV): 5 mg/2ml",
       "ar": "أقراص: ٥٠ مجم | شراب: ١٠ مجم/٥ مل | أمبول (عضل/وريد ببطء): ٥ مجم/٢ مل"
@@ -881,9 +1367,21 @@
   },
   {
     "id": "mebeverine",
-    "category": { "en": "GIT (IBS Antispasmodics)", "ar": "الجهاز الهضمي (مضادات تقلصات القولون)" },
-    "genericName": { "en": "Mebeverine (± Sulpiride / Simethicone)", "ar": "ميبيفرين (علاج القولون العصبي)" },
-    "tradeNames": ["Duspatalin 135/200 mg", "Coloverin", "Coloverin A / D", "Colona", "Colospasmin Forte"],
+    "category": {
+      "en": "GIT (IBS Antispasmodics)",
+      "ar": "الجهاز الهضمي (مضادات تقلصات القولون)"
+    },
+    "genericName": {
+      "en": "Mebeverine (± Sulpiride / Simethicone)",
+      "ar": "ميبيفرين (علاج القولون العصبي)"
+    },
+    "tradeNames": [
+      "Duspatalin 135/200 mg",
+      "Coloverin",
+      "Coloverin A / D",
+      "Colona",
+      "Colospasmin Forte"
+    ],
     "forms": {
       "en": "Tab: 135 mg | SR Cap: 200 mg",
       "ar": "أقراص: ١٣٥ مجم | كبسولات ممتدة المفعول: ٢٠٠ مجم"
@@ -903,9 +1401,21 @@
   },
   {
     "id": "simethicone",
-    "category": { "en": "GIT (Antiflatulent / Infant Colic)", "ar": "الجهاز الهضمي (طارد للغازات ومغص الرضع)" },
-    "genericName": { "en": "Simethicone", "ar": "سيميثيكون" },
-    "tradeNames": ["Disflatyl", "Flatidyl", "Simethicone Drops", "Baby Rest", "Dentinox"],
+    "category": {
+      "en": "GIT (Antiflatulent / Infant Colic)",
+      "ar": "الجهاز الهضمي (طارد للغازات ومغص الرضع)"
+    },
+    "genericName": {
+      "en": "Simethicone",
+      "ar": "سيميثيكون"
+    },
+    "tradeNames": [
+      "Disflatyl",
+      "Flatidyl",
+      "Simethicone Drops",
+      "Baby Rest",
+      "Dentinox"
+    ],
     "forms": {
       "en": "Chewable Tab: 40 mg | Oral Drops: 40 mg/ml",
       "ar": "أقراص مضغ: ٤٠ مجم | نقط بالفم: ٤٠ مجم/مل"
@@ -925,9 +1435,20 @@
   },
   {
     "id": "nifuroxazide",
-    "category": { "en": "GIT (Antidiarrheal / Intestinal Antiseptic)", "ar": "الجهاز الهضمي (مطهر معوي للإسهال)" },
-    "genericName": { "en": "Nifuroxazide", "ar": "نيفوروكسازيد" },
-    "tradeNames": ["Antinal", "Diafuryl", "Diax", "Drotazide"],
+    "category": {
+      "en": "GIT (Antidiarrheal / Intestinal Antiseptic)",
+      "ar": "الجهاز الهضمي (مطهر معوي للإسهال)"
+    },
+    "genericName": {
+      "en": "Nifuroxazide",
+      "ar": "نيفوروكسازيد"
+    },
+    "tradeNames": [
+      "Antinal",
+      "Diafuryl",
+      "Diax",
+      "Drotazide"
+    ],
     "forms": {
       "en": "Cap: 200 mg | Susp: 220 mg/5ml",
       "ar": "كبسول: ٢٠٠ مجم | شراب: ٢٢٠ مجم/٥ مل"
@@ -947,9 +1468,21 @@
   },
   {
     "id": "lactulose",
-    "category": { "en": "GIT (Osmotic Laxatives)", "ar": "الجهاز الهضمي (ملينات أسموزية)" },
-    "genericName": { "en": "Lactulose", "ar": "لاكتيلوز" },
-    "tradeNames": ["Duphalac", "Lactulose", "Sedalac", "Laxolac", "Golden Lax"],
+    "category": {
+      "en": "GIT (Osmotic Laxatives)",
+      "ar": "الجهاز الهضمي (ملينات أسموزية)"
+    },
+    "genericName": {
+      "en": "Lactulose",
+      "ar": "لاكتيلوز"
+    },
+    "tradeNames": [
+      "Duphalac",
+      "Lactulose",
+      "Sedalac",
+      "Laxolac",
+      "Golden Lax"
+    ],
     "forms": {
       "en": "Oral Syrup: 667 mg/ml",
       "ar": "شراب: ٦٦٧ مجم/مل"
@@ -964,14 +1497,28 @@
     },
     "notes": {
       "en": "Safe in pregnancy, lactation, elderly, and diabetic patients; contraindicated in intestinal obstruction.",
-      "ar": "آمن في الحمل والرضاعة وكبار السن ومرضى السكر؛ ممنوع في الانسداد المعوي."
+      "ar": "آمن في الحمل والرضاعة وكبار السن ومرضى السكر؛ ممنوع في Intestinal Obstruction."
     }
   },
   {
     "id": "urinary-alkalizers-citrate",
-    "category": { "en": "Genitourinary (Renal Stones & UTI)", "ar": "المسالك البولية (أملاح وحصوات الكلى)" },
-    "genericName": { "en": "Magnesium / Potassium Citrate & Piperazine", "ar": "فوارات الأملاح وحصوات الكلى" },
-    "tradeNames": ["Epimag", "Uralyt-U", "Urosolvine", "Urivin", "Coliurinal", "Proximol", "Rowatinex"],
+    "category": {
+      "en": "Genitourinary (Renal Stones & UTI)",
+      "ar": "المسالك البولية (أملاح وحصوات الكلى)"
+    },
+    "genericName": {
+      "en": "Magnesium / Potassium Citrate & Piperazine",
+      "ar": "فوارات الأملاح وحصوات الكلى"
+    },
+    "tradeNames": [
+      "Epimag",
+      "Uralyt-U",
+      "Urosolvine",
+      "Urivin",
+      "Coliurinal",
+      "Proximol",
+      "Rowatinex"
+    ],
     "forms": {
       "en": "Effervescent Sachets & Capsules",
       "ar": "أكياس فوارة وكبسولات"
@@ -991,9 +1538,21 @@
   },
   {
     "id": "tamsulosin",
-    "category": { "en": "Genitourinary (Alpha-1 Blocker - BPH & Stones)", "ar": "المسالك البولية (تضخم البروستاتا وطرد الحصوات)" },
-    "genericName": { "en": "Tamsulosin", "ar": "تامسولوسين" },
-    "tradeNames": ["Omnic", "Tamsulin", "Block Alpha", "Tamsunorm", "Cure Pro"],
+    "category": {
+      "en": "Genitourinary (Alpha-1 Blocker - BPH & Stones)",
+      "ar": "المسالك البولية (تضخم البروستاتا وطرد الحصوات)"
+    },
+    "genericName": {
+      "en": "Tamsulosin",
+      "ar": "تامسولوسين"
+    },
+    "tradeNames": [
+      "Omnic",
+      "Tamsulin",
+      "Block Alpha",
+      "Tamsunorm",
+      "Cure Pro"
+    ],
     "forms": {
       "en": "Modified-Release Cap/Tab: 0.4 mg",
       "ar": "كبسول/أقراص ممتدة المفعول: ٠.٤ مجم"
@@ -1013,9 +1572,24 @@
   },
   {
     "id": "paracetamol",
-    "category": { "en": "Analgesics & Antipyretics", "ar": "المسكنات وخافضات الحرارة" },
-    "genericName": { "en": "Paracetamol (Acetaminophen)", "ar": "باراسيتامول" },
-    "tradeNames": ["Cetal", "Abimol", "Panadol", "Adol", "Pyral", "Paramol", "Novaldol 1000", "Perfalgan IV"],
+    "category": {
+      "en": "Analgesics & Antipyretics",
+      "ar": "المسكنات وخافضات الحرارة"
+    },
+    "genericName": {
+      "en": "Paracetamol (Acetaminophen)",
+      "ar": "باراسيتامول"
+    },
+    "tradeNames": [
+      "Cetal",
+      "Abimol",
+      "Panadol",
+      "Adol",
+      "Pyral",
+      "Paramol",
+      "Novaldol 1000",
+      "Perfalgan IV"
+    ],
     "forms": {
       "en": "Oral Drops: 100 mg/ml | Syrup: 120, 125, 250 mg/5ml | Supp: 120, 125, 250, 300 mg | Tab: 500, 1000 mg | IV Vial: 10 mg/ml (1 g/100 ml)",
       "ar": "نقط: ١٠٠ مجم/مل | شراب: ١٢٠، ١٢٥، ٢٥٠ مجم/٥ مل | لبوس: ١٢٠، ١٢٥، ٢٥٠، ٣٠٠ مجم | أقراص: ٥٠٠، ١٠٠٠ مجم | فيال وريد: ١ جم/١٠٠ مل"
@@ -1030,14 +1604,27 @@
     },
     "notes": {
       "en": "Safest antipyretic/analgesic in infants < 6 mos, pregnancy, lactation, asthma, peptic ulcer, cardiac/renal disease, and G6PD deficiency.",
-      "ar": "أكثر مسكن وخافض حرارة أماناً للرضع أقل من ٦ شهور والحوامل والمرضعات ومرضى الربو وقرحة المعدة والكلى والقلب وأنيميا الفول."
+      "ar": "أكثر مسكن وخافض حرارة أماناً للرضع أقل من ٦ شهور والحوامل والمرضعات ومرضى الربو و Peptic ulcer والكلى والقلب و Anemia الفول."
     }
   },
   {
     "id": "ibuprofen",
-    "category": { "en": "Analgesics & Antipyretics (NSAIDs)", "ar": "المسكنات وخافضات الحرارة (مضادات الالتهاب)" },
-    "genericName": { "en": "Ibuprofen", "ar": "إيبوبروفين" },
-    "tradeNames": ["Brufen", "Marcofen", "Profinal", "Ultrafen", "Flabu", "Catafen"],
+    "category": {
+      "en": "Analgesics & Antipyretics (NSAIDs)",
+      "ar": "المسكنات وخافضات الحرارة (مضادات الالتهاب)"
+    },
+    "genericName": {
+      "en": "Ibuprofen",
+      "ar": "إيبوبروفين"
+    },
+    "tradeNames": [
+      "Brufen",
+      "Marcofen",
+      "Profinal",
+      "Ultrafen",
+      "Flabu",
+      "Catafen"
+    ],
     "forms": {
       "en": "Oral Drops: 40 mg/ml | Syrup: 100 mg/5ml | Supp: 100, 200, 300, 500 mg | Tab: 200, 400, 600 mg | Sachets: 600 mg",
       "ar": "نقط: ٤٠ مجم/مل | شراب: ١٠٠ مجم/٥ مل | لبوس: ١٠٠، ٢٠٠، ٣٠٠، ٥٠٠ مجم | أقراص: ٢٠٠، ٤٠٠، ٦٠٠ مجم | فوار: ٦٠٠ مجم"
@@ -1052,14 +1639,29 @@
     },
     "notes": {
       "en": "Contraindicated < 6 mos, in bronchial asthma, active peptic ulcer, renal impairment, dehydration, and 3rd trimester pregnancy. Never combine with another NSAID.",
-      "ar": "ممنوع أقل من ٦ شهور، وفي حساسية الصدر، قرحة المعدة، قصور الكلى، الجفاف، والثلث الأخير من الحمل. ممنوع دمجه مع مسكن NSAID آخر."
+      "ar": "ممنوع أقل من ٦ شهور، وفي حساسية الصدر، Peptic ulcer، قصور الكلى، الجفاف، والثلث الأخير من الحمل. ممنوع دمجه مع مسكن NSAID آخر."
     }
   },
   {
     "id": "diclofenac",
-    "category": { "en": "Analgesics & Antipyretics (NSAIDs)", "ar": "المسكنات وخافضات الحرارة (مضادات الالتهاب)" },
-    "genericName": { "en": "Diclofenac Potassium / Sodium", "ar": "ديكلوفيناك بوتاسيوم / صوديوم" },
-    "tradeNames": ["Cataflam", "Catafast", "Dolphin-K", "Voltaren", "Declophen", "Diclac", "Olfen", "Baby Relief Supp"],
+    "category": {
+      "en": "Analgesics & Antipyretics (NSAIDs)",
+      "ar": "المسكنات وخافضات الحرارة (مضادات الالتهاب)"
+    },
+    "genericName": {
+      "en": "Diclofenac Potassium / Sodium",
+      "ar": "ديكلوفيناك بوتاسيوم / صوديوم"
+    },
+    "tradeNames": [
+      "Cataflam",
+      "Catafast",
+      "Dolphin-K",
+      "Voltaren",
+      "Declophen",
+      "Diclac",
+      "Olfen",
+      "Baby Relief Supp"
+    ],
     "forms": {
       "en": "Drops: 0.5 mg/drop | Supp: 12.5, 25, 50, 75, 100 mg | Tab: 25, 50, 75, 100, 150 mg | Sachets: 50 mg | IM Amp: 75 mg/3ml",
       "ar": "نقط | لبوس: ١٢.٥، ٢٥، ٥٠، ٧٥، ١٠٠ مجم | أقراص: ٢٥، ٥٠، ٧٥، ١٥٠ مجم | فوار: ٥٠ مجم | أمبول عضل: ٧٥ مجم"
@@ -1074,14 +1676,25 @@
     },
     "notes": {
       "en": "Contraindicated < 1 year, in peptic ulcer, renal failure, asthma, and pregnancy; do NOT combine with Ibuprofen.",
-      "ar": "ممنوع أقل من سنة، وفي قرحة المعدة وقصور الكلى والربو والحمل؛ ممنوع دمجه مع البروفين."
+      "ar": "ممنوع أقل من سنة، وفي Peptic ulcer وقصور الكلى والربو والحمل؛ ممنوع دمجه مع البروفين."
     }
   },
   {
     "id": "ketorolac",
-    "category": { "en": "Analgesics (Potent NSAIDs)", "ar": "المسكنات القوية" },
-    "genericName": { "en": "Ketorolac Tromethamine", "ar": "كيتورولاك" },
-    "tradeNames": ["Ketolac", "Adolor", "Fam", "Ketorolin"],
+    "category": {
+      "en": "Analgesics (Potent NSAIDs)",
+      "ar": "المسكنات القوية"
+    },
+    "genericName": {
+      "en": "Ketorolac Tromethamine",
+      "ar": "كيتورولاك"
+    },
+    "tradeNames": [
+      "Ketolac",
+      "Adolor",
+      "Fam",
+      "Ketorolin"
+    ],
     "forms": {
       "en": "Amp (IM/Slow IV): 15, 30 mg | Tab: 10 mg",
       "ar": "أمبول (عضل/وريد ببطء): ١٥، ٣٠ مجم | أقراص: ١٠ مجم"
@@ -1101,9 +1714,21 @@
   },
   {
     "id": "celecoxib",
-    "category": { "en": "Analgesics (Selective COX-2 Inhibitors)", "ar": "المسكنات (مثبطات COX-2 الانتقائية)" },
-    "genericName": { "en": "Celecoxib", "ar": "سيليكوكسيب" },
-    "tradeNames": ["Celebrex", "Celeborg", "Eurocox", "Celoxib", "Arytherx"],
+    "category": {
+      "en": "Analgesics (Selective COX-2 Inhibitors)",
+      "ar": "المسكنات (مثبطات COX-2 الانتقائية)"
+    },
+    "genericName": {
+      "en": "Celecoxib",
+      "ar": "سيليكوكسيب"
+    },
+    "tradeNames": [
+      "Celebrex",
+      "Celeborg",
+      "Eurocox",
+      "Celoxib",
+      "Arytherx"
+    ],
     "forms": {
       "en": "Cap: 100, 200 mg",
       "ar": "كبسول: ١٠٠، ٢٠٠ مجم"
@@ -1123,9 +1748,23 @@
   },
   {
     "id": "muscle-relaxants",
-    "category": { "en": "Musculoskeletal (Skeletal Muscle Relaxants)", "ar": "الجهاز العضلي (باسطات العضلات)" },
-    "genericName": { "en": "Methocarbamol / Chlorzoxazone (± Analgesic)", "ar": "ميثوكاربامول / كلورزوكسازون" },
-    "tradeNames": ["Dimra", "Methocarbex", "Myolgin", "Relaxon", "Parafon", "Myofen", "Norflex (Orphenadrine)"],
+    "category": {
+      "en": "Musculoskeletal (Skeletal Muscle Relaxants)",
+      "ar": "الجهاز العضلي (باسطات العضلات)"
+    },
+    "genericName": {
+      "en": "Methocarbamol / Chlorzoxazone (± Analgesic)",
+      "ar": "ميثوكاربامول / كلورزوكسازون"
+    },
+    "tradeNames": [
+      "Dimra",
+      "Methocarbex",
+      "Myolgin",
+      "Relaxon",
+      "Parafon",
+      "Myofen",
+      "Norflex (Orphenadrine)"
+    ],
     "forms": {
       "en": "Tab/Cap (e.g. Dimra 500/50 mg, Myolgin 250/300 mg, Norflex 100 mg) | IM/IV Amp",
       "ar": "أقراص/كبسولات (ديمرا، ميولجين، ريلاكسون، نورفلكس) وأمبولات"
@@ -1145,9 +1784,21 @@
   },
   {
     "id": "colchicine-allopurinol",
-    "category": { "en": "Musculoskeletal (Gout & Hyperuricemia)", "ar": "النقرس وارتفاع أملاح اليوريك" },
-    "genericName": { "en": "Colchicine (Acute) / Allopurinol (Chronic)", "ar": "كولشيسين (للنوبة الحادة) / ألوبيورينول (للمزمن)" },
-    "tradeNames": ["Colmediten 0.5 mg", "Colchicine 0.5 mg", "Zyloric 100/300 mg", "No-Uric", "Uric-Pure"],
+    "category": {
+      "en": "Musculoskeletal (Gout & Hyperuricemia)",
+      "ar": "النقرس وارتفاع أملاح اليوريك"
+    },
+    "genericName": {
+      "en": "Colchicine (Acute) / Allopurinol (Chronic)",
+      "ar": "كولشيسين (للنوبة الحادة) / ألوبيورينول (للمزمن)"
+    },
+    "tradeNames": [
+      "Colmediten 0.5 mg",
+      "Colchicine 0.5 mg",
+      "Zyloric 100/300 mg",
+      "No-Uric",
+      "Uric-Pure"
+    ],
     "forms": {
       "en": "Tab: Colchicine 0.5 mg | Allopurinol 100, 300 mg",
       "ar": "أقراص: كولشيسين ٠.٥ مجم | زيلوريك ١٠٠، ٣٠٠ مجم"
@@ -1167,9 +1818,21 @@
   },
   {
     "id": "furosemide",
-    "category": { "en": "Cardiovascular (Loop Diuretics)", "ar": "القلب والضغط (مدرات البول القوية)" },
-    "genericName": { "en": "Furosemide", "ar": "فيوروسيميد" },
-    "tradeNames": ["Lasix", "Salex", "Lafurex", "Edemex", "Examide"],
+    "category": {
+      "en": "Cardiovascular (Loop Diuretics)",
+      "ar": "القلب والضغط (مدرات البول القوية)"
+    },
+    "genericName": {
+      "en": "Furosemide",
+      "ar": "فيوروسيميد"
+    },
+    "tradeNames": [
+      "Lasix",
+      "Salex",
+      "Lafurex",
+      "Edemex",
+      "Examide"
+    ],
     "forms": {
       "en": "Tab: 40 mg | Amp (IM/Slow IV): 20 mg/2ml, 40 mg/4ml",
       "ar": "أقراص: ٤٠ مجم | أمبول (عضل/وريد ببطء): ٢٠، ٤٠ مجم"
@@ -1184,14 +1847,25 @@
     },
     "notes": {
       "en": "Monitor Serum K+ (causes hypokalemia, hyperuricemia, hyperglycemia); avoid combining with Gentamicin (ototoxicity/nephrotoxicity).",
-      "ar": "راقب البوتاسيوم بالدم (يسبب نقص البوتاسيوم وارتفاع اليوريك أسيد والسكر)؛ لا يُدمج مع الجنتاميسين."
+      "ar": "راقب البوتاسيوم بالدم (يسبب Hypokalemia وارتفاع اليوريك أسيد والسكر)؛ لا يُدمج مع الجنتاميسين."
     }
   },
   {
     "id": "spironolactone",
-    "category": { "en": "Cardiovascular (K-Sparing Diuretics)", "ar": "القلب والكبد (مدرات البول الحافظة للبوتاسيوم)" },
-    "genericName": { "en": "Spironolactone (± Furosemide)", "ar": "سبيرونولاكتون" },
-    "tradeNames": ["Aldactone", "Epilactone", "Spectone", "Lasilactone (Combined)"],
+    "category": {
+      "en": "Cardiovascular (K-Sparing Diuretics)",
+      "ar": "القلب والكبد (مدرات البول الحافظة للبوتاسيوم)"
+    },
+    "genericName": {
+      "en": "Spironolactone (± Furosemide)",
+      "ar": "سبيرونولاكتون"
+    },
+    "tradeNames": [
+      "Aldactone",
+      "Epilactone",
+      "Spectone",
+      "Lasilactone (Combined)"
+    ],
     "forms": {
       "en": "Tab: 25, 50, 100 mg",
       "ar": "أقراص: ٢٥، ٥٠، ١٠٠ مجم"
@@ -1206,14 +1880,25 @@
     },
     "notes": {
       "en": "Contraindicated in hyperkalemia and severe renal failure; monitor K+ closely when combined with ACE-I or ARBs; may cause gynecomastia.",
-      "ar": "ممنوع مع ارتفاع البوتاسيوم والفشل الكلوي؛ راقب البوتاسيوم عند دمجه مع أدوية الضغط ACE-I/ARBs."
+      "ar": "ممنوع مع Hyperkalemia والفشل الكلوي؛ راقب البوتاسيوم عند دمجه مع أدوية الضغط ACE-I/ARBs."
     }
   },
   {
     "id": "bisoprolol-propranolol",
-    "category": { "en": "Cardiovascular (Beta-Blockers)", "ar": "القلب والضغط (حاصرات بيتا)" },
-    "genericName": { "en": "Bisoprolol (Selective) / Propranolol (Non-Selective)", "ar": "بيسوبرولول / بروبرانولول" },
-    "tradeNames": ["Concor 2.5, 5, 10 mg", "Concor Plus", "Caprol", "Inderal 10, 40 mg"],
+    "category": {
+      "en": "Cardiovascular (Beta-Blockers)",
+      "ar": "القلب والضغط (حاصرات بيتا)"
+    },
+    "genericName": {
+      "en": "Bisoprolol (Selective) / Propranolol (Non-Selective)",
+      "ar": "بيسوبرولول / بروبرانولول"
+    },
+    "tradeNames": [
+      "Concor 2.5, 5, 10 mg",
+      "Concor Plus",
+      "Caprol",
+      "Inderal 10, 40 mg"
+    ],
     "forms": {
       "en": "Tab: Bisoprolol 2.5, 5, 10 mg | Propranolol 10, 40 mg",
       "ar": "أقراص: كونكور ٢.٥، ٥، ١٠ مجم | إندرال ١٠، ٤٠ مجم"
@@ -1233,9 +1918,21 @@
   },
   {
     "id": "captopril",
-    "category": { "en": "Cardiovascular (ACE Inhibitors)", "ar": "الضغط والقلب (مثبطات ACE)" },
-    "genericName": { "en": "Captopril", "ar": "كابتوبريل" },
-    "tradeNames": ["Capoten", "Capotril", "Farcopril", "Hypopress", "Capozide (+ HCT)"],
+    "category": {
+      "en": "Cardiovascular (ACE Inhibitors)",
+      "ar": "الضغط والقلب (مثبطات ACE)"
+    },
+    "genericName": {
+      "en": "Captopril",
+      "ar": "كابتوبريل"
+    },
+    "tradeNames": [
+      "Capoten",
+      "Capotril",
+      "Farcopril",
+      "Hypopress",
+      "Capozide (+ HCT)"
+    ],
     "forms": {
       "en": "Tab: 25, 50 mg",
       "ar": "أقراص: ٢٥، ٥٠ مجم"
@@ -1250,14 +1947,26 @@
     },
     "notes": {
       "en": "Teratogenic (strictly contraindicated in pregnancy); causes dry cough and hyperkalemia; switch to an ARB (e.g. Candesartan/Valsartan) if dry cough develops.",
-      "ar": "ممنوع تماماً في الحمل؛ قد يسبب كحة جافة وارتفاع البوتاسيوم (يُستبدل بمجموعة ARBs مثل أتاكاند أو تارج عند حدوث كحة)."
+      "ar": "ممنوع تماماً في الحمل؛ قد يسبب كحة جافة و Hyperkalemia (يُستبدل بمجموعة ARBs مثل أتاكاند أو تارج عند حدوث كحة)."
     }
   },
   {
     "id": "amlodipine",
-    "category": { "en": "Cardiovascular (Calcium Channel Blockers)", "ar": "الضغط والقلب (حاصرات قنوات الكالسيوم)" },
-    "genericName": { "en": "Amlodipine", "ar": "أملوديبين" },
-    "tradeNames": ["Norvasc", "Alkapress", "Myodura", "Vasonorm", "Exforge (+ Valsartan)"],
+    "category": {
+      "en": "Cardiovascular (Calcium Channel Blockers)",
+      "ar": "الضغط والقلب (حاصرات قنوات الكالسيوم)"
+    },
+    "genericName": {
+      "en": "Amlodipine",
+      "ar": "أملوديبين"
+    },
+    "tradeNames": [
+      "Norvasc",
+      "Alkapress",
+      "Myodura",
+      "Vasonorm",
+      "Exforge (+ Valsartan)"
+    ],
     "forms": {
       "en": "Tab: 5, 10 mg",
       "ar": "أقراص: ٥، ١٠ مجم"
@@ -1277,9 +1986,20 @@
   },
   {
     "id": "methyldopa",
-    "category": { "en": "Cardiovascular (Antihypertensives in Pregnancy)", "ar": "أدوية الضغط الآمنة في الحمل" },
-    "genericName": { "en": "Alpha-Methyldopa", "ar": "ألفا ميثيل دوبا" },
-    "tradeNames": ["Aldomet", "Epidopa", "Kadomet", "Alfadopa"],
+    "category": {
+      "en": "Cardiovascular (Antihypertensives in Pregnancy)",
+      "ar": "أدوية الضغط الآمنة في الحمل"
+    },
+    "genericName": {
+      "en": "Alpha-Methyldopa",
+      "ar": "ألفا ميثيل دوبا"
+    },
+    "tradeNames": [
+      "Aldomet",
+      "Epidopa",
+      "Kadomet",
+      "Alfadopa"
+    ],
     "forms": {
       "en": "Tab: 250 mg",
       "ar": "أقراص: ٢٥٠ مجم"
@@ -1294,14 +2014,25 @@
     },
     "notes": {
       "en": "1st-line safe oral antihypertensive during pregnancy (gestational HTN / pre-eclampsia).",
-      "ar": "الخيار الأول الآمن لعلاج ارتفاع ضغط الدم أثناء الحمل."
+      "ar": "الخيار الأول الآمن لعلاج Hypertension أثناء الحمل."
     }
   },
   {
     "id": "isosorbide-dinitrate-nitroglycerin",
-    "category": { "en": "Cardiovascular (Antianginal Nitrates)", "ar": "القلب (موسعات الشرايين التاجية والذبحة)" },
-    "genericName": { "en": "Isosorbide Dinitrate / Nitroglycerin", "ar": "إيزوسوربيد ثنائي النترات / نيتروجليسرين" },
-    "tradeNames": ["Dinitra 5, 10, 20 mg", "Isordil", "Nitromac SR 2.5, 5 mg", "Nitroderm TTS 5, 10 Patch"],
+    "category": {
+      "en": "Cardiovascular (Antianginal Nitrates)",
+      "ar": "القلب (موسعات الشرايين التاجية والذبحة)"
+    },
+    "genericName": {
+      "en": "Isosorbide Dinitrate / Nitroglycerin",
+      "ar": "إيزوسوربيد ثنائي النترات / نيتروجليسرين"
+    },
+    "tradeNames": [
+      "Dinitra 5, 10, 20 mg",
+      "Isordil",
+      "Nitromac SR 2.5, 5 mg",
+      "Nitroderm TTS 5, 10 Patch"
+    ],
     "forms": {
       "en": "SL/Oral Tab: 5, 10, 20 mg | SR Cap: 2.5, 5 mg | Transdermal Patch: 5, 10 mg",
       "ar": "أقراص تحت اللسان/بالفم: ٥، ١٠، ٢٠ مجم | كبسول ممتد: ٢.٥، ٥ مجم | لاصقة: ٥، ١٠ مجم"
@@ -1321,9 +2052,18 @@
   },
   {
     "id": "enoxaparin",
-    "category": { "en": "Antithrombotics (LMWH Anticoagulants)", "ar": "أدوية السيولة (هيبارين منخفض الوزن الجزيئي)" },
-    "genericName": { "en": "Enoxaparin Sodium", "ar": "إينوكسابارين صوديوم" },
-    "tradeNames": ["Clexane 20, 40, 60, 80 mg", "Clextan"],
+    "category": {
+      "en": "Antithrombotics (LMWH Anticoagulants)",
+      "ar": "أدوية السيولة (هيبارين منخفض الوزن الجزيئي)"
+    },
+    "genericName": {
+      "en": "Enoxaparin Sodium",
+      "ar": "إينوكسابارين صوديوم"
+    },
+    "tradeNames": [
+      "Clexane 20, 40, 60, 80 mg",
+      "Clextan"
+    ],
     "forms": {
       "en": "Pre-filled SC Syringe: 20, 40, 60, 80 mg",
       "ar": "سرنجة جاهزة تحت الجلد: ٢٠، ٤٠، ٦٠، ٨٠ مجم"
@@ -1343,9 +2083,23 @@
   },
   {
     "id": "clopidogrel-aspirin",
-    "category": { "en": "Antithrombotics (Antiplatelets)", "ar": "مضادات الصفائح الدموية" },
-    "genericName": { "en": "Clopidogrel / Low-Dose Aspirin", "ar": "كلوبيدوجريل / أسبرين" },
-    "tradeNames": ["Plavix 75 mg", "Clatex 75 mg", "Myogrel", "Plavicard", "Aspocid 75 mg", "Ezacard 75 mg", "Asprotec 100 mg"],
+    "category": {
+      "en": "Antithrombotics (Antiplatelets)",
+      "ar": "مضادات الصفائح الدموية"
+    },
+    "genericName": {
+      "en": "Clopidogrel / Low-Dose Aspirin",
+      "ar": "كلوبيدوجريل / أسبرين"
+    },
+    "tradeNames": [
+      "Plavix 75 mg",
+      "Clatex 75 mg",
+      "Myogrel",
+      "Plavicard",
+      "Aspocid 75 mg",
+      "Ezacard 75 mg",
+      "Asprotec 100 mg"
+    ],
     "forms": {
       "en": "Tab: Clopidogrel 75 mg | Aspirin 75, 81, 100 mg",
       "ar": "أقراص: بلافيكس ٧٥ مجم | أسبوسيد ٧٥ مجم / إيزاكارد ٧٥ مجم"
@@ -1360,14 +2114,26 @@
     },
     "notes": {
       "en": "Never give antiplatelets in stroke before Brain CT rules out hemorrhage; use Pantoprazole (not Omeprazole) for gastric protection.",
-      "ar": "ممنوع إعطاء أدوية السيولة في السكتة الدماغية قبل استبعاد النزيف بالأشعة المقطعية؛ استخدم بانتوبرازول لحماية المعدة."
+      "ar": "ممنوع إعطاء Anticoagulants في السكتة الدماغية قبل استبعاد النزيف بالأشعة المقطعية؛ استخدم بانتوبرازول لحماية المعدة."
     }
   },
   {
     "id": "tranexamic-acid-etamsylate",
-    "category": { "en": "Hemostatics (Anti-Bleeding Drugs)", "ar": "أدوية وقف النزيف" },
-    "genericName": { "en": "Tranexamic Acid / Etamsylate", "ar": "حمض الترانيكساميك / إيتامسيلات" },
-    "tradeNames": ["Kapron 500 mg", "Cyclokapron 500 mg", "Tranex", "Dicynone 250/500 mg", "Haemostop"],
+    "category": {
+      "en": "Hemostatics (Anti-Bleeding Drugs)",
+      "ar": "أدوية وقف النزيف"
+    },
+    "genericName": {
+      "en": "Tranexamic Acid / Etamsylate",
+      "ar": "حمض الترانيكساميك / إيتامسيلات"
+    },
+    "tradeNames": [
+      "Kapron 500 mg",
+      "Cyclokapron 500 mg",
+      "Tranex",
+      "Dicynone 250/500 mg",
+      "Haemostop"
+    ],
     "forms": {
       "en": "Tab/Cap: 250, 500 mg | Amp (Slow IV/IM): 500 mg/5ml (Kapron), 250 mg/2ml (Dicynone)",
       "ar": "أقراص/كبسول: ٢٥٠، ٥٠٠ مجم | أمبول (وريد ببطء/عضل): كابرون ٥٠٠ مجم، ديسينون ٢٥٠ مجم"
@@ -1387,9 +2153,22 @@
   },
   {
     "id": "atorvastatin",
-    "category": { "en": "Lipid-Lowering Agents (Statins)", "ar": "أدوية الكوليسترول والدهون" },
-    "genericName": { "en": "Atorvastatin", "ar": "أتورفاستاتين" },
-    "tradeNames": ["Lipitor", "Ator", "Atrostat", "Lipomax", "Lipinorm", "Lipiless"],
+    "category": {
+      "en": "Lipid-Lowering Agents (Statins)",
+      "ar": "أدوية الكوليسترول والدهون"
+    },
+    "genericName": {
+      "en": "Atorvastatin",
+      "ar": "أتورفاستاتين"
+    },
+    "tradeNames": [
+      "Lipitor",
+      "Ator",
+      "Atrostat",
+      "Lipomax",
+      "Lipinorm",
+      "Lipiless"
+    ],
     "forms": {
       "en": "Tab: 10, 20, 40, 80 mg",
       "ar": "أقراص: ١٠، ٢٠، ٤٠، ٨٠ مجم"
@@ -1404,14 +2183,25 @@
     },
     "notes": {
       "en": "Contraindicated in pregnancy, lactation, and active liver disease; stop if severe unexplained muscle pain (myopathy) or ALT/AST > 3x upper limit.",
-      "ar": "ممنوع في الحمل والرضاعة وأمراض الكبد النشطة؛ يُوقف إذا ظهر ألم شديد غير مبرر بالعضلات أو ارتفعت إنزيمات الكبد ٣ أضعاف."
+      "ar": "ممنوع في الحمل والرضاعة وأمراض الكبد النشطة؛ يُوقف إذا ظهر ألم شديد غير مبرر بالعضلات أو ارتفعت Liver Enzymes (AST, ALT) ٣ أضعاف."
     }
   },
   {
     "id": "diosmin-hesperidin",
-    "category": { "en": "Vascular & Hemorrhoids (Venotonics)", "ar": "أدوية الأوردة والبواسير" },
-    "genericName": { "en": "Micronized Purified Flavonoid Fraction (Diosmin 450 + Hesperidin 50 mg)", "ar": "ديوسمين + هيسبيريدين" },
-    "tradeNames": ["Daflon 500 mg", "Dafrex 500 mg", "Diosed 500 mg", "Dioven 500 mg"],
+    "category": {
+      "en": "Vascular & Hemorrhoids (Venotonics)",
+      "ar": "أدوية الأوردة والبواسير"
+    },
+    "genericName": {
+      "en": "Micronized Purified Flavonoid Fraction (Diosmin 450 + Hesperidin 50 mg)",
+      "ar": "ديوسمين + هيسبيريدين"
+    },
+    "tradeNames": [
+      "Daflon 500 mg",
+      "Dafrex 500 mg",
+      "Diosed 500 mg",
+      "Dioven 500 mg"
+    ],
     "forms": {
       "en": "Tab: 500 mg",
       "ar": "أقراص: ٥٠٠ مجم"
@@ -1431,9 +2221,21 @@
   },
   {
     "id": "alpha-chymotrypsin-trypsin",
-    "category": { "en": "Anti-Edematous Enzymes", "ar": "مضادات التورم والالتهاب" },
-    "genericName": { "en": "Trypsin / Chymotrypsin (or Alpha-Amylase)", "ar": "تربسين / كيموتربسين (أو ألفا أميليز)" },
-    "tradeNames": ["Alphintern", "Ambezim", "Newbezim", "Megalase", "Maxilase Syrup"],
+    "category": {
+      "en": "Anti-Edematous Enzymes",
+      "ar": "مضادات التورم والالتهاب"
+    },
+    "genericName": {
+      "en": "Trypsin / Chymotrypsin (or Alpha-Amylase)",
+      "ar": "تربسين / كيموتربسين (أو ألفا أميليز)"
+    },
+    "tradeNames": [
+      "Alphintern",
+      "Ambezim",
+      "Newbezim",
+      "Megalase",
+      "Maxilase Syrup"
+    ],
     "forms": {
       "en": "Enteric-Coated Tab | Oral Syrup (Maxilase / Megalase)",
       "ar": "أقراص مغلفة | شراب (ماكسيلاز / ميجالاز)"
@@ -1453,9 +2255,23 @@
   },
   {
     "id": "vitamin-b12-complex",
-    "category": { "en": "Vitamins & Neurotonics", "ar": "الفيتامينات ومقويات الأعصاب" },
-    "genericName": { "en": "Hydroxocobalamin / Cyanocobalamin (Vit B12) & Vit B1-B6-B12", "ar": "فيتامين ب١٢ وفيتامين ب المركب" },
-    "tradeNames": ["Betolvex Amp", "Depovit B12 Amp", "Cobalvex Amp", "Neuroton", "Neurobion", "Neurovit", "Becozyme Amp"],
+    "category": {
+      "en": "Vitamins & Neurotonics",
+      "ar": "الفيتامينات ومقويات الأعصاب"
+    },
+    "genericName": {
+      "en": "Hydroxocobalamin / Cyanocobalamin (Vit B12) & Vit B1-B6-B12",
+      "ar": "فيتامين ب١٢ وفيتامين ب المركب"
+    },
+    "tradeNames": [
+      "Betolvex Amp",
+      "Depovit B12 Amp",
+      "Cobalvex Amp",
+      "Neuroton",
+      "Neurobion",
+      "Neurovit",
+      "Becozyme Amp"
+    ],
     "forms": {
       "en": "IM Ampoule & Tablets/Capsules",
       "ar": "أمبولات حقن عضل وأقراص/كبسولات"
@@ -1470,7 +2286,296 @@
     },
     "notes": {
       "en": "Essential in diabetic peripheral neuropathy, pernicious/megaloblastic anemia, and prolonged Metformin use.",
-      "ar": "أساسي في التهاب الأعصاب الطرفية لمرضى السكر، الأنيميا، والمرضى الذين يتناولون ميتفورمين (سيدوفاج) لفترات طويلة."
+      "ar": "أساسي في التهاب الأعصاب الطرفية لمرضى السكر، Anemia، والمرضى الذين يتناولون ميتفورمين (سيدوفاج) لفترات طويلة."
+    }
+  },
+  {
+    "id": "indomethacin",
+    "category": {
+      "en": "Analgesics & NSAIDs",
+      "ar": "المسكنات ومضادات الالتهاب (NSAIDs)"
+    },
+    "genericName": {
+      "en": "Indomethacin",
+      "ar": "Indomethacin"
+    },
+    "tradeNames": [
+      "Indocid 25 mg",
+      "Indomethacin 25 mg",
+      "Liometacen"
+    ],
+    "forms": {
+      "en": "Cap: 25 mg | Supp: 50, 100 mg | Amp (Liometacen)",
+      "ar": "كبسولات: 25 مجم | لبوس: 50، 100 مجم | أمبول"
+    },
+    "adultDose": {
+      "en": "25–50 mg PO TID after meals for 5 days in acute gouty arthritis",
+      "ar": "25–50 مجم ثلاث مرات يومياً بعد الأكل لمدة 5 أيام في نوبة النقرس الحادة"
+    },
+    "pediatricDose": {
+      "en": "Not recommended routinely in children (specialist use only)",
+      "ar": "غير موصى به روتينياً في الأطفال"
+    },
+    "notes": {
+      "en": "Avoid NSAIDs in Renal impairment, Peptic ulcer, or Elderly cardiac patients.",
+      "ar": "ممنوع NSAIDs في Renal impairment أو Peptic ulcer أو كبار السن مرضى القلب."
+    }
+  },
+  {
+    "id": "probenecid",
+    "category": {
+      "en": "Musculoskeletal (Gout & Hyperuricemia)",
+      "ar": "النقرس وارتفاع أملاح اليوريك"
+    },
+    "genericName": {
+      "en": "Probenecid",
+      "ar": "Probenecid"
+    },
+    "tradeNames": [
+      "Probenecid 500 mg",
+      "Benemid",
+      "Goutyless"
+    ],
+    "forms": {
+      "en": "Tab: 500 mg",
+      "ar": "أقراص: 500 مجم"
+    },
+    "adultDose": {
+      "en": "250 mg PO q12h for 1 week, then 500 mg PO q12h with plenty of water",
+      "ar": "250 مجم كل 12 ساعة لأسبوع ثم 500 مجم كل 12 ساعة مع شرب ماء كثير"
+    },
+    "pediatricDose": {
+      "en": "Not indicated for pediatric gout",
+      "ar": "لا يستخدم للنقرس في الأطفال"
+    },
+    "notes": {
+      "en": "Avoid in patients with history of Renal stones or CrCl < 50.",
+      "ar": "تجنب استخدامه مع تاريخ Renal stones أو CrCl < 50."
+    }
+  },
+  {
+    "id": "metronidazole-diloxanide",
+    "category": {
+      "en": "Antiparasitics & Antiprotozoals",
+      "ar": "مضادات الطفيليات والأميبا"
+    },
+    "genericName": {
+      "en": "Metronidazole + Diloxanide furoate",
+      "ar": "Metronidazole + Diloxanide furoate"
+    },
+    "tradeNames": [
+      "Furazole",
+      "Dilozole",
+      "Dimetrol"
+    ],
+    "forms": {
+      "en": "Tab: 200/250 mg | Susp",
+      "ar": "أقراص / شراب"
+    },
+    "adultDose": {
+      "en": "1–2 tabs PO q8h after meals for 10 days (amebic cyst + trophozoite eradication)",
+      "ar": "قرص إلى قرصين كل 8 ساعات بعد الأكل لمدة 10 أيام"
+    },
+    "pediatricDose": {
+      "en": "Weight-adjusted suspension q8h for 5–10 days",
+      "ar": "شراب حسب الوزن كل 8 ساعات لمدة 5–10 أيام"
+    },
+    "notes": {
+      "en": "NEVER combine with Mebendazole or Albendazole (Stevens-Johnson Syndrome risk). Avoid in 1st trimester and avoid alcohol.",
+      "ar": "ممنوع الجمع مع Mebendazole أو Albendazole (خطر Stevens-Johnson Syndrome) وممنوع في الـ 1st trimester."
+    }
+  },
+  {
+    "id": "flubendazole",
+    "category": {
+      "en": "Antiparasitics & Anthelmintics",
+      "ar": "مضادات الديدان"
+    },
+    "genericName": {
+      "en": "Flubendazole",
+      "ar": "Flubendazole"
+    },
+    "tradeNames": [
+      "Fluvermal",
+      "Fluver",
+      "Flub"
+    ],
+    "forms": {
+      "en": "Tab: 100 mg | Susp: 20 mg/ml",
+      "ar": "أقراص 100 مجم | شراب"
+    },
+    "adultDose": {
+      "en": "Enterobius: 100 mg single dose (repeat after 2 weeks) | Ascaris/Ancylostoma: 100 mg q12h for 3 days",
+      "ar": "Enterobius: قرص جرعة واحدة (يكرر بعد أسبوعين) | Ascaris/Ancylostoma: قرص كل 12 ساعة 3 أيام"
+    },
+    "pediatricDose": {
+      "en": "Same standard dose for children > 2 years (5 ml susp = 100 mg)",
+      "ar": "نفس الجرعة للأطفال فوق سنتين (5 مل = 100 مجم)"
+    },
+    "notes": {
+      "en": "Avoid during pregnancy; never combine with Metronidazole.",
+      "ar": "ممنوع في الحمل وممنوع الجمع مع Metronidazole."
+    }
+  },
+  {
+    "id": "mebendazole",
+    "category": {
+      "en": "Antiparasitics & Anthelmintics",
+      "ar": "مضادات الديدان"
+    },
+    "genericName": {
+      "en": "Mebendazole",
+      "ar": "Mebendazole"
+    },
+    "tradeNames": [
+      "Antiver",
+      "Vermin",
+      "Vermox"
+    ],
+    "forms": {
+      "en": "Tab: 100 mg | Susp: 100 mg/5ml",
+      "ar": "أقراص 100 مجم | شراب"
+    },
+    "adultDose": {
+      "en": "Enterobius: 100 mg single dose (repeat after 2 weeks) | Ascaris/Hookworm: 100 mg q12h for 3 days",
+      "ar": "Enterobius: قرص جرعة واحدة (يكرر بعد أسبوعين) | Ascaris/Ancylostoma: قرص كل 12 ساعة 3 أيام"
+    },
+    "pediatricDose": {
+      "en": "Children > 2 years: same dose as adults",
+      "ar": "الأطفال فوق سنتين: نفس جرعة الكبار"
+    },
+    "notes": {
+      "en": "NEVER combine with Metronidazole (risk of Stevens-Johnson Syndrome). Avoid in pregnancy.",
+      "ar": "ممنوع تماماً الجمع مع Metronidazole (خطر Stevens-Johnson Syndrome) وممنوع في الحمل."
+    }
+  },
+  {
+    "id": "niclosamide",
+    "category": {
+      "en": "Antiparasitics & Anthelmintics",
+      "ar": "مضادات الديدان الشريطية"
+    },
+    "genericName": {
+      "en": "Niclosamide",
+      "ar": "Niclosamide"
+    },
+    "tradeNames": [
+      "Niclosan",
+      "Yomesan"
+    ],
+    "forms": {
+      "en": "Chewable Tab: 500 mg",
+      "ar": "أقراص مضغ 500 مجم"
+    },
+    "adultDose": {
+      "en": "H. nana: 4 tabs chewed Day 1 then 2 tabs OD × 6 days | Taenia: 2 tabs after breakfast + 2 tabs 1h later",
+      "ar": "H. nana: 4 أقراص مضغ أول يوم ثم قرصين يومياً 6 أيام | Taenia: قرصين بعد الإفطار + قرصين بعد ساعة"
+    },
+    "pediatricDose": {
+      "en": "Weight-adjusted chewable regimen (2–6 yrs: half adult dose)",
+      "ar": "نصف الجرعة للأطفال 2–6 سنوات"
+    },
+    "notes": {
+      "en": "Tablets MUST be thoroughly chewed before swallowing.",
+      "ar": "يجب مضغ الأقراص جيداً قبل البلع."
+    }
+  },
+  {
+    "id": "praziquantel",
+    "category": {
+      "en": "Antiparasitics & Anthelmintics",
+      "ar": "مضادات البلهارسيا والديدان"
+    },
+    "genericName": {
+      "en": "Praziquantel",
+      "ar": "Praziquantel"
+    },
+    "tradeNames": [
+      "Distocide",
+      "Biltricide",
+      "Epiquantel"
+    ],
+    "forms": {
+      "en": "Tab: 600 mg",
+      "ar": "أقراص 600 مجم"
+    },
+    "adultDose": {
+      "en": "Bilharziasis: 40 mg/kg (typically 4 tabs = 2400 mg) PO single dose after a meal",
+      "ar": "Bilharziasis: 40 مجم/كجم (غالباً 4 أقراص) جرعة واحدة بعد الأكل"
+    },
+    "pediatricDose": {
+      "en": "Children ≥ 4 years: 40 mg/kg single dose after food",
+      "ar": "الأطفال ≥ 4 سنوات: 40 مجم/كجم جرعة واحدة بعد الأكل"
+    },
+    "notes": {
+      "en": "Caution in neurocysticercosis or severe hepatic impairment; avoid driving on treatment day (drowsiness).",
+      "ar": "حذر في Neurocysticercosis أو Severe hepatic impairment."
+    }
+  },
+  {
+    "id": "carbamazepine",
+    "category": {
+      "en": "Neurology & Anticonvulsants",
+      "ar": "أدوية الأعصاب والتشنجات"
+    },
+    "genericName": {
+      "en": "Carbamazepine",
+      "ar": "Carbamazepine"
+    },
+    "tradeNames": [
+      "Tegretol",
+      "Tegral",
+      "Carbatol",
+      "Mazemal"
+    ],
+    "forms": {
+      "en": "Tab: 200 mg | CR Tab: 200, 400 mg | Syrup: 100 mg/5ml",
+      "ar": "أقراص 200، 400 مجم | شراب"
+    },
+    "adultDose": {
+      "en": "Trigeminal neuralgia: start 100–200 mg q12h after meals, titrate to 400–800 mg/day",
+      "ar": "ابدأ بـ 100–200 مجم كل 12 ساعة بعد الأكل وزد تدريجياً حتى 400–800 مجم/يوم"
+    },
+    "pediatricDose": {
+      "en": "Epilepsy: 10–20 mg/kg/day divided q8–12h",
+      "ar": "10–20 مجم/كجم/يوم مقسمة كل 8–12 ساعة"
+    },
+    "notes": {
+      "en": "Contraindicated in hepatic impairment, AV block, bone marrow depression, and pregnancy (teratogenic). Monitor CBC, LFTs, and Serum Na+.",
+      "ar": "ممنوع في مرضى الكبد و AV block و Bone marrow depression والحمل (Teratogenic)؛ تابع CBC و LFTs و Serum Na+."
+    }
+  },
+  {
+    "id": "meloxicam",
+    "category": {
+      "en": "Analgesics & NSAIDs",
+      "ar": "المسكنات ومضادات الالتهاب (NSAIDs)"
+    },
+    "genericName": {
+      "en": "Meloxicam",
+      "ar": "Meloxicam"
+    },
+    "tradeNames": [
+      "Mobic",
+      "Anti-Cox II",
+      "Mobitil",
+      "Mexicam"
+    ],
+    "forms": {
+      "en": "Tab: 7.5, 15 mg | Amp: 15 mg IM | Supp: 15 mg",
+      "ar": "أقراص 7.5، 15 مجم | أمبول عضل | لبوس"
+    },
+    "adultDose": {
+      "en": "7.5 mg q12h or 15 mg OD after meals (max 15 mg/day)",
+      "ar": "7.5 مجم كل 12 ساعة أو 15 مجم مرة يومياً بعد الأكل"
+    },
+    "pediatricDose": {
+      "en": "Not routinely recommended under 15 years",
+      "ar": "غير موصى به روتينياً تحت 15 سنة"
+    },
+    "notes": {
+      "en": "Avoid NSAIDs in Peptic ulcer, Renal impairment, or Pregnancy.",
+      "ar": "تجنب NSAIDs في Peptic ulcer أو Renal impairment أو الحمل."
     }
   }
 ]

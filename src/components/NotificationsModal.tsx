@@ -91,7 +91,7 @@ export const NotificationsModal: React.FC<NotificationsModalProps> = ({
   onMarkOneRead,
 }) => {
   const { lang, doctorName, t } = useApp();
-  const { isStandalone, isIOSSafari, promptInstall } = usePwaInstall();
+  const { isInstalled, isIOSSafari, promptInstall } = usePwaInstall();
   const [showManualInstallHint, setShowManualInstallHint] = useState(false);
 
   const cleanDocName = readSavedDoctorName(doctorName);
@@ -266,20 +266,16 @@ export const NotificationsModal: React.FC<NotificationsModalProps> = ({
                         {welcomeCardTitle}
                       </h3>
 
-                      {/* Prominent One-Click PWA Install Section */}
-                      <div
-                        dir="rtl"
-                        className="rounded-xl bg-[var(--bg)] border border-[var(--line)] p-3 space-y-2.5 text-right"
-                      >
-                        <p className="text-sm text-[var(--ink)] leading-relaxed">
-                          تقدر تثبت التطبيق من هنا عشان توصله بسهولة وتستخدمه أوفلاين من غير نت:
-                        </p>
+                      {/* Prominent One-Click PWA Install Section (hidden when already installed) */}
+                      {!isInstalled && (
+                        <div
+                          dir="rtl"
+                          className="rounded-xl bg-[var(--bg)] border border-[var(--line)] p-3 space-y-2.5 text-right"
+                        >
+                          <p className="text-sm text-[var(--ink)] leading-relaxed">
+                            تقدر تثبت التطبيق من هنا عشان توصله بسهولة وتستخدمه أوفلاين من غير نت:
+                          </p>
 
-                        {isStandalone ? (
-                          <div className="inline-flex items-center gap-1.5 rounded-lg bg-[#E3F2EF] dark:bg-teal-950/50 text-[#0F766E] dark:text-[#7FE3D9] border border-[#0F766E]/30 px-4 py-2 text-sm font-semibold">
-                            <span>التطبيق مثبت بالفعل ✓</span>
-                          </div>
-                        ) : (
                           <div className="space-y-2">
                             <button
                               type="button"
@@ -302,8 +298,8 @@ export const NotificationsModal: React.FC<NotificationsModalProps> = ({
                               </p>
                             )}
                           </div>
-                        )}
-                      </div>
+                        </div>
+                      )}
 
                       {/* Updated Arabic Clinical Overview Body (RTL) */}
                       <div
@@ -322,13 +318,26 @@ export const NotificationsModal: React.FC<NotificationsModalProps> = ({
                         </p>
                       </div>
 
-                      {/* Proper LTR Telegram Link at the Bottom */}
+                      {/* Official Telegram Channel & Personal Contact Links */}
                       <div
                         dir="rtl"
-                        className="pt-2 border-t border-[var(--line)] text-sm text-[var(--ink)] leading-relaxed space-y-1 text-right"
+                        className="pt-2 border-t border-[var(--line)] text-sm text-[var(--ink)] leading-relaxed space-y-2 text-right"
                       >
-                        <p>لو عندك أي اقتراح أو قابلك أي مشكلة أو خطأ، ابعتلي على تليجرام:</p>
-                        <div>
+                        <div className="space-y-0.5">
+                          <p>تابع قناة التطبيق الرسمية على تليجرام للتحديثات والإعلانات:</p>
+                          <a
+                            href="https://t.me/gpscope"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            dir="ltr"
+                            onClick={(e) => e.stopPropagation()}
+                            className="inline-block font-semibold text-[#0F766E] dark:text-[#7FE3D9] underline hover:opacity-85"
+                          >
+                            https://t.me/gpscope (@gpscope)
+                          </a>
+                        </div>
+                        <div className="space-y-0.5">
+                          <p>لو عندك أي اقتراح أو قابلك أي مشكلة أو خطأ، ابعتلي على تليجرام:</p>
                           <a
                             href="https://t.me/mhmddhasan"
                             target="_blank"
