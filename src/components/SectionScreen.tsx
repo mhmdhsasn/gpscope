@@ -32,9 +32,11 @@ export const SectionScreen: React.FC<SectionScreenProps> = ({
 }) => {
   const { lang, t, showToast } = useApp();
   const [selectedSubcategoryKey, setSelectedSubcategoryKey] = useState<string>('all');
+  const [searchQuery, setSearchQuery] = useState<string>('');
 
   useEffect(() => {
     setSelectedSubcategoryKey('all');
+    setSearchQuery('');
   }, [section.id]);
 
   const sectionName = lang === 'ar' ? section.nameAr || section.name : section.name;
@@ -87,9 +89,23 @@ export const SectionScreen: React.FC<SectionScreenProps> = ({
   }, [selectedSubcategoryKey, subcategoryGroups]);
 
   const visibleGroups = useMemo(() => {
-    if (activeSubcategoryKey === 'all') return subcategoryGroups;
-    return subcategoryGroups.filter((g) => g.key === activeSubcategoryKey);
-  }, [activeSubcategoryKey, subcategoryGroups]);
+    const base =
+      activeSubcategoryKey === 'all'
+        ? subcategoryGroups
+        : subcategoryGroups.filter((g) => g.key === activeSubcategoryKey);
+    const q = searchQuery.trim().toLowerCase();
+    if (!q) return base;
+    return base
+      .map((g) => ({
+        ...g,
+        items: g.items.filter((item) => {
+          const en = (item.title?.en || '').toLowerCase();
+          const ar = (item.title?.ar || '').toLowerCase();
+          return en.includes(q) || ar.includes(q);
+        }),
+      }))
+      .filter((g) => g.items.length > 0);
+  }, [activeSubcategoryKey, subcategoryGroups, searchQuery]);
 
   const handleBookmarkToggle = async (caseId: string) => {
     const saved = await toggleBookmark(caseId);
@@ -170,7 +186,7 @@ export const SectionScreen: React.FC<SectionScreenProps> = ({
       </header>
 
       {/* Conditions Body */}
-      <div className="max-w-xl mx-auto px-4 pb-6">
+      <div className="max-w-xl mx-auto px-4 pb-24">
         {conditions.length === 0 ? (
           <p className="py-6 text-base text-[var(--muted)] leading-relaxed">
             {t(UI_STRINGS.section.emptySectionMessage)}
@@ -178,6 +194,27 @@ export const SectionScreen: React.FC<SectionScreenProps> = ({
         ) : hasSubcategories ? (
           <div>
             {/* Top Horizontal Subcategory Filter Pills */}
+            {/* Inline Section Search */}
+            <div className="relative mt-3 mb-2">
+              <input
+                type="search"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder={lang === 'ar' ? `ابحث في ${sectionName}...` : `Search in ${sectionName}...`}
+                className="w-full h-10 pl-3.5 pr-9 rounded-lg bg-[var(--surface)] border border-[var(--line)] text-sm text-[var(--ink)] placeholder:text-[var(--muted)] focus:outline-none focus:border-[var(--teal)] transition-colors"
+              />
+              {searchQuery && (
+                <button
+                  type="button"
+                  onClick={() => setSearchQuery('')}
+                  aria-label="Clear search"
+                  className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[var(--muted)] hover:text-[var(--ink)] text-base leading-none px-1"
+                >
+                  ×
+                </button>
+              )}
+            </div>
+
             <div
               role="tablist"
               aria-label="Subcategory filters"
@@ -188,22 +225,13 @@ export const SectionScreen: React.FC<SectionScreenProps> = ({
                 role="tab"
                 aria-selected={activeSubcategoryKey === 'all'}
                 onClick={() => setSelectedSubcategoryKey('all')}
-                className={`min-h-[44px] px-3.5 py-2 rounded-full text-sm whitespace-nowrap shrink-0 inline-flex items-center gap-1.5 transition duration-150 active:scale-[0.98] ${
+                className={`min-h-[42px] px-3 py-2 border-b-2 text-sm whitespace-nowrap shrink-0 inline-flex items-center gap-1.5 transition-colors duration-150 ${
                   activeSubcategoryKey === 'all'
-                    ? 'bg-[var(--teal)] text-white font-semibold'
-                    : 'bg-[var(--surface)] text-[var(--ink)] border border-[var(--line)] font-medium'
+                    ? 'border-[var(--teal)] text-[var(--teal)] font-semibold'
+                    : 'border-transparent text-[var(--muted)] hover:text-[var(--ink)] font-medium'
                 }`}
               >
                 <span>{t(UI_STRINGS.section.allFilter)}</span>
-                <span
-                  className={`text-xs px-1.5 py-0.5 rounded-full ${
-                    activeSubcategoryKey === 'all'
-                      ? 'bg-white/20 text-white'
-                      : 'bg-[var(--teal-tint)] text-[var(--teal-deep)] font-semibold'
-                  }`}
-                >
-                  {conditions.length}
-                </span>
               </button>
 
               {subcategoryGroups.map((group) => {
@@ -215,22 +243,13 @@ export const SectionScreen: React.FC<SectionScreenProps> = ({
                     role="tab"
                     aria-selected={isSelected}
                     onClick={() => setSelectedSubcategoryKey(group.key)}
-                    className={`min-h-[44px] px-3.5 py-2 rounded-full text-sm whitespace-nowrap shrink-0 inline-flex items-center gap-1.5 transition duration-150 active:scale-[0.98] ${
+                    className={`min-h-[42px] px-3 py-2 border-b-2 text-sm whitespace-nowrap shrink-0 inline-flex items-center gap-1.5 transition-colors duration-150 ${
                       isSelected
-                        ? 'bg-[var(--teal)] text-white font-semibold'
-                        : 'bg-[var(--surface)] text-[var(--ink)] border border-[var(--line)] font-medium'
+                        ? 'border-[var(--teal)] text-[var(--teal)] font-semibold'
+                        : 'border-transparent text-[var(--muted)] hover:text-[var(--ink)] font-medium'
                     }`}
                   >
                     <span>{t(group.label)}</span>
-                    <span
-                      className={`text-xs px-1.5 py-0.5 rounded-full ${
-                        isSelected
-                          ? 'bg-white/20 text-white'
-                          : 'bg-[var(--teal-tint)] text-[var(--teal-deep)] font-semibold'
-                      }`}
-                    >
-                      {group.items.length}
-                    </span>
                   </button>
                 );
               })}
@@ -244,12 +263,9 @@ export const SectionScreen: React.FC<SectionScreenProps> = ({
                     <section key={group.key} aria-labelledby={`subcat-heading-${idx}`}>
                       <h2
                         id={`subcat-heading-${idx}`}
-                        className="text-sm font-semibold text-[var(--teal-deep)] bg-[var(--teal-tint-soft)] border border-[#0F766E]/20 dark:border-[#7FE3D9]/20 px-3 py-1.5 rounded-lg mb-2 mt-4 flex items-center justify-between gap-2"
+                        className="text-xs font-bold uppercase tracking-wider text-[var(--teal-deep)] pt-3 pb-2 border-b border-[var(--line)] flex items-center justify-between"
                       >
                         <span className="break-words">{t(group.label)}</span>
-                        <span className="text-xs font-medium opacity-85 shrink-0">
-                          ({group.items.length})
-                        </span>
                       </h2>
 
                       <ul className="border-t border-[var(--line)]">

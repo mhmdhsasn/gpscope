@@ -1,0 +1,211 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* GP Scope Light Mode Tokens */
+    --teal: #0F766E;
+    --teal-deep: #0B5A53;
+    --teal-tint: #E3F2EF;
+    --teal-tint-soft: rgba(15, 118, 110, 0.075);
+
+    --ink: #16202A;
+    --muted: #566573;
+    --surface: #F1F4F6;
+    --line: #D9E0E5;
+    --bg: #FFFFFF;
+
+    --red: #C0392B;
+    --red-tint: #FDECEA;
+    --red-ink: #9B1C15;
+
+    --amber: #C9A227;
+    --amber-tint: #FFF6DD;
+    --amber-ink: #6B5200;
+
+    /* Prescription Sheet Specific Tokens */
+    --pen-blue: #1B2A6B;
+    --paper-bg: #FFFFFF;
+    --paper-ink: #16202A;
+    --paper-muted: #566573;
+    --paper-line: #D9E0E5;
+    --paper-rule: #E8EEF2;
+
+    /* Unified UI & Rx Font Stack Tokens */
+    --ui-font: 'Inter', 'IBM Plex Sans Arabic', system-ui, -apple-system, 'Segoe UI', Tahoma, sans-serif;
+    --display-font: var(--ui-font);
+    --hand-font: 'Kalam', cursive;
+  }
+
+  .dark {
+    /* GP Scope Dark Mode Tokens (AA Contrast Verified) */
+    --teal: #0F766E;
+    --teal-deep: #7FE3D9;
+    --teal-tint: #132F2D;
+    --teal-tint-soft: rgba(19, 47, 45, 0.65);
+
+    --ink: #EAF0F5;
+    --muted: #9AA8B6;
+    --surface: #18232E;
+    --line: #283645;
+    --bg: #0F171E;
+
+    --red: #E05A4E;
+    --red-tint: #2D1615;
+    --red-ink: #F7B4AE;
+
+    --amber: #D9B23B;
+    --amber-tint: #2B2412;
+    --amber-ink: #F5DC8B;
+
+    /* Keep paper sheet crisp & realistic on dark page background */
+    --pen-blue: #1B2A6B;
+    --paper-bg: #F8FAFC;
+    --paper-ink: #16202A;
+    --paper-muted: #566573;
+    --paper-line: #CBD5E1;
+    --paper-rule: #E2E8F0;
+  }
+
+  html {
+    font-size: 16px;
+    background-color: var(--bg);
+    color: var(--ink);
+    font-family: var(--ui-font);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    -webkit-tap-highlight-color: transparent;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    min-height: 100dvh;
+    background-color: var(--bg);
+    color: var(--ink);
+    font-family: var(--ui-font);
+    font-size: 16px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--ui-font);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-weight: 600;
+  }
+
+  bdi[dir='ltr'] {
+    direction: ltr;
+    unicode-bidi: isolate;
+  }
+
+  *:focus-visible {
+    outline: 2px solid var(--teal);
+    outline-offset: 2px;
+  }
+
+  input[type='number']::-webkit-inner-spin-button,
+  input[type='number']::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+  input[type='number'] {
+    -moz-appearance: textfield;
+  }
+}
+
+@layer utilities {
+  .pb-safe {
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  .animate-scope-wiggle {
+    animation: gp-scope-wiggle 4.5s ease-in-out infinite;
+    transform-origin: 50% 50%;
+  }
+
+  .animate-view-fade {
+    animation: view-fade 150ms ease-out;
+  }
+
+  .animate-view-enter {
+    animation: view-enter 190ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+
+@keyframes view-fade {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes view-enter {
+  0% {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes gp-scope-wiggle {
+  0%,
+  86%,
+  100% {
+    transform: rotate(0deg);
+  }
+  89% {
+    transform: rotate(-7deg);
+  }
+  92% {
+    transform: rotate(6deg);
+  }
+  95% {
+    transform: rotate(-4deg);
+  }
+  98% {
+    transform: rotate(2.5deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .animate-view-fade,
+  .animate-view-enter {
+    animation: none !important;
+    transform: none !important;
+  }
+}
+
+/* Hide horizontal scrollbars while keeping touch/wheel scrolling */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
