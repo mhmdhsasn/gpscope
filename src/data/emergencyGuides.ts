@@ -34,10 +34,7 @@ export interface EmergencyStructuredGuide {
   trigger: {
     heading: string;
     bullets: GuideBranchNode[];
-  };
-  branching: {
-    heading?: string;
-    branches: GuideBranchNode[];
+    branches?: GuideBranchNode[];
   };
   actions: {
     heading: string;
@@ -70,59 +67,16 @@ const ACUTE_MI_AR: EmergencyStructuredGuide = {
         action:
           'أول ما تلاقي Typical Chest Pain + Risk Factors، ابدأ العلاج فوراً قبل الـ Referral وحتى قبل ما تعمل ECG.',
       },
-      {
-        condition: 'لو عملت ECG وطلع Normal والعيان لسه بيشتكي',
-        action: 'عيد الـ ECG بعد 15 دقيقة.',
-      },
     ],
-  },
-  branching: {
     branches: [
       {
         condition: 'ECG Normal + Pain مستمر',
-        action: 'عيد ECG بعد 15 دقيقة.',
-        subBranches: [
-          {
-            condition:
-              'لو الـ ECG اتكرر مرتين ولسه Normal مع استمرار الأعراض أو الاشتباه الإكلينيكي',
-            action:
-              'ما تستبعدش ACS بالـ ECG لوحده — كمّل الشغل وتابع Troponin / Echo مع استدعاء نايب القلب أو التحويل.',
-          },
-        ],
+        action: 'عيد ECG بعد 15 دقيقة؛ لو اتكرر مرتين Normal ما تستبعدش ACS — تابع Troponin / Echo واستدعِ نايب القلب.',
       },
       {
-        condition: 'SBP > 90 + مفيش Sildenafil آخر 48 ساعة',
-        action: 'ادي Dinitra 5mg تحت اللسان.',
-        isMedication: true,
-        subBranches: [
-          {
-            condition: 'مفيش تحسن بعد 5 دقايق',
-            action: 'قرص تاني.',
-            isMedication: true,
-          },
-          {
-            condition: 'مفيش تحسن بعد 5 دقايق',
-            action: 'قرص تالت (أقصى حاجة 3 أقراص).',
-            isMedication: true,
-          },
-        ],
-      },
-      {
-        condition: 'SBP < 90 أو واخد Sildenafil',
+        condition: 'SBP < 90 أو واخد Sildenafil آخر 48 ساعة',
         action: 'ممنوع Dinitra.',
         tone: 'danger',
-        isMedication: true,
-      },
-      {
-        condition: 'Pain شديد',
-        action: 'Pethidine أو Nalufin amp.',
-        tone: 'caution',
-        isMedication: true,
-      },
-      {
-        condition: 'Vomiting / Nausea',
-        action: 'Primperan amp.',
-        isMedication: true,
       },
     ],
   },
@@ -245,36 +199,16 @@ const ACUTE_PULMONARY_EDEMA_AR: EmergencyStructuredGuide = {
         tone: 'caution',
       },
     ],
-  },
-  branching: {
-    heading: 'لو لقيت إيه ← تعمل إيه؟',
     branches: [
       {
-        condition: 'Dyspnea شديدة + Frothy sputum + Basal/Generalized crepitations',
-        action: 'ابدأ علاج فوري وارفع ضهره وركّب Oxygen + Cannula.',
-      },
-      {
-        condition: 'SBP > 90',
-        action: 'ادي Dinitra 5mg tab تحت اللسان.',
-        isMedication: true,
-      },
-      {
-        condition: 'معاه Chest pain (من غير Drowsiness أو Confusion)',
-        action:
-          'Pethidine أو Nalufin amp عضل، أو تحله على 10 سم محلول ملح وتدي 5 سم كل 5 دقايق وريد ببطء.',
-        tone: 'caution',
-        isMedication: true,
+        condition: 'SBP < 90',
+        action: 'ممنوع Dinitra.',
+        tone: 'danger',
       },
       {
         condition: 'العيان Drowsy أو Confused',
         action: 'ممنوع Opioid (Pethidine / Nalufin).',
         tone: 'danger',
-        isMedication: true,
-      },
-      {
-        condition: 'Vomiting',
-        action: 'Primperan amp عضل أو وريد ببطء.',
-        isMedication: true,
       },
     ],
   },
@@ -315,7 +249,7 @@ const ACUTE_PULMONARY_EDEMA_AR: EmergencyStructuredGuide = {
         title: 'Symptomatic & Catheter',
         isMedication: true,
         items: [
-          'لو في Chest pain ومفيش Drowsiness/Confusion ← Pethidine أو Nalufin amp.',
+          'لو في Chest pain ومفيش Drowsiness/Confusion ← Pethidine أو Nalufin amp عضل، أو تحله على 10 سم محلول ملح وتدي 5 سم كل 5 دقايق وريد ببطء.',
           'لو في Vomiting ← Primperan amp عضل أو وريد ببطء.',
           'ركّب Urinary catheter عشان تتابع الـ urine output.',
         ],
@@ -339,7 +273,7 @@ const ACUTE_PULMONARY_EDEMA_AR: EmergencyStructuredGuide = {
         label: 'للبحث عن السبب',
         items: [
           { key: 'ECG + Cardiac enzymes', text: 'لو شاكك في MI.' },
-          { key: 'Serum creatinine', text: 'للـ RF.' },
+          { key: 'Serum creatinine', text: 'لاستبعاد Renal Failure.' },
           { key: 'CT brain', text: 'لو شاكك في Stroke.' },
         ],
       },
@@ -371,16 +305,7 @@ const PULMONARY_EMBOLISM_AR: EmergencyStructuredGuide = {
         action: 'ده يرجّح PE أكتر وما يستبعدهاش — كمّل الشغل والتحويل العاجل.',
       },
     ],
-  },
-  branching: {
     branches: [
-      {
-        condition: 'Hypotension (SBP < 90) أو علامات Shock',
-        action:
-          'ادي IV Normal saline بحذر (bolus صغير 250–500 ml لتجنب RV overload) وحوّل فوراً لـ ICU عشان Thrombolysis / Vasopressors.',
-        tone: 'danger',
-        isMedication: true,
-      },
       {
         condition: 'اشتباه أو علامات DVT (ورم / ألم / احمرار في رجل واحدة)',
         action: 'اطلب Lower limb venous Duplex U/S فوراً بالتوازي مع تقييم الـ PE.',
@@ -390,11 +315,6 @@ const PULMONARY_EMBOLISM_AR: EmergencyStructuredGuide = {
         action:
           'ابدأ بـ Lower limb Duplex U/S، ولو سلبي يُفضَّل V/Q scan لتقليل تعرض الجنين للأشعة مقارنة بالـ CTPA.',
         tone: 'caution',
-      },
-      {
-        condition: 'Severe hypoxia أو Hemodynamic instability',
-        action: 'استدعي نايب القلب / الصدر وحضّر دخول ICU فوراً.',
-        tone: 'danger',
       },
     ],
   },
@@ -511,63 +431,21 @@ const HYPERTENSIVE_EMERGENCIES_AR: EmergencyStructuredGuide = {
         action: 'مش محتاج تدخل فوري في الاستقبال، يتابع في العيادة.',
       },
     ],
-  },
-  branching: {
-    heading: 'لو لقيت إيه ← تعمل إيه؟',
     branches: [
-      {
-        condition:
-          'Hypertensive Urgency (DBP 120–125 mmHg + أعراض زي صداع/دوخة/نزيف أنف ومفيش EOD)',
-        action:
-          'ابدأ بـ Capoten أو Capotril 25 mg tab (نص قرص أو قرص تحت اللسان) وقيس الضغط بعد نص ساعة (الـ Target 160/100).',
-        isMedication: true,
-        subBranches: [
-          {
-            condition: 'الضغط مانزلش',
-            action: 'كرّر الـ ACE-I بحد أقصى 3 أقراص (75 mg).',
-            isMedication: true,
-          },
-          {
-            condition: 'لسه مانزلش',
-            action: 'حط Nitroderm 5 mg patch.',
-            isMedication: true,
-          },
-          {
-            condition: 'لسه مانزلش',
-            action: 'استدعي نايب القلب أو حوّل الحالة لأقرب مستشفى.',
-          },
-        ],
-      },
-      {
-        condition: 'Hypertensive Emergency (DBP > 125 mmHg + أعراض EOD)',
-        action: 'حوّل للـ ICU فوراً (النزول السريع للضغط فيه خطورة).',
-        tone: 'danger',
-      },
       {
         condition: 'معاه Stroke',
         action: 'ممنوع تنزّل الضغط في الاستقبال، حوّل لعصبية فوراً.',
         tone: 'danger',
       },
       {
-        condition: 'الحالتين الوحيدتين اللي لازم تنزّل فيهم الضغط بسرعة',
-        action: 'Aortic dissection و Acute MI.',
-        tone: 'caution',
-      },
-      {
-        condition: 'معاه Pulmonary edema',
-        action: 'Dinitra + Lasix + Pethidine + Oxygen.',
-        isMedication: true,
-      },
-      {
-        condition: 'معاه Acute MI',
-        action: 'Aspirin + Dinitra + Pethidine + Oxygen.',
-        isMedication: true,
-      },
-      {
-        action:
-          'ممنوع استخدام Lasix amp في طوارئ الضغط إلا في حالات محددة زي Pulmonary edema.',
+        condition: 'ممنوع Lasix amp في طوارئ الضغط',
+        action: 'إلا في حالات محددة زي Pulmonary edema.',
         tone: 'danger',
-        isMedication: true,
+      },
+      {
+        condition: 'الحالتين الوحيدتين اللي لازم تنزّل فيهم الضغط بسرعة',
+        action: 'Aortic dissection و Acute MI (عدا ذلك النزول السريع للضغط خطير).',
+        tone: 'caution',
       },
     ],
   },
@@ -583,18 +461,19 @@ const HYPERTENSIVE_EMERGENCIES_AR: EmergencyStructuredGuide = {
       },
       {
         stepNumber: 2,
-        title: 'في حالة Hypertensive Urgency (Symptomatic)',
+        title: 'في حالة Hypertensive Urgency (Symptomatic — DBP 120–125 mmHg بدون EOD)',
         isMedication: true,
         items: [
-          'ادي Capoten أو Capotril 25 mg tab (نص قرص أو قرص تحت اللسان) وتابع الضغط تدريجياً على مدار 24 ساعة، ونبّه على المتابعة في العيادة.',
+          'ادي Capoten أو Capotril 25 mg tab (نص قرص أو قرص تحت اللسان) وقيس الضغط بعد نص ساعة (Target 160/100؛ يكرر بحد أقصى 3 أقراص = 75 mg، ولو لسه مانزلش حط Nitroderm 5 mg patch وتابع تدريجياً على 24 ساعة).',
         ],
       },
       {
         stepNumber: 3,
         title: 'في حالة Hypertensive Emergency',
+        isMedication: true,
         items: [
           'ركّب IV Cannula وحط العيان على Oxygen 100% by mask.',
-          'اتعامل مع الـ EOD الموجودة (Pulmonary edema أو Acute MI) حسب التفريعات فوق.',
+          'لو Pulmonary edema ← Dinitra + Lasix + Pethidine + Oxygen | لو Acute MI ← Aspirin + Dinitra + Pethidine + Oxygen.',
           'استدعي نايب القلب أو حوّل الحالة لأقرب مستشفى لدخول ICU.',
         ],
       },
@@ -659,71 +538,23 @@ const ALLERGIC_ANAPHYLAXIS_AR: EmergencyStructuredGuide = {
         ],
       },
     ],
-  },
-  branching: {
-    heading: 'لو لقيت إيه ← تعمل إيه؟',
     branches: [
       {
-        condition: 'Anaphylactic Shock',
+        condition: 'العيان ماشي على Beta blockers أو Antidepressants',
         action:
-          'Adrenaline 1:1000 (بدون تخفيف) عضل (IM) بإبرة عادية في الـ Anterolateral thigh:',
-        tone: 'danger',
-        isMedication: true,
-        subBranches: [
-          {
-            condition: 'Adult أو طفل > 12 سنة',
-            action: '0.5 ml.',
-            isMedication: true,
-          },
-          {
-            condition: 'طفل 6–12 سنة',
-            action: '0.3 ml (30 وحدة بسرنجة أنسولين).',
-            isMedication: true,
-          },
-          {
-            condition: 'طفل < 6 سنوات',
-            action: '0.15 ml (15 وحدة بسرنجة أنسولين).',
-            isMedication: true,
-          },
-          {
-            condition: 'العيان ماشي على Beta blockers أو Antidepressants',
-            action: 'قلّل الجرعة للنص.',
-            tone: 'caution',
-            isMedication: true,
-          },
-          {
-            condition: 'مفيش تحسن',
-            action: 'كرّر نفس الجرعة 2–3 مرات بينهم 5 دقايق.',
-            isMedication: true,
-          },
-          {
-            condition: 'لسه مفيش تحسن',
-            action: 'IV Adrenaline 1:10000 بواسطة الأخصائي.',
-            tone: 'danger',
-            isMedication: true,
-          },
-        ],
-      },
-      {
-        condition: 'العيان Arrested',
-        action:
-          'ابدأ CPR + IV Adrenaline 1:10000 بواسطة الأخصائي (ولو ماشي على Beta blocker ومارجعش ← Glucagon 1 mg IM أو IV كل 5 دقايق).',
-        tone: 'danger',
-        isMedication: true,
-      },
-      {
-        condition: 'العيان بقى Stable بعد الأدرينالين',
-        action: 'كمّل خطوات الـ Mild reaction وحطه تحت الملاحظة 6 ساعات.',
-      },
-      {
-        condition: 'الأعراض لسه Moderate to Severe',
-        action: 'Hospital admission.',
+          'قلّل جرعة الـ Adrenaline للنص؛ ولو مقاوِم للأدرينالين ادي Glucagon 1 mg IM أو IV كل 5 دقايق.',
         tone: 'caution',
       },
       {
-        condition: 'Unstable أو Refractory للعلاج',
-        action: 'ICU admission.',
+        condition: 'العيان Arrested أو مفيش تحسن بعد تكرار IM Adrenaline',
+        action: 'ابدأ CPR (لو Arrested) + IV Adrenaline 1:10000 بواسطة الأخصائي.',
         tone: 'danger',
+      },
+      {
+        condition: 'الملاحظة والحجز بعد الاستقرار',
+        action:
+          'Stable: ملاحظة 6 ساعات | Moderate to Severe: Hospital admission | Unstable / Refractory: ICU admission.',
+        tone: 'caution',
       },
     ],
   },
@@ -747,7 +578,7 @@ const ALLERGIC_ANAPHYLAXIS_AR: EmergencyStructuredGuide = {
         title: 'Adrenaline (لو Anaphylaxis)',
         isMedication: true,
         items: [
-          'ادي Adrenaline 1:1000 IM في الـ Anterolateral thigh بالجرعة المناسبة للسن زي التفريعات فوق.',
+          'Adrenaline 1:1000 (بدون تخفيف) IM بإبرة عادية في الـ Anterolateral thigh: Adult أو > 12 yrs: 0.5 ml | طفل 6–12 yrs: 0.3 ml (30 وحدة بسرنجة أنسولين) | طفل < 6 yrs: 0.15 ml (15 وحدة بسرنجة أنسولين) — تتكرر 2–3 مرات كل 5 دقايق لو مفيش تحسن.',
         ],
       },
       {
@@ -763,8 +594,8 @@ const ALLERGIC_ANAPHYLAXIS_AR: EmergencyStructuredGuide = {
         title: 'Steroid, Antihistamine & H2 Blocker (في الـ Mild أو بعد استقرار الـ Anaphylaxis)',
         isMedication: true,
         items: [
-          'Hydrocortisone (Solucortef 100 mg amp) IM أو وريد ببطء: Adult/>12 سنة: 200–300 mg | أقل من 12 سنة: 100 mg | أقل من 6 سنين: 50 mg | أقل من 6 شهور: 25 mg.',
-          'Antihistamine (Avil amp) IM أو وريد ببطء: Adult/>12 سنة: 10–20 mg | أقل من 12 سنة: 5 mg (1 mg/kg) | أقل من 6 سنين: 2.5 mg.',
+          'Hydrocortisone (Solucortef 100 mg amp) IM أو وريد ببطء: Adult أو > 12 yrs: 200–300 mg | < 12 yrs: 100 mg | < 6 yrs: 50 mg | < 6 months: 25 mg.',
+          'Antihistamine (Avil amp) IM أو وريد ببطء: Adult أو > 12 yrs: 10–20 mg | < 12 yrs: 5 mg (1 mg/kg) | < 6 yrs: 2.5 mg.',
           'H2 Blocker (Antodine amp - Famotidine) عضل أو وريد ببطء (أقصى جرعة 40 mg، وفي الأطفال 0.5 mg/kg).',
         ],
       },
@@ -813,44 +644,11 @@ const ACUTE_ASTHMA_AR: EmergencyStructuredGuide = {
         tone: 'danger',
       },
     ],
-  },
-  branching: {
-    heading: 'لو لقيت إيه ← تعمل إيه؟',
     branches: [
-      {
-        condition: 'العيان Cardiac أو عنده History of arrhythmia أو متحسنش على Farcolin لوحده',
-        action: 'ضيف Atrovent (1 سم Farcolin + 1 سم Atrovent + 2 سم محلول ملح).',
-        isMedication: true,
-      },
       {
         condition: 'ظهرت Signs of toxicity من الـ Farcolin (Tachycardia / Hypertension)',
         action: 'تابع العلامات الحيوية وقلّل الاعتماد عليه.',
         tone: 'caution',
-      },
-      {
-        condition: 'متحسنش بعد الجلسات (Farcolin + Atrovent + Pulmicort)',
-        action: 'ادي Solucortef 100 mg vial (عضل أو وريد ببطء).',
-        isMedication: true,
-        subBranches: [
-          {
-            condition: 'لسه متحسنش',
-            action:
-              'Consult your senior وادي Magnesium sulphate 2 gm على 100 سم محلول ملح وريد ببطء خلال 20 دقيقة.',
-            isMedication: true,
-          },
-          {
-            condition: 'لسه متحسنش',
-            action:
-              'Aminophylline IV (5 mg/kg على 100 سم محلول ملح وريد ببطء خلال 20 دقيقة).',
-            isMedication: true,
-          },
-          {
-            condition: 'لسه متحسنش',
-            action:
-              'Salbutamol IV (Salbovent amp 5 mg على 500 مل Glucose 5% وريد ببطء بمعدل 30–60 مل/ساعة).',
-            isMedication: true,
-          },
-        ],
       },
       {
         condition:
@@ -900,7 +698,7 @@ const ACUTE_ASTHMA_AR: EmergencyStructuredGuide = {
         isMedication: true,
         items: [
           'Solucortef 100 mg vial عضل أو وريد ببطء.',
-          'لو لسه متحسنش ← Consult senior وكمّل بالتدريج: Magnesium sulphate 2 gm IV ← Aminophylline 5 mg/kg IV ← Salbovent 5 mg IV infusion ← ICU admission.',
+          'Consult senior وكمّل بالتدريج: Magnesium sulphate 2 gm على 100 سم محلول ملح وريد ببطء خلال 20 دقيقة ← Aminophylline IV 5 mg/kg على 100 سم محلول ملح خلال 20 دقيقة ← Salbovent amp 5 mg على 500 مل Glucose 5% بمعدل 30–60 مل/ساعة ← ICU admission.',
         ],
       },
     ],
@@ -942,45 +740,11 @@ const ACUTE_COPD_EXACERBATION_AR: EmergencyStructuredGuide = {
         tone: 'danger',
       },
     ],
-  },
-  branching: {
-    heading: 'لو لقيت إيه ← تعمل إيه؟',
     branches: [
       {
         condition: 'الـ SpO2 زاد عن 92%',
         action: 'قلّل تركيز الأكسجين فوراً (الـ Target في الـ COPD هو 90–92% بس).',
         tone: 'danger',
-      },
-      {
-        condition: 'العيان عنده مشاكل في القلب',
-        action:
-          'ابدأ بـ Atrovent (1 سم Atrovent + 2 سم محلول ملح) أو اعمل ميكس (1 سم Farcolin + 1 سم Atrovent + 2 سم محلول ملح).',
-        isMedication: true,
-      },
-      {
-        condition: 'متحسنش بعد الجلسات (Farcolin + Atrovent + Pulmicort)',
-        action: 'ادي Solucortef 100 mg vial (عضل أو وريد ببطء).',
-        isMedication: true,
-        subBranches: [
-          {
-            condition: 'لسه متحسنش',
-            action:
-              'Consult your senior وادي Magnesium sulphate 2 gm على 100 سم محلول ملح وريد ببطء خلال 20 دقيقة.',
-            isMedication: true,
-          },
-          {
-            condition: 'لسه متحسنش',
-            action:
-              'Aminophylline 125 أو 250 mg amp IV (5 mg/kg على 100 سم محلول ملح وريد ببطء خلال 20 دقيقة).',
-            isMedication: true,
-          },
-          {
-            condition: 'لسه متحسنش',
-            action:
-              'Salbutamol IV (5 mg على 500 مل Glucose 5% وريد ببطء بمعدل 30–60 مل/ساعة).',
-            isMedication: true,
-          },
-        ],
       },
       {
         condition:
@@ -1017,7 +781,7 @@ const ACUTE_COPD_EXACERBATION_AR: EmergencyStructuredGuide = {
         title: 'Nebulized Ipratropium',
         isMedication: true,
         items: [
-          'جلسة Atrovent nebulizing solution: 1 سم Atrovent + 2 سم محلول ملح (أو 1 سم Farcolin + 1 سم Atrovent + 2 سم محلول ملح).',
+          'جلسة Atrovent nebulizing solution: 1 سم Atrovent + 2 سم محلول ملح (أو 1 سم Farcolin + 1 سم Atrovent + 2 سم محلول ملح لمرضى القلب).',
         ],
       },
       {
@@ -1032,7 +796,7 @@ const ACUTE_COPD_EXACERBATION_AR: EmergencyStructuredGuide = {
         isMedication: true,
         items: [
           'Solucortef 100 mg vial عضل أو وريد ببطء.',
-          'لو لسه متحسنش ← Consult senior وكمّل بالتدريج: Magnesium sulphate 2 gm IV ← Aminophylline 5 mg/kg IV ← Salbutamol 5 mg IV infusion ← ICU admission.',
+          'Consult senior وكمّل بالتدريج: Magnesium sulphate 2 gm على 100 سم محلول ملح وريد ببطء خلال 20 دقيقة ← Aminophylline 125/250 mg amp (5 mg/kg على 100 سم محلول ملح خلال 20 دقيقة) ← Salbutamol IV 5 mg على 500 مل Glucose 5% بمعدل 30–60 مل/ساعة ← ICU admission.',
         ],
       },
     ],
@@ -1075,25 +839,6 @@ const TENSION_PNEUMOTHORAX_AR: EmergencyStructuredGuide = {
         action:
           'أوعى تضيع وقتك في انتظار الأشعة لو الحالة واضحة و Unstable؛ ابدأ Oxygen وتصرف فوراً (Immediate decompression).',
         tone: 'danger',
-      },
-    ],
-  },
-  branching: {
-    heading: 'لو لقيت إيه ← تعمل إيه؟',
-    branches: [
-      {
-        condition: 'لو في مستشفى وفيه نايب رعاية أو صدر',
-        action: 'حطه على High flow oxygen وركّب Cannula واستدعي النايب فوراً.',
-      },
-      {
-        condition: 'لو انت في مكان بعيد عن المستشفى والحالة بتتدهور',
-        action:
-          'اعمل Needle decompression فوراً بـ 16G IV cannula في الـ 2nd intercostal space MCL فوق الـ 3rd rib (خطوة Life-saving لحد ما يوصل المستشفى).',
-        tone: 'danger',
-      },
-      {
-        condition: 'أثناء السحب بالسرنجة (50 سم)',
-        action: 'كمّل سحب لحد ما العيان يبدأ يكح بشكل مستمر أو تسحب حوالي 2.5 لتر.',
       },
     ],
   },
@@ -1167,31 +912,12 @@ const HYPOVOLEMIC_SHOCK_AR: EmergencyStructuredGuide = {
         tone: 'danger',
       },
     ],
-  },
-  branching: {
-    heading: 'لو لقيت إيه ← تعمل إيه؟',
     branches: [
       {
-        condition: 'فيه نزيف ظاهر (Active bleeding)',
-        action: 'اعمل Direct compression فوراً.',
-        tone: 'danger',
-      },
-      {
-        condition: 'بعد Fluids بـ Normal saline أو Ringer lactate (بحد أقصى 60 ml/kg)',
+        condition: 'ممنوع Glucose 5% في علاج الـ Shock',
         action:
-          'كمّل بمحاليل أو Blood transfusion حسب استجابة المريض (الـ Target: BP > 90/60).',
-        isMedication: true,
-      },
-      {
-        condition: 'العيان متحسنش على المحاليل',
-        action: 'ادي Dopamine 5–20 mcg/kg/min (بإشراف النائب).',
-        tone: 'caution',
-        isMedication: true,
-      },
-      {
-        condition: 'فيه Acidosis',
-        action: 'ادي Sodium bicarbonate 1 mEq/kg.',
-        isMedication: true,
+          'لا يرفع الضغط ويسبب Brain edema؛ استخدم Normal saline 0.9% أو Ringer lactate فقط.',
+        tone: 'danger',
       },
     ],
   },
@@ -1217,7 +943,7 @@ const HYPOVOLEMIC_SHOCK_AR: EmergencyStructuredGuide = {
         items: [
           'في الـ Adult: 20–40 ml/kg خلال 10–20 دقيقة.',
           'في الـ Child: 20 ml/kg خلال 15 دقيقة.',
-          'يمكن تكرارها بحد أقصى 60 ml/kg لحد ما الـ BP > 90/60.',
+          'يمكن تكرارها بحد أقصى 60 ml/kg أو استكمالها بـ Blood transfusion حسب الاستجابة لحد ما الـ BP > 90/60.',
         ],
       },
       {
@@ -1271,47 +997,11 @@ const ACUTE_CONVULSIONS_AR: EmergencyStructuredGuide = {
         tone: 'danger',
       },
     ],
-  },
-  branching: {
-    heading: 'لو لقيت إيه ← تعمل إيه؟',
     branches: [
       {
-        condition: 'الـ RBS واطي (Hypoglycemia)',
-        action: 'ادي 50 ml Glucose 50% وريد فوراً.',
+        condition: 'ممنوع أثناء النوبة',
+        action: 'ممنوع تحاول توقف التشنجات بالقوة أو تفتح فمه أو تحط أي حاجة في فمه.',
         tone: 'danger',
-        isMedication: true,
-      },
-      {
-        condition: 'التشنجات ماوقفتش',
-        action:
-          'ادي Diazepam 5 mg (Valium أو Neuril 10mg/2ml amp: تحل 1 سم + 10 سم محلول ملح وريد ببطء).',
-        isMedication: true,
-        subBranches: [
-          {
-            condition: 'مفيش تحسن بعد 10 دقايق',
-            action: 'كرّر نفس الجرعة (أقصى جرعة 20 mg = 4 سم).',
-            isMedication: true,
-          },
-          {
-            condition: 'لسه مفيش تحسن',
-            action:
-              'Consult senior staff وابدأ Phenytoin (Epilog أو Phentolept 250mg/5ml): 18 mg/kg وريد ببطء خلال 15 دقيقة مع ECG & cardiac monitoring.',
-            tone: 'caution',
-            isMedication: true,
-          },
-        ],
-      },
-      {
-        condition: 'مش عارف تركّب كانيولا',
-        action:
-          'ادي Rectal diazepam solution 10 mg (يتكرر كل 10 دقايق بحد أقصى 30 mg).',
-        isMedication: true,
-      },
-      {
-        condition: 'إسعافات أولية أثناء النوبة',
-        action:
-          'نيمه Left lateral position، حط مخدة تحت راسه، شيل النضارة وأي حاجة حادة أو هدوم ضيقة حوالين الرقبة ← وممنوع تحاول توقف التشنجات بالقوة أو تحط أي حاجة في فمه.',
-        tone: 'caution',
       },
       {
         condition: 'امتى تعمل Discharge؟',
@@ -1324,9 +1014,9 @@ const ACUTE_CONVULSIONS_AR: EmergencyStructuredGuide = {
     steps: [
       {
         stepNumber: 1,
-        title: 'Position & Oxygen',
+        title: 'Position, Safety & Oxygen',
         items: [
-          'نيم العيان في Left lateral (recovery) position، حطه على High flow oxygen 100% by mask، واطمّن على Vital signs والـ SpO2.',
+          'نيم العيان في Left lateral (recovery) position، حط مخدة تحت راسه وشيل النضارة والهدوم الضيقة حوالين الرقبة، حطه على High flow oxygen 100% by mask، واطمّن على Vital signs والـ SpO2.',
         ],
       },
       {
@@ -1338,10 +1028,10 @@ const ACUTE_CONVULSIONS_AR: EmergencyStructuredGuide = {
       },
       {
         stepNumber: 3,
-        title: 'Antiepileptic (لو التشنجات > 5 دقايق)',
+        title: 'Antiepileptic (لو التشنجات > 5 min)',
         isMedication: true,
         items: [
-          'ادي Valium أو Neuril (Diazepam 5 mg: 1 سم + 10 سم محلول ملح وريد ببطء)، يتكرر بعد 10 دقايق بحد أقصى 20 mg.',
+          'ادي Diazepam 5 mg (Valium أو Neuril 10mg/2ml amp: تحل 1 سم + 10 سم محلول ملح وريد ببطء)، يتكرر بعد 10 دقايق بحد أقصى 20 mg = 4 سم (ولو مفيش كانيولا ادي Rectal diazepam solution 10 mg يتكرر كل 10 دقايق بحد أقصى 30 mg).',
         ],
       },
       {
@@ -1349,7 +1039,7 @@ const ACUTE_CONVULSIONS_AR: EmergencyStructuredGuide = {
         title: 'Escalation (لو متحسنش)',
         isMedication: true,
         items: [
-          'استدعي الأخصائي وادي Phenytoin (Epilog أو Phentolept) بجرعة 15–18 mg/kg وريد ببطء خلال 15 دقيقة مع ECG monitoring.',
+          'Consult senior staff وادي Phenytoin (Epilog أو Phentolept 250mg/5ml) بجرعة 15–18 mg/kg وريد ببطء خلال 15 دقيقة مع ECG & cardiac monitoring.',
         ],
       },
       {
@@ -1396,13 +1086,10 @@ const ACUTE_STROKE_AR: EmergencyStructuredGuide = {
         tone: 'danger',
       },
     ],
-  },
-  branching: {
-    heading: 'لو لقيت إيه ← تعمل إيه؟',
     branches: [
       {
         condition: 'الضغط عالي',
-        action: 'ممنوع تنزّل الضغط أول ما العيان يجيلك إلا لو أعلى من 220/120 mmHg.',
+        action: 'ممنوع تنزّل الضغط أول ما العيان يجيلك إلا لو > 220/120 mmHg.',
         tone: 'danger',
       },
       {
@@ -1410,13 +1097,6 @@ const ACUTE_STROKE_AR: EmergencyStructuredGuide = {
         action:
           'ممنوع تدي Aspirin أو Plavix نهائياً (لازم تستبعد Intracranial hemorrhage الأول).',
         tone: 'danger',
-        isMedication: true,
-      },
-      {
-        condition: 'عملت CT brain وطلع مفيش نزيف (No intracranial hemorrhage)',
-        action:
-          'ادي Antiplatelets: Aspirin 300 mg (4 أقراص Aspocid 75mg يمضغهم ويبلعهم) + Clopidogrel 300 mg (4 أقراص Plavix 75mg يبلعهم).',
-        isMedication: true,
       },
       {
         condition: 'حالات لازم يتعملها Urgent CT فوراً',
@@ -1511,32 +1191,22 @@ const DKA_HHS_AR: EmergencyStructuredGuide = {
         tone: 'danger',
       },
     ],
-  },
-  branching: {
-    heading: 'لو لقيت إيه ← تعمل إيه؟',
     branches: [
       {
-        condition: 'العيان كبير في السن (Old age) أو مريض قلب (Heart disease)',
-        action: 'خلي بالك وانت بتدي المحاليل عشان ما يدخلش في Volume overload.',
-        tone: 'caution',
+        condition: 'في حالات الـ Acidosis',
+        action: 'ممنوع تدي Sodium bicarbonate روتينياً.',
+        tone: 'danger',
       },
       {
         condition: 'قبل ما تبدأ الـ Insulin',
         action:
-          'لازم تطمّن على مستوى الـ Serum K الأول (لأن الأنسولين بيعمل Intracellular shift of K).',
-        tone: 'caution',
-      },
-      {
-        condition: 'أول ما السكر ينزل ويوصل لـ 250 mg/dl',
-        action:
-          'حوّل المحاليل لـ Glucose 5% (نص لتر كل ساعتين) وقلّل الأنسولين لـ 1–4 unit/hr.',
-        isMedication: true,
-      },
-      {
-        condition: 'في حالات الـ Acidosis',
-        action: 'ممنوع تدي Sodium bicarbonate.',
+          'ممنوع تبدأ الأنسولين قبل الاطمئنان على مستوى الـ Serum K (لأنه بيعمل Intracellular shift of K ويسبب Hypokalemia قاتلة).',
         tone: 'danger',
-        isMedication: true,
+      },
+      {
+        condition: 'العيان كبير في السن (Old age) أو مريض قلب (Heart disease)',
+        action: 'خلي بالك وانت بتدي المحاليل عشان ما يدخلش في Volume overload.',
+        tone: 'caution',
       },
     ],
   },
@@ -1626,71 +1296,18 @@ const HYPOGLYCEMIC_COMA_AR: EmergencyStructuredGuide = {
         tone: 'danger',
       },
     ],
-  },
-  branching: {
-    heading: 'لو لقيت إيه ← تعمل إيه؟',
     branches: [
-      {
-        condition: 'العيان فايق (Conscious)',
-        action:
-          'ادي Oral glucose 15–20 gm (معلقتين عسل أو نص كوب ماء بسكر أو نص كوب عصير) وقيس RBS بعد 15 دقيقة:',
-        isMedication: true,
-        subBranches: [
-          {
-            condition: 'لسه < 70',
-            action: 'كرّر نفس الكمية وقيس تاني بعد 15 دقيقة.',
-            isMedication: true,
-          },
-          {
-            condition: 'فاق وبقى كويس',
-            action: 'ياكل وجبته الطبيعية فوراً عشان الهبوط ما يتكررش.',
-          },
-        ],
-      },
-      {
-        condition: 'العيان في غيبوبة (Comatosed)',
-        action:
-          'ركّب كانيولا ونيمه Left lateral position وادي IV Glucose bolus (يمكن تكرارها بعد دقيقتين لحد ما يفوق):',
-        tone: 'danger',
-        isMedication: true,
-        subBranches: [
-          {
-            condition: 'Glucose 10%',
-            action: '50 ml (الأفضل).',
-            isMedication: true,
-          },
-          {
-            condition: 'أو Glucose 20% / 25%',
-            action: '50 ml (في الأطفال: Glucose 25% بجرعة 2 ml/kg).',
-            isMedication: true,
-          },
-          {
-            condition: 'Glucose 50% (50 ml)',
-            action:
-              'لا يفضل لأنه بيعمل Rebound hypoglycemia (ولو اضطريت له لازم في وريد كبير وتعمل Saline flush بعده).',
-            tone: 'caution',
-            isMedication: true,
-          },
-        ],
-      },
-      {
-        condition: 'مش عارف تركّب كانيولا (No IV access)',
-        action: 'ادي Glucagon 1 mg عضل (IM) أو تحت الجلد (SC).',
-        isMedication: true,
-      },
       {
         condition: 'السبب جرعة أنسولين عالية أو أقراص سكر (OAD)',
         action: 'كمّل بـ Glucose 10% بمعدل 100 ml/hr لمدة 24 ساعة.',
-        isMedication: true,
       },
       {
         condition: 'Refractory hypoglycemia',
         action: 'ادي Octreotide 50–100 mcg SC.',
         tone: 'caution',
-        isMedication: true,
       },
       {
-        condition: 'امتى لازم ملاحظة في المستشفى؟',
+        condition: 'امتى لازم حجز وملاحظة في المستشفى؟',
         action:
           'لو الهبوط بسبب Sulfonylurea أو Long-acting insulin، أو مريض كبير في السن وعنده Renal impairment.',
         tone: 'caution',
@@ -1712,7 +1329,9 @@ const HYPOGLYCEMIC_COMA_AR: EmergencyStructuredGuide = {
         title: 'Glucose Administration',
         isMedication: true,
         items: [
-          'فايق ← Oral glucose 15–20 gm، في غيبوبة ← Glucose 10% (50 ml) وريد (أو Glucagon 1 mg IM/SC لو مفيش كانيولا).',
+          'فايق ← Oral glucose 15–20 gm (معلقتين عسل أو نص كوب ماء بسكر أو عصير).',
+          'في غيبوبة ← IV Glucose bolus (تُكرر بعد دقيقتين لحد ما يفوق): Glucose 10% 50 ml (الأفضل)، أو Glucose 20%/25% 50 ml (الأطفال: Glucose 25% بجرعة 2 ml/kg) — تجنب Glucose 50% (خطر Rebound hypoglycemia؛ ولو اضطريت له في وريد كبير + Saline flush).',
+          'لو مفيش كانيولا ← Glucagon 1 mg IM / SC.',
         ],
       },
       {
@@ -1726,7 +1345,7 @@ const HYPOGLYCEMIC_COMA_AR: EmergencyStructuredGuide = {
         stepNumber: 4,
         title: 'Oral Meal & Disposition',
         items: [
-          'أول ما يفوق ياكل وجبة طبيعية (90% بيتحسنوا ويمشوا بعد 30 دقيقة)، واحجز تحت الملاحظة لو فيه أي سبب من أسباب الـ Observation فوق.',
+          'أول ما يفوق ياكل وجبة طبيعية (90% بيتحسنوا ويمشوا بعد 30 دقيقة ما لم يكن محتاج حجز وملاحظة).',
         ],
       },
     ],
@@ -1773,9 +1392,6 @@ const GIT_BLEEDING_AR: EmergencyStructuredGuide = {
         tone: 'danger',
       },
     ],
-  },
-  branching: {
-    heading: 'لو لقيت إيه ← تعمل إيه؟',
     branches: [
       {
         condition: 'نزيف نشط مستمر (Continuous active bleeding) أو مفيش تحسن بعد 2 لتر محاليل',
@@ -1783,25 +1399,9 @@ const GIT_BLEEDING_AR: EmergencyStructuredGuide = {
         tone: 'danger',
       },
       {
-        condition: 'فيه Significant bleeding',
-        action:
-          'ركّب Nasogastric tube (NGT)، ولو طلع دم أحمر فاتح أو جلطات (Bright red blood / Clots) ← اعمل Gentle lavage.',
-      },
-      {
-        condition: 'العيان عنده تاريخ قرحة معدة (History of peptic ulcer)',
-        action:
-          'ادي Controloc أو Pantazol 40 mg vial (يتحل على 100 سم محلول ملح وريد ببطء خلال 30 دقيقة).',
-        isMedication: true,
-      },
-      {
         condition: 'مريض كبد (Liver disease) أو بياخد Anticoagulants',
         action: 'هيحتاج Fresh Frozen Plasma (FFP) + Blood transfusion.',
         tone: 'caution',
-      },
-      {
-        condition: 'العيان جاي بـ Upper GIT bleeding (خصوصاً دوالي مريء)',
-        action: 'ادي Octreotide 25–50 mcg IV bolus.',
-        isMedication: true,
       },
     ],
   },
@@ -1831,9 +1431,10 @@ const GIT_BLEEDING_AR: EmergencyStructuredGuide = {
       {
         stepNumber: 4,
         title: 'Tubes & Specific Drugs',
+        isMedication: true,
         items: [
-          'ركّب Urinary catheter (و NGT لو النزيف شديد).',
-          'ادي Controloc أو Pantazol 40 mg vial IV (لو قرحة)، و Octreotide 25–50 mcg IV bolus (لو Upper GIT bleeding).',
+          'ركّب Urinary catheter، ولو فيه Significant bleeding ركّب Nasogastric tube (NGT) (ولو طلع دم أحمر فاتح أو جلطات اعمل Gentle lavage).',
+          'ادي Controloc أو Pantazol 40 mg vial (يتحل على 100 سم محلول ملح وريد ببطء خلال 30 دقيقة لو قرحة)، و Octreotide 25–50 mcg IV bolus (لو Upper GIT bleeding خصوصاً دوالي مريء).',
         ],
       },
       {
@@ -1894,25 +1495,15 @@ const ACUTE_GASTROENTERITIS_AR: EmergencyStructuredGuide = {
         tone: 'caution',
       },
     ],
-  },
-  branching: {
-    heading: 'لو لقيت إيه ← تعمل إيه؟',
     branches: [
-      {
-        condition: 'جفاف بسيط (Mild dehydration) والعيان قادر يشرب',
-        action:
-          'ادي Oral Rehydration Solution (Rehydran أو Hydro-safe: الكيس على 200 سم ماء معقم أو سبق غليه).',
-        isMedication: true,
-      },
       {
         condition: 'إسهال بدم (Bloody diarrhea)',
         action: 'ممنوع تدي Antidiarrheal نهائياً.',
         tone: 'danger',
       },
       {
-        condition: 'لو السبب Bacterial',
+        condition: 'لو السبب Bacterial (حرارة > 38.5 + دم/صديد)',
         action: 'يحتاج Empiric antibiotic (Ciprofloxacin 500 mg كل 12 ساعة لمدة 5 أيام).',
-        isMedication: true,
       },
     ],
   },
@@ -1939,9 +1530,9 @@ const ACUTE_GASTROENTERITIS_AR: EmergencyStructuredGuide = {
       },
       {
         stepNumber: 3,
-        title: 'Oral Hydration (في الـ Mild dehydration)',
+        title: 'Oral Hydration (في الـ Mild dehydration والعيان قادر يشرب)',
         isMedication: true,
-        items: ['Rehydran أو Hydro-safe (كيس على 200 سم ماء).'],
+        items: ['Rehydran أو Hydro-safe (الكيس على 200 سم ماء معقم أو سبق غليه).'],
       },
     ],
   },
@@ -1985,34 +1576,19 @@ const TETANY_AR: EmergencyStructuredGuide = {
           'أول ما تلاقي Carpopedal spasm واضح أو Laryngeal spasm (Stridor) أو تشنجات بسبب نقص الكالسيوم',
         action: 'ركّب كانيولا وابدأ IV Calcium gluconate 10% ببطء فوراً.',
         tone: 'danger',
-        isMedication: true,
       },
     ],
-  },
-  branching: {
-    heading: 'لو لقيت إيه ← تعمل إيه؟',
     branches: [
       {
-        condition: 'لأن الكالسيوم مهيج جداً للوريد (Very irritant)',
-        action: 'اديه في Large vein بكانيولا مناسبة وعلى محلول ببطء.',
-        tone: 'caution',
-      },
-      {
-        condition: 'المريض عنده History of arrhythmia أو Cardiac disease',
-        action: 'لازم تعمل ECG وتتابعه كويس أثناء إعطاء الكالسيوم.',
-        tone: 'caution',
-      },
-      {
-        condition:
-          'بعد 1–2 ساعة شفت الـ Serum Ca ولقيته لسه قليل أو العيان لسه Symptomatic',
+        condition: 'حقن الكالسيوم الوريدي بسرعة أو في وريد صغير',
         action:
-          'ضيف 100 ml Calcium gluconate على 1000 ml محلول ملح أو جلوكوز 5% واديه بمعدل 50 ml/hr لحد ما يتحسن.',
-        isMedication: true,
+          'ممنوع الحقن السريع (خطر Arrhythmia / Cardiac arrest) ولأنه Very irritant؛ احقنه ببطء على محلول في Large vein مع متابعة الـ ECG.',
+        tone: 'danger',
       },
       {
-        condition: 'لو السبب Hypomagnesemia',
+        condition: 'Tetany مش بتتحسن على الكالسيوم (اشتباه Hypomagnesemia)',
         action: 'ادي Mg Sulphate 50% بجرعة 0.2 ml/kg وريد (IV) أو عضل (IM).',
-        isMedication: true,
+        tone: 'caution',
       },
     ],
   },
@@ -2023,7 +1599,7 @@ const TETANY_AR: EmergencyStructuredGuide = {
         stepNumber: 1,
         title: 'IV Access & ECG',
         items: [
-          'ركّب IV Cannula في Large vein، واعمل ECG (خصوصاً لو مريض قلب أو Arrhythmia).',
+          'ركّب IV Cannula في Large vein، واعمل ECG وتابعه (خصوصاً لو مريض قلب أو Arrhythmia).',
         ],
       },
       {
@@ -2036,9 +1612,10 @@ const TETANY_AR: EmergencyStructuredGuide = {
       },
       {
         stepNumber: 3,
-        title: 'Follow-up & Maintenance',
+        title: 'Follow-up & Maintenance Infusion',
+        isMedication: true,
         items: [
-          'قيس Serum Ca بعد 1–2 ساعة (ولو لسه واطي أو فيه أعراض كمّل بالـ Infusion 50 ml/hr زي التفريعات فوق).',
+          'قيس Serum Ca بعد 1–2 ساعة؛ لو لسه قليل أو العيان لسه Symptomatic ضيف 100 ml Calcium gluconate على 1000 ml محلول ملح أو جلوكوز 5% واديه بمعدل 50 ml/hr لحد ما يتحسن.',
         ],
       },
     ],
@@ -2081,22 +1658,7 @@ const COMA_GENERAL_APPROACH_AR: EmergencyStructuredGuide = {
         tone: 'danger',
       },
     ],
-  },
-  branching: {
-    heading: 'لو لقيت إيه ← تعمل إيه؟',
     branches: [
-      {
-        condition: 'الـ RBS طلع واطي (Hypoglycemia)',
-        action: 'ادي IV Glucose فوراً (زي بروتوكول Hypoglycemic Coma).',
-        tone: 'danger',
-        isMedication: true,
-      },
-      {
-        condition: 'الـ GCS < 8',
-        action:
-          'العيان مش قادر يحمي مجرى الهواء وممكن يحتاج Endotracheal tube (ETT) ← استدعي الرعاية فوراً.',
-        tone: 'danger',
-      },
       {
         condition: 'مفاتيح سريعة من الـ Pupils والـ Vital signs',
         action: 'استخدم الفحص السريع لتوجيه التشخيص:',
@@ -2140,12 +1702,17 @@ const COMA_GENERAL_APPROACH_AR: EmergencyStructuredGuide = {
       {
         stepNumber: 3,
         title: 'RBS & ABG',
-        items: ['اعمل Random Blood Sugar (RBS) فوراً واسحب ABG.'],
+        isMedication: true,
+        items: [
+          'اعمل Random Blood Sugar (RBS) فوراً (لو Hypoglycemia ادي IV Glucose فوراً) واسحب ABG.',
+        ],
       },
       {
         stepNumber: 4,
         title: 'GCS & Neurological Check',
-        items: ['احسب الـ GCS (لو < 8 جهّز لـ ETT)، افحص الـ Pupils وعلامات الـ Lateralization.'],
+        items: [
+          'احسب الـ GCS (لو GCS < 8 استدعي الرعاية لتركيب Endotracheal tube [ETT])، وافحص الـ Pupils وعلامات الـ Lateralization.',
+        ],
       },
       {
         stepNumber: 5,
@@ -2196,22 +1763,16 @@ const ACUTE_GASTRITIS_AR: EmergencyStructuredGuide = {
         action: 'ركّب كانيولا وابدأ IV Fluids وأدوية المعدة والترجيع والمغص.',
       },
     ],
-  },
-  branching: {
-    heading: 'لو لقيت إيه ← تعمل إيه؟',
     branches: [
       {
-        condition: 'الحالة Mild / Moderate',
-        action:
-          'ادي Antodine / Gastrodine + Primperan / Zofran + Visceralgine / Buscopan (عضل أو على المحلول وريد ببطء).',
-        isMedication: true,
+        condition: 'مريض > 40 yrs وعنده Risk factors (سكر / ضغط / تدخين)',
+        action: 'ممنوع تشخصها Gastritis قبل عمل ECG لاستبعاد Inferior MI.',
+        tone: 'danger',
       },
       {
-        condition: 'الحالة Severe (ألم أو حرقان شديد جداً)',
-        action:
-          'ادي Controloc أو Pantazol 40 mg vial (على المحلول أو يتحل على 10 سم محلول ملح وريد ببطء).',
-        tone: 'caution',
-        isMedication: true,
+        condition: 'اشتباه قرحة معدة أو نزيف هضمي',
+        action: 'ممنوع إعطاء NSAIDs (Voltaren / Ketolac).',
+        tone: 'danger',
       },
     ],
   },
@@ -2288,33 +1849,17 @@ const CHOKING_ADULT_AR: EmergencyStructuredGuide = {
         tone: 'danger',
       },
     ],
-  },
-  branching: {
-    heading: 'لو لقيت إيه ← تعمل إيه؟',
     branches: [
       {
-        condition: 'Mild airway obstruction (قادر يكح — Effective cough)',
+        condition: 'Mild obstruction (قادر يكح — Effective cough)',
         action:
-          'شجّعه يكح (Encourage cough) وتابعه باستمرار لحد ما الجسم الغريب يطلع أو لو اتدهور وبقى Ineffective cough.',
+          'ممنوع تضربه على ضهره أو تعمل Heimlich؛ شجّعه يكح بس وتابعه لحد ما يطرد الجسم الغريب.',
+        tone: 'danger',
       },
       {
-        condition:
-          'Severe airway obstruction (Ineffective cough / مش قادر يتكلم أو يتنفس)',
-        action: 'اتصرف فوراً حسب درجة الوعي:',
-        tone: 'danger',
-        subBranches: [
-          {
-            condition: 'العيان فايق (Conscious)',
-            action:
-              'اعمل 5 Back blows وبعدها 5 Abdominal thrusts (Heimlich maneuver) وكرّر لحد ما يطرد الجسم الغريب أو ياخد نفسه.',
-            tone: 'danger',
-          },
-          {
-            condition: 'العيان فقد الوعي (Unconscious)',
-            action: 'ابدأ CPR فوراً.',
-            tone: 'danger',
-          },
-        ],
+        condition: 'حامل أو سمنة مفرطة (Pregnant / Obese) مع انسداد شديد',
+        action: 'استخدم Chest thrusts بدل الـ Abdominal thrusts.',
+        tone: 'caution',
       },
     ],
   },
@@ -2377,35 +1922,15 @@ const HYPOTENSION_VASOVAGAL_AR: EmergencyStructuredGuide = {
     bullets: [
       {
         condition: 'أول ما يجيلك العيان Symptomatic (دايخ، مغمى عليه، أو ضغطه < 90/60 mmHg)',
-        action: 'نيمه Flat وارفع رجله 30 درجة وركّب Cannula فوراً.',
+        action: 'نيمه Flat وارفع رجله 30 درجة وابدأ التقييم والـ IV Fluids فوراً.',
         tone: 'caution',
       },
     ],
-  },
-  branching: {
-    heading: 'لو لقيت إيه ← تعمل إيه؟',
     branches: [
       {
         condition: 'عايز تتأكد من Orthostatic hypotension',
-        action: 'قيس الضغط والنبض والعيان نايم، وبعد 5 دقايق وهو واقف:',
-        subBranches: [
-          {
-            condition: 'النبض زاد أكتر من 20 bpm أو SBP قل ≥ 20 أو DBP قل ≥ 10',
-            action: 'Orthostatic hypotension.',
-          },
-        ],
-      },
-      {
-        condition: 'Vasovagal syncope مع Hypotension',
         action:
-          'نيمه Flat وارفع رجله 30 درجة + Oxygen 100% by mask + 1–2 L Normal saline أو Ringer lactate (الـ Target SBP > 90 mmHg).',
-        isMedication: true,
-      },
-      {
-        condition: 'Symptomatic hypotension في الاستقبال',
-        action:
-          '500 ml إلى 1–2 L Normal saline (الـ Target BP > 90/60) مع إمكانية إضافة الأدوية على المحلول وريد ببطء.',
-        isMedication: true,
+          'قيس الضغط والنبض نايم ثم بعد 5 دقايق واقف ← لو النبض زاد > 20 bpm أو SBP قل ≥ 20 أو DBP قل ≥ 10 = Orthostatic hypotension.',
       },
     ],
   },
@@ -2439,7 +1964,7 @@ const HYPOTENSION_VASOVAGAL_AR: EmergencyStructuredGuide = {
         title: 'Adjunctive ER Drugs (على المحلول وريد ببطء لو لزم الأمر)',
         isMedication: true,
         items: [
-          'Dexamethasone amp، B comp أو Becozyme amp، و Diclac أو Ketolac amp (لو فيه صداع شديد).',
+          'Dexamethasone amp، B comp أو Becozyme amp، و Diclac أو Ketolac amp (لو فيه صداع شديد بعد استبعاد القرحة والكلى).',
         ],
       },
     ],
@@ -2484,19 +2009,17 @@ const ACUTE_RENAL_FAILURE_AR: EmergencyStructuredGuide = {
         tone: 'danger',
       },
     ],
-  },
-  branching: {
-    heading: 'لو لقيت إيه ← تعمل إيه؟',
     branches: [
       {
-        condition: 'فيه Bradycardia أو Arrhythmia أو رفرفة',
-        action: 'اعمل ECG فوراً لاستبعاد تغيرات الـ Hyperkalemia.',
+        condition: 'علامات Volume overload (Bilateral basal crepitations / Congested neck veins)',
+        action: 'ممنوع إعطاء محاليل وريدية زيادة.',
         tone: 'danger',
       },
       {
-        condition: 'فيه Bilateral basal crepitations ونهجان',
-        action: 'ارفع ضهر العيان وحطه على Oxygen وتجنب إعطاء محاليل زيادة.',
-        tone: 'caution',
+        condition: 'دواعي الغسيل الطارئ (Urgent Dialysis)',
+        action:
+          'Refractory pulmonary edema، Severe hyperkalemia، Severe acidosis، أو Uremic encephalopathy / pericarditis.',
+        tone: 'danger',
       },
     ],
   },
@@ -2564,24 +2087,12 @@ const PSYCHOGENIC_COMA_AR: EmergencyStructuredGuide = {
           'أول خطوة دايماً استبعاد الأسباب العضوية الخطيرة (اعمل RBS واطمّن على الـ Vital signs والـ Neurological exam) قبل ما تحكم إنها Psychogenic coma.',
       },
     ],
-  },
-  branching: {
-    heading: 'لو لقيت إيه ← تعمل إيه؟',
     branches: [
       {
-        condition: 'العيانة لسه في Fabricated coma والأهل قلقانين وعايزينها تفوق',
+        condition: 'قاعدة أمان قبل التشخيص',
         action:
-          'خلي شخص واحد بس من الأهل معاك، واعمل Painful stimulation (Skin pinching أو Supraorbital pressure) أو شمّمها قطنة عليها كحول.',
-      },
-      {
-        condition: 'العيانة متوترة أو محتاجة تهدأ',
-        action: 'حطها على Oxygen by mask وممكن تديها Avil amp.',
-        isMedication: true,
-      },
-      {
-        condition: 'العيانة فاقت (Conscious)',
-        action:
-          'قدّم Psychological support، اتكلم معاها ومع حد عاقل من الأهل إنهم يبعدوها عن الـ Stress، وانصح بمتابعة طبيب نفسي.',
+          'ممنوع تشخص Psychogenic coma بالتخمين قبل استبعاد Hypoglycemia (بـ RBS) والتأكد من سلامة الـ Vital signs والـ Pupils.',
+        tone: 'danger',
       },
     ],
   },
@@ -2649,19 +2160,16 @@ const HEMOPTYSIS_AR: EmergencyStructuredGuide = {
         tone: 'danger',
       },
     ],
-  },
-  branching: {
-    heading: 'لو لقيت إيه ← تعمل إيه؟',
     branches: [
       {
-        condition: 'فيه Massive bleeding أو Hypotension',
-        action: 'ادي 1–2 L Normal saline أو Ringer lactate وحوّل فوراً للمستشفى.',
+        condition: 'Massive hemoptysis والناحية المصابة معروفة',
+        action: 'نيم العيان على الناحية المصابة لحماية الرئة السليمة من الغرق بالدم.',
         tone: 'danger',
-        isMedication: true,
       },
       {
-        condition: 'سمعت Crepitations على الصدر',
-        action: 'فكّر في Pneumonia أو Pulmonary edema وتعامل حسب السبب.',
+        condition: 'توجيه السبب بالسماعة والأعراض',
+        action:
+          'Crepitations + سخونية ← Pneumonia | Crepitations + Orthopnea ← Pulmonary edema | نهجان مفاجئ + DVT ← PE.',
       },
     ],
   },
@@ -2727,71 +2235,21 @@ const ABCDE_PRIMARY_SURVEY_AR: EmergencyStructuredGuide = {
         tone: 'danger',
       },
     ],
-  },
-  branching: {
-    heading: 'لو لقيت إيه ← تعمل إيه؟',
     branches: [
       {
-        condition: 'A (Airway)',
-        action: 'أمّن مجرى الهواء حسب حالة العيان:',
-        subBranches: [
-          {
-            condition: 'Position',
-            action: 'Conscious ← خليه Sitting position | Unconscious ← خليه Left lateral position.',
-          },
-          {
-            condition: 'Obstruction / Secretions',
-            action:
-              "فيه Foreign body ← شيله بـ Magill's forceps | فيه دم أو ترجيع ← اشفط بـ Wide-bore suction (لو رجّع وطّي السرير واشفط).",
-          },
-          {
-            condition: 'Airway Opening',
-            action:
-              'مفيش Cervical injury ← Head tilt-chin lift | فيه اشتباه Cervical injury ← Jaw thrust + Neck collar.',
-          },
-          {
-            condition: 'Airway Adjuncts / ETT',
-            action:
-              'Gag reflex مش موجود ← Oropharyngeal airway | موجود ← Nasopharyngeal airway | GCS < 8 ← ركّب Endotracheal tube (ETT).',
-            tone: 'danger',
-          },
-        ],
-      },
-      {
-        condition: 'B (Breathing)',
-        action:
-          'النفس فيه مشكلة ← 100% Oxygen أو Ambu bag mask ventilation | لقيت Tension pneumothorax (Hyperresonance + Absent air entry) ← Needle decompression في الـ 2nd ICS MCL.',
+        condition: 'اشتباه Cervical spine injury',
+        action: 'ممنوع Head tilt؛ افتح مجرى الهواء بـ Jaw thrust فقط مع Neck collar.',
         tone: 'danger',
       },
       {
-        condition: 'C (Circulation)',
-        action: 'تعامل مع النزيف أو الصدمة أو اضطراب النبض فوراً:',
-        subBranches: [
-          {
-            condition: 'نزيف (Bleeding)',
-            action:
-              '2 large cannulas + Direct compression (± Elevation / Tourniquet) + 1–2 L Normal saline 0.9% أو Ringer lactate (20 ml/kg في الأطفال) لحد SBP > 90 + Cyclokapron 500 mg amp (1–2 أمبول وريد ببطء خلال دقيقة أو على المحلول) + Dicynone amp (1–2 أمبول عضل/وريد ببطء أو على المحلول).',
-            tone: 'danger',
-            isMedication: true,
-          },
-          {
-            condition: 'Shock',
-            action:
-              '2 cannulas + 2 L Normal saline 0.9% أو Ringer lactate (ممنوع Glucose 5% عشان بيعمل Brain edema) ± Dopamine IV.',
-            tone: 'danger',
-            isMedication: true,
-          },
-          {
-            condition: 'Arrhythmia',
-            action: 'ECG واستدعي نايب القلب.',
-          },
-        ],
+        condition: 'مريض واعي أو عنده Gag reflex',
+        action: 'ممنوع تركيب Oropharyngeal airway (استخدم Nasopharyngeal airway).',
+        tone: 'danger',
       },
       {
-        condition: 'D (Disability)',
-        action:
-          'أي اضطراب وعي ← اعمل Random Blood Sugar (RBS) فوراً (لاستبعاد Hypoglycemia)، وافحص GCS و Pupils والـ Motor/Sensory ← لو فيه مشكلة اطلب Brain CT.',
-        tone: 'caution',
+        condition: 'مريض في حالة Shock',
+        action: 'ممنوع إعطاء Glucose 5% (لا يرفع الضغط ويسبب Brain edema).',
+        tone: 'danger',
       },
     ],
   },
@@ -2802,28 +2260,31 @@ const ABCDE_PRIMARY_SURVEY_AR: EmergencyStructuredGuide = {
         stepNumber: 1,
         title: 'A — Airway',
         items: [
-          'اطمّن إن مجرى الهواء مفتوح (No stridor, snoring, gurgling)، اشفط أي إفرازات، افتح الـ Airway بالطريقة المناسبة، وادي High flow oxygen.',
+          "الوضع: Conscious ← Sitting position | Unconscious ← Left lateral position؛ لو فيه Foreign body شيله بـ Magill's forceps ولو دم/ترجيع اشفط بـ Wide-bore suction.",
+          'افتح المجرى بـ Head tilt-chin lift (أو Jaw thrust + Neck collar لو اشتباه Cervical injury)، وركّب Oropharyngeal airway (بدون Gag reflex) أو Nasopharyngeal airway (مع Gag reflex) أو Endotracheal tube (ETT) لو GCS < 8 + High flow oxygen.',
         ],
       },
       {
         stepNumber: 2,
         title: 'B — Breathing',
         items: [
-          'بص على حركة الصدر وعدّ الـ RR، اسمع الناحيتين، حسّ Crepitus / Flail segment، اعمل Percussion، وقيس SpO2.',
+          'عدّ الـ RR، اسمع الناحيتين، حسّ Crepitus / Flail segment، اعمل Percussion، وقيس SpO2 — لو النفس فيه مشكلة ادي 100% Oxygen أو Ambu bag ventilation، ولو لقيت Tension pneumothorax اعمل Needle decompression في الـ 2nd ICS MCL.',
         ],
       },
       {
         stepNumber: 3,
         title: 'C — Circulation',
+        isMedication: true,
         items: [
-          'قيس BP، حسّ الـ Carotid pulse لمدة 10 ثواني، شوف الـ Capillary refilling time (CRT)، وركّب كانيولات وادي محاليل لو فيه نزيف أو Shock.',
+          'قيس BP، حسّ الـ Carotid pulse لمدة 10 ثواني، شوف الـ CRT، واعمل ECG واستدعي نايب القلب لو فيه Arrhythmia.',
+          'لو فيه نزيف أو Shock: 2 large cannulas + Direct compression (± Elevation / Tourniquet) + 1–2 L Normal saline 0.9% أو Ringer lactate (20 ml/kg في الأطفال) لحد SBP > 90 ± Dopamine IV، وفي النزيف ضيف Cyclokapron 500 mg amp (1–2 أمبول وريد ببطء) + Dicynone amp (1–2 أمبول عضل/وريد ببطء).',
         ],
       },
       {
         stepNumber: 4,
         title: 'D — Disability',
         items: [
-          'قيّم الوعي والـ GCS (Normal 15 | DCL 3–14 | Deep coma 3)، اعمل RBS، وافحص Pupils, Power, Tone, Plantar reflex.',
+          'قيّم الوعي والـ GCS (Normal 15 | DCL 3–14 | Deep coma 3)، اعمل Random Blood Sugar (RBS) فوراً، وافحص Pupils, Power, Tone, Plantar reflex (واطلب Brain CT لو فيه خلل عصبي).',
         ],
       },
       {
@@ -2868,47 +2329,16 @@ const CARDIAC_ARREST_BLS_ALS_AR: EmergencyStructuredGuide = {
         tone: 'danger',
       },
     ],
-  },
-  branching: {
-    heading: 'لو لقيت إيه ← تعمل إيه؟',
     branches: [
-      {
-        condition: 'Shockable rhythm (VF أو Pulseless VT)',
-        action:
-          'ادي DC shock 200 J ← كمّل CPR دقيقتين ← مارجعش ← 200 J + CPR دقيقتين ← مارجعش ← 360 J + CPR دقيقتين.',
-        tone: 'danger',
-        subBranches: [
-          {
-            condition: 'مارجعش بعد 3 صدمات',
-            action:
-              'ادي Amiodarone 300 mg amp + Adrenaline 1 mg amp، وبعدها كمّل Adrenaline 1 mg amp كل 3–5 دقايق (ممكن يتكرر 3 مرات).',
-            tone: 'danger',
-            isMedication: true,
-          },
-        ],
-      },
       {
         condition: 'Non-shockable rhythm (Asystole أو PEA)',
         action:
-          'كمّل CPR بدون توقف + ادي Adrenaline 1 mg amp كل 5 دقايق (بأسرع وقت) + IV Calcium.',
+          'ممنوع إعطاء DC shock أو Amiodarone؛ الصدمات الكهربائية للـ Shockable rhythms (VF / Pulseless VT) فقط.',
         tone: 'danger',
-        isMedication: true,
-        subBranches: [
-          {
-            condition: 'اسحب Urgent ABG ← لو لقيت HCO3 < 11',
-            action: 'ادي حوالي 50 ml Sodium bicarbonate.',
-            isMedication: true,
-          },
-        ],
-      },
-      {
-        condition: 'حصل ROSC (رجع النبض)',
-        action:
-          'دخول ICU فوراً + ABCDE + Controlled oxygenation & ventilation + 12-lead ECG + علاج السبب + Temperature control.',
       },
       {
         condition: 'امتى توقف الـ CPR؟',
-        action: 'لو الـ ECG فضل Asystole بعد 45 دقيقة، أو لحد ما الفريق يجيب آخره.',
+        action: 'لو الـ ECG فضل Asystole بعد 45 دقيقة من الإنعاش المتكامل.',
         tone: 'caution',
       },
     ],
@@ -2940,14 +2370,18 @@ const CARDIAC_ARREST_BLS_ALS_AR: EmergencyStructuredGuide = {
       {
         stepNumber: 4,
         title: 'Rhythm-Guided Management',
+        isMedication: true,
         items: [
-          'تعامل مع الـ ECG rhythm فوراً (Shockable: DC shock + CPR + Amiodarone/Adrenaline أو Non-shockable: CPR + Adrenaline + IV Calcium).',
+          'Shockable (VF / Pulseless VT): DC shock 200 J ← CPR دقيقتين ← 200 J + CPR دقيقتين ← 360 J + CPR دقيقتين؛ لو مارجعش بعد 3 صدمات ادي Amiodarone 300 mg amp + Adrenaline 1 mg amp ثم Adrenaline 1 mg amp كل 3–5 دقايق (بحد أقصى 3 مرات).',
+          'Non-shockable (Asystole / PEA): كمّل CPR بدون توقف + Adrenaline 1 mg amp كل 5 دقايق + IV Calcium (واسحب Urgent ABG ← لو HCO3 < 11 ادي حوالي 50 ml Sodium bicarbonate).',
         ],
       },
       {
         stepNumber: 5,
-        title: 'Post-Arrest Care',
-        items: ['أول ما يرجع النبض (ROSC) ← ICU admission و 12-lead ECG وعلاج السبب.'],
+        title: 'Post-Arrest Care (ROSC)',
+        items: [
+          'أول ما يرجع النبض (ROSC) ← دخول ICU فوراً + ABCDE + Controlled oxygenation & ventilation + 12-lead ECG + علاج السبب + Temperature control.',
+        ],
       },
     ],
   },
@@ -2985,67 +2419,12 @@ const PEDIATRIC_ABCD_AR: EmergencyStructuredGuide = {
         tone: 'danger',
       },
     ],
-  },
-  branching: {
-    heading: 'لو لقيت إيه ← تعمل إيه؟',
     branches: [
       {
-        condition: 'A (Airway)',
-        action: 'أمّن مجرى الهواء للطفل فوراً:',
-        subBranches: [
-          {
-            condition: 'فيه مشكلة في مجرى الهواء',
-            action: 'اعمل Chin lift أو Jaw thrust.',
-          },
-          {
-            condition: 'لسه مفيش Air movement',
-            action: 'ابدأ Bag and mask ventilation فوراً.',
-            tone: 'danger',
-          },
-        ],
-      },
-      {
-        condition: 'B (Breathing)',
-        action: 'قيّم كفاءة النفس وادعمه فوراً:',
-        subBranches: [
-          {
-            condition: 'الطفل بياخد نفسه كويس بس محتاج دعم',
-            action: 'ادي High flow oxygen.',
-          },
-          {
-            condition: 'مش قادر ياخد نفسه',
-            action:
-              'ابدأ Bag and mask ventilation واستدعي النائب فوراً (ممكن يحتاج Intubation).',
-            tone: 'danger',
-          },
-        ],
-      },
-      {
-        condition: 'C (Circulation)',
-        action: 'تعامل مع الصدمة أو بطء النبض/توقف القلب فوراً:',
-        subBranches: [
-          {
-            condition: 'فيه مشكلة في الدورة الدموية (Shock / Hypotension)',
-            action:
-              'استدعي النائب، ركّب Large cannula، حطه على High flow oxygen، وادي Normal saline أو Ringer lactate بجرعة 20 ml/kg خلال 5–10 دقايق.',
-            tone: 'danger',
-            isMedication: true,
-          },
-          {
-            condition: 'Pulseless arrest أو Hypoxia-induced bradycardia ما استجابتش للأكسجين',
-            action:
-              'Adrenaline 1:10000 (بواسطة الأخصائي) بجرعة 0.1 ml/kg وريد ببطء (الخط الأول في Pediatric bradycardia).',
-            tone: 'danger',
-            isMedication: true,
-          },
-        ],
-      },
-      {
-        condition: 'D (Disability)',
+        condition: 'Hypoxia-induced bradycardia في الطفل ما استجابتش للأكسجين والـ Ventilation',
         action:
-          'فيه اضطراب وعي أو تشنجات ← ركّب Large cannula، استدعي نايب الأطفال فوراً، واسحب RBG ← لو Hypoglycemia ادي Glucose 10% بجرعة 5 ml/kg (Bolus).',
+          'الخط الأول في Pediatric bradycardia هو Adrenaline 1:10000 وريد ببطء بواسطة الأخصائي (مش Atropine).',
         tone: 'danger',
-        isMedication: true,
       },
     ],
   },
@@ -3056,14 +2435,14 @@ const PEDIATRIC_ABCD_AR: EmergencyStructuredGuide = {
         stepNumber: 1,
         title: 'A — Airway',
         items: [
-          'اطمّن إن مجرى الهواء مفتوح (Look: حركة الصدر و RD | Listen: Noisy breathing / Stridor | Feel: Tenderness / Crepitus)، وافتح الـ Airway أو ابدأ Bag & mask لو لزم.',
+          'اطمّن إن مجرى الهواء مفتوح (Look: حركة الصدر و RD | Listen: Noisy breathing / Stridor | Feel: Tenderness / Crepitus)، واعمل Chin lift / Jaw thrust ← لو لسه مفيش Air movement ابدأ Bag & mask ventilation فوراً.',
         ],
       },
       {
         stepNumber: 2,
         title: 'B — Breathing',
         items: [
-          'قيّم مجهود النفس (RR, Suprasternal / Intercostal retractions, Gasping / Grunting / Stridor / Wheezes)، كفاءة النفس (Chest expansion، سماعة الصدر، SpO2)، وتأثير الفشل التنفسي (Mental status, Pallor / Cyanosis, Pulse).',
+          'قيّم مجهود النفس (RR, Suprasternal / Intercostal retractions, Gasping / Grunting / Stridor / Wheezes)، كفاءة النفس (Chest expansion، سماعة الصدر، SpO2)، وتأثير الفشل التنفسي — ولو مش قادر ياخد نفسه ابدأ Bag & mask ventilation واستدعي النائب للـ Intubation.',
         ],
       },
       {
@@ -3071,7 +2450,7 @@ const PEDIATRIC_ABCD_AR: EmergencyStructuredGuide = {
         title: 'C — Circulation',
         isMedication: true,
         items: [
-          'قيس Pulse و BP ← لو فيه مشكلة: Large cannula + High flow oxygen + 20 ml/kg Normal saline / Ringer lactate خلال 5–10 دقايق + استدعاء النائب.',
+          'قيس Pulse و BP ← لو فيه مشكلة: Large cannula + High flow oxygen + 20 ml/kg Normal saline / Ringer lactate خلال 5–10 دقايق + استدعاء النائب (وفي الـ Pulseless arrest أو Refractory bradycardia: Adrenaline 1:10000 بجرعة 0.1 ml/kg IV بواسطة الأخصائي).',
         ],
       },
       {
@@ -3114,71 +2493,16 @@ const PEDIATRIC_BLS_AR: EmergencyStructuredGuide = {
         tone: 'danger',
       },
     ],
-  },
-  branching: {
-    heading: 'لو لقيت إيه ← تعمل إيه؟',
     branches: [
       {
-        condition: 'فتح مجرى الهواء (Open airway)',
-        action: 'اختر الطريقة حسب احتمالية إصابة الرقبة:',
-        subBranches: [
-          {
-            condition: 'مفيش اشتباه إصابة رقبة',
-            action: 'Head tilt and chin lift.',
-          },
-          {
-            condition: 'فيه اشتباه Cervical injury',
-            action: 'Jaw thrust.',
-          },
-        ],
-      },
-      {
-        condition: 'النفس مش موجود أو غير منتظم (5 Rescue breaths)',
-        action: 'ادي 5 أنفاس إنقاذ بالطريقة المناسبة للسن:',
+        condition: 'اشتباه Cervical spine injury',
+        action: 'ممنوع Head tilt؛ افتح مجرى الهواء بـ Jaw thrust فقط.',
         tone: 'danger',
-        subBranches: [
-          {
-            condition: 'طفل أكبر من سنة (> 1 year)',
-            action:
-              'Mouth-to-mouth (اقفل الأنف مع Head tilt-chin lift، انفخ لمدة 1.5 sec وشوف الصدر بيرتفع، ابعد وشوفه بينزل — كرّر 5 مرات).',
-          },
-          {
-            condition: 'رضيع أقل من سنة (< 1 year)',
-            action: 'Mouth-to-mouth and nose (كرّر 5 مرات).',
-          },
-        ],
       },
       {
-        condition: 'فحص النبض (Check pulse لمدة 10 ثواني)',
-        action: 'حدّد مكان قياس النبض حسب السن:',
-        subBranches: [
-          {
-            condition: 'أكبر من سنة',
-            action: 'حسّ الـ Carotid artery.',
-          },
-          {
-            condition: 'أقل من سنة',
-            action: 'حسّ الـ Brachial artery.',
-          },
-        ],
-      },
-      {
-        condition: 'امتى تبدأ Chest compressions (CPR)؟',
-        action:
-          'مفيش نبض أو Pulse < 60/min + مفيش نفس ولا كحة ← ابدأ CPR فوراً بنسبة 15 compressions : 2 rescue breaths وبمعدل 100–120/min:',
+        condition: 'Pulse < 60/min مع غياب النفس أو علامات ضعف التروية في الطفل',
+        action: 'تعامل معاه كـ Cardiac arrest وابدأ Chest compressions فوراً بدون انتظار اختفاء النبض.',
         tone: 'danger',
-        subBranches: [
-          {
-            condition: 'رضيع (Infants < 1 year)',
-            action:
-              'بالـ Both thumbs flat side by side (الأطراف ناحية الراس) على الـ Lower third of sternum.',
-          },
-          {
-            condition: 'طفل (> 1 year)',
-            action:
-              'بالـ Heel of one hand (ولو أكبر من 8 سنين ← Two-handed method) على الـ Lower half of sternum.',
-          },
-        ],
       },
     ],
   },
@@ -3201,19 +2525,19 @@ const PEDIATRIC_BLS_AR: EmergencyStructuredGuide = {
         stepNumber: 3,
         title: 'Check Breathing & Give 5 Rescue Breaths',
         items: [
-          'افحص النفس لمدة 10 ثواني (Look - Listen - Feel) ← لو مفيش نفس أو غير منتظم ادي 5 Rescue breaths بالطريقة المناسبة للسن (Mouth-to-mouth أو Mouth-to-mouth and nose).',
+          'افحص النفس لمدة 10 ثواني (Look - Listen - Feel) ← لو مفيش نفس أو غير منتظم ادي 5 Rescue breaths: في الرضيع (< 1 year) بـ Mouth-to-mouth and nose | في الطفل (> 1 year) بـ Mouth-to-mouth (اقفل الأنف وانفخ 1.5 sec وراقب ارتفاع الصدر).',
         ],
       },
       {
         stepNumber: 4,
         title: 'Check Pulse (10 Seconds)',
-        items: ['حسّ Carotid artery (> 1 year) أو Brachial artery (< 1 year).'],
+        items: ['حسّ Brachial artery (< 1 year) أو Carotid artery (> 1 year).'],
       },
       {
         stepNumber: 5,
         title: 'Chest Compressions (CPR)',
         items: [
-          'لو مفيش نبض أو Pulse < 60 ← ابدأ CPR فوراً (15 compressions : 2 rescue breaths بمعدل 100–120/min) بالطريقة المناسبة للسن.',
+          'لو مفيش نبض أو Pulse < 60/min ← ابدأ CPR فوراً (15 compressions : 2 rescue breaths بمعدل 100–120/min): في الرضيع (< 1 year) بالـ Both thumbs على الـ Lower third of sternum | في الطفل (> 1 year) بالـ Heel of one hand (أو Two-handed لو > 8 yrs) على الـ Lower half of sternum.',
         ],
       },
     ],
@@ -3251,36 +2575,12 @@ const ACUTE_VIRAL_CROUP_AR: EmergencyStructuredGuide = {
         tone: 'danger',
       },
     ],
-  },
-  branching: {
-    heading: 'لو لقيت إيه ← تعمل إيه؟',
     branches: [
       {
-        condition: 'تحذير مهم',
-        action: 'ممنوع استخدام Bronchodilators (Farcolin) في حالات الـ Croup.',
+        condition: 'ممنوعات في حالات الـ Croup',
+        action:
+          'ممنوع استخدام Bronchodilators (Farcolin) وممنوع فحص الـ Tonsils بخافض لسان (خطر Laryngeal spasm).',
         tone: 'danger',
-        isMedication: true,
-      },
-      {
-        condition: 'Mild croup',
-        action:
-          'ادي Steroid: جلسة Nebulized Budesonide 2 mg (Pulmicort: 1 ml / 10 kg + 3 ml saline) أو Dexamethasone 0.1–0.5 mg/kg (بحد أقصى 10 mg) فم أو عضل (IM).',
-        isMedication: true,
-      },
-      {
-        condition: 'Moderate to severe croup أو متحسنش على الـ Pulmicort',
-        action:
-          'ادي جلسة استنشاق Adrenaline 1:1000 (0.5 ml/kg/dose بحد أقصى 5 ml — عملياً 0.5 ml Adrenaline + 2.5 ml saline، ويمكن تكرارها بحد أقصى 5 ml)، وبعدها ممكن تدي جلستين محلول ملح كل ربع ساعة.',
-        tone: 'caution',
-        isMedication: true,
-        subBranches: [
-          {
-            condition: 'لسه متحسنش',
-            action:
-              'ادي Solucortef vial (1 ml / 10 kg عضل أو وريد كل 12 ساعة) واستدعي نايب الأطفال.',
-            isMedication: true,
-          },
-        ],
       },
       {
         condition: 'امتى تعمل Discharge؟',
@@ -3301,16 +2601,18 @@ const ACUTE_VIRAL_CROUP_AR: EmergencyStructuredGuide = {
       },
       {
         stepNumber: 2,
-        title: 'Nebulized Steroid',
+        title: 'Steroid (Inhaled or Systemic)',
         isMedication: true,
-        items: ['جلسة Pulmicort (Nebulized budesonide 2 mg: 1 ml / 10 kg + 3 ml saline).'],
+        items: [
+          'جلسة Pulmicort (Nebulized budesonide 2 mg: 1 ml / 10 kg + 3 ml saline) أو Dexamethasone 0.1–0.5 mg/kg (بحد أقصى 10 mg) فم أو عضل (IM).',
+        ],
       },
       {
         stepNumber: 3,
         title: 'Nebulized Adrenaline (لو متحسنش أو Moderate/Severe)',
         isMedication: true,
         items: [
-          '0.5 ml Adrenaline 1:1000 + 2.5 ml saline (يمكن تكرارها بحد أقصى 5 ml)، يليها جلستين محلول ملح كل 15 دقيقة.',
+          'Adrenaline 1:1000 استنشاق (0.5 ml/kg/dose بحد أقصى 5 ml — عملياً 0.5 ml Adrenaline + 2.5 ml saline، ويمكن تكرارها بحد أقصى 5 ml)، يليها جلستين محلول ملح كل 15 دقيقة.',
         ],
       },
       {
@@ -3360,18 +2662,12 @@ const ACUTE_EPIGLOTTITIS_AR: EmergencyStructuredGuide = {
         tone: 'danger',
       },
     ],
-  },
-  branching: {
-    heading: 'لو لقيت إيه ← تعمل إيه؟',
     branches: [
       {
-        action: 'الطفل لازم يفضل قاعد (Upright) وممنوع تنيمه على ضهره أو تفحص الـ Tonsils.',
-        tone: 'danger',
-      },
-      {
+        condition: 'ممنوعات قاتلة قبل تأمين مجرى الهواء',
         action:
-          'التحضير الفوري للتحويل للـ ICU لأن العلاج الأساسي يشمل Artificial airway (ETT) و IV Antibiotics بجانب الـ Oxygen والـ Steroids والـ Adrenaline.',
-        tone: 'caution',
+          'ممنوع تنيم الطفل على ضهره أو تفحص الـ Tonsils بخافض لسان أو تضايقه بسحب دم (خطر Laryngeal spasm وانسداد كامل فوري).',
+        tone: 'danger',
       },
     ],
   },
@@ -3449,48 +2745,21 @@ const CHOKING_CHILD_AR: EmergencyStructuredGuide = {
         tone: 'danger',
       },
     ],
-  },
-  branching: {
-    heading: 'لو لقيت إيه ← تعمل إيه؟',
     branches: [
       {
-        condition: 'Mild airway obstruction (Effective cough / بيعيط أو بيرد)',
-        action:
-          'شجّعه يكح (Encourage cough) وتابعه باستمرار لحد ما الجسم الغريب يطلع أو لو اتدهور وبقى Ineffective cough.',
+        condition: 'رضيع أقل من سنة (Infant < 1 year)',
+        action: '**ممنوع Abdominal thrusts (Heimlich) نهائياً**؛ اعتمد على Chest thrusts فقط.',
+        tone: 'danger',
       },
       {
-        condition: 'Severe airway obstruction (Ineffective cough) والطفل فايق (Conscious)',
+        condition: 'الطفل فقد الوعي (Unconscious)',
         action:
-          'ابدأ بـ 5 Back blows (بكعب الإيد بين لوحين الكتف) ثم 5 Thrusts بالتبادل لحد ما يطرد الجسم الغريب وياخد نفسه كويس:',
+          'ممنوع Blind finger sweep؛ شيل الجسم الغريب بـ Single finger sweep فقط لو شايفه بعينك.',
         tone: 'danger',
-        subBranches: [
-          {
-            condition: '5 Back blows — رضيع (Infant < 1 year)',
-            action: 'في وضع Prone وراسه لتحت.',
-          },
-          {
-            condition: '5 Back blows — طفل (Child > 1 year)',
-            action: 'مايل لقدام (Forward leaning position).',
-          },
-          {
-            condition: 'لسه متحسنش — رضيع (Infant < 1 year)',
-            action:
-              '5 Chest thrusts (نايم على ضهره Supine وتضغط على الـ Lower half of sternum) — **ممنوع Abdominal thrusts في الرضع نهائياً**.',
-            tone: 'danger',
-          },
-          {
-            condition: 'لسه متحسنش — طفل (Child > 1 year)',
-            action:
-              '5 Abdominal thrusts (Heimlich maneuver) (تقف وراه وتضغط بقبضة إيدك فوق الـ Umbilicus وتحت الـ Rib cage لجوة ولفوق).',
-            tone: 'danger',
-          },
-        ],
       },
       {
-        condition: 'Severe airway obstruction والطفل فقد الوعي (Unconscious)',
-        action:
-          'استدعي النائب فوراً، نيمه على Flat surface، افتح فمه (لو فيه FB ظاهر شيله بـ Single finger sweep)، افتح الـ Airway وادي 5 Rescue breaths وابدأ CPR فوراً.',
-        tone: 'danger',
+        condition: 'Mild obstruction (قادر يكح أو يعيط — Effective cough)',
+        action: 'شجّعه يكح بس وماتتدخلش بضربات الضهر، وتابعه لحظة بلحظة.',
       },
     ],
   },
@@ -3506,14 +2775,15 @@ const CHOKING_CHILD_AR: EmergencyStructuredGuide = {
         stepNumber: 2,
         title: 'Back Blows & Thrusts (لو Severe وفايق)',
         items: [
-          '5 Back blows يليها 5 Chest thrusts (للرضيع < 1 year) أو 5 Abdominal thrusts (للطفل > 1 year)، وكرّر لحد ما يطرد الجسم الغريب.',
+          'رضيع (< 1 year): 5 Back blows في وضع Prone وراسه لتحت ← يليها 5 Chest thrusts في وضع Supine على الـ Lower half of sternum.',
+          'طفل (> 1 year): 5 Back blows وهو مايل لقدام ← يليها 5 Abdominal thrusts (Heimlich) فوق الـ Umbilicus وتحت الـ Rib cage لجوة ولفوق، وكرّر بالتبادل لحد ما يطرد الجسم الغريب.',
         ],
       },
       {
         stepNumber: 3,
         title: 'Unconscious Child',
         items: [
-          'لو فقد الوعي في أي لحظة ← افتح الـ Airway + 5 Rescue breaths + ابدأ CPR واستدعي النائب فوراً.',
+          'لو فقد الوعي في أي لحظة ← نيمه على Flat surface، شيل أي FB ظاهر بـ Single finger sweep، افتح الـ Airway + 5 Rescue breaths + ابدأ CPR واستدعي النائب فوراً.',
         ],
       },
     ],
@@ -3558,54 +2828,18 @@ const FEBRILE_CONVULSIONS_AR: EmergencyStructuredGuide = {
         condition: 'لو التشنجات استمرت أكتر من 5 دقايق',
         action: 'ادي Diazepam فوراً.',
         tone: 'danger',
-        isMedication: true,
       },
     ],
-  },
-  branching: {
-    heading: 'لو لقيت إيه ← تعمل إيه؟',
     branches: [
       {
-        condition: 'خافض الحرارة (Antipyretic)',
-        action: 'اختر خافض الحرارة المناسب للسن:',
-        isMedication: true,
-        subBranches: [
-          {
-            condition: 'طفل أقل من سنة (< 1 year)',
-            action: 'Paracetamol rectal suppository.',
-            isMedication: true,
-          },
-          {
-            condition: 'طفل أكبر من سنة (> 1 year)',
-            action: 'ممكن Declophen amp (1 ml / 20 kg).',
-            isMedication: true,
-          },
-        ],
-      },
-      {
-        condition: 'التشنجات استمرت أكتر من 5 دقايق (Diazepam 0.5 mg/kg)',
-        action: 'ادي Diazepam وريد أو شرجي حسب توفر الكانيولا:',
+        condition: 'التشنجات وقفت أثناء حقن Diazepam IV',
+        action: 'وقّف الحقن فوراً لتجنب Respiratory depression.',
         tone: 'danger',
-        isMedication: true,
-        subBranches: [
-          {
-            condition: 'ركّبت كانيولا (IV line)',
-            action:
-              'Neuril أو Valium amp (10 mg/2 ml): 0.5 mg/kg يتحل على 10 ml محلول ملح وريد ببطء خلال 3 دقايق (وزن 10 كجم = 1 ml ابدأ بنص سم | وزن 20 كجم = 2 ml ابدأ بـ 1 سم) — **لو التشنجات وقفت قبل ما تخلص الجرعة وقّف الحقن فوراً**.',
-            isMedication: true,
-          },
-          {
-            condition: 'مش عارف تركّب كانيولا',
-            action:
-              'Stesolid rectal tube 5 mg (0.5 mg/kg، أقصى جرعة 10 mg): أقل من 3 سنين دخل نص الأنبوبة | أكبر من 3 سنين دخل الأنبوبة كلها (أو بـ Ryle tube).',
-            isMedication: true,
-          },
-        ],
       },
       {
         condition: 'امتى الطفل يحتاج Hospital admission؟',
         action:
-          'طفل أقل من سنتين (< 2 years)، اشتباه عدوى خطيرة (Meningitis / Pneumonia)، أو سبب السخونية غير معروف (Unknown cause of pyrexia).',
+          'طفل < 2 years، اشتباه عدوى خطيرة (Meningitis / Pneumonia)، أو Unknown cause of pyrexia.',
         tone: 'caution',
       },
     ],
@@ -3623,15 +2857,19 @@ const FEBRILE_CONVULSIONS_AR: EmergencyStructuredGuide = {
       {
         stepNumber: 2,
         title: 'Rapid Cooling & Antipyretic',
+        isMedication: true,
         items: [
-          'ابدأ Cold bath / Sponging (خلع الملابس، كمادات على الرقبة وتحت الإبط والبطن والصدر) وادي Antipyretic مناسب للسن.',
+          'ابدأ Cold bath / Sponging (خلع الملابس، كمادات على الرقبة وتحت الإبط والبطن والصدر) وادي Antipyretic مناسب للسن (< 1 yr: Paracetamol rectal suppository فقط | > 1 yr: Declophen amp 1 ml/20 kg).',
         ],
       },
       {
         stepNumber: 3,
-        title: 'Anticonvulsant (لو التشنجات > 5 دقايق)',
+        title: 'Anticonvulsant (لو التشنجات > 5 min)',
         isMedication: true,
-        items: ['ادي Neuril / Valium IV أو Stesolid rectal tube بالجرعة المناسبة للوزن زي التفريعات فوق.'],
+        items: [
+          'IV line: Neuril أو Valium amp (10 mg/2 ml) بجرعة 0.5 mg/kg يتحل على 10 ml محلول ملح وريد ببطء خلال 3 دقايق (وزن 10 كجم = 1 ml ابدأ بنص سم | وزن 20 كجم = 2 ml ابدأ بـ 1 سم).',
+          'لو مفيش كانيولا: Stesolid rectal tube 5 mg (0.5 mg/kg، أقصى 10 mg — < 3 yrs نص الأنبوبة | > 3 yrs الأنبوبة كلها أو بـ Ryle tube).',
+        ],
       },
       {
         stepNumber: 4,
@@ -3678,76 +2916,21 @@ const PEDIATRIC_GRAND_MAL_EPILEPSY_AR: EmergencyStructuredGuide = {
         tone: 'danger',
       },
     ],
-  },
-  branching: {
-    heading: 'لو لقيت إيه ← تعمل إيه؟',
     branches: [
       {
-        condition: 'الـ RBS طلع واطي (Hypoglycemia)',
-        action: 'عوّض الجلوكوز فوراً حسب السن:',
+        condition: 'تحذير عند تحضير الـ Diazepam',
+        action: 'ممنوع خلط الـ Diazepam في نفس السرنجة أو المحلول مع أي دواء تاني.',
         tone: 'danger',
-        isMedication: true,
-        subBranches: [
-          {
-            condition: 'رضيع (Infant)',
-            action: 'Glucose 10% بجرعة 5 ml/kg.',
-            isMedication: true,
-          },
-          {
-            condition: 'طفل (Child)',
-            action: 'Glucose 25% بجرعة 2 ml/kg.',
-            isMedication: true,
-          },
-        ],
       },
       {
-        condition: 'إعطاء Diazepam (Consult senior — ممنوع خلطه مع أي دواء تاني)',
-        action: 'ادي Diazepam وريد أو شرجي حسب توفر الكانيولا:',
-        tone: 'danger',
-        isMedication: true,
-        subBranches: [
-          {
-            condition: 'فيه IV line',
-            action:
-              'Valium أو Neuril amp (10 mg/2 ml) بجرعة 0.2–0.5 mg/kg يتحل على 10 ml محلول ملح وريد ببطء خلال 3 دقايق (وزن 10 كجم = 1 ml ابدأ بنص سم | وزن 20 كجم = 2 ml ابدأ بـ 1 سم) — ممكن تتكرر بعد 5–10 دقايق لو متحسنش.',
-            isMedication: true,
-          },
-          {
-            condition: 'مفيش IV line',
-            action: 'ادي نفس الجرعة Rectal بسرنجة أنسولين من غير سن، أو Diazepam rectal gel.',
-            isMedication: true,
-          },
-        ],
-      },
-      {
-        condition: 'فيه سخونية (Fever)',
-        action: 'ادي Paracetamol rectal suppository.',
-        isMedication: true,
-      },
-      {
-        condition: 'متحسنش بعد جرعتين Diazepam (بعد 10 دقايق)',
-        action: 'تصعيد فوري بإشراف الأخصائي:',
+        condition: 'الطفل Infant أو ماشي أصلاً على Phenytoin ومحتاج خط تاني',
+        action: 'اختار Phenobarbital (مش Phenytoin) لتجنب السمّية الدوائية.',
         tone: 'caution',
-        isMedication: true,
-        subBranches: [
-          {
-            condition: 'الطفل ماشي على Phenytoin أو Infant',
-            action:
-              'Phenobarbital infusion (Sominaletta 40 mg/ml amp): 20 mg/kg وريد ببطء خلال 10 دقايق.',
-            isMedication: true,
-          },
-          {
-            condition: 'مش ماشي على Phenytoin',
-            action:
-              'Phenytoin infusion (بواسطة الأخصائي مع متابعة BP & ECG): Loading dose 15–30 mg/kg وريد ببطء خلال 20 دقيقة.',
-            isMedication: true,
-          },
-          {
-            condition: 'لسه متحسنش',
-            action: 'ICU admission فوراً.',
-            tone: 'danger',
-          },
-        ],
+      },
+      {
+        condition: 'متحسنش بعد الخط التاني (Phenobarbital / Phenytoin)',
+        action: 'ICU admission فوراً.',
+        tone: 'danger',
       },
     ],
   },
@@ -3768,16 +2951,19 @@ const PEDIATRIC_GRAND_MAL_EPILEPSY_AR: EmergencyStructuredGuide = {
       },
       {
         stepNumber: 3,
-        title: 'RBS & Fluids',
+        title: 'RBS & Antipyretic',
         isMedication: true,
-        items: ['اسحب RBS فوراً وعوّض السكر لو واطي (Glucose 10% 5 ml/kg أو Glucose 25% 2 ml/kg).'],
+        items: [
+          'اسحب RBS فوراً وعوّض السكر لو واطي (Infant: Glucose 10% بجرعة 5 ml/kg | Child: Glucose 25% بجرعة 2 ml/kg)، ولو فيه سخونية ادي Paracetamol rectal suppository.',
+        ],
       },
       {
         stepNumber: 4,
-        title: 'Anticonvulsants & Escalation',
+        title: 'Anticonvulsants & Escalation (Consult Senior)',
         isMedication: true,
         items: [
-          'ابدأ Diazepam (Valium / Neuril IV أو Rectal) ← لو متحسنش بعد جرعتين كمّل بـ Phenobarbital أو Phenytoin بإشراف الأخصائي ← ICU لو مفيش استجابة.',
+          '1st line — Diazepam (Valium أو Neuril 10 mg/2 ml): 0.2–0.5 mg/kg يتحل على 10 ml محلول ملح وريد ببطء خلال 3 دقايق (10 كجم = 1 ml ابدأ بنص سم | 20 كجم = 2 ml ابدأ بـ 1 سم)، يتكرر بعد 5–10 دقايق (أو نفس الجرعة Rectal بسرنجة أنسولين بدون سن لو مفيش كانيولا).',
+          '2nd line (لو متحسنش بعد جرعتين): Phenobarbital (Sominaletta 40 mg/ml) بجرعة 20 mg/kg وريد ببطء خلال 10 دقايق (للـ Infant أو الماشي على Phenytoin)، أو Phenytoin loading 15–30 mg/kg وريد ببطء خلال 20 دقيقة مع متابعة BP & ECG.',
         ],
       },
     ],
@@ -3815,53 +3001,21 @@ const FEBRILE_CHILD_FWS_AR: EmergencyStructuredGuide = {
         tone: 'caution',
       },
     ],
-  },
-  branching: {
-    heading: 'لو لقيت إيه ← تعمل إيه؟ (بروتوكول التعامل حسب السن)',
     branches: [
       {
         condition: 'حديثي الولادة (Neonates 0–28 days + Fever > 38°C)',
         action:
-          'Hospital admission فوراً + تحاليل (CBC, Blood culture, Urine analysis ± Stool analysis لو في إسهال) + مضاد حيوي وريدي: IV Ampicillin 50 mg/kg + Cefotaxime 50 mg/kg (**ممنوع Ceftriaxone في الـ Neonates**).',
+          'Hospital admission وجوبي فوراً، **وممنوع تماماً إعطاء Ceftriaxone في الـ Neonates** (اعتمد على Ampicillin + Cefotaxime).',
         tone: 'danger',
-        isMedication: true,
       },
       {
-        condition: 'رضّع (Infant 3–6 months + Fever 38–39°C)',
-        action: 'اطلب Urine analysis + CBC واتصرف حسب النتيجة:',
-        subBranches: [
-          {
-            condition: 'التحاليل سلبية والطفل كويس',
-            action: 'Discharge.',
-          },
-          {
-            condition: 'طلع UTI',
-            action:
-              'Cefixime 8 mg/kg/dose مرة يومياً لمدة 10 أيام، أو Cefpodoxime 5 mg/kg/dose مرتين يومياً لمدة 10 أيام.',
-            isMedication: true,
-          },
-          {
-            condition: 'الـ WBC > 15,000',
-            action: 'ادي Ceftriaxone 50 mg/kg (IV أو IM).',
-            tone: 'caution',
-            isMedication: true,
-          },
-          {
-            condition: 'الـ WBC > 20,000',
-            action: 'فكّر في عمل Chest X-ray.',
-            tone: 'caution',
-          },
-        ],
+        condition: 'رضيع 3–6 months مع ارتفاع WBC > 20,000',
+        action: 'اطلب Chest X-ray لاستبعاد Occult pneumonia حتى لو مفيش أعراض صدرية واضحة.',
+        tone: 'caution',
       },
       {
-        condition: 'أطفال (6–36 months)',
-        action:
-          'اطلب Urine analysis + Urine culture ← سلبية: Discharge | طلع UTI: عالجه بـ Cefixime أو Cefpodoxime زي فوق.',
-        isMedication: true,
-      },
-      {
-        condition: 'أكبر من 3 سنوات (Children > 36 months)',
-        action: 'لو Non-toxic ومفيش علامات خطر ← Discharge + Antipyretic ومتابعة.',
+        condition: 'الطفل Non-toxic (> 3 months) والتحاليل سلبية',
+        action: 'Discharge مع خافض حرارة ومتابعة قريبة وتنبيه الأهل بعلامات الخطر.',
       },
     ],
   },
@@ -3882,9 +3036,12 @@ const FEBRILE_CHILD_FWS_AR: EmergencyStructuredGuide = {
       },
       {
         stepNumber: 3,
-        title: 'Age-Stratified Workup & Treatment',
+        title: 'Age-Stratified Workup & Empiric Antibiotics',
+        isMedication: true,
         items: [
-          'طبّق تفريعات السن فوق (Neonates: حجز + Ampicillin + Cefotaxime | 3–6m: CBC + Urine | 6–36m: Urine analysis & culture | > 36m: Antipyretic).',
+          'Neonates (0–28 days): حجز بالمستشفى + CBC, Blood culture, Urine analysis (± Stool analysis لو إسهال) + IV Ampicillin 50 mg/kg + Cefotaxime 50 mg/kg.',
+          'Infants (3–6 months): اطلب Urine analysis + CBC — لو WBC > 15,000 ادي Ceftriaxone 50 mg/kg IV/IM؛ ولو طلع UTI ادي Cefixime 8 mg/kg مرة يومياً أو Cefpodoxime 5 mg/kg مرتين يومياً لمدة 10 أيام.',
+          'Children (6–36 months): اطلب Urine analysis + Urine culture وعالج الـ UTI لو إيجابي | أكبر من 36 months (Non-toxic): Antipyretic ومتابعة.',
         ],
       },
     ],
@@ -3932,66 +3089,23 @@ const BURNS_INHALATION_AR: EmergencyStructuredGuide = {
         tone: 'danger',
       },
     ],
-  },
-  branching: {
-    heading: 'لو لقيت إيه ← تعمل إيه؟',
     branches: [
       {
-        condition: 'Minor 1st degree burn',
+        condition: 'ممنوعات موضعية على الحرق',
         action:
-          'مية من الحنفية ربع ساعة (ممنوع معجون أسنان، بيض، عسل، أو تلج) ← غسل بمحلول ملح ← Adolor أو Ketolac amp عضل ← دهان Mebo oint أو Dermazin cream + شاش فازلين + شاش عادي وبلاستر.',
-        isMedication: true,
-      },
-      {
-        condition: 'Minor 2nd degree burn',
-        action:
-          'مية من الحنفية ربع ساعة (وتوصل لنص ساعة لو Chemical burn) ← فضّي الـ Bullae بسرنجة معقمة وسيب الـ Wall بتاعها مغطي الجلد ← غسل بمحلول ملح ← Mebo oint + Fucidin cream + شاش فازلين.',
-        isMedication: true,
-      },
-      {
-        condition: 'Major / 3rd degree burn',
-        action:
-          'استدعي الجراحة/التجميل + 2 large cannulas + Oxygen 100% + NPO (ممنوع أكل أو شرب) + قسطرة بول:',
+          'ممنوع تماماً معجون الأسنان أو البيض أو العسل أو التلج المباشر، وممنوع إزالة جدار الـ Bullae.',
         tone: 'danger',
-        subBranches: [
-          {
-            condition: 'لو Chemical burn',
-            action: 'اعمل Irrigation بمحلول ملح أو مية من الحنفية فوراً.',
-          },
-          {
-            condition: 'المحاليل (Parkland formula)',
-            action:
-              '2–4 ml/kg × %TBSA (Normal saline 0.9%) خلال 24 ساعة (نص الكمية في أول 8 ساعات، والنص التاني في الـ 16 ساعة الباقيين).',
-            isMedication: true,
-          },
-          {
-            condition: 'طفل بحرق',
-            action:
-              'لو > 15% ادي 20 ml/kg Normal saline خلال 15 دقيقة | لو > 25% احسب بالـ Parkland formula.',
-            isMedication: true,
-          },
-          {
-            condition: 'أدوية في الاستقبال',
-            action:
-              'Pethidine amp (على 10 سم ملح وريد ببطء) + Primperan amp وريد ببطء + Antodine amp وريد ببطء + Solucortef vial وريد ببطء (لو الحرق في الوجه).',
-            isMedication: true,
-          },
-        ],
       },
       {
-        condition: 'Inhalation burn',
-        action:
-          'استدعي الجراحة/التجميل + 2 large cannulas + High flow humidified oxygen + 1–2 L Normal saline / Ringer (Target BP > 90/60) + Solucortef vial وريد ببطء.',
+        condition: 'Electrical burn',
+        action: 'اعمل ECG فوراً وحضّر للملاحظة القلبية حتى لو الحرق الظاهري صغير (خطر Arrhythmia).',
         tone: 'danger',
-        isMedication: true,
-        subBranches: [
-          {
-            condition: 'جلسات Nebulizer',
-            action:
-              '(1 سم Farcolin + 1 سم Atrovent + 2 سم ملح)، (1 سم Pulmicort + 2 سم ملح)، و (1 سم Adrenaline + 2 سم ملح).',
-            isMedication: true,
-          },
-        ],
+      },
+      {
+        condition: 'Facial / Inhalation burn',
+        action:
+          'راقب Hoarseness والـ Stridor؛ استدعي التخدير/الرعاية مبكراً لاحتمال Laryngeal edema والاحتياج لـ Intubation.',
+        tone: 'danger',
       },
     ],
   },
@@ -4008,21 +3122,27 @@ const BURNS_INHALATION_AR: EmergencyStructuredGuide = {
       {
         stepNumber: 2,
         title: 'Cooling & Irrigation (في الحروق البسيطة أو الكيميائية)',
-        items: ['مية من الحنفية 15 دقيقة (30 دقيقة لو Chemical)، وممنوع تماماً المعجون أو التلج.'],
+        isMedication: true,
+        items: [
+          'مية من الحنفية 15 دقيقة (30 دقيقة لو Chemical burn)، وفي الـ Minor burn ادي Adolor أو Ketolac amp عضل.',
+        ],
       },
       {
         stepNumber: 3,
         title: 'Major / Inhalation Resuscitation',
         isMedication: true,
         items: [
-          'استدعي النائب، ركّب 2 large cannulas، ادي Oxygen 100%، ابدأ Parkland formula وركّب Urinary catheter، وادي المسكن (Pethidine) و Primperan و Antodine و Solucortef (للـ Face / Inhalation).',
+          'استدعي الجراحة/التجميل، ركّب 2 large cannulas، امنع الأكل والشرب (NPO)، ركّب Urinary catheter، وادي Oxygen 100% (مُرطّب في الـ Inhalation).',
+          'المحاليل (Parkland formula): 2–4 ml/kg × %TBSA من Normal saline 0.9% خلال 24 ساعة (نص الكمية أول 8 ساعات والنص التاني في 16 ساعة؛ وفي الأطفال > 15% ابدأ بـ 20 ml/kg خلال 15 دقيقة ولو > 25% احسب بالـ Parkland؛ وفي الـ Inhalation ادي 1–2 L لحد BP > 90/60).',
+          'أدوية الاستقبال: Pethidine amp (على 10 سم ملح وريد ببطء) + Primperan amp وريد ببطء + Antodine amp وريد ببطء + Solucortef vial وريد ببطء (للـ Face / Inhalation)، وفي الـ Inhalation ضيف جلسات Nebulizer: (1 سم Farcolin + 1 سم Atrovent + 2 سم ملح)، (1 سم Pulmicort + 2 سم ملح)، و (1 سم Adrenaline + 2 سم ملح).',
         ],
       },
       {
         stepNumber: 4,
         title: 'Wound Care & Referral',
+        isMedication: true,
         items: [
-          'اغسل بمحلول ملح وغطّي بشاش فازلين (Mebo / Dermazin)، وحوّل الحالات اللي فيها أي Admission criteria فوراً.',
+          'اغسل بمحلول ملح؛ في الـ 2nd degree فضّي الـ Bullae بسرنجة معقمة وسيب جدارها مغطي الجلد، وحط Mebo oint أو Dermazin cream (+ Fucidin cream في الـ 2nd degree) + شاش فازلين، وحوّل الحالات اللي فيها أي Admission criteria فوراً.',
         ],
       },
     ],
@@ -4063,9 +3183,6 @@ const HEAD_TRAUMA_AR: EmergencyStructuredGuide = {
         tone: 'danger',
       },
     ],
-  },
-  branching: {
-    heading: 'لو لقيت إيه ← تعمل إيه؟',
     branches: [
       {
         condition: 'امتى تطلب Urgent CT brain فوراً؟',
@@ -4104,30 +3221,10 @@ const HEAD_TRAUMA_AR: EmergencyStructuredGuide = {
         tone: 'danger',
       },
       {
-        condition: 'الـ CT brain طلع Normal',
-        action: 'تعامل مع الأعراض والجرح وخرّجه بتعليمات الـ Red flags:',
-        subBranches: [
-          {
-            condition: 'فيه جرح في فروة الراس',
-            action: 'Suturing.',
-          },
-          {
-            condition: 'فيه ألم',
-            action: 'Ketolac amp عضل.',
-            isMedication: true,
-          },
-          {
-            condition: 'دخل في تشنجات',
-            action: 'Neuril amp (يتحل على 10 سم محلول ملح وريد ببطء).',
-            isMedication: true,
-          },
-          {
-            condition: 'Red flags قبل الخروج (يرجع المستشفى فوراً لو حصل)',
-            action:
-              'صداع مش بيستجيب للمسكن، ترجيع، زغللة، عدم اتزان، تشنجات، أو صعوبة في الصحيان (Unrousable).',
-            tone: 'caution',
-          },
-        ],
+        condition: 'Red flags قبل الخروج (يرجع المستشفى فوراً لو ظهر)',
+        action:
+          'صداع مش بيستجيب للمسكن، ترجيع متكرر، زغللة، عدم اتزان، تشنجات، أو صعوبة في الصحيان (Unrousable).',
+        tone: 'caution',
       },
     ],
   },
@@ -4146,18 +3243,18 @@ const HEAD_TRAUMA_AR: EmergencyStructuredGuide = {
       },
       {
         stepNumber: 3,
-        title: 'Analgesic & Fluids',
+        title: 'Analgesic, Fluids & Seizure Control',
         isMedication: true,
         items: [
-          'مسكن: Ketolac أو Adolor amp عضل.',
+          'مسكن: Ketolac أو Adolor amp عضل (ولو دخل في تشنجات ادي Neuril amp يتحل على 10 سم محلول ملح وريد ببطء).',
           'محاليل (Normal saline أو Ringer lactate): 1–2 L (في الـ Adult) أو 20 ml/kg (في الـ Child) لحد Target BP > 90/60.',
         ],
       },
       {
         stepNumber: 4,
-        title: 'Urgent CT Brain & Disposition',
+        title: 'Urgent CT Brain & Scalp Suturing',
         items: [
-          'اعمل CT brain لو فيه أي Indication فوق ← Abnormal: نايب مخ وأعصاب | Normal: خيط الجرح وخرّجه بتعليمات الـ Red flags.',
+          'اطلب Urgent CT brain عند وجود أي من دواعي الأشعة؛ لو طلع Normal خيّط أي جرح في فروة الراس (Suturing) وخرّجه بتعليمات الـ Red flags.',
         ],
       },
     ],
@@ -4199,37 +3296,17 @@ const CHEST_ABDOMINAL_TRAUMA_AR: EmergencyStructuredGuide = {
         tone: 'danger',
       },
     ],
-  },
-  branching: {
-    heading: 'لو لقيت إيه ← تعمل إيه؟',
     branches: [
       {
         condition: 'العيان جاي بـ Stab wound (مطوة أو سكين لسه في الصدر أو البطن)',
         action:
-          '**أوعى تشيل الـ Stab نهائياً في الاستقبال** ← ركّب 2 cannulas + ادي 1–2 L Normal saline أو Ringer lactate + استدعي نايب الجراحة أو جراحة القلب والصدر فوراً.',
+          '**أوعى تشيل الـ Stab نهائياً في الاستقبال**؛ ثبّتها في مكانها واستدعي نايب الجراحة أو جراحة القلب والصدر فوراً.',
         tone: 'danger',
-        isMedication: true,
       },
       {
-        condition: 'في Chest trauma',
-        action: 'تعامل مع مشاكل التنفس والصدر فوراً:',
-        subBranches: [
-          {
-            condition: 'النفس فيه مشكلة',
-            action: 'حطه على 100% Oxygen.',
-          },
-          {
-            condition: 'لقيت علامات Pneumothorax',
-            action: 'استدعي نايب الرعاية أو الصدرية فوراً.',
-            tone: 'danger',
-          },
-        ],
-      },
-      {
-        condition: 'في Abdominal trauma — فيه نزيف (Bleeding)',
-        action: 'ضيف على المحلول وريد ببطء: Cyclokapron amp + Dicynone amp.',
+        condition: 'لقيت علامات Pneumothorax في إصابة الصدر',
+        action: 'استدعي نايب الرعاية أو الصدرية فوراً (وتدخّل فوراً لو Tension pneumothorax).',
         tone: 'danger',
-        isMedication: true,
       },
     ],
   },
@@ -4305,9 +3382,6 @@ const ACUTE_APPENDICITIS_AR: EmergencyStructuredGuide = {
         tone: 'caution',
       },
     ],
-  },
-  branching: {
-    heading: 'لو لقيت إيه ← تعمل إيه؟',
     branches: [
       {
         condition: 'تقييم Alvarado Score (المجموع 10)',
@@ -4392,36 +3466,17 @@ const BILIARY_COLIC_CHOLECYSTITIS_AR: EmergencyStructuredGuide = {
         tone: 'caution',
       },
     ],
-  },
-  branching: {
-    heading: 'لو لقيت إيه ← تعمل إيه؟',
     branches: [
       {
-        condition: 'اشتباه Acute cholecystitis أو مضاعفات',
-        action: 'استدعي نايب الجراحة فوراً.',
-        tone: 'caution',
+        condition: 'ألم Epigastric / RUQ في مريض > 40 yrs أو عنده Risk factors',
+        action: 'اعمل ECG لاستبعاد Inferior MI قبل اعتباره مغص مراري بسيط.',
+        tone: 'danger',
       },
       {
-        condition: 'في الاستقبال (عضل أو على المحلول وريد ببطء)',
-        action: 'ابدأ العلاج العرضي فوراً:',
-        isMedication: true,
-        subBranches: [
-          {
-            condition: 'مسكن',
-            action: 'Ketolac أو Pethidine amp (أو NSAID حسب الحالة).',
-            isMedication: true,
-          },
-          {
-            condition: 'ترجيع',
-            action: 'Primperan أو Zofran amp.',
-            isMedication: true,
-          },
-          {
-            condition: 'مغص',
-            action: 'Visceralgine amp.',
-            isMedication: true,
-          },
-        ],
+        condition: "Positive Murphy's sign أو سخونية مستمرة / يرقان (Jaundice)",
+        action:
+          'ممنوع الخروج على مسكنات فقط؛ استدعي نايب الجراحة لتقييم Acute cholecystitis / Cholangitis.',
+        tone: 'caution',
       },
     ],
   },
@@ -4487,33 +3542,17 @@ const ACUTE_INTESTINAL_OBSTRUCTION_AR: EmergencyStructuredGuide = {
         tone: 'danger',
       },
     ],
-  },
-  branching: {
-    heading: 'لو لقيت إيه ← تعمل إيه؟',
     branches: [
       {
-        condition: 'فيه Vomiting أو Distention واضح أو الانسداد في الـ Upper GI',
-        action: 'ركّب Ryle tube (NGT) لعمل Decompression.',
+        condition: 'ممنوعات خطيرة في الانسداد المعوي',
+        action:
+          'ممنوع تماماً إعطاء ملينات (Laxatives) أو حقن شرجية أو أدوية تزيد حركة الأمعاء (مثل Primperan؛ استخدم Zofran / Danset للترجيع).',
+        tone: 'danger',
       },
       {
-        action: 'ركّب Urinary catheter لمتابعة البول والسوائل.',
-      },
-      {
-        condition: 'في الاستقبال (وريد ببطء أو عضل)',
-        action: 'اعطِ مضاد الترجيع والمسكن المناسب:',
-        isMedication: true,
-        subBranches: [
-          {
-            condition: 'ترجيع',
-            action: 'Zofran أو Danset amp.',
-            isMedication: true,
-          },
-          {
-            condition: 'مسكن',
-            action: 'Ketolac أو Voltaren amp (عضل أو على المحلول).',
-            isMedication: true,
-          },
-        ],
+        condition: 'ألم مستمر شديد + Fever + Tachycardia أو TLC > 20,000',
+        action: 'اشتباه Strangulation / Gangrene يحتاج تدخل جراحي طارئ فوراً.',
+        tone: 'danger',
       },
     ],
   },
@@ -4584,36 +3623,16 @@ const ACUTE_PANCREATITIS_AR: EmergencyStructuredGuide = {
         tone: 'danger',
       },
     ],
-  },
-  branching: {
-    heading: 'لو لقيت إيه ← تعمل إيه؟',
     branches: [
       {
-        condition: 'فيه Hypotension أو جفاف',
-        action: 'ادي 1–2 L Normal saline أو Ringer lactate.',
-        isMedication: true,
+        condition: 'اختيار المسكن القوي في التهاب البنكرياس',
+        action: 'تجنب Morphine (يسبب Spasm of sphincter of Oddi)؛ المسكن المفضّل هو Pethidine.',
+        tone: 'danger',
       },
       {
-        condition: 'في الاستقبال',
-        action: 'ابدأ مسكن الألم ومضاد الترجيع:',
-        isMedication: true,
-        subBranches: [
-          {
-            condition: 'مسكن',
-            action: 'Pethidine amp (يتحل على 10 ml محلول ملح وتدي 5 ml كل 5 دقايق وريد ببطء).',
-            isMedication: true,
-          },
-          {
-            condition: 'ترجيع',
-            action: 'Primperan amp عضل أو وريد ببطء.',
-            isMedication: true,
-          },
-        ],
-      },
-      {
-        condition: 'الحالات الشديدة (Severe pancreatitis)',
-        action: 'تحضير للحجز في المستشفى أو ICU حسب تقييم النائب.',
-        tone: 'caution',
+        condition: 'الحالات الشديدة (Severe pancreatitis / علامات Shock أو Organ failure)',
+        action: 'تحضير فوري لدخول ICU بالتنسيق مع الجراحة والرعاية.',
+        tone: 'danger',
       },
     ],
   },
@@ -4686,36 +3705,16 @@ const ACUTE_RENAL_COLIC_AR: EmergencyStructuredGuide = {
           'ركّب IV Cannula، ادي IV Fluids لو فيه نقص سوائل، وابدأ المسكن ومضاد الترجيع فوراً.',
       },
     ],
-  },
-  branching: {
-    heading: 'لو لقيت إيه ← تعمل إيه؟',
     branches: [
       {
-        condition: 'مسكن الألم في النوبة الحادة (Acute attack)',
-        action: 'ابدأ بالخط الأول وصعّد عند اللزوم:',
-        isMedication: true,
-        subBranches: [
-          {
-            condition: '1st line (NSAID)',
-            action: 'Ketorolac 30 mg IV (أو Adolor / Ketolac amp عضل أو على المحلول).',
-            isMedication: true,
-          },
-          {
-            condition: '2nd line (لو متحسنش أو NSAID غير مناسب)',
-            action: 'Pethidine 50–100 mg (عضل أو يتحل على 10 سم ملح وريد ببطء).',
-            isMedication: true,
-          },
-        ],
-      },
-      {
-        condition: 'للترجيع',
-        action: 'Metoclopramide 10 mg IV (Primperan أو Zofran amp عضل أو وريد ببطء).',
-        isMedication: true,
+        condition: 'مريض Renal impairment أو Peptic ulcer أو حامل',
+        action: 'ممنوع إعطاء NSAIDs (Ketolac / Adolor / Voltaren).',
+        tone: 'danger',
       },
       {
         condition: 'امتى تحوّل لدكتور المسالك فوراً؟',
         action:
-          'Anuria (اشتباه انسداد)، Renal impairment، Uncontrolled pain، أو الحصوة مانزلتش بعد حوالي 4 أسابيع من العلاج التحفظي.',
+          'Anuria (اشتباه انسداد)، Fever & rigors (Obstructed infected kidney)، Renal impairment، أو Uncontrolled pain.',
         tone: 'danger',
       },
     ],
@@ -4734,8 +3733,8 @@ const ACUTE_RENAL_COLIC_AR: EmergencyStructuredGuide = {
         title: 'Analgesic & Antiemetic',
         isMedication: true,
         items: [
-          'ادي Adolor أو Ketolac amp (عضل أو على المحلول)، ولو متحسنش ← Pethidine amp (عضل أو على 10 سم ملح وريد ببطء).',
-          'للترجيع: Primperan أو Zofran amp عضل أو وريد ببطء.',
+          '1st line: Ketorolac 30 mg IV (أو Adolor / Ketolac amp عضل أو على المحلول)؛ 2nd line (لو متحسنش أو NSAID ممنوع): Pethidine 50–100 mg (عضل أو على 10 سم ملح وريد ببطء).',
+          'للترجيع: Metoclopramide 10 mg IV (Primperan) أو Zofran amp عضل أو وريد ببطء.',
         ],
       },
       {
@@ -4785,9 +3784,6 @@ const ACUTE_URINARY_RETENTION_AR: EmergencyStructuredGuide = {
         tone: 'danger',
       },
     ],
-  },
-  branching: {
-    heading: 'لو لقيت إيه ← تعمل إيه؟',
     branches: [
       {
         condition: 'في حالة الـ Trauma',
@@ -4795,27 +3791,10 @@ const ACUTE_URINARY_RETENTION_AR: EmergencyStructuredGuide = {
         tone: 'danger',
       },
       {
-        condition: 'قبل القسطرة',
+        condition: 'مهم جداً أثناء تفريغ المثانة الممتلئة',
         action:
-          'خلي العيان يتحرك، اعمل كمادات دافية على أسفل البطن والـ Perineum، وخليه يحاول يتبول أمام مية جارية (Running water).',
-      },
-      {
-        condition: 'لو مانزلش بول (Catheterization)',
-        action:
-          "استدعي نايب المسالك، وركّب Foley's catheter (مقاس 16 في الذكور، 18 في الإناث؛ لو لقيت مقاومة استخدم حجم أصغر).",
-        subBranches: [
-          {
-            condition: 'مهم جداً أثناء التفريغ',
-            action:
-              'فضّي المثانة تدريجياً (Gradual evacuation — اضغط على الأنبوبة كل فترة) عشان تتجنب Rapid decompression و Hematuria.',
-            tone: 'caution',
-          },
-          {
-            condition: 'لو كمية البول كانت كبيرة جداً',
-            action: 'عوّض العيان بمية أو 500 ml Normal saline وحوّله لتشخيص وعلاج السبب.',
-            isMedication: true,
-          },
-        ],
+          'فضّي المثانة تدريجياً (Gradual evacuation — اضغط على الأنبوبة كل فترة) عشان تتجنب Rapid decompression و Hematuria.',
+        tone: 'caution',
       },
     ],
   },
@@ -4826,14 +3805,14 @@ const ACUTE_URINARY_RETENTION_AR: EmergencyStructuredGuide = {
         stepNumber: 1,
         title: 'Mobilization & Warm Measures',
         items: [
-          'خلي العيان يتحرك، اعمل كمادات دافية على Lower abdomen & perineum، وجرّب التبول أمام مية جارية.',
+          'خلي العيان يتحرك، اعمل كمادات دافية على Lower abdomen & perineum، وجرّب التبول أمام مية جارية (Running water).',
         ],
       },
       {
         stepNumber: 2,
         title: 'Call Urology & Catheterize (إذا لزم)',
         items: [
-          "استدعي نايب المسالك، وركّب Foley's catheter (مقاس 16 للذكر أو 18 للأنثى — ممنوع في الـ Trauma) مع تفريغ تدريجي (Gradual).",
+          "استدعي نايب المسالك، وركّب Foley's catheter (مقاس 16 للذكر أو 18 للأنثى؛ لو لقيت مقاومة استخدم مقاس أصغر — وممنوع في الـ Trauma) مع تفريغ تدريجي.",
         ],
       },
       {
@@ -4875,31 +3854,26 @@ const ACUTE_LIMB_ISCHEMIA_DVT_AR: EmergencyStructuredGuide = {
       {
         condition: 'Acute limb ischemia (حالة حرجة تحتاج Revascularization خلال 6 ساعات)',
         action:
-          'ركّب كانيولا، خلي رجل العيان لتحت (Dependent position لزيادة الـ Perfusion pressure)، ادي مسكن، واعمل ECG واستدعي النائب أو حوّل فوراً.',
+          'خلي رجل العيان لتحت (Dependent position لزيادة الـ Perfusion pressure) واستدعي النائب أو حوّل فوراً.',
         tone: 'danger',
       },
       {
-        condition: 'DVT',
-        action: 'ركّب كانيولا، ادي مسكن ومحلول، واستدعي النائب أو حوّل للحجز فوراً.',
+        condition: 'DVT (تورم وألم أحادي في السمانة/الفخذ)',
+        action: 'ابدأ المسكن والمحلول واستدعي النائب أو حوّل للحجز فوراً.',
         tone: 'caution',
       },
     ],
-  },
-  branching: {
-    heading: 'لو لقيت إيه ← تعمل إيه؟',
     branches: [
       {
         condition: 'في Acute limb ischemia',
         action:
-          'خلي رجل العيان لتحت (Dependent)، ادي Pethidine amp (يتحل على 10 ml محلول ملح وريد ببطء) + محاليل (Normal saline أو Ringer) + ECG (لاستبعاد MI) + تحويل فوري خلال 6 ساعات.',
+          'ممنوع رفع الرجل (خليها Dependent) وممنوع تأخير التحويل — تحتاج Revascularization خلال 6 ساعات لإنقاذ الطرف.',
         tone: 'danger',
-        isMedication: true,
       },
       {
         condition: 'في DVT',
-        action:
-          'ركّب كانيولا + Pethidine amp (على 10 سم ملح وريد ببطء) + 500 ml Normal saline أو Ringer + تحويل للحجز.',
-        isMedication: true,
+        action: 'ممنوع عمل مساج للرجل نهائياً (خطر تحريك الجلطة وحدوث Pulmonary embolism).',
+        tone: 'danger',
       },
     ],
   },
@@ -4966,73 +3940,29 @@ const GENERAL_TOXICOLOGY_AR: EmergencyStructuredGuide = {
           'اعمل Gross decontamination قبل حتى ما يدخل الاستقبال لو الملابس عليها مادة سامة (يخلعها)، وابدأ ABCDE + RBS فوراً، وحوّل لأقرب مركز سموم لو المكان مش مجهز.',
       },
     ],
-  },
-  branching: {
-    heading: 'لو لقيت إيه ← تعمل إيه؟',
     branches: [
       {
-        condition: 'Prevention of exposure',
+        condition: 'ممنوع Emetics (Syrup of ipecac)',
         action:
-          'المادة على الجسم أو الملابس ← يخلع كل ملابسه فوراً ويغسل جسمه بالمية | على العين ← Irrigation بمحلول ملح أو Ringer.',
-      },
-      {
-        condition: 'Airway & Breathing',
-        action:
-          'لو فيه Respiratory depression ← Bag and mask (ممنوع Mouth-to-mouth في مريض التسمم)، ممكن يحتاج ETT، وادي Naloxone 0.2–2 mg IV/IM لو سببها Opioid.',
-        tone: 'danger',
-        isMedication: true,
-      },
-      {
-        condition: 'Comatosed / Altered mental status',
-        action:
-          'حط العيان على High flow oxygen + IV Glucose (بعد RBS) + Naloxone 0.2–2 mg IV/IM.',
-        tone: 'danger',
-        isMedication: true,
-      },
-      {
-        condition: 'Hypotension (SBP < 90)',
-        action:
-          '1–2 L Normal saline / Ringer في الكبار (20 ml/kg في الأطفال) ± Dopamine 2–5 mcg/kg/min.',
-        tone: 'danger',
-        isMedication: true,
-      },
-      {
-        condition: 'Convulsion',
-        action:
-          'Valium أو Neuril (عضل أو يتحل على 10 سم محلول ملح وريد ببطء 5 سم كل 5 دقايق).',
-        isMedication: true,
-      },
-      {
-        condition: 'Hyperthermia / Hypothermia',
-        action:
-          'Hyperthermia: خلع الملابس + غسل بمية الحنفية + كمادات باردة على الرقبة وتحت الإبط + Declophen amp عضل | Hypothermia: غطّيه ببطانية.',
-        isMedication: true,
-      },
-      {
-        condition: 'Emetics (Syrup of ipecac — 30 مل كبار / 15 مل أطفال خلال 3 ساعات)',
-        action:
-          'نادر الاستخدام وممنوع تماماً في Corrosives (بوتاس، فينيك، مية نار، كلوركس)، Kerosene (بنزين، سولار، جاز، كيروسين)، Coma، Convulsion، Cardiac، أو Pregnant / Old age.',
+          'ممنوع تماماً في Corrosives (بوتاس، فينيك، مية نار، كلوركس)، Kerosene (بنزين، سولار، جاز)، Coma، Convulsion، Cardiac، الحامل، وكبار السن.',
         tone: 'danger',
       },
       {
-        condition:
-          'Gastric lavage (خلال ساعة أو حتى 3 ساعات؛ وممكن 12 ساعة في Aspirin, Barbiturate, Morphine, Sustained release)',
+        condition: 'موانع Gastric lavage',
         action:
-          'نايم Left lateral، اسحب بالسرنجة 50 سم واحقن 200 سم مية حنفية في الكبار (100 سم في الأطفال) لحد ما تطلع Clear — **ممنوع في Corrosives, Kerosene, و Unstable patient (Convulsion / Coma)**.',
+          'ممنوع تماماً في Corrosives، Kerosene، و Unstable patient (Convulsion / Coma بدون تأمين مجرى الهواء).',
+        tone: 'danger',
+      },
+      {
+        condition: 'موانع Activated charcoal',
+        action:
+          'ممنوع في Organophosphorus، Cyanide، Iron، Ethanol / Methanol، Corrosives، و Unstable patient.',
         tone: 'caution',
       },
       {
-        condition:
-          'Activated charcoal (50 gm كبار | 1 gm/kg أقصى 50 gm أطفال — فم أو NGT خلال ساعة، أو أكتر من ساعة في Sustained release)',
+        condition: 'الـ Observation والحجز',
         action:
-          '**ممنوع في Organophosphorus, Cyanide, Iron, Ethanol/Methanol, Corrosives, و Unstable patient**.',
-        tone: 'caution',
-        isMedication: true,
-      },
-      {
-        condition: 'Observation',
-        action:
-          'أي حالة سموم مستقرة الأفضل ملاحظة 24 ساعة (أو 3 ساعات لو الأهل مصرّين يمشوا)، والـ Unstable حجز أو ICU 24 ساعة على الأقل.',
+          'المستقر: ملاحظة 24 ساعة (أو 3 ساعات لو الأهل مصرّين يمشوا) | Unstable: حجز / ICU 24 ساعة على الأقل.',
       },
     ],
   },
@@ -5043,20 +3973,30 @@ const GENERAL_TOXICOLOGY_AR: EmergencyStructuredGuide = {
         stepNumber: 1,
         title: 'Decontamination & ABCDE + RBS',
         items: [
-          'اخلع الملابس الملوثة وابدأ ABCDE + High flow oxygen + Cannula + RBS + ABG + ECG.',
+          'المادة على الجسم/الملابس ← يخلع كل ملابسه فوراً ويغسل جسمه بالمية | على العين ← Irrigation بمحلول ملح أو Ringer.',
+          'ابدأ ABCDE (في ضعف النفس استخدم Bag & mask وممنوع Mouth-to-mouth في التسمم) + High flow oxygen + IV Cannula + RBS + ABG + ECG.',
         ],
       },
       {
         stepNumber: 2,
         title: 'Supportive & Symptomatic Care',
+        isMedication: true,
         items: [
-          'عالج الهبوط (Fluids ± Dopamine)، التشنجات (Valium / Neuril)، الحرارة، أو Respiratory depression حسب الحالة.',
+          'Hypotension (SBP < 90): 1–2 L Normal saline / Ringer كبار (20 ml/kg أطفال) ± Dopamine 2–5 mcg/kg/min.',
+          'Convulsion: Valium أو Neuril (عضل أو يتحل على 10 سم محلول ملح وريد ببطء 5 سم كل 5 دقايق).',
+          'Hyperthermia: خلع الملابس + غسل بمية الحنفية + كمادات باردة + Declophen amp IM | Hypothermia: تدفئة ببطانية.',
+          'Coma / Opioid respiratory depression: IV Glucose بعد RBS + Naloxone 0.2–2 mg IV/IM (وممكن ETT لو لزم).',
         ],
       },
       {
         stepNumber: 3,
-        title: 'GIT Elimination (لو مناسب ومسموح)',
-        items: ['Gastric lavage أو Activated charcoal (مع استبعاد موانع الاستعمال فوق).'],
+        title: 'GIT Elimination (فقط بعد استبعاد الموانع)',
+        isMedication: true,
+        items: [
+          'Gastric lavage (خلال 1–3 ساعات؛ حتى 12 ساعة في Aspirin, Barbiturate, Morphine, Sustained release): نايم Left lateral، اسحب 50 سم واحقن 200 سم مية حنفية كبار (100 سم أطفال) لحد ما تطلع Clear.',
+          'Activated charcoal (خلال ساعة أو أكتر في Sustained release): 50 gm كبار | 1 gm/kg (أقصى 50 gm) أطفال فم أو NGT.',
+          'Syrup of ipecac (نادر الاستخدام جداً): 30 ml كبار / 15 ml أطفال خلال 3 ساعات فقط لو مفيش أي مانع.',
+        ],
       },
       {
         stepNumber: 4,
@@ -5100,71 +4040,17 @@ const ORGANOPHOSPHORUS_OPIOID_AR: EmergencyStructuredGuide = {
         tone: 'danger',
       },
     ],
-  },
-  branching: {
-    heading: 'لو لقيت إيه ← تعمل إيه؟',
     branches: [
       {
-        condition: 'في Organophosphorus',
-        action: 'تعامل مع الجلد ومجرى الهواء والـ Atropine والدورة الدموية:',
-        tone: 'danger',
-        subBranches: [
-          {
-            condition: 'Skin',
-            action: 'خلع الملابس وغسل الجسم كله بمية وصابون.',
-          },
-          {
-            condition: 'Airway',
-            action:
-              'Oxygen by mask + شفط الإفرازات + جلسة 1 ml Atrovent + 2 ml saline وجلسة 1 ml Pulmicort + 2 ml saline.',
-            isMedication: true,
-          },
-          {
-            condition: 'Atropine antidote (لو فيه Profuse bronchial secretion أو Bronchospasm)',
-            action:
-              'كبار (Adult): 2 mg وتكرر ضعف الجرعة كل 5 دقايق (4 mg ← 8 mg ← 16 mg... لحد 100 mg) | أطفال (Child): 0.02 mg/kg (0.2 mg لوزن 10 كجم) كل 5 دقايق.',
-            tone: 'danger',
-            isMedication: true,
-          },
-          {
-            condition: 'امتى توقف الـ Atropine؟',
-            action: 'Clear chest sounds، SBP > 80 mmHg، و Pulse > 80/min.',
-            tone: 'caution',
-          },
-          {
-            condition: 'Circulation & GIT',
-            action:
-              '1–2 L Normal saline كبار (20 ml/kg أطفال، Target BP > 90/60) + Primperan amp و Visceralgine amp (عضل أو وريد ببطء) + Gastric lavage مع Activated charcoal لو خلال 3 ساعات.',
-            isMedication: true,
-          },
-        ],
+        condition: 'امتى توقف تكرار الـ Atropine في المبيدات؟',
+        action: 'Clear chest sounds (جفاف الإفرازات الصدرية)، SBP > 80 mmHg، و Pulse > 80/min.',
+        tone: 'caution',
       },
       {
-        condition: 'في Opioid',
-        action: 'ادعم التنفس والدورة الدموية وابدأ Naloxone:',
+        condition: 'مريض مدمن (Opioid addict)',
+        action:
+          'ابدأ بجرعة صغيرة من Naloxone (0.1 mg = ربع أمبول) لتجنب دخوله في أعراض انسحاب عنيفة.',
         tone: 'danger',
-        subBranches: [
-          {
-            condition: 'Respiration & Circulation',
-            action:
-              'نيمه Left lateral مع رفع الرجل (Leg elevation) + Bag & mask لو النفس مش كافي + جلسة 1 ml Farcolin أو Atrovent + 2 ml saline + 1–2 L Normal saline كبار (20 ml/kg أطفال، Target BP > 90/60).',
-            isMedication: true,
-          },
-          {
-            condition:
-              'Naloxone antidote (0.4 mg/1 ml — Naloxone أو Narcan amp، تتكرر كل 3 دقايق، عضل أو وريد أو على 200 سم ملح وريد ببطء)',
-            action:
-              'كبار (Adult): 0.4–2 mg مبدئية | في الـ Addict ابدأ بـ 0.1 mg (ربع أمبول) عشان ما يدخلش في أعراض انسحاب عنيفة | أطفال (Child): 0.01 mg/kg (0.1 mg لوزن 10 كجم).',
-            tone: 'danger',
-            isMedication: true,
-          },
-          {
-            condition: 'GIT',
-            action:
-              'Gastric lavage مع Activated charcoal (لو خلال 3 ساعات) + Primperan amp عضل أو وريد ببطء.',
-            isMedication: true,
-          },
-        ],
       },
     ],
   },
@@ -5179,8 +4065,11 @@ const ORGANOPHOSPHORUS_OPIOID_AR: EmergencyStructuredGuide = {
       {
         stepNumber: 2,
         title: 'Decontamination, Airway & Circulation',
+        isMedication: true,
         items: [
-          'ابدأ Oxygen و IV Fluids (Target BP > 90/60)، واعمِل Skin decontamination في الـ Organophosphorus.',
+          'في الـ Organophosphorus: خلع الملابس وغسل الجسم بمية وصابون + شفط الإفرازات + Oxygen by mask + جلسة (1 ml Atrovent + 2 ml saline) وجلسة (1 ml Pulmicort + 2 ml saline).',
+          'في الـ Opioid: نيمه Left lateral مع رفع الرجل + Bag & mask لو النفس مش كافي + جلسة (1 ml Farcolin أو Atrovent + 2 ml saline).',
+          'المحاليل في كليهما: 1–2 L Normal saline كبار (20 ml/kg أطفال) لحد Target BP > 90/60.',
         ],
       },
       {
@@ -5188,15 +4077,16 @@ const ORGANOPHOSPHORUS_OPIOID_AR: EmergencyStructuredGuide = {
         title: 'Specific Antidote',
         isMedication: true,
         items: [
-          'في الـ Organophosphorus: Atropine بالجرعات والتكرار الموضحين لحد علامات التوقف.',
-          'في الـ Opioid: Naloxone بالجرعة المناسبة (0.1 mg في الـ Addict) كل 3 دقايق حسب الاستجابة.',
+          'في الـ Organophosphorus (مع Profuse bronchial secretion / Bronchospasm): Atropine — كبار: 2 mg وتكرر ضعف الجرعة كل 5 دقايق (4 mg ← 8 mg ← 16 mg... لحد 100 mg) | أطفال: 0.02 mg/kg (0.2 mg لوزن 10 كجم) كل 5 دقايق.',
+          'في الـ Opioid: Naloxone أو Narcan amp (0.4 mg/1 ml عضل أو وريد أو على 200 سم ملح وريد ببطء، تتكرر كل 3 دقايق) — كبار: 0.4–2 mg مبدئية (0.1 mg في الـ Addict) | أطفال: 0.01 mg/kg (0.1 mg لوزن 10 كجم).',
         ],
       },
       {
         stepNumber: 4,
         title: 'GIT & Monitoring',
+        isMedication: true,
         items: [
-          'Gastric lavage + Charcoal (خلال 3 ساعات) + Primperan (و Visceralgine في المبيدات) مع متابعة ABG, ECG, RBS.',
+          'Gastric lavage (خلال 3 ساعات؛ مع Activated charcoal في الـ Opioid) + Primperan amp عضل/وريد ببطء (وضيف Visceralgine amp في المبيدات) مع متابعة ABG, ECG, RBS.',
         ],
       },
     ],
@@ -5241,68 +4131,17 @@ const CORROSIVES_POISONING_AR: EmergencyStructuredGuide = {
         tone: 'danger',
       },
     ],
-  },
-  branching: {
-    heading: 'لو لقيت إيه ← تعمل إيه؟',
     branches: [
       {
         condition: 'ممنوعات خطيرة في الـ Corrosives',
-        action: 'التزم بها تماماً لتجنب خطر GIT perforation:',
+        action:
+          '**ممنوع** الترجيع (No emesis) أو الملينات (No laxatives) أو غسيل المعدة (No gastric lavage) أو الفحم النشط (No activated charcoal) — خطر GIT perforation.',
         tone: 'danger',
-        subBranches: [
-          {
-            action: '**ممنوع** تخلي العيان يرجع (No emesis) أو تدي ملينات (No laxatives).',
-            tone: 'danger',
-          },
-          {
-            action:
-              '**ممنوع** تعمل غسيل معدة (No gastric lavage) أو تدي فحم نشط (No activated charcoal) — خطر GIT perforation.',
-            tone: 'danger',
-          },
-        ],
       },
       {
         condition: 'لو رجّع دم (Hematemesis)',
         action: 'حوّل لجهاز هضمي فوراً لأنه هيحتاج Upper endoscopy.',
         tone: 'danger',
-      },
-      {
-        condition: 'Respiration',
-        action:
-          'نيمه في Recovery position + Oxygen by mask + جلسة 1 ml Farcolin أو Atrovent + 2 ml saline + جلسة 1 ml Pulmicort + 2 ml saline.',
-        isMedication: true,
-      },
-      {
-        condition: 'Circulation',
-        action: '1–2 L Normal saline + Glucose 5% في الكبار (20 ml/kg Normal saline في الأطفال).',
-        isMedication: true,
-      },
-      {
-        condition: 'Drugs (عضل أو وريد ببطء حسب الدواء)',
-        action: 'ابدأ المسكن والـ Steroid ومضاد الترجيع ومضاد الحموضة:',
-        isMedication: true,
-        subBranches: [
-          {
-            condition: 'مسكن قوي',
-            action: 'Ketolac أو Adolor amp عضل.',
-            isMedication: true,
-          },
-          {
-            condition: 'Steroid',
-            action: 'Solucortef amp عضل أو وريد ببطء.',
-            isMedication: true,
-          },
-          {
-            condition: 'Antiemetic',
-            action: 'Primperan amp عضل في الكبار | Danset أو Zofran 4 mg amp عضل في الأطفال.',
-            isMedication: true,
-          },
-          {
-            condition: 'Antacid',
-            action: 'Antodine amp عضل أو وريد مع Mucogel syrup (3 معالق يومياً).',
-            isMedication: true,
-          },
-        ],
       },
     ],
   },
@@ -5317,8 +4156,9 @@ const CORROSIVES_POISONING_AR: EmergencyStructuredGuide = {
       {
         stepNumber: 2,
         title: 'Skin Decontamination & Airway',
+        isMedication: true,
         items: [
-          'اخلع الملابس الملوثة واغسل الجلد وحول الفم بالمية، وحط العيان في Recovery position مع Oxygen والجلسات.',
+          'اخلع الملابس الملوثة واغسل الجلد وحول الفم بالمية، ونيمه Recovery position + Oxygen by mask + جلسة (1 ml Farcolin أو Atrovent + 2 ml saline) وجلسة (1 ml Pulmicort + 2 ml saline).',
         ],
       },
       {
@@ -5326,7 +4166,8 @@ const CORROSIVES_POISONING_AR: EmergencyStructuredGuide = {
         title: 'IV Fluids & Symptomatic Drugs',
         isMedication: true,
         items: [
-          'ابدأ المحاليل حسب السن، وادي المسكن (Ketolac / Adolor)، Solucortef، مضاد الترجيع، و Antodine مع تجنب أي ترجيع أو غسيل معدة أو فحم نشط.',
+          'المحاليل: 1–2 L Normal saline + Glucose 5% في الكبار (20 ml/kg Normal saline في الأطفال).',
+          'الأدوية: مسكن (Ketolac أو Adolor amp عضل) + Solucortef amp عضل/وريد ببطء + مضاد ترجيع (Primperan عضل كبار | Danset أو Zofran 4 mg amp عضل أطفال) + Antodine amp عضل/وريد مع Mucogel syrup (3 معالق يومياً).',
         ],
       },
     ],
@@ -5369,63 +4210,16 @@ const CO_CYANIDE_POISONING_AR: EmergencyStructuredGuide = {
         tone: 'danger',
       },
     ],
-  },
-  branching: {
-    heading: 'لو لقيت إيه ← تعمل إيه؟',
     branches: [
       {
-        condition: 'في Carbon monoxide',
-        action: 'ابدأ High flow oxygen والجلسات والمحاليل فوراً:',
-        subBranches: [
-          {
-            condition: 'Oxygen',
-            action:
-              'High flow oxygen by tight fitting mask + جلسة 1 ml Farcolin أو Atrovent + 2 ml saline + جلسة 1 ml Pulmicort + 2 ml saline.',
-            isMedication: true,
-          },
-          {
-            condition: 'Fluids',
-            action: '1–2 L Normal saline في الكبار (20 ml/kg في الأطفال).',
-            isMedication: true,
-          },
-        ],
+        condition: 'قراءة الـ Pulse oximeter في تسمم Carbon monoxide',
+        action: 'قد تكون طبيعية كاذبة؛ اعتمد على الـ ABG ومستوى الـ COHb.',
+        tone: 'caution',
       },
       {
-        condition: 'في Cyanide',
-        action: 'تطهير فوري ودعم تنفسي و Specific Antidote:',
+        condition: 'ممنوع الفحم النشط (Activated charcoal) في تسمم Cyanide',
+        action: 'لا يمتص السيانيد (ممنوع وفق قواعد السموم) وممنوع تأخير الـ Antidote الوريدي.',
         tone: 'danger',
-        subBranches: [
-          {
-            condition: 'Skin',
-            action: 'شيل كل الملابس وخليه يغسل جسمه كله بالمية لو فايق.',
-          },
-          {
-            condition: 'Respiration & Circulation',
-            action:
-              'Oxygen 100% by mask + جلسات Farcolin/Atrovent و Pulmicort + 1–2 L Normal saline كبار (20 ml/kg أطفال).',
-            isMedication: true,
-          },
-          {
-            condition: 'Specific Antidote (في الـ Moderate & Severe poisoning)',
-            action:
-              'Sodium nitrate 3%: في الكبار 10 ml وريد ببطء خلال 20 دقيقة | في الأطفال 0.2 ml/kg وريد ببطء خلال 20 دقيقة.',
-            tone: 'danger',
-            isMedication: true,
-          },
-          {
-            condition: 'لو فيه Hypotension',
-            action:
-              'Hydroxocobalamin: في الكبار 5 gm وريد خلال 15 دقيقة (يمكن تكرارها مرة أخرى بحد أقصى 10 gm).',
-            tone: 'danger',
-            isMedication: true,
-          },
-          {
-            condition: 'GIT (لو خلال ساعة)',
-            action:
-              'Gastric lavage + Activated charcoal (ممنوع الفحم في Cyanide حسب قواعد السموم العامة لو متعارض، يُراعى التقييم الإكلينيكي للسموم).',
-            tone: 'caution',
-          },
-        ],
       },
     ],
   },
@@ -5436,23 +4230,24 @@ const CO_CYANIDE_POISONING_AR: EmergencyStructuredGuide = {
         stepNumber: 1,
         title: 'Call Senior, 2 Cannulas & Recovery Position',
         items: [
-          'استدعي النائب، ركّب 2 IV Cannulas، نيم العيان Recovery position، وابدأ Skin decontamination في الـ Cyanide.',
+          'استدعي النائب، ركّب 2 IV Cannulas، نيم العيان Recovery position، وفي الـ Cyanide شيل كل الملابس واغسل جسمه بالمية.',
         ],
       },
       {
         stepNumber: 2,
-        title: 'Oxygen & Fluids',
+        title: 'Oxygen, Nebulizers & Fluids',
         isMedication: true,
         items: [
-          'ادي High flow / 100% oxygen (بـ Tight fitting mask في الـ CO)، والجلسات، و 1–2 L Normal saline كبار (20 ml/kg أطفال).',
+          'ادي High flow / 100% oxygen (بـ Tight fitting mask في الـ CO) + جلسة (1 ml Farcolin أو Atrovent + 2 ml saline) وجلسة (1 ml Pulmicort + 2 ml saline) + 1–2 L Normal saline كبار (20 ml/kg أطفال).',
         ],
       },
       {
         stepNumber: 3,
-        title: 'Antidote & Labs',
+        title: 'Cyanide Antidote & Labs',
         isMedication: true,
         items: [
-          'في الـ Cyanide الشديد ابدأ Sodium nitrate 3% (و Hydroxocobalamin عند الهبوط)، واطلب ECG, ABG, RBS, و COHb (في الـ CO).',
+          'في الـ Cyanide (Moderate / Severe): ادي Sodium nitrate 3% وريد ببطء خلال 20 دقيقة (كبار 10 ml | أطفال 0.2 ml/kg)، ولو فيه Hypotension ادي Hydroxocobalamin (كبار 5 gm وريد خلال 15 دقيقة وتُكرر بحد أقصى 10 gm).',
+          'اسحب ECG, ABG, RBS, و COHb level (في الـ CO)، ولو بلع Cyanide خلال ساعة يمكن عمل Gastric lavage.',
         ],
       },
     ],
@@ -5497,20 +4292,16 @@ const BOTULISM_POISONING_AR: EmergencyStructuredGuide = {
         tone: 'danger',
       },
     ],
-  },
-  branching: {
-    heading: 'لو لقيت إيه ← تعمل إيه؟',
     branches: [
       {
-        condition: 'Respiration',
-        action:
-          'نيم العيان في Recovery position + Oxygen by mask + متابعة النفس كويس (خطر Respiratory failure واحتياج Ventilator).',
+        condition: 'اختفاء الـ Gag reflex أو وجود Dysphagia',
+        action: 'ممنوع أي أكل أو شرب بالفم (NPO) لتجنب الـ Aspiration.',
         tone: 'danger',
       },
       {
-        condition: 'Circulation',
-        action: '1–2 L Normal saline في الكبار (20 ml/kg في الأطفال).',
-        isMedication: true,
+        condition: 'ضعف التنفس أو تزايد الشلل العضلي',
+        action: 'خطر Respiratory failure فوري — جهّز لـ Intubation و Ventilator في الـ ICU.',
+        tone: 'danger',
       },
     ],
   },
@@ -5571,52 +4362,16 @@ const PETROL_PARAFFIN_POISONING_AR: EmergencyStructuredGuide = {
         tone: 'danger',
       },
     ],
-  },
-  branching: {
-    heading: 'لو لقيت إيه ← تعمل إيه؟',
     branches: [
       {
         condition: 'ممنوعات خطيرة',
         action:
-          'ممنوع تخلي الطفل يرجع (No emesis) وممنوع تعمل غسيل معدة (No gastric lavage) أو تدي فحم نشط (No activated charcoal) — خطر Aspiration و Chemical pneumonitis.',
+          'ممنوع الترجيع (No emesis) وممنوع Gastric lavage أو Activated charcoal — خطر Aspiration و Chemical pneumonitis.',
         tone: 'danger',
       },
       {
-        condition: 'Decontamination & Skin',
-        action: 'تطهير فوري للجلد أو العين:',
-        subBranches: [
-          {
-            condition: 'على الجلد أو الملابس',
-            action: 'يخلع فوراً أي ملابس عليها بنزين أو جاز ويغسل جسمه وحول الفم بالمية والصابون.',
-          },
-          {
-            condition: 'لو المادة جت في العين',
-            action: 'حط قطرة Benox واعمل Irrigation بمحلول ملح.',
-            isMedication: true,
-          },
-        ],
-      },
-      {
-        condition: 'Respiration',
-        action:
-          'نيمه Recovery position + Oxygen by mask + جلسة 1 ml Farcolin أو Atrovent + 2 ml saline + جلسة 1 ml Pulmicort + 2 ml saline ← لو النفس ما تحسنش ادي Solucortef vial عضل أو وريد ببطء.',
-        isMedication: true,
-      },
-      {
-        condition: 'GIT',
-        action:
-          'كوب لبن أو زبادي بارد + Lactulose syrup (معلقتين مرة واحدة) + Antodine amp عضل أو وريد ببطء + Zofran أو Danset 4 mg amp عضل.',
-        isMedication: true,
-      },
-      {
-        condition: 'Circulation',
-        action: '1–2 L Normal saline في الكبار (20 ml/kg في الأطفال).',
-        isMedication: true,
-      },
-      {
-        condition: 'Observation',
-        action:
-          'ملاحظة 6 ساعات ← لو الـ Chest X-ray كويسة ممكن يروح وتنبه الأهل يرجعوا فوراً لو ظهرت أي أعراض.',
+        condition: 'ملاحظة 6 ساعات + Chest X-ray',
+        action: 'لو الـ Chest X-ray سليمة يخرج مع تنبيه الأهل يرجعوا فوراً لو ظهرت أي أعراض.',
       },
     ],
   },
@@ -5627,7 +4382,7 @@ const PETROL_PARAFFIN_POISONING_AR: EmergencyStructuredGuide = {
         stepNumber: 1,
         title: 'Call Senior, Cannula & Decontamination',
         items: [
-          'استدعي النائب، ركّب IV Cannula، اخلع الملابس الملوثة واغسل الجلد وحول الفم بالمية والصابون (و Benox + Saline irrigation لو على العين).',
+          'استدعي النائب، ركّب IV Cannula، اخلع أي ملابس عليها بنزين أو جاز واغسل الجلد وحول الفم بالمية والصابون (ولو على العين ← Benox + Saline irrigation).',
         ],
       },
       {
@@ -5635,7 +4390,7 @@ const PETROL_PARAFFIN_POISONING_AR: EmergencyStructuredGuide = {
         title: 'Recovery Position, Oxygen & Nebulizers',
         isMedication: true,
         items: [
-          'نيم العيان Recovery position، حط Oxygen by mask، وادي جلسات Farcolin/Atrovent و Pulmicort (و Solucortef لو النفس متحسنش).',
+          'نيم العيان Recovery position + Oxygen by mask + جلسة 1 ml Farcolin أو Atrovent + 2 ml saline + جلسة 1 ml Pulmicort + 2 ml saline (ولو النفس متحسنش ← Solucortef vial IM/IV).',
         ],
       },
       {
@@ -5643,7 +4398,8 @@ const PETROL_PARAFFIN_POISONING_AR: EmergencyStructuredGuide = {
         title: 'GIT & Circulation Support',
         isMedication: true,
         items: [
-          'كوب لبن أو زبادي بارد + Lactulose + Antodine + Zofran/Danset (ممنوع الترجيع أو الغسيل أو الفحم) + محاليل حسب السن.',
+          'كوب لبن أو زبادي بارد + Lactulose syrup (معلقتين مرة واحدة) + Antodine amp IM/IV + Zofran أو Danset 4 mg amp IM.',
+          'محاليل: 1–2 L Normal saline في الكبار (20 ml/kg في الأطفال).',
         ],
       },
       {
@@ -5683,36 +4439,12 @@ const ZINC_PHOSPHIDE_POISONING_AR: EmergencyStructuredGuide = {
         tone: 'danger',
       },
     ],
-  },
-  branching: {
-    heading: 'لو لقيت إيه ← تعمل إيه؟',
     branches: [
       {
         condition: 'ممنوعات خطيرة جداً في حبوب الغلة',
-        action: 'التزم بها تماماً:',
-        tone: 'danger',
-        subBranches: [
-          {
-            action: '**ممنوع** تعمل غسيل معدة (No gastric lavage).',
-            tone: 'danger',
-          },
-          {
-            action:
-              '**ممنوع** العيان يشرب مية (No water — لأن المية بتزود إطلاق غاز الـ Phosphine السام).',
-            tone: 'danger',
-          },
-        ],
-      },
-      {
-        condition: 'GIT support',
         action:
-          'ادي Coconut oil أو Liquid paraffin (من 25 إلى 50 مل / 25–50 جم أو زجاجات حسب المرجع الدوائي بالبلع أو بالـ Ryle tube).',
-        isMedication: true,
-      },
-      {
-        condition: 'Respiration & Circulation',
-        action: 'نيمه Recovery position + Oxygen by mask + 1–2 L Normal saline في الكبار (20 ml/kg في الأطفال).',
-        isMedication: true,
+          '**ممنوع تماماً** شرب المية (No water) أو عمل غسيل معدة مائي (No gastric lavage) — المية بتتفاعل وتزود إطلاق غاز الـ Phosphine القاتل.',
+        tone: 'danger',
       },
     ],
   },
@@ -5734,7 +4466,7 @@ const ZINC_PHOSPHIDE_POISONING_AR: EmergencyStructuredGuide = {
         title: 'GIT & Circulation Support',
         isMedication: true,
         items: [
-          'ممنوع غسيل المعدة وممنوع شرب المية، وادي Coconut oil أو Liquid paraffin + محاليل (1–2 L Normal saline كبار | 20 ml/kg أطفال).',
+          'ادي Coconut oil أو Liquid paraffin (25–50 ml بالبلع أو بالـ Ryle tube) + محاليل (1–2 L Normal saline كبار | 20 ml/kg أطفال).',
         ],
       },
     ],
@@ -5777,52 +4509,21 @@ const ASPIRIN_TOXICITY_AR: EmergencyStructuredGuide = {
         tone: 'danger',
       },
     ],
-  },
-  branching: {
-    heading: 'لو لقيت إيه ← تعمل إيه؟',
     branches: [
       {
         condition: 'حسب الشدة ومستوى الـ Plasma salicylate',
-        action: 'حدّد خطة العلاج حسب مستوى التسمم:',
+        action: 'حدّد الحالات البسيطة الفموية مقابل دواعي الغسيل الكلوي الطارئ:',
         subBranches: [
           {
             condition: 'Mild (Child < 350 mg/L | Adult < 450 mg/L)',
             action: 'زيادة السوائل عن طريق الفم (Oral fluids) فقط.',
           },
           {
-            condition: 'Moderate (Child > 350 mg/L | Adult > 450 mg/L)',
-            action: 'IV fluids + Sodium bicarbonate.',
-            isMedication: true,
-          },
-          {
-            condition: 'Severe (Plasma level > 350 mg/L أو CNS features أو Acidosis)',
-            action: 'IV fluids + Sodium bicarbonate + تحويل للغسيل الكلوي (Refer for hemodialysis).',
+            condition: 'Severe (Plasma level > 350 mg/L مع CNS features أو Acidosis)',
+            action: 'تحويل فوري للغسيل الكلوي (Refer for hemodialysis).',
             tone: 'danger',
-            isMedication: true,
           },
         ],
-      },
-      {
-        condition: 'Gastric lavage & Activated charcoal',
-        action: 'قيّم التخلص الهضمي حسب الجرعة والوقت:',
-        subBranches: [
-          {
-            condition: 'غسيل معدة',
-            action: 'لو بلع أكتر من 500 mg/kg خلال ساعة.',
-          },
-          {
-            condition: 'فحم نشط (Activated charcoal)',
-            action:
-              'لو أخد 2 gm أسبرين في الأطفال ← 25 gm | لو أخد 4.5 gm أسبرين في الكبار ← 50 gm (أو 50 gm كبار | 1 gm/kg أطفال).',
-            isMedication: true,
-          },
-        ],
-      },
-      {
-        condition: 'حماية المعدة و Sodium bicarbonate',
-        action:
-          'ادي Controloc vial أو Antodine amp، ولتجنب/علاج Metabolic acidosis: Sodium bicarbonate (Bolus: 1–2 mEq/kg أو Infusion: 100–150 mEq/kg + 1000 ml Glucose 5% حسب التوجيه السريري).',
-        isMedication: true,
       },
     ],
   },
@@ -5847,7 +4548,8 @@ const ASPIRIN_TOXICITY_AR: EmergencyStructuredGuide = {
         title: 'GIT, Gastric Protection & Bicarbonate',
         isMedication: true,
         items: [
-          'قيّم Gastric lavage / Activated charcoal حسب الجرعة والوقت، وادي Controloc أو Antodine + Sodium bicarbonate حسب الشدة.',
+          'Gastric lavage (لو بلع > 500 mg/kg خلال ساعة) + Activated charcoal (أطفال 25 gm لو أخد 2 gm أو 1 gm/kg | كبار 50 gm لو أخد 4.5 gm).',
+          'ادي Controloc vial أو Antodine amp + Sodium bicarbonate (Bolus: 1–2 mEq/kg أو Infusion: 100–150 mEq في 1000 ml Glucose 5% حسب الشدة).',
         ],
       },
       {
@@ -5896,48 +4598,20 @@ const PARACETAMOL_TOXICITY_AR: EmergencyStructuredGuide = {
         action:
           'استدعي النائب، ركّب 2 cannulas، وابدأ التحاليل والـ Antidote (N-acetylcysteine — بيكون فعّال جداً لو اتاخد خلال 8 ساعات).',
         tone: 'danger',
-        isMedication: true,
       },
     ],
-  },
-  branching: {
-    heading: 'لو لقيت إيه ← تعمل إيه؟',
     branches: [
       {
-        condition: 'Gastric lavage & Activated charcoal',
-        action: 'عمل غسيل معدة + فحم نشط (Activated charcoal لو الجرعة أكتر من 12 gm).',
-        isMedication: true,
+        condition:
+          'حصلت أعراض حساسية أثناء الـ IV N-acetylcysteine (أول ساعة: Itching, Bronchospasm, Angioedema)',
+        action:
+          'ادي Avil amp وريد ببطء خلال دقيقة، ولا توقف البروتوكول إلا حسب تقييم النائب.',
+        tone: 'caution',
       },
       {
-        condition: 'Specific Antidote (N-acetylcysteine — فعّال جداً خلال 8 ساعات)',
-        action: 'ابدأ البروتوكول الوريدي أو البدائل الفموية حسب المتاح:',
-        tone: 'danger',
-        isMedication: true,
-        subBranches: [
-          {
-            condition: 'IV infusion',
-            action:
-              'الأول 150 mg/kg على 200 ml Glucose 5% وريد ببطء خلال 15–60 دقيقة ← ثم 50 mg/kg على 500 ml Glucose 5% وريد ببطء خلال 4 ساعات ← ثم 100 mg/kg على 1000 ml Glucose 5% وريد ببطء خلال 16 ساعة.',
-            isMedication: true,
-          },
-          {
-            condition: 'تحذير أثناء الـ IV',
-            action:
-              'ممكن يعمل Side effects خصوصاً في أول ساعة (Itching, Bronchospasm, Nausea, Angioedema) — لو حصلت ادي Avil amp وريد ببطء خلال دقيقة (ولا توقف البروتوكول إلا حسب تقييم النائب).',
-            tone: 'caution',
-            isMedication: true,
-          },
-          {
-            condition: 'لو الأمبولات مش موجودة (Oral NAC أكياس 600 mg في مية أو عصير)',
-            action: '140 mg/kg جرعة أولى ← ثم 70 mg/kg كل 4 ساعات (حتى 17 جرعة).',
-            isMedication: true,
-          },
-          {
-            condition: 'بديل آخر',
-            action: 'Methionine (2.5 gm كل 4 ساعات).',
-            isMedication: true,
-          },
-        ],
+        condition: 'توقيت سحب Paracetamol level',
+        action: 'ممنوع الاعتماد على عينة مسحوبة قبل مرور 4 ساعات على الأقل من البلع.',
+        tone: 'caution',
       },
     ],
   },
@@ -5957,10 +4631,11 @@ const PARACETAMOL_TOXICITY_AR: EmergencyStructuredGuide = {
       },
       {
         stepNumber: 3,
-        title: 'N-Acetylcysteine Antidote',
+        title: 'N-Acetylcysteine Antidote (فعّال جداً خلال 8 ساعات)',
         isMedication: true,
         items: [
-          'ابدأ N-acetylcysteine بالجرعات الموضحة فوق (أو الأكياس الفموية / Methionine لو الأمبولات غير متاحة)، مع تجهيز Avil amp لأي Allergic/anaphylactoid أعراض.',
+          'IV infusion: الأول 150 mg/kg على 200 ml Glucose 5% خلال 15–60 دقيقة ← ثم 50 mg/kg على 500 ml Glucose 5% خلال 4 ساعات ← ثم 100 mg/kg على 1000 ml Glucose 5% خلال 16 ساعة.',
+          'بديل فموي (لو الأمبولات غير متاحة — Oral NAC أكياس 600 mg في مية/عصير): 140 mg/kg جرعة أولى ثم 70 mg/kg كل 4 ساعات (حتى 17 جرعة)؛ أو Methionine 2.5 gm كل 4 ساعات.',
         ],
       },
       {
@@ -6005,46 +4680,14 @@ const PRIMPERAN_TOXICITY_AR: EmergencyStructuredGuide = {
         action:
           'استدعي النائب أو حوّل لأقرب مستشفى، ركّب IV Cannula، نيم العيان Recovery position مع Oxygen، وادي Akineton فوراً.',
         tone: 'danger',
-        isMedication: true,
       },
     ],
-  },
-  branching: {
-    heading: 'لو لقيت إيه ← تعمل إيه؟',
     branches: [
       {
-        condition:
-          'جرعة Akineton amp (5 mg/1 ml) (عضل أو وريد ببطء، أو على 50 سم محلول وريد ببطء خلال 20 دقيقة — وتُكرر بعد 30 دقيقة لو متحسنش)',
-        action: 'حدّد الجرعة حسب السن:',
-        isMedication: true,
-        subBranches: [
-          {
-            condition: 'أقل من سنة (< 1 year)',
-            action: '1 mg (شرطتين بالسرنجة العادية أو 20 وحدة بسرنجة الأنسولين).',
-            isMedication: true,
-          },
-          {
-            condition: 'أقل من 6 سنين (< 6 years)',
-            action: '2 mg (4 شرط بالسرنجة العادية أو 40 وحدة بسرنجة الأنسولين).',
-            isMedication: true,
-          },
-          {
-            condition: 'أقل من 10 سنين (< 10 years)',
-            action: '3 mg (6 شرط بالسرنجة العادية أو 60 وحدة بسرنجة الأنسولين).',
-            isMedication: true,
-          },
-        ],
-      },
-      {
-        condition: 'بدائل فموية (Oral)',
+        condition: 'طفل فايق بـ Locked jaw / Torticollis / Staring بعد حقنة ترجيع',
         action:
-          'أقراص Akineton (2 mg) (تدوّب قرص في كوب مية وتدي الطفل حسب الجرعة) أو Phenergan syrup (0.5 ml/kg مرة واحدة يومياً).',
-        isMedication: true,
-      },
-      {
-        condition: 'Circulation',
-        action: '1–2 L Normal saline في الكبار (20 ml/kg في الأطفال).',
-        isMedication: true,
+          'متشخصهاش صرع أو التهاب سحائي بالخطأ؛ اسأل فوراً عن إعطاء Primperan (Metoclopramide).',
+        tone: 'caution',
       },
     ],
   },
@@ -6058,10 +4701,11 @@ const PRIMPERAN_TOXICITY_AR: EmergencyStructuredGuide = {
       },
       {
         stepNumber: 2,
-        title: 'Oxygen & Akineton',
+        title: 'Oxygen & Akineton Antidote',
         isMedication: true,
         items: [
-          'حط العيان على Oxygen by mask وادي Akineton amp بالجرعة المناسبة للسن (وتُكرر بعد 30 دقيقة لو لسه فيه أعراض).',
+          'حطه على Oxygen by mask وادي Akineton amp (5 mg/1 ml عضل أو وريد ببطء أو على 50 سم محلول خلال 20 دقيقة، وتُكرر بعد 30 دقيقة لو متحسنش): < 1 year: 1 mg (20 وحدة أنسولين) | < 6 years: 2 mg (40 وحدة) | < 10 years: 3 mg (60 وحدة).',
+          'بدائل فموية (Oral): أقراص Akineton 2 mg مذابة في مية حسب الجرعة، أو Phenergan syrup (0.5 ml/kg مرة يومياً).',
         ],
       },
       {
@@ -6105,61 +4749,23 @@ const SNAKE_BITE_AR: EmergencyStructuredGuide = {
         tone: 'danger',
       },
     ],
-  },
-  branching: {
-    heading: 'لو لقيت إيه ← تعمل إيه؟',
     branches: [
       {
-        condition: 'إسعافات أولية وتثبيت',
+        condition: 'دواعي Antivenom (بعد اختبار الحساسية)',
         action:
-          'يربط فوق المكان اللي اتعض فيه، ويُثبّت الطرف/المكان المصاب، وتُغسل المنطقة كويس بـ Betadine و Normal saline، وادي Tetanus toxoid بعد عمل اختبار الحساسية.',
-        isMedication: true,
-      },
-      {
-        condition: 'امتى تدي Antivenom؟ (بعد عمل اختبار الحساسية)',
-        action:
-          'Progressive swelling أو Significant limb swelling، أو Coagulopathy أو Hypotension، أو WBC > 20 × 10^9/L، أو ECG changes / Elevated cardiac enzymes / Metabolic acidosis:',
+          'Progressive / Significant limb swelling، Coagulopathy، Hypotension، WBC > 20 × 10^9/L، ECG changes / Elevated cardiac enzymes، أو Metabolic acidosis ← ابدأ Antivenom فوراً.',
         tone: 'danger',
-        subBranches: [
-          {
-            condition: 'الجرعة والطريقة',
-            action:
-              '4–6 vials كـ Initial control مخففة على 250 ml Normal saline وريد ببطء خلال ساعة (وتُكرر مرة أخرى لو متحسنش).',
-            tone: 'danger',
-            isMedication: true,
-          },
-        ],
       },
       {
-        condition: 'لو حصلت حساسية (Allergy)',
+        condition: 'حصلت Allergy من الـ Antivenom',
         action:
-          'ادي Solucortef amp عضل أو وريد ببطء + Avil amp عضل أو وريد ببطء، وخلي Adrenaline 1:1000 جاهز جنبك.',
+          'ادي Solucortef amp + Avil amp عضل أو وريد ببطء، وخلي Adrenaline 1:1000 جاهز جنبك.',
         tone: 'caution',
-        isMedication: true,
       },
       {
-        condition: 'لو فيه نزيف (Bleeding)',
-        action: 'لازم تدي Fresh Frozen Plasma (FFP).',
+        condition: 'فيه نزيف (Bleeding / Coagulopathy)',
+        action: 'ادي Fresh Frozen Plasma (FFP).',
         tone: 'danger',
-      },
-      {
-        condition: 'Symptomatic & Support',
-        action: 'ابدأ المسكن ومضاد الترجيع والمحاليل ودعم التنفس:',
-        isMedication: true,
-        subBranches: [
-          {
-            condition: 'مسكن وترجيع',
-            action:
-              'Voltaren أو Adolor amp عضل أو وريد ببطء + Primperan أو Zofran amp عضل أو وريد ببطء.',
-            isMedication: true,
-          },
-          {
-            condition: 'محاليل وتنفس',
-            action:
-              '1–2 L Normal saline في الكبار (20 ml/kg في الأطفال) + Recovery position + Oxygen by mask + جلسات 1 ml Farcolin أو Atrovent + 2 ml saline وجلسة 1 ml Pulmicort + 2 ml saline.',
-            isMedication: true,
-          },
-        ],
       },
     ],
   },
@@ -6169,14 +4775,17 @@ const SNAKE_BITE_AR: EmergencyStructuredGuide = {
       {
         stepNumber: 1,
         title: 'Call Senior, 2 Cannulas & Immobilization',
-        items: ['استدعي النائب أو حوّل لأقرب مركز سموم فوراً، ركّب 2 IV Cannulas، وثبّت مكان العضة.'],
+        items: [
+          'استدعي النائب أو حوّل لأقرب مركز سموم فوراً، ركّب 2 IV Cannulas، اربط فوق مكان العضة وثبّت الطرف المصاب.',
+        ],
       },
       {
         stepNumber: 2,
         title: 'Wound Care, Tetanus & Symptomatic Drugs',
         isMedication: true,
         items: [
-          'طهّر بـ Betadine و Normal saline، ادي Tetanus toxoid بعد اختبار الحساسية، وادي المسكن (Voltaren / Adolor) ومضاد الترجيع (Primperan / Zofran).',
+          'طهّر المنطقة كويس بـ Betadine و Normal saline، وادي Tetanus toxoid بعد عمل اختبار الحساسية.',
+          'Voltaren أو Adolor amp عضل أو وريد ببطء + Primperan أو Zofran amp عضل أو وريد ببطء.',
         ],
       },
       {
@@ -6184,13 +4793,16 @@ const SNAKE_BITE_AR: EmergencyStructuredGuide = {
         title: 'Antivenom (إذا انطبقت الدواعي)',
         isMedication: true,
         items: [
-          'اعمل اختبار الحساسية الأول، ثم ادي 4–6 vials على 250 ml Normal saline وريد ببطء خلال ساعة (وجهّز Solucortef / Avil / Adrenaline لأي حساسية، و FFP لو فيه نزيف).',
+          'بعد اختبار الحساسية: 4–6 vials كـ Initial control مخففة على 250 ml Normal saline وريد ببطء خلال ساعة (تُكرر مرة أخرى لو متحسنش).',
         ],
       },
       {
         stepNumber: 4,
         title: 'Respiration & Circulation Support',
-        items: ['Recovery position + Oxygen والجلسات + محاليل حسب السن مع متابعة التحاليل.'],
+        isMedication: true,
+        items: [
+          '1–2 L Normal saline في الكبار (20 ml/kg في الأطفال) + Recovery position + Oxygen by mask + جلسات 1 ml Farcolin أو Atrovent + 2 ml saline وجلسة 1 ml Pulmicort + 2 ml saline.',
+        ],
       },
     ],
   },
@@ -6230,61 +4842,24 @@ const WOUND_MANAGEMENT_SUTURING_AR: EmergencyStructuredGuide = {
           'افحص الـ Pulse والـ Sensation قبل التخدير، نظّف الجرح، وخدّر بحذر (Test aspiration + Slow injection).',
       },
     ],
-  },
-  branching: {
-    heading: 'لو لقيت إيه ← تعمل إيه؟',
     branches: [
       {
-        condition: 'توقيت الخياطة',
+        condition: 'جروح لا تُخاط أولياً في الاستقبال',
         action:
-          'أقل من 24 ساعة (< 24 h) و Not contaminated ← Primary suture | أكتر من 24 ساعة (> 24 h) و Contaminated ← غيار ومضاد حيوي ثم Delayed primary suture (إلا الوجه وفروة الراس لو نظيف يمكن خياطته في أي وقت).',
-        subBranches: [
-          {
-            condition: 'جروح لا تُخاط في الاستقبال',
-            action:
-              'طعنات الجذع أو الرقبة (Stab wound to trunk/neck)، جروح مع إصابة وتر أو مفصل أو أوعية/أعصاب، فقدان جلد (Skin loss)، تلوث شديد، أو جرح عدى عليه أكتر من 12 ساعة (ما عدا جروح الوجه النظيفة).',
-            tone: 'danger',
-          },
-        ],
+          'طعنات الجذع أو الرقبة (Stab wound to trunk/neck)، إصابة وتر أو مفصل أو أوعية/أعصاب، فقدان جلد، تلوث شديد، أو جرح عدى عليه > 12–24 h (عدا جروح الوجه وفروة الراس النظيفة).',
+        tone: 'danger',
       },
       {
-        condition: 'التخدير الموضعي (Local anesthesia)',
+        condition: 'تحذير Epinephrine 1:10000 (كربول أخضر)',
         action:
-          'Lidocaine 2% vial (الأشهر: يبدأ خلال 2–5 دقايق ويستمر 1–2 ساعة، أقصى جرعة في الكبار 15 ml؛ أو Mepecaine كربول أحمر أقصى جرعة 40 ml، أو Marcaine 0.25/0.5% أقصى جرعة 30–60 ml).',
-        isMedication: true,
-        subBranches: [
-          {
-            condition: 'تحذير Epinephrine 1:10000 (كربول أخضر)',
-            action:
-              'ممنوع نهائياً في الأصابع (Fingers & toes)، الـ Penis، أو Peripheral vascular diseases — وادخل من جوه حافة الجرح واسحب السرنجة للتأكد من عدم وجود دم (No intravascular injection)، ووقّف فوراً لو حصل تنميل حول الفم أو رفرفة (Toxicity).',
-            tone: 'danger',
-            isMedication: true,
-          },
-          {
-            condition: 'في الأصابع (Ring block)',
-            action:
-              'حقنتين على جانبي الـ Dorsal web space في الأصابع (أو 3 حقن في الإبهام والصباع الكبير للرجل).',
-          },
-        ],
+          'ممنوع نهائياً في الأصابع (Fingers & toes)، الـ Penis، أو Peripheral vascular diseases — ووقّف الحقن فوراً لو حصل تنميل حول الفم أو رفرفة (Toxicity).',
+        tone: 'danger',
       },
       {
-        condition: 'التطهير والـ Debridement',
+        condition: 'أثناء قفل الجرح',
         action:
-          'الترتيب: Normal saline ← Betadine (دقيقتين) ← Normal saline (لتجنب Irritation و Discoloration) — ويُفضل عدم استخدام Hydrogen peroxide خصوصاً في الوجه.',
-        isMedication: true,
-        subBranches: [
-          {
-            condition: 'لو في نزيف',
-            action:
-              'Direct compression + Elevation لمدة دقيقة، أو Epinephrine (في غير الأصابع)، أو ربط Subcutaneous bleeder بـ Vicryl 6/0، أو Cuff tourniquet فوق الـ SBP لمدة 20–30 دقيقة (بحد أقصى 15–30 دقيقة حسب التقييم) — **وأوعى تقفل الجرح وفيه نزيف نشط أو Hematoma**.',
-            tone: 'caution',
-          },
-        ],
-      },
-      {
-        condition: 'مقاسات الخيوط ومواعيد فك الغرز',
-        action:
-          'Scalp: Prolene 2/0 (تفك بعد 7 أيام) | Face: Prolene 5/0 or 6/0 (تفك بعد 5 أيام) | Trunk / Extremities: Prolene 3/0 or 4/0 (تفك بعد 10 أيام) | Hand: Prolene 5/0 (تفك بعد 10 أيام) | Lips / Mouth / Tongue: Vicryl 6/0 أو 5/0 (تفك بعد 5 أيام).',
+          '**أوعى تقفل الجرح وفيه نزيف نشط أو Hematoma**، ويُفضل عدم استخدام Hydrogen peroxide خصوصاً في الوجه.',
+        tone: 'danger',
       },
     ],
   },
@@ -6295,7 +4870,7 @@ const WOUND_MANAGEMENT_SUTURING_AR: EmergencyStructuredGuide = {
         stepNumber: 1,
         title: 'Neurovascular Check & Wound Assessment',
         items: [
-          'افحص الـ Pulse والـ Sensation قبل التخدير، وحدد عمق الجرح ومناسبته للخياطة في الاستقبال.',
+          'افحص الـ Pulse والـ Sensation قبل التخدير، وحدد عمق الجرح وتوقيته (< 24 h نظيف: Primary suture | > 24 h ملوث: غيار ومضاد حيوي ثم Delayed primary suture).',
         ],
       },
       {
@@ -6303,21 +4878,23 @@ const WOUND_MANAGEMENT_SUTURING_AR: EmergencyStructuredGuide = {
         title: 'Local Anesthesia',
         isMedication: true,
         items: [
-          'طهّر الجلد، احقن Lidocaine 2% ببطء من داخل حافة الجرح بعد سحب السرنجة للتأكد من عدم دخول وعاء دموي (أو Ring block للأصابع بدون Epinephrine).',
+          'احقن من داخل حافة الجرح بعد سحب السرنجة (No intravascular injection): Lidocaine 2% vial (أقصى جرعة كبار 15 ml) أو Mepecaine كربول أحمر (أقصى 40 ml) أو Marcaine 0.25/0.5% (أقصى 30–60 ml)؛ وفي الأصابع اعمل Ring block على جانبي الـ Dorsal web space بدون Epinephrine.',
         ],
       },
       {
         stepNumber: 3,
         title: 'Cleaning, Hemostasis & Debridement',
+        isMedication: true,
         items: [
-          'شيل أي جسم غريب ظاهر، اعمل Saline -> Betadine -> Saline (High pressure للجروح الملوثة و Low pressure للوجه/الجفن)، وأوقف النزيف تماماً.',
+          'شيل أي جسم غريب ظاهر، وطهّر بالترتيب: Normal saline ← Betadine (دقيقتين) ← Normal saline، وأوقف النزيف بـ Direct compression + Elevation أو ربط الـ Subcutaneous bleeder بـ Vicryl 6/0.',
         ],
       },
       {
         stepNumber: 4,
         title: 'Suturing & Dressing',
+        isMedication: true,
         items: [
-          'خيّط بالنوع والمقاس المناسب للعضو (مثل Simple interrupted أو Vertical/Horizontal mattress أو Steri-strip للجروح السطحية)، وغطّي بـ Betadine / Fucidin + شاش + بلاستر (أو رباط ضاغط لو فيه تورم).',
+          'خيّط بالمقاس المناسب: Scalp: Prolene 2/0 (تفك 7d) | Face: Prolene 5/0–6/0 (تفك 5d) | Trunk / Extremities: Prolene 3/0–4/0 (تفك 10d) | Hand: Prolene 5/0 (تفك 10d) | Lips / Mouth / Tongue: Vicryl 5/0–6/0 (تفك 5d)، وغطّي بـ Betadine / Fucidin + شاش وبلاستر.',
         ],
       },
     ],
@@ -6353,72 +4930,23 @@ const TETANUS_BITE_WOUNDS_AR: EmergencyStructuredGuide = {
     heading: 'امتى تبدأ شغل فوراً؟',
     bullets: [
       {
-        condition: 'في جروح التيتانوس أو العضّات',
+        condition: 'في جروح التيتانوس أو العضّات (Bite wounds)',
         action:
-          'نظّف الجرح فوراً، اسأل عن الحساسية من مصل التيتانوس واعمل Intradermal test (0.1 ml = 10 وحدات في الـ Forearm وانتظر 15–30 دقيقة)، وابدأ Tetanus prophylaxis و Rabies (في عضات الحيوانات) حسب الحالة.',
+          'نظّف الجرح فوراً، اسأل عن الحساسية من مصل التيتانوس واعمل Intradermal test قبل إعطاء أي مصل، وابدأ بروتوكول Tetanus و Rabies حسب الحالة.',
         tone: 'caution',
       },
     ],
-  },
-  branching: {
-    heading: 'لو لقيت إيه ← تعمل إيه؟',
     branches: [
       {
-        condition: 'بروتوكول التيتانوس حسب سجل التطعيم',
-        action: 'طبّق الجرعة المناسبة بعد اختبار الحساسية:',
-        isMedication: true,
-        subBranches: [
-          {
-            condition: 'مكتمل التطعيم (5 doses: جرعة 6 شهور + Booster عند 4 سنين و14 سنة)',
-            action:
-              'لا يحتاج Vaccine؛ يأخد Tetanus immunoglobulin 250–500 IU IM فقط لو High-risk wound.',
-            isMedication: true,
-          },
-          {
-            condition: 'أكمل الجرعات الأساسية بدون Booster',
-            action:
-              'يأخد Booster tetanus toxoid IM (بعد اختبار الحساسية) + Tetanus immunoglobulin 250–500 IU IM لو High-risk wound.',
-            isMedication: true,
-          },
-          {
-            condition: 'غير مطعّم (Not immunized) — Low-risk wound',
-            action: 'Tetanus toxoid عضل (بعد اختبار الحساسية) + جرعتين بينهم شهر لاحقاً.',
-            isMedication: true,
-          },
-          {
-            condition: 'غير مطعّم (Not immunized) — High-risk wound',
-            action:
-              'Tetanus toxoid عضل + Tetanus immunoglobulin 250 IU IM (بعد اختبار الحساسية) + جرعتين بينهم شهر لاحقاً.',
-            isMedication: true,
-          },
-          {
-            condition: 'اختبار الحساسية إيجابي (Redness, Itching, Induration)',
-            action:
-              'ممنوع إعطاء المصل، واكتب مضاد حيوي (Amoxicillin-clavulanate ± Metronidazole حسب الحالة).',
-            tone: 'danger',
-            isMedication: true,
-          },
-        ],
+        condition: 'اختبار حساسية التيتانوس إيجابي (Redness, Itching, Induration)',
+        action: '**ممنوع إعطاء المصل**؛ اعتمد على التطهير الجيد واكتب Amoxicillin-clavulanate ± Metronidazole.',
+        tone: 'danger',
       },
       {
-        condition: 'التعامل مع Animal bite',
+        condition: 'Animal bite (عضة حيوان)',
         action:
-          '**ممنوع خياطة الجرح** (Do not suture خصوصاً مع Comorbidities أو Immunodeficiency):',
+          '**ممنوع خياطة الجرح** (Do not suture خصوصاً في اليد أو مع السكر / Immunodeficiency).',
         tone: 'danger',
-        subBranches: [
-          {
-            condition: 'التطهير والغيار',
-            action:
-              'Saline ← Betadine ← Saline ← Hydrogen peroxide ← Saline + إزالة الأنسجة الميتة + Fucidin أو Bivetracin + Non-adherent dressing وغيار يومي.',
-            isMedication: true,
-          },
-          {
-            condition: 'التطعيم والمضاد الحيوي',
-            action:
-              'تطعيم Tetanus (بعد اختبار الحساسية) + Rabies vaccine عضل (5 جرعات في الأيام 0, 3, 7, 14, 28) + مضاد حيوي Amoxicillin-clavulanate لمدة 7 أيام ومتابعة بعد 24–48 ساعة.',
-            isMedication: true,
-          },
-        ],
       },
     ],
   },
@@ -6427,9 +4955,10 @@ const TETANUS_BITE_WOUNDS_AR: EmergencyStructuredGuide = {
     steps: [
       {
         stepNumber: 1,
-        title: 'Wound Irrigation & Assessment',
+        title: 'Wound Irrigation & Dressing',
+        isMedication: true,
         items: [
-          'نظّف الجرح جيداً بالمحاليل المطهرة، وقيّم خطورة التيتانوس أو Rabies ووجود أي دواعٍ للتحويل الفوري.',
+          'طهّر الجرح بالترتيب: Saline ← Betadine ← Saline ← Hydrogen peroxide ← Saline + إزالة الأنسجة الميتة + Fucidin أو Bivetracin + Non-adherent dressing وغيار يومي.',
         ],
       },
       {
@@ -6437,7 +4966,8 @@ const TETANUS_BITE_WOUNDS_AR: EmergencyStructuredGuide = {
         title: 'Tetanus Sensitivity Test & Prophylaxis',
         isMedication: true,
         items: [
-          'اسأل عن الحساسية واعمل Intradermal skin test (انتظر 15–30 دقيقة)، ثم طبّق بروتوكول Tetanus toxoid / Immunoglobulin المناسب.',
+          'اعمل Intradermal test (0.1 ml = 10 وحدات في الـ Forearm وانتظر 15–30 دقيقة).',
+          'مكتمل التطعيم (5 doses): لا يحتاج Vaccine، وادي Tetanus immunoglobulin (TIG) 250–500 IU IM فقط لو High-risk wound | غير مكتمل أو غير مطعّم: Tetanus toxoid IM (+ TIG 250–500 IU IM لو High-risk؛ وجرعتين بينهم شهر لاحقاً لغير المطعّم).',
         ],
       },
       {
@@ -6445,7 +4975,7 @@ const TETANUS_BITE_WOUNDS_AR: EmergencyStructuredGuide = {
         title: 'Bite Protocol & Follow-Up',
         isMedication: true,
         items: [
-          'في عضات الحيوانات: لا تخيّط الجرح، ابدأ Rabies vaccine (0, 3, 7, 14, 28)، واكتب العلاج المنزلي مع متابعة خلال 24–48 ساعة.',
+          'في عضات الحيوانات: لا تخيّط الجرح، ابدأ Rabies vaccine عضل (5 جرعات في الأيام 0, 3, 7, 14, 28)، واكتب Amoxicillin-clavulanate لمدة 7 أيام مع متابعة بعد 24–48 ساعة.',
         ],
       },
     ],
@@ -6484,30 +5014,16 @@ const ANKLE_SPRAIN_LIMB_TRAUMA_AR: EmergencyStructuredGuide = {
           'افحص الـ Pulse والـ Sensation واستبعد الـ Fracture بـ Plain X-ray، وابدأ المسكن ومضاد التورم والكمادات.',
       },
     ],
-  },
-  branching: {
-    heading: 'لو لقيت إيه ← تعمل إيه؟',
     branches: [
       {
-        action: 'اطلب Plain X-ray لاستبعاد وجود Fracture قبل اعتبارها Minor sprain بسيطة.',
+        condition: 'عدم القدرة على التحميل/المشي أو ألم عظمي مباشر على الـ Malleoli',
+        action: 'ممنوع اعتبارها Minor sprain قبل عمل Plain X-ray لاستبعاد Fracture.',
         tone: 'caution',
       },
       {
-        condition: 'لو الـ X-ray طبيعية (Normal X-ray) في Limb / Back trauma أو Minor ankle sprain',
-        action: 'ابدأ المسكن والتعليمات التحفظية الفورية:',
-        subBranches: [
-          {
-            condition: 'في الاستقبال',
-            action:
-              'مسكن (Voltaren أو Ketolac amp عضل وتُكرر عند اللزوم؛ أو Anti-Cox amp عضل لو مريض Peptic ulcer).',
-            isMedication: true,
-          },
-          {
-            condition: 'تعليمات فورية',
-            action:
-              'كمادات باردة لمدة ربع ساعة 3 مرات يومياً لمدة يومين، رباط ضاغط (Elastic bandage)، راحة ورفع الرجل/الطرف المصاب قدر الإمكان.',
-          },
-        ],
+        condition: 'غياب النبض الطرفي أو تنميل أو تورم مشدود بألم مبرح',
+        action: 'استبعد Compartment syndrome أو إصابة وعائية وحوّل عظام فوراً.',
+        tone: 'danger',
       },
     ],
   },
@@ -6524,7 +5040,7 @@ const ANKLE_SPRAIN_LIMB_TRAUMA_AR: EmergencyStructuredGuide = {
         title: 'Analgesic & Cold Measures',
         isMedication: true,
         items: [
-          'ادي مسكن عضل في الاستقبال (Voltaren أو Ketolac amp، أو Anti-Cox amp في مرضى قرحة المعدة)، وابدأ كمادات باردة.',
+          'ادي مسكن عضل في الاستقبال (Voltaren أو Ketolac amp وتُكرر عند اللزوم؛ أو Anti-Cox amp في مرضى Peptic ulcer)، وابدأ كمادات باردة لمدة 15 دقيقة 3 مرات يومياً لمدة يومين.',
         ],
       },
       {
@@ -6564,21 +5080,6 @@ const CONTUSION_HEMATOMA_AR: EmergencyStructuredGuide = {
       },
     ],
   },
-  branching: {
-    heading: 'لو لقيت إيه ← تعمل إيه؟',
-    branches: [
-      {
-        condition: 'في الـ Hematoma — لو التجمع الدموي كبير (Large in size)',
-        action:
-          'يحتاج Evacuation (سحب بإبرة واسعة Large-bore needle أو تفريغ جراحي حسب تقييم الجراحة) مع Antibiotic، Analgesic، و Antiedematous.',
-        tone: 'caution',
-      },
-      {
-        condition: 'في الـ Contusion',
-        action: 'راحة، كمادات باردة، مسكن ومضاد تورم موضعي وجهازي.',
-      },
-    ],
-  },
   actions: {
     heading: 'هنعمله إيه بالترتيب؟',
     steps: [
@@ -6590,7 +5091,9 @@ const CONTUSION_HEMATOMA_AR: EmergencyStructuredGuide = {
       {
         stepNumber: 2,
         title: 'Evacuation (لو Hematoma كبيرة)',
-        items: ['لو الـ Hematoma كبيرة استدعي الجراحة لعمل Evacuation (بإبرة واسعة أو جراحياً).'],
+        items: [
+          'لو الـ Hematoma كبيرة استدعي الجراحة لعمل Evacuation (بإبرة واسعة Large-bore needle أو جراحياً) مع تغطية بـ Antibiotic.',
+        ],
       },
       {
         stepNumber: 3,

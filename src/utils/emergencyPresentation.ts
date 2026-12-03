@@ -26,20 +26,17 @@ export interface EmergencyPresentationModel {
     heading: string;
     lead: string;
     branches: EmergencyBranchItem[];
-  };
-  actions: {
-    heading: string;
-    steps: EmergencyActionStep[];
-    notes: string[];
-  };
-  branching: {
-    heading: string;
     escalationsLabel: string;
     escalations: EmergencyBranchItem[];
     contraindicationsLabel: string;
     contraindications: EmergencyBranchItem[];
     redFlagsLabel: string;
     redFlags: EmergencyBranchItem[];
+  };
+  actions: {
+    heading: string;
+    steps: EmergencyActionStep[];
+    notes: string[];
   };
   workup: {
     heading: string;
@@ -108,6 +105,7 @@ const AR_CLINICAL_TERMS: Array<[RegExp, string]> = [
   [/سولوكورتيف/g, 'Solu-Cortef'],
   [/لازيكس/g, 'Lasix'],
   [/دينيترا/g, 'Dinitra'],
+  [/\bRF\b/g, 'Renal Failure'],
   [/كابوتين/g, 'Capoten'],
 ];
 
@@ -261,7 +259,9 @@ function parseConditionalBranch(rawText: string): EmergencyBranchItem {
   return { action: cleanActionPhrase(text) };
 }
 
-function parseTriggerSection(rawDef: string): EmergencyPresentationModel['trigger'] {
+function parseTriggerSection(
+  rawDef: string
+): Pick<EmergencyPresentationModel['trigger'], 'heading' | 'lead' | 'branches'> {
   const heading = 'امتى تبدأ شغل فوراً؟';
   const formatted = formatNarrativeText(rawDef);
   if (!formatted) {
@@ -507,20 +507,19 @@ export function buildEmergencyPresentation(
 
   return {
     arrow,
-    trigger,
-    actions: {
-      heading: 'هنعمله إيه بالترتيب؟',
-      steps,
-      notes: passiveNotes,
-    },
-    branching: {
-      heading: 'لو لقيت إيه ← تعمل إيه؟',
+    trigger: {
+      ...trigger,
       escalationsLabel: 'لو مفيش استجابة / خطوة تانية',
       escalations,
       contraindicationsLabel: 'ممنوع تعمله',
       contraindications,
       redFlagsLabel: 'علامات خطر ← تصرف فوري',
       redFlags,
+    },
+    actions: {
+      heading: 'هنعمله إيه بالترتيب؟',
+      steps,
+      notes: passiveNotes,
     },
     workup: {
       heading: 'الـ Investigations والتشخيص',

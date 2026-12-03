@@ -76,7 +76,7 @@ export const FavoritesScreen: React.FC<FavoritesScreenProps> = ({
                 <button
                   type="button"
                   onClick={() => onOpenCondition(condition.id)}
-                  className="flex-1 min-h-[44px] py-3.5 text-start flex items-center"
+                  className="flex-1 min-h-[44px] py-3.5 text-start flex items-center transition-transform duration-150 active:scale-[0.98]"
                 >
                   <span className="text-base font-semibold text-[var(--ink)] leading-snug break-words">
                     {t(condition.title)}

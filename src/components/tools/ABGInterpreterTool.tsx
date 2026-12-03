@@ -317,7 +317,7 @@ export const ABGInterpreterTool: React.FC = () => {
               setPaco2Input(preset.paco2);
               setHco3Input(preset.hco3);
             }}
-            className="min-h-[44px] px-3.5 py-2 rounded-[8px] border border-[var(--line)] bg-[var(--surface)] text-sm font-medium text-[var(--ink)]"
+            className="min-h-[44px] px-3.5 py-2 rounded-[8px] border border-[var(--line)] bg-[var(--surface)] text-sm font-medium text-[var(--ink)] transition-transform duration-150 active:scale-[0.98]"
           >
             {t(preset.label)}
           </button>

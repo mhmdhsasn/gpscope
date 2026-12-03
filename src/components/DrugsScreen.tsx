@@ -137,7 +137,7 @@ export const DrugsScreen: React.FC<DrugsScreenProps> = ({ onOpenSettings }) => {
             role="tab"
             aria-selected={selectedCategoryKey === 'all'}
             onClick={() => handleCategoryChange('all')}
-            className={`min-h-[44px] px-3.5 py-2 rounded-[8px] text-sm whitespace-nowrap shrink-0 transition-colors duration-150 ${
+            className={`min-h-[44px] px-3.5 py-2 rounded-[8px] text-sm whitespace-nowrap shrink-0 transition duration-150 active:scale-[0.98] ${
               selectedCategoryKey === 'all'
                 ? 'bg-[var(--teal)] text-white font-bold'
                 : 'bg-[var(--surface)] text-[var(--ink)] border border-[var(--line)] font-medium'
@@ -155,7 +155,7 @@ export const DrugsScreen: React.FC<DrugsScreenProps> = ({ onOpenSettings }) => {
                 role="tab"
                 aria-selected={isSelected}
                 onClick={() => handleCategoryChange(cat.key)}
-                className={`min-h-[44px] px-3.5 py-2 rounded-[8px] text-sm whitespace-nowrap shrink-0 transition-colors duration-150 ${
+                className={`min-h-[44px] px-3.5 py-2 rounded-[8px] text-sm whitespace-nowrap shrink-0 transition duration-150 active:scale-[0.98] ${
                   isSelected
                     ? 'bg-[var(--teal)] text-white font-bold'
                     : 'bg-[var(--surface)] text-[var(--ink)] border border-[var(--line)] font-medium'
@@ -188,7 +188,7 @@ export const DrugsScreen: React.FC<DrugsScreenProps> = ({ onOpenSettings }) => {
                     type="button"
                     onClick={() => handleToggleDrug(drug.id, isExpanded)}
                     aria-expanded={isExpanded}
-                    className="w-full min-h-[44px] text-start rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--teal)]"
+                    className="w-full min-h-[44px] text-start rounded-xl transition-transform duration-150 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--teal)]"
                   >
                     {/* Primary Title + Category Pill + Accordion Indicator */}
                     <div className="flex items-start justify-between gap-2.5">

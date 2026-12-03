@@ -115,6 +115,7 @@
     },
     "tradeNames": [
       "Zithromax",
+      "Azomycin",
       "Zithrokan",
       "Xithrone",
       "Zisrocin",
@@ -254,7 +255,10 @@
       "Suprax",
       "Ximacef",
       "Hebixime",
-      "Flavicef"
+      "Flavicef",
+      "Cefim",
+      "Magnacef",
+      "Winex"
     ],
     "forms": {
       "en": "Cap: 200, 400 mg | Susp: 100, 200 mg/5ml",
@@ -494,7 +498,8 @@
     "tradeNames": [
       "Uvamin Retard",
       "Macrofuran",
-      "Mepafuran"
+      "Mepafuran",
+      "Colifuran"
     ],
     "forms": {
       "en": "Cap: 50, 100 mg",
@@ -626,7 +631,10 @@
     },
     "tradeNames": [
       "Mycostatin",
-      "Fungistatin"
+      "Fungistatin",
+      "Nystatin",
+      "Fungifree",
+      "Mikostat"
     ],
     "forms": {
       "en": "Oral Suspension Drops: 100,000 IU/ml",
@@ -726,7 +734,10 @@
     "tradeNames": [
       "Solu-Cortef",
       "Hydrocortisone",
-      "Sigmacortin"
+      "Sigmacortin",
+      "Hydrocort",
+      "Flebocortid",
+      "Cortiderm"
     ],
     "forms": {
       "en": "Vial (IM/Slow IV): 100 mg, 500 mg",
@@ -792,13 +803,15 @@
       "ar": "سودوإيفيدرين (أدوية البرد واحتقان الأنف)"
     },
     "tradeNames": [
+      "Panadol Cold",
+      "Panadol Cold & Flu",
+      "Brufen Cold",
+      "Brufen Flu",
       "Congestal",
       "Comtrex",
       "1-2-3 (One Two Three)",
       "Flurest",
-      "Clarinase",
-      "Panadol Cold & Flu",
-      "Brufen Flu"
+      "Clarinase"
     ],
     "forms": {
       "en": "Tab/Cap & Pediatric Syrup",
@@ -828,10 +841,11 @@
       "ar": "زايلوميتازولين / أوكسيميتازولين نقط للأنف"
     },
     "tradeNames": [
+      "Otrivin",
       "Otrivin Adult / Ped",
+      "Afrin",
       "Balkis",
       "Nasostop",
-      "Afrin",
       "Iliadin",
       "Oxymet"
     ],
@@ -865,7 +879,10 @@
     "tradeNames": [
       "Fenistil Drops",
       "Fenistil Syrup",
-      "Fenistil Tab"
+      "Fenistil Tab",
+      "Fenistil",
+      "Fenihist",
+      "Allergex"
     ],
     "forms": {
       "en": "Oral Drops: 1 mg/ml | Syrup: 0.5 mg/5ml | Tab: 1 mg",
@@ -1022,6 +1039,63 @@
     "notes": {
       "en": "For chronic asthma control and allergic rhinitis prophylaxis — NOT for acute asthma attack relief.",
       "ar": "للسيطرة الوقائية على حساسية الصدر والأنف — لا يُستخدم لإيقاف الأزمة الحادة."
+    }
+  },
+  {
+    "id": "pipazethate-selgon",
+    "category": {
+      "en": "Respiratory (Non-Narcotic Antitussive)",
+      "ar": "الجهاز التنفسي (مهدئات الكحة غير المخدرة)"
+    },
+    "genericName": {
+      "en": "Pipazethate",
+      "ar": "Pipazethate"
+    },
+    "tradeNames": [
+      "Selgon",
+      "Pipazethate"
+    ],
+    "forms": {
+      "en": "Tab: 20 mg | Oral Drops: 40 mg/ml | Pediatric & Adult Supp",
+      "ar": "أقراص ٢٠ مجم | نقط للفم ٤٠ مجم/مل | لبوس أطفال وكبار"
+    },
+    "adultDose": {
+      "en": "1 tab (20 mg) 3 times daily",
+      "ar": "قرص واحد ٣ مرات يومياً"
+    },
+    "pediatricDose": {
+      "en": "Selgon drops (> 2 yrs): 1 drop/kg 3 times daily",
+      "ar": "سيلجون نقط (أكبر من سنتين): نقطة لكل كجم ٣ مرات يومياً"
+    }
+  },
+  {
+    "id": "bronchicum-herbal",
+    "category": {
+      "en": "Respiratory (Herbal Cough Soothing & Expectorant)",
+      "ar": "الجهاز التنفسي (شراب أعشاب مهدئ للكحة وطارد للبلغم)"
+    },
+    "genericName": {
+      "en": "Thyme & Primrose Herbal Extract",
+      "ar": "Thyme & Primrose Herbal Extract"
+    },
+    "tradeNames": [
+      "Bronchicum",
+      "Ivypront",
+      "Sinupret",
+      "Sine Dry",
+      "Herba Cough"
+    ],
+    "forms": {
+      "en": "Oral Elixir / Syrup & Lozenges",
+      "ar": "شراب وأقراص استحلاب"
+    },
+    "adultDose": {
+      "en": "1 tablespoonful (10–15 ml) 3 times daily",
+      "ar": "ملعقة كبيرة ٣ مرات يومياً"
+    },
+    "pediatricDose": {
+      "en": "2.5–5 ml 3 times daily according to age",
+      "ar": "٢.٥–٥ سم ٣ مرات يومياً حسب السن"
     }
   },
   {
@@ -1247,7 +1321,10 @@
       "Zofran",
       "Danset",
       "Danofran",
-      "Emerest"
+      "Emerest",
+      "Emetrex",
+      "Ondavell",
+      "Emeset"
     ],
     "forms": {
       "en": "Amp (IM/Slow IV): 4 mg/2ml, 8 mg/4ml | ODT Tab: 4, 8 mg",
@@ -1280,7 +1357,8 @@
       "Motilium",
       "Motinorm",
       "Farcotilium",
-      "Gastromotil"
+      "Gastromotil",
+      "Dompidone"
     ],
     "forms": {
       "en": "Tab: 10 mg | Susp: 5 mg/5ml | Supp: 10, 30, 60 mg",
@@ -1313,7 +1391,11 @@
       "Buscopan",
       "Spasmocin",
       "Butacid",
-      "No-Spasm"
+      "No-Spasm",
+      "Spasmorest",
+      "Spasmocure",
+      "Farcorelaxin",
+      "Buscomol"
     ],
     "forms": {
       "en": "Tab: 10 mg | Amp (IM/Slow IV): 20 mg/ml | Supp: 15 mg",
@@ -1346,7 +1428,10 @@
       "Visceralgine",
       "Spasmofree",
       "Viscera",
-      "Timogen"
+      "Timogen",
+      "Spasmomigraine",
+      "Tiemonium",
+      "Visceran"
     ],
     "forms": {
       "en": "Tab: 50 mg | Syrup: 10 mg/5ml | Amp (IM/Slow IV): 5 mg/2ml",
@@ -2062,7 +2147,11 @@
     },
     "tradeNames": [
       "Clexane 20, 40, 60, 80 mg",
-      "Clextan"
+      "Clextan",
+      "Clexane",
+      "Inhixa",
+      "Enoxamed",
+      "Clexaparin"
     ],
     "forms": {
       "en": "Pre-filled SC Syringe: 20, 40, 60, 80 mg",
@@ -2200,7 +2289,12 @@
       "Daflon 500 mg",
       "Dafrex 500 mg",
       "Diosed 500 mg",
-      "Dioven 500 mg"
+      "Dioven 500 mg",
+      "Daflon",
+      "Dioven",
+      "Dafrex",
+      "Diosed C",
+      "Venotonic"
     ],
     "forms": {
       "en": "Tab: 500 mg",
@@ -2576,6 +2670,1998 @@
     "notes": {
       "en": "Avoid NSAIDs in Peptic ulcer, Renal impairment, or Pregnancy.",
       "ar": "تجنب NSAIDs في Peptic ulcer أو Renal impairment أو الحمل."
+    }
+  },
+  {
+    "id": "metformin",
+    "category": {
+      "en": "Endocrinology (Antidiabetics - Biguanides)",
+      "ar": "الغدد الصماء (أدوية السكر - ميتفورمين)"
+    },
+    "genericName": {
+      "en": "Metformin",
+      "ar": "ميتفورمين"
+    },
+    "tradeNames": [
+      "Glucophage",
+      "Cidophage",
+      "Diaphage",
+      "Amophage",
+      "Glucophage XR",
+      "Cidophage Retard"
+    ],
+    "forms": {
+      "en": "Tab: 500, 850, 1000 mg | XR/Retard Tab: 500, 850, 1000 mg",
+      "ar": "أقراص: ٥٠٠، ٨٥٠، ١٠٠٠ مجم | ممتد المفعول: ٥٠٠، ٨٥٠، ١٠٠٠ مجم"
+    },
+    "adultDose": {
+      "en": "Start 500 mg PO OD–BID with meals; titrate gradually up to 2000–2550 mg/day",
+      "ar": "يبدأ بـ ٥٠٠ مجم مع الأكل مرة أو مرتين يومياً وتُزاد تدريجياً حتى ٢٠٠٠–٢٥٥٠ مجم/يوم"
+    },
+    "pediatricDose": {
+      "en": "≥ 10 yrs (T2DM): Start 500 mg BID with meals (max 2000 mg/day)",
+      "ar": "أكبر من ١٠ سنوات (النوع الثاني): ٥٠٠ مجم مرتين يومياً مع الأكل"
+    },
+    "notes": {
+      "en": "First-line for T2DM & obese patients; contraindicated in eGFR < 30, severe liver failure, or acute hypoxia/DKA. Take with meals to reduce GI upset.",
+      "ar": "الخط الأول لسكر النوع الثاني والسمنة؛ ممنوع في الفشل الكلوي الشديد (eGFR < 30) أو الكبدي أو DKA؛ يُؤخذ وسط الأكل لتقليل اضطرابات المعدة."
+    }
+  },
+  {
+    "id": "glimepiride-gliclazide",
+    "category": {
+      "en": "Endocrinology (Antidiabetics - Sulfonylureas)",
+      "ar": "الغدد الصماء (أدوية السكر - سلفونيل يوريا)"
+    },
+    "genericName": {
+      "en": "Glimepiride / Gliclazide",
+      "ar": "جليميبيريد / جليكلازيد"
+    },
+    "tradeNames": [
+      "Amaryl",
+      "Dolcyl",
+      "Glimaryl",
+      "Diamicron MR",
+      "Glucozide"
+    ],
+    "forms": {
+      "en": "Glimepiride Tab: 1, 2, 3, 4, 6 mg | Gliclazide MR Tab: 30, 60 mg",
+      "ar": "جليميبيريد أقراص: ١، ٢، ٣، ٤، ٦ مجم | جليكلازيد ممتد: ٣٠، ٦٠ مجم"
+    },
+    "adultDose": {
+      "en": "Glimepiride: 1–2 mg OD with breakfast (max 8 mg/day) | Gliclazide MR: 30–120 mg OD with breakfast",
+      "ar": "جليميبيريد: ١–٢ مجم مرة يومياً مع الفطار (أقصى جرعة ٨ مجم) | جليكلازيد ممتد: ٣٠–١٢٠ مجم مع الفطار"
+    },
+    "pediatricDose": {
+      "en": "Not recommended in children",
+      "ar": "لا يُستخدم في الأطفال"
+    },
+    "notes": {
+      "en": "High risk of hypoglycemia (especially in elderly or missed meals); contraindicated in T1DM, DKA, and pregnancy.",
+      "ar": "يسبب هبوط سكر (خاصة في كبار السن أو عند تفويت وجبة)؛ ممنوع في النوع الأول و DKA والحمل."
+    }
+  },
+  {
+    "id": "levothyroxine",
+    "category": {
+      "en": "Endocrinology (Thyroid Hormones)",
+      "ar": "الغدد الصماء (هرمونات الغدة الدرقية)"
+    },
+    "genericName": {
+      "en": "Levothyroxine Sodium",
+      "ar": "ليفوثيروكسين صوديوم"
+    },
+    "tradeNames": [
+      "Eltroxin",
+      "Euthyrox",
+      "Thyrox"
+    ],
+    "forms": {
+      "en": "Tab: 25, 50, 100 mcg",
+      "ar": "أقراص: ٢٥، ٥٠، ١٠٠ ميكروجرام"
+    },
+    "adultDose": {
+      "en": "Start 25–50 mcg PO OD on empty stomach (1.6 mcg/kg/day full replacement); adjust every 6–8 weeks by TSH",
+      "ar": "يبدأ بـ ٢٥–٥٠ ميكروجرام يومياً على معدة فارغة وتُضبط الجرعة كل ٦–٨ أسابيع حسب تحليل TSH"
+    },
+    "pediatricDose": {
+      "en": "Weight-based by pediatric endocrinologist",
+      "ar": "تُحسب حسب الوزن والعمر بواسطة طبيب غدد أطفال"
+    },
+    "notes": {
+      "en": "Take 30–60 min before breakfast with water only; separate by 4 hours from iron, calcium, and antacids.",
+      "ar": "يُؤخذ قبل الفطار بـ ٣٠–٦٠ دقيقة بالماء فقط، ويُفصل ٤ ساعات عن الحديد والكالسيوم ومضادات الحموضة."
+    }
+  },
+  {
+    "id": "epinephrine-adrenaline",
+    "category": {
+      "en": "Emergency & Resuscitation",
+      "ar": "الطوارئ والإنعاش"
+    },
+    "genericName": {
+      "en": "Epinephrine (Adrenaline)",
+      "ar": "أدرينالين (إبينفرين)"
+    },
+    "tradeNames": [
+      "Adrenaline 1:1000 Amp",
+      "Epinephrine CID",
+      "EpiPen"
+    ],
+    "forms": {
+      "en": "Ampoule: 1 mg/1 ml (1:1000)",
+      "ar": "أمبول: ١ مجم/١ مل (١:١٠٠٠)"
+    },
+    "adultDose": {
+      "en": "Anaphylaxis: 0.3–0.5 mg IM (anterolateral thigh) q5–15 min | Cardiac Arrest: 1 mg IV q3–5 min",
+      "ar": "الحساسية المفرطة: ٠.٣–٠.٥ مجم عضل في الفخذ كل ٥–١٥ دقيقة | توقف القلب: ١ مجم وريد كل ٣–٥ دقائق"
+    },
+    "pediatricDose": {
+      "en": "Anaphylaxis: 0.01 mg/kg IM (max 0.3 mg) | Arrest: 0.01 mg/kg IV (0.1 ml/kg of 1:10,000)",
+      "ar": "الحساسية المفرطة: ٠.٠١ مجم/كجم عضل (حد أقصى ٠.٣ مجم) | توقف القلب: ٠.٠١ مجم/كجم وريد"
+    },
+    "notes": {
+      "en": "First-line life-saving drug in anaphylaxis; NEVER give undiluted 1:1000 IV bolus except in cardiac arrest.",
+      "ar": "الخط الأول المنقذ للحياة في الـ Anaphylaxis؛ ممنوع إعطاؤه وريد غير مخفف إلا في توقف القلب."
+    }
+  },
+  {
+    "id": "atropine",
+    "category": {
+      "en": "Emergency & Resuscitation",
+      "ar": "الطوارئ والإنعاش"
+    },
+    "genericName": {
+      "en": "Atropine Sulfate",
+      "ar": "أتروبين سلفات"
+    },
+    "tradeNames": [
+      "Atropine CID Amp",
+      "Atropine Sulfate 1 mg/ml"
+    ],
+    "forms": {
+      "en": "Ampoule: 1 mg/1 ml",
+      "ar": "أمبول: ١ مجم/١ مل"
+    },
+    "adultDose": {
+      "en": "Symptomatic Bradycardia: 0.5–1 mg IV q3–5 min (max 3 mg) | Organophosphate Poisoning: 1–2 mg IV q5–10 min until atropinization",
+      "ar": "بطء القلب المصحوب بأعراض: ٠.٥–١ مجم وريد كل ٣–٥ دقائق (حد أقصى ٣ مجم) | تسمم المبيدات: ١–٢ مجم وريد حتى جفاف الإفرازات"
+    },
+    "pediatricDose": {
+      "en": "0.02 mg/kg IV (min 0.1 mg, max single dose 0.5 mg)",
+      "ar": "٠.٠٢ مجم/كجم وريد (حد أدنى ٠.١ مجم وأقصى ٠.٥ مجم للجرعة)"
+    },
+    "notes": {
+      "en": "In organophosphate toxicity, titrate to clear lung secretions (not pupil size).",
+      "ar": "في تسمم المبيدات الحشرية، معيار الكفاية هو جفاف إفرازات الصدر وليس اتساع الحدقة."
+    }
+  },
+  {
+    "id": "diazepam-midazolam",
+    "category": {
+      "en": "Emergency & Neurology (Benzodiazepines)",
+      "ar": "الطوارئ والأعصاب (بنزوديازيبين)"
+    },
+    "genericName": {
+      "en": "Diazepam / Midazolam",
+      "ar": "ديازيبام / ميدازولام"
+    },
+    "tradeNames": [
+      "Neuril Amp",
+      "Valium",
+      "Dormicum",
+      "Midathetic"
+    ],
+    "forms": {
+      "en": "Diazepam Amp: 10 mg/2 ml | Midazolam Amp: 5 mg/1 ml, 15 mg/3 ml",
+      "ar": "ديازيبام أمبول: ١٠ مجم/٢ مل | ميدازولام أمبول: ٥ مجم/مل، ١٥ مجم/٣ مل"
+    },
+    "adultDose": {
+      "en": "Status Epilepticus: Diazepam 5–10 mg slow IV (max 2 mg/min) OR Midazolam 5–10 mg IM/IV",
+      "ar": "التشنجات المستمرة: ديازيبام ٥–١٠ مجم وريد ببطء شديد أو ميدازولام ٥–١٠ مجم عضل/وريد"
+    },
+    "pediatricDose": {
+      "en": "Diazepam: 0.2–0.3 mg/kg slow IV (or 0.5 mg/kg rectal) | Midazolam: 0.1–0.2 mg/kg IV/IM",
+      "ar": "ديازيبام: ٠.٢–٠.٣ مجم/كجم وريد ببطء (أو ٠.٥ مجم/كجم شرجي) | ميدازولام: ٠.١–٠.٢ مجم/كجم"
+    },
+    "notes": {
+      "en": "Monitor airway and respiratory drive closely (risk of respiratory depression); keep resuscitation equipment ready.",
+      "ar": "راقب التنفس ومجرى الهواء بدقة لخطر تثبيط التنفس، وتأكد من جاهزية أدوات الإنعاش."
+    }
+  },
+  {
+    "id": "calcium-gluconate",
+    "category": {
+      "en": "Emergency & Electrolytes",
+      "ar": "الطوارئ والأملاح"
+    },
+    "genericName": {
+      "en": "Calcium Gluconate 10%",
+      "ar": "جلوكونات الكالسيوم ١٠٪"
+    },
+    "tradeNames": [
+      "Calcium Gluconate 10% Amp"
+    ],
+    "forms": {
+      "en": "Ampoule: 1 gm / 10 ml (100 mg/ml)",
+      "ar": "أمبول: ١ جم / ١٠ مل (١٠٠ مجم/مل)"
+    },
+    "adultDose": {
+      "en": "Hyperkalemia (ECG changes) / Severe Hypocalcemia: 10 ml (1 gm) diluted in 50–100 ml D5W/NS slow IV over 10 min",
+      "ar": "ارتفاع البوتاسيوم مع تغيرات رسم القلب / نقص الكالسيوم الشديد: ١٠ مل مخففة وريد ببطء خلال ١٠ دقائق"
+    },
+    "pediatricDose": {
+      "en": "Tetany / Hypocalcemia: 100–200 mg/kg (1–2 ml/kg, max 10 ml) diluted in 100 ml NS/D5W slow IV over 10–20 min",
+      "ar": "التيتاني: ١–٢ مل/كجم (بحد أقصى ١٠ مل) مخفف وريد ببطء خلال ١٠–٢٠ دقيقة"
+    },
+    "notes": {
+      "en": "Give via large vein with ECG monitoring; extravasation causes tissue necrosis. Never mix with bicarbonate or ceftriaxone.",
+      "ar": "يُعطى في وريد واسع مع متابعة رسم القلب لتجنب بطء القلب أو تسرب المحلول؛ ممنوع خلطه مع البيكربونات أو السيفترياكسون."
+    }
+  },
+  {
+    "id": "amoxicillin",
+    "category": {
+      "en": "Antibiotics (Penicillins)",
+      "ar": "المضادات الحيوية (البنسيلينات)"
+    },
+    "genericName": {
+      "en": "Amoxicillin",
+      "ar": "أموكسيسيلين"
+    },
+    "tradeNames": [
+      "E-Mox",
+      "Amoxil",
+      "Ibiamox",
+      "Biomox",
+      "Hiconcil"
+    ],
+    "forms": {
+      "en": "Cap: 250, 500 mg | Susp: 125, 250 mg/5 ml",
+      "ar": "كبسول: ٢٥٠، ٥٠٠ مجم | شراب: ١٢٥، ٢٥٠ مجم/٥ مل"
+    },
+    "adultDose": {
+      "en": "500 mg PO every 8h (or 1000 mg every 12h in H. pylori)",
+      "ar": "٥٠٠ مجم كل ٨ ساعات (أو ١ جم كل ١٢ ساعة في جرثومة المعدة)"
+    },
+    "pediatricDose": {
+      "en": "40–50 mg/kg/day divided q8h (up to 80–90 mg/kg/day in AOM)",
+      "ar": "٤٠–٥٠ مجم/كجم/يوم مقسمة كل ٨ ساعات"
+    },
+    "notes": {
+      "en": "Safe in pregnancy (1st choice); avoid in penicillin allergy or infectious mononucleosis (causes rash).",
+      "ar": "آمن جداً في الحمل؛ ممنوع في حساسية البنسيلين."
+    }
+  },
+  {
+    "id": "clindamycin",
+    "category": {
+      "en": "Antibiotics (Lincosamides)",
+      "ar": "المضادات الحيوية (لينكوزاميد)"
+    },
+    "genericName": {
+      "en": "Clindamycin",
+      "ar": "كليندامايسين"
+    },
+    "tradeNames": [
+      "Dalacin C",
+      "Clindam",
+      "Clinimycin",
+      "Clindasol (Topical)"
+    ],
+    "forms": {
+      "en": "Cap: 150, 300 mg | Amp: 300, 600 mg | Topical Solution/Gel 1%",
+      "ar": "كبسول: ١٥٠، ٣٠٠ مجم | أمبول: ٣٠٠، ٦٠٠ مجم | محلول/جيل موضعي ١٪"
+    },
+    "adultDose": {
+      "en": "300 mg PO every 6–8h (IV: 600 mg every 8h)",
+      "ar": "٣٠٠ مجم كبسول كل ٦–٨ ساعات (أو ٦٠٠ مجم وريد كل ٨ ساعات)"
+    },
+    "pediatricDose": {
+      "en": "10 mg/kg/dose PO every 8h (20–30 mg/kg/day)",
+      "ar": "١٠ مجم/كجم للجرعة كل ٨ ساعات"
+    },
+    "notes": {
+      "en": "Excellent for dental/skin/anaerobic infections & penicillin-allergic patients; stop immediately if severe diarrhea develops (C. diff risk).",
+      "ar": "ممتاز لالتهابات الأسنان والجلد وحساسية البنسيلين؛ يُوقف فوراً لو ظهر إسهال شديد."
+    }
+  },
+  {
+    "id": "cotrimoxazole",
+    "category": {
+      "en": "Antibiotics (Sulfonamides)",
+      "ar": "المضادات الحيوية (السلفا)"
+    },
+    "genericName": {
+      "en": "Sulfamethoxazole / Trimethoprim",
+      "ar": "كوتريموكسازول (سلفاميثوكسازول / تريميثوبريم)"
+    },
+    "tradeNames": [
+      "Septrin",
+      "Sutrim",
+      "Bactrim",
+      "Chemoprim"
+    ],
+    "forms": {
+      "en": "DS Tab: 800/160 mg | Susp: 200/40 mg per 5 ml",
+      "ar": "أقراص مضاعفة: ٨٠٠/١٦٠ مجم | شراب: ٢٠٠/٤٠ مجم لكل ٥ مل"
+    },
+    "adultDose": {
+      "en": "1 DS tab (800/160 mg) PO every 12h for 3–7 days",
+      "ar": "قرص مضاعف كل ١٢ ساعة لمدة ٣–٧ أيام"
+    },
+    "pediatricDose": {
+      "en": "8–10 mg/kg/day (TMP component) divided q12h (quick rule: 1/3 weight q12h)",
+      "ar": "للتسهيل: ثلث الوزن كل ١٢ ساعة"
+    },
+    "notes": {
+      "en": "Contraindicated in G6PD deficiency (favism), pregnancy (1st & 3rd trimesters), and infants < 2 months.",
+      "ar": "ممنوع تماماً في أنيميا الفول (G6PD)، الحمل، والرضع أقل من شهرين."
+    }
+  },
+  {
+    "id": "fusidic-acid-mupirocin",
+    "category": {
+      "en": "Dermatology (Topical Antibiotics)",
+      "ar": "الجلدية (مضادات حيوية موضعية)"
+    },
+    "genericName": {
+      "en": "Fusidic Acid / Mupirocin",
+      "ar": "حمض الفيوسيديك / موبيروسين"
+    },
+    "tradeNames": [
+      "Fucidin",
+      "Fusi",
+      "Fuciderm",
+      "Mupirax",
+      "Bactroban",
+      "Fucicort (+Steroid)"
+    ],
+    "forms": {
+      "en": "Cream / Ointment: 2%",
+      "ar": "كريم / مرهم: ٢٪"
+    },
+    "adultDose": {
+      "en": "Apply thin layer to affected area 2–3 times daily for 7–10 days",
+      "ar": "دهان طبقة رقيقة مرتين إلى ٣ مرات يومياً لمدة ٧–١٠ أيام"
+    },
+    "pediatricDose": {
+      "en": "Same as adult (topical); safe for impetigo & minor skin infections",
+      "ar": "نفس الجرعة الموضعية للكبار (آمن للقوباء والتهابات الجلد البسيطة)"
+    },
+    "notes": {
+      "en": "Fucidin is safe on nipple fissures (clean before feeding); avoid prolonged use > 14 days to prevent resistance.",
+      "ar": "آمن لتشققات الحلمة مع التنظيف قبل الرضاعة؛ لا يُستخدم أكثر من أسبوعين لتجنب مقاومة البكتيريا."
+    }
+  },
+  {
+    "id": "terbinafine",
+    "category": {
+      "en": "Dermatology (Antifungals)",
+      "ar": "الجلدية (مضادات الفطريات)"
+    },
+    "genericName": {
+      "en": "Terbinafine",
+      "ar": "تيربينافين"
+    },
+    "tradeNames": [
+      "Lamisil",
+      "Lamifen",
+      "Terbin",
+      "Fungiban"
+    ],
+    "forms": {
+      "en": "Cream / Spray: 1% | Tab: 250 mg",
+      "ar": "كريم / بخاخ: ١٪ | أقراص: ٢٥٠ مجم"
+    },
+    "adultDose": {
+      "en": "Topical: BID for 2–4 weeks | Oral: 250 mg OD for 2–4 weeks (tinea) or 6–12 weeks (nails)",
+      "ar": "موضعي: مرتين يومياً لمدة ٢–٤ أسابيع | أقراص: ٢٥٠ مجم يومياً لمدة ٢–٤ أسابيع"
+    },
+    "pediatricDose": {
+      "en": "Topical: BID | Oral (> 2 yrs): 62.5–125 mg OD by weight",
+      "ar": "موضعي: مرتين يومياً"
+    },
+    "notes": {
+      "en": "First-line for Tinea corporis/cruris/pedis; check liver enzymes before prolonged oral courses.",
+      "ar": "الخط الأول للتينيا الجلدية؛ يُنصح بعمل وظائف كبد قبل الكورسات الفموية الطويلة."
+    }
+  },
+  {
+    "id": "ketoconazole-topical",
+    "category": {
+      "en": "Dermatology (Antifungals)",
+      "ar": "الجلدية (مضادات الفطريات)"
+    },
+    "genericName": {
+      "en": "Ketoconazole (Topical)",
+      "ar": "كيتوكونازول (موضعي)"
+    },
+    "tradeNames": [
+      "Nizapex Shampoo",
+      "Nizoral Shampoo/Cream",
+      "Ketoral"
+    ],
+    "forms": {
+      "en": "Shampoo: 2% | Cream: 2%",
+      "ar": "شامبو: ٢٪ | كريم: ٢٪"
+    },
+    "adultDose": {
+      "en": "Dandruff/Seborrheic: 2–3x/week (leave 5 min) | Tinea Versicolor: daily wash x 5–7 days",
+      "ar": "القشرة والتهاب فروة الرأس: ٢–٣ مرات أسبوعياً (يُترك ٥ دقائق) | التينيا الملونة: يومياً ٥–٧ أيام"
+    },
+    "pediatricDose": {
+      "en": "Topical use as directed for tinea versicolor/seborrheic dermatitis",
+      "ar": "استخدام موضعي حسب الحالة"
+    },
+    "notes": {
+      "en": "Leave lather on skin/scalp for 5–10 minutes before rinsing for full antifungal effect.",
+      "ar": "يجب ترك الرغوة على الجلد أو الفروة ٥–١٠ دقائق قبل الشطف للحصول على الفاعلية الكاملة."
+    }
+  },
+  {
+    "id": "permethrin",
+    "category": {
+      "en": "Dermatology (Scabicides)",
+      "ar": "الجلدية (علاج الجرب)"
+    },
+    "genericName": {
+      "en": "Permethrin 5%",
+      "ar": "بيرميثرين ٥٪"
+    },
+    "tradeNames": [
+      "Ectomethrin 5%",
+      "Permethrin Cream/Lotion"
+    ],
+    "forms": {
+      "en": "Cream / Lotion: 5% (2.5% for pediatrics)",
+      "ar": "كريم / لوشن: ٥٪ (و ٢.٥٪ للأطفال)"
+    },
+    "adultDose": {
+      "en": "Apply neck-to-toe at bedtime, wash off after 8–14 hours; repeat after 7 days",
+      "ar": "دهان كامل الجسم من الرقبة للقدم قبل النوم ويُغسل بعد ٨–١٤ ساعة، وتُكرر بعد أسبوع"
+    },
+    "pediatricDose": {
+      "en": "Safe from 2 months of age (apply to scalp/face avoiding eyes/mouth in infants)",
+      "ar": "آمن من عمر شهرين (يُدهن على الرأس والوجه مع تجنب العين والفم في الرضع)"
+    },
+    "notes": {
+      "en": "First-line for scabies (safe in pregnancy); treat all household contacts simultaneously.",
+      "ar": "الخط الأول لعلاج الجرب (آمن في الحمل)؛ يجب علاج جميع أفراد المنزل في نفس الليلة."
+    }
+  },
+  {
+    "id": "topical-corticosteroids",
+    "category": {
+      "en": "Dermatology (Topical Steroids)",
+      "ar": "الجلدية (كورتيزون موضعي)"
+    },
+    "genericName": {
+      "en": "Mometasone / Betamethasone / Hydrocortisone",
+      "ar": "موميتازون / بيتاميثازون / هيدروكورتيزون"
+    },
+    "tradeNames": [
+      "Elocom",
+      "Borgasone",
+      "Betaderm",
+      "Betnovate",
+      "Hydrocortisone 1%",
+      "Daktacort"
+    ],
+    "forms": {
+      "en": "Cream / Ointment / Lotion: 0.1% (Mometasone/Betamethasone), 1% (Hydrocortisone)",
+      "ar": "كريم / مرهم / لوشن"
+    },
+    "adultDose": {
+      "en": "Apply thin layer OD (Mometasone) or BID (Hydrocortisone/Betamethasone) for 7–14 days",
+      "ar": "دهان طبقة رقيقة مرة يومياً (إليكوم) أو مرتين (هيدروكورتيزون/بيتاديرم) لمدة ١–٢ أسبوع"
+    },
+    "pediatricDose": {
+      "en": "Use lowest effective potency (Hydrocortisone 1%) for shortest duration",
+      "ar": "يُستخدم أخف تركيز (هيدروكورتيزون ١٪) لأقصر مدة ممكنة"
+    },
+    "notes": {
+      "en": "Use ONLY low-potency (Hydrocortisone 1%) on face/groin/axilla; NEVER use on fungal infections (tinea).",
+      "ar": "الوجه والثنايا هيدروكورتيزون ١٪ فقط؛ ممنوع تماماً على الفطريات (التينيا)."
+    }
+  },
+  {
+    "id": "tobramycin-tobradex",
+    "category": {
+      "en": "Ophthalmology (Eye Drops & Ointments)",
+      "ar": "الرمد (قطرات ومراهم العين)"
+    },
+    "genericName": {
+      "en": "Tobramycin / Tobramycin + Dexamethasone",
+      "ar": "توبراميسين / توبراميسين + ديكساميثازون"
+    },
+    "tradeNames": [
+      "Tobrex",
+      "Tobrin",
+      "Tobral",
+      "Tobradex",
+      "Dexatrol",
+      "Maxitrol"
+    ],
+    "forms": {
+      "en": "Eye Drops 0.3% | Eye Ointment 0.3%",
+      "ar": "قطرة عين ٠.٣٪ | مرهم عين ٠.٣٪"
+    },
+    "adultDose": {
+      "en": "1 drop 4–5 times daily (Ointment: once at bedtime) for 7 days",
+      "ar": "قطرة ٤–٥ مرات يومياً (المرهم: قبل النوم) لمدة أسبوع"
+    },
+    "pediatricDose": {
+      "en": "Same topical dosing (avoid steroid combinations in viral conjunctivitis)",
+      "ar": "نفس الجرعة الموضعية (ممنوع الكورتيزون في التهاب الملتحمة الفيروسي)"
+    },
+    "notes": {
+      "en": "NEVER use steroid drops (Tobradex/Maxitrol) if corneal ulcer, dendritic lesion, or viral conjunctivitis is suspected.",
+      "ar": "ممنوع تماماً استخدام قطرات الكورتيزون (توبراديكس/ماكسيترول) في حالة الاشتباه في قرحة قرنية أو التهاب فيروسي."
+    }
+  },
+  {
+    "id": "steroid-nasal-sprays",
+    "category": {
+      "en": "ENT (Intranasal Corticosteroids)",
+      "ar": "الأنف والأذن (بخاخات الأنف بالكورتيزون)"
+    },
+    "genericName": {
+      "en": "Beclomethasone / Mometasone / Fluticasone Nasal",
+      "ar": "بيكلوميثازون / موميتازون / فلوتيكازون للأنف"
+    },
+    "tradeNames": [
+      "Beclo",
+      "Beclosone",
+      "Nasonex",
+      "Borgasone Nasal",
+      "Flixonase",
+      "Avamys"
+    ],
+    "forms": {
+      "en": "Nasal Spray: 50 mcg/puff",
+      "ar": "بخاخ أنف: ٥٠ ميكروجرام/بخة"
+    },
+    "adultDose": {
+      "en": "1–2 puffs in each nostril once or twice daily",
+      "ar": "بخة إلى بختين في كل فتحة أنف مرة أو مرتين يومياً"
+    },
+    "pediatricDose": {
+      "en": "1 puff in each nostril once daily (age > 2–6 yrs depending on agent)",
+      "ar": "بخة واحدة في كل فتحة أنف مرة يومياً"
+    },
+    "notes": {
+      "en": "Aim nozzle slightly outward away from nasal septum to prevent epistaxis; safe for long-term allergic rhinitis control.",
+      "ar": "وجّه البخاخ للخارج بعيداً عن الحاجز الأنفي لتجنب نزيف الأنف؛ آمن للاستخدام المنتظم في حساسية الأنف."
+    }
+  },
+  {
+    "id": "ors-rehydration",
+    "category": {
+      "en": "Pediatrics & GIT (Rehydration)",
+      "ar": "الأطفال والجهاز الهضمي (محلول الجفاف)"
+    },
+    "genericName": {
+      "en": "Oral Rehydration Salts (Low-Osmolarity ORS)",
+      "ar": "أملاح الإرواء الفموي (محلول الجفاف)"
+    },
+    "tradeNames": [
+      "Rehydran-N",
+      "Hydrosafe",
+      "Lohydrate",
+      "Babylyte"
+    ],
+    "forms": {
+      "en": "Sachets (dissolve in 200 ml water)",
+      "ar": "أكياس (يُحل الكيس في ٢٠٠ مل ماء)"
+    },
+    "adultDose": {
+      "en": "200–400 ml after each loose stool",
+      "ar": "٢٠٠–٤٠٠ مل بعد كل مرة إسهال"
+    },
+    "pediatricDose": {
+      "en": "Plan A: < 2y 50–100 ml, > 2y 200 ml after each stool/vomit | Plan B: 50–100 ml/kg over 4 hours",
+      "ar": "خطة أ: ٥٠–١٠٠ مل (< سنتين) أو ٢٠٠ مل (> سنتين) بعد كل إسهال | خطة ب: ٥٠–١٠٠ مل/كجم خلال ٤ ساعات"
+    },
+    "notes": {
+      "en": "Dissolve ONLY in boiled/cooled water (never soda/juice); discard unused solution after 24 hours.",
+      "ar": "يُحل في ماء سبق غليه وتبريده فقط (ممنوع العصير أو المياه الغازية) ويُتخلص من المتبقي بعد ٢٤ ساعة."
+    }
+  },
+  {
+    "id": "oral-iron",
+    "category": {
+      "en": "Hematology & Supplements",
+      "ar": "أمراض الدم والمكملات"
+    },
+    "genericName": {
+      "en": "Oral Iron (Ferrous Sulfate / Bisglycinate / Polymaltose)",
+      "ar": "حديد فموي"
+    },
+    "tradeNames": [
+      "Ferrotron",
+      "Haemoton",
+      "Feroglobin",
+      "Fefol",
+      "Ferromix Syrup",
+      "Ferretal Syrup"
+    ],
+    "forms": {
+      "en": "Cap / Tab | Pediatric Syrup & Drops",
+      "ar": "كبسول / أقراص | شراب ونقط للأطفال"
+    },
+    "adultDose": {
+      "en": "1 cap/tab once or twice daily (pregnancy: from 4th month till delivery)",
+      "ar": "كبسولة مرة أو مرتين يومياً (في الحمل: من أول الشهر الرابع حتى الولادة)"
+    },
+    "pediatricDose": {
+      "en": "Prophylaxis: 2 mg/kg/day | Curative: 3–6 mg/kg/day elemental iron for 3 months",
+      "ar": "وقاية: ٢ مجم/كجم/يوم | علاج: ٣–٦ مجم/كجم/يوم لمدة ٣ شهور"
+    },
+    "notes": {
+      "en": "Avoid tea, coffee, milk, and calcium within 2 hours of iron; vitamin C enhances absorption. Causes dark stools.",
+      "ar": "تجنب الشاي والقهوة واللبن والكالسيوم قبل أو بعد الحديد بساعتين؛ فيتامين سي يحسن الامتصاص ويسبب تغميق لون البراز."
+    }
+  },
+  {
+    "id": "vitamin-d3",
+    "category": {
+      "en": "Pediatrics & Supplements",
+      "ar": "الأطفال والمكملات"
+    },
+    "genericName": {
+      "en": "Cholecalciferol (Vitamin D3)",
+      "ar": "فيتامين د٣ (كوليكالسيفيرول)"
+    },
+    "tradeNames": [
+      "Vidrop",
+      "One-Alpha",
+      "Devarol-S Amp",
+      "Ossofortin",
+      "D-Val"
+    ],
+    "forms": {
+      "en": "Oral Drops: 100 IU/drop (2800 IU/ml) | Cap/Tab: 1000–50,000 IU | IM Amp: 200,000 IU",
+      "ar": "نقط: ١٠٠ وحدة/نقطة | أقراص/كبسول | أمبول عضل: ٢٠٠,٠٠٠ وحدة"
+    },
+    "adultDose": {
+      "en": "Maintenance: 1000–2000 IU OD | Deficiency: 50,000 IU weekly x 8 weeks",
+      "ar": "وقاية: ١٠٠٠–٢٠٠٠ وحدة يومياً | نقص فيتامين د: ٥٠,٠٠٠ وحدة أسبوعياً لمدة ٨ أسابيع"
+    },
+    "pediatricDose": {
+      "en": "Prophylaxis: 4 drops (400 IU) OD < 1y, 6 drops > 1y | Rickets: 2000–5000 IU/day (10 drops TID) x 4–6 weeks",
+      "ar": "وقاية: ٤ نقط يومياً أقل من سنة و ٦ نقط بعد سنة | لين العظام: ١٠ نقط ٣ مرات يومياً لمدة ٤–٦ أسابيع"
+    },
+    "notes": {
+      "en": "Give with meals containing fat for better absorption; check Ca/Ph/ALP after 4–6 weeks in rickets.",
+      "ar": "يُفضل إعطاؤه مع الوجبات لتحسين الامتصاص، ومتابعة التحاليل بعد ٤–٦ أسابيع في حالات لين العظام."
+    }
+  },
+  {
+    "id": "losartan-valsartan",
+    "category": {
+      "en": "Cardiovascular (ARBs)",
+      "ar": "Cardiovascular (ARBs)"
+    },
+    "genericName": {
+      "en": "Losartan / Valsartan",
+      "ar": "Losartan / Valsartan"
+    },
+    "tradeNames": [
+      "Cozaar",
+      "Losar",
+      "Losazide",
+      "Tareg",
+      "Diovan",
+      "Valsartan"
+    ],
+    "forms": {
+      "en": "Losartan Tab: 50, 100 mg | Valsartan Tab: 80, 160 mg",
+      "ar": "Losartan Tab: 50, 100 mg | Valsartan Tab: 80, 160 mg"
+    },
+    "adultDose": {
+      "en": "Losartan: 50–100 mg PO OD | Valsartan: 80–160 mg PO OD (max 320 mg/day)",
+      "ar": "Losartan: 50–100 mg PO OD | Valsartan: 80–160 mg PO OD (max 320 mg/day)"
+    },
+    "pediatricDose": {
+      "en": "≥ 6 yrs: Losartan 0.7 mg/kg OD (max 50 mg)",
+      "ar": "≥ 6 yrs: Losartan 0.7 mg/kg OD (max 50 mg)"
+    },
+    "notes": {
+      "en": "Preferred alternative to ACEi if dry cough develops. Contraindicated in pregnancy, bilateral renal artery stenosis, and hyperkalemia.",
+      "ar": "Preferred alternative to ACEi if dry cough develops. Contraindicated in pregnancy, bilateral renal artery stenosis, and hyperkalemia."
+    }
+  },
+  {
+    "id": "amlodipine-valsartan",
+    "category": {
+      "en": "Cardiovascular (Combination Antihypertensives)",
+      "ar": "Cardiovascular (Combination Antihypertensives)"
+    },
+    "genericName": {
+      "en": "Amlodipine / Valsartan (± HCTZ)",
+      "ar": "Amlodipine / Valsartan (± HCTZ)"
+    },
+    "tradeNames": [
+      "Exforge",
+      "Exforge HCT",
+      "Alkapress Plus",
+      "Codiovan",
+      "Blokatens"
+    ],
+    "forms": {
+      "en": "Tab: 5/80, 5/160, 10/160 mg (± HCTZ 12.5/25 mg)",
+      "ar": "Tab: 5/80, 5/160, 10/160 mg (± HCTZ 12.5/25 mg)"
+    },
+    "adultDose": {
+      "en": "1 tab PO once daily (morning)",
+      "ar": "1 tab PO once daily (morning)"
+    },
+    "pediatricDose": {
+      "en": "Not recommended",
+      "ar": "Not recommended"
+    },
+    "notes": {
+      "en": "Excellent single-pill compliance for Stage 2 HTN; monitor BP, K+, and renal function. Contraindicated in pregnancy.",
+      "ar": "Excellent single-pill compliance for Stage 2 HTN; monitor BP, K+, and renal function. Contraindicated in pregnancy."
+    }
+  },
+  {
+    "id": "hydrochlorothiazide",
+    "category": {
+      "en": "Cardiovascular (Thiazide Diuretics)",
+      "ar": "Cardiovascular (Thiazide Diuretics)"
+    },
+    "genericName": {
+      "en": "Hydrochlorothiazide (HCTZ) / Indapamide",
+      "ar": "Hydrochlorothiazide (HCTZ) / Indapamide"
+    },
+    "tradeNames": [
+      "Esidrex",
+      "Natrilix SR",
+      "Diurex",
+      "Moduretic"
+    ],
+    "forms": {
+      "en": "HCTZ Tab: 25 mg | Indapamide SR Tab: 1.5 mg",
+      "ar": "HCTZ Tab: 25 mg | Indapamide SR Tab: 1.5 mg"
+    },
+    "adultDose": {
+      "en": "HCTZ: 12.5–25 mg PO OD (morning) | Indapamide SR: 1.5 mg PO OD",
+      "ar": "HCTZ: 12.5–25 mg PO OD (morning) | Indapamide SR: 1.5 mg PO OD"
+    },
+    "pediatricDose": {
+      "en": "1–2 mg/kg/day divided BID",
+      "ar": "1–2 mg/kg/day divided BID"
+    },
+    "notes": {
+      "en": "Avoid in gout (raises uric acid) and severe hypokalemia; monitor electrolytes.",
+      "ar": "Avoid in gout (raises uric acid) and severe hypokalemia; monitor electrolytes."
+    }
+  },
+  {
+    "id": "amiodarone",
+    "category": {
+      "en": "Cardiovascular (Antiarrhythmics)",
+      "ar": "Cardiovascular (Antiarrhythmics)"
+    },
+    "genericName": {
+      "en": "Amiodarone",
+      "ar": "Amiodarone"
+    },
+    "tradeNames": [
+      "Cordarone",
+      "Amiodarone Amp",
+      "Sedacoron"
+    ],
+    "forms": {
+      "en": "Tab: 200 mg | IV Amp: 150 mg/3 ml",
+      "ar": "Tab: 200 mg | IV Amp: 150 mg/3 ml"
+    },
+    "adultDose": {
+      "en": "VT/VF Arrest: 300 mg IV bolus, then 150 mg | Stable VT/AF: 150 mg IV in 100 ml D5W over 10 min | Oral: 200 mg TID loading, then 200 mg OD",
+      "ar": "VT/VF Arrest: 300 mg IV bolus, then 150 mg | Stable VT/AF: 150 mg IV in 100 ml D5W over 10 min | Oral: 200 mg TID loading, then 200 mg OD"
+    },
+    "pediatricDose": {
+      "en": "Arrest: 5 mg/kg IV/IO bolus",
+      "ar": "Arrest: 5 mg/kg IV/IO bolus"
+    },
+    "notes": {
+      "en": "Dilute IV ONLY in D5W (not NS). Long-term use requires baseline/periodic TFTs, LFTs, and CXR.",
+      "ar": "Dilute IV ONLY in D5W (not NS). Long-term use requires baseline/periodic TFTs, LFTs, and CXR."
+    }
+  },
+  {
+    "id": "coc-pills",
+    "category": {
+      "en": "OB/GYN (Combined Oral Contraceptives)",
+      "ar": "OB/GYN (Combined Oral Contraceptives)"
+    },
+    "genericName": {
+      "en": "Ethinylestradiol + Progestin (COC)",
+      "ar": "Ethinylestradiol + Progestin (COC)"
+    },
+    "tradeNames": [
+      "Gynera",
+      "Yasmin",
+      "Microcept",
+      "Cilest",
+      "Marvelon"
+    ],
+    "forms": {
+      "en": "Pack of 21 active tablets",
+      "ar": "Pack of 21 active tablets"
+    },
+    "adultDose": {
+      "en": "1 tab PO daily at same time x 21 days, then 7-day pill-free break (start Day 5 of cycle)",
+      "ar": "1 tab PO daily at same time x 21 days, then 7-day pill-free break (start Day 5 of cycle)"
+    },
+    "pediatricDose": {
+      "en": "Not applicable",
+      "ar": "Not applicable"
+    },
+    "notes": {
+      "en": "Contraindicated in pregnancy, HTN, DVT/PE, migraine with aura, breast cancer, liver disease, and smokers > 35 yrs. Stop 2 weeks before major surgery.",
+      "ar": "Contraindicated in pregnancy, HTN, DVT/PE, migraine with aura, breast cancer, liver disease, and smokers > 35 yrs. Stop 2 weeks before major surgery."
+    }
+  },
+  {
+    "id": "pop-pills",
+    "category": {
+      "en": "OB/GYN (Progesterone-Only Pills)",
+      "ar": "OB/GYN (Progesterone-Only Pills)"
+    },
+    "genericName": {
+      "en": "Levonorgestrel / Desogestrel (POP)",
+      "ar": "Levonorgestrel / Desogestrel (POP)"
+    },
+    "tradeNames": [
+      "Microlut",
+      "Lactevenor",
+      "Cerazette",
+      "Contraplan II (Emergency)"
+    ],
+    "forms": {
+      "en": "Tab: continuous 28-day pack | Emergency: 0.75 mg (2 tabs)",
+      "ar": "Tab: continuous 28-day pack | Emergency: 0.75 mg (2 tabs)"
+    },
+    "adultDose": {
+      "en": "1 tab PO daily at exact same time continuously without break (Emergency: 1 tab q12h within 72h)",
+      "ar": "1 tab PO daily at exact same time continuously without break (Emergency: 1 tab q12h within 72h)"
+    },
+    "pediatricDose": {
+      "en": "Not applicable",
+      "ar": "Not applicable"
+    },
+    "notes": {
+      "en": "First-line hormonal contraception for lactating women, > 40 yrs, or HTN/DM/DVT history. Missed > 3h requires backup condom for 48h.",
+      "ar": "First-line hormonal contraception for lactating women, > 40 yrs, or HTN/DM/DVT history. Missed > 3h requires backup condom for 48h."
+    }
+  },
+  {
+    "id": "norethisterone",
+    "category": {
+      "en": "OB/GYN (Progestins)",
+      "ar": "OB/GYN (Progestins)"
+    },
+    "genericName": {
+      "en": "Norethisterone",
+      "ar": "Norethisterone"
+    },
+    "tradeNames": [
+      "Steronate Nor",
+      "Cidolut Nor",
+      "Primolut-N"
+    ],
+    "forms": {
+      "en": "Tab: 5 mg",
+      "ar": "Tab: 5 mg"
+    },
+    "adultDose": {
+      "en": "Delaying Period: 1 tab BID starting 5 days before expected menses (max 14 days) | AUB: 1 tab TID x 10 days",
+      "ar": "Delaying Period: 1 tab BID starting 5 days before expected menses (max 14 days) | AUB: 1 tab TID x 10 days"
+    },
+    "pediatricDose": {
+      "en": "Not applicable",
+      "ar": "Not applicable"
+    },
+    "notes": {
+      "en": "Rule out pregnancy before starting; withdrawal bleeding occurs 2–4 days after stopping.",
+      "ar": "Rule out pregnancy before starting; withdrawal bleeding occurs 2–4 days after stopping."
+    }
+  },
+  {
+    "id": "cabergoline",
+    "category": {
+      "en": "OB/GYN (Dopamine Agonists)",
+      "ar": "OB/GYN (Dopamine Agonists)"
+    },
+    "genericName": {
+      "en": "Cabergoline",
+      "ar": "Cabergoline"
+    },
+    "tradeNames": [
+      "Dostinex",
+      "Cabergamoun",
+      "Marviline",
+      "Nostilact"
+    ],
+    "forms": {
+      "en": "Tab: 0.5 mg",
+      "ar": "Tab: 0.5 mg"
+    },
+    "adultDose": {
+      "en": "Lactation Suppression: 1 mg (2 tabs) single dose after meal (or 0.25 mg q12h x 2 days) | Hyperprolactinemia: 0.25–0.5 mg once/twice weekly",
+      "ar": "Lactation Suppression: 1 mg (2 tabs) single dose after meal (or 0.25 mg q12h x 2 days) | Hyperprolactinemia: 0.25–0.5 mg once/twice weekly"
+    },
+    "pediatricDose": {
+      "en": "Not applicable",
+      "ar": "Not applicable"
+    },
+    "notes": {
+      "en": "Take with food to minimize nausea/orthostatic hypotension; avoid in uncontrolled HTN or preeclampsia.",
+      "ar": "Take with food to minimize nausea/orthostatic hypotension; avoid in uncontrolled HTN or preeclampsia."
+    }
+  },
+  {
+    "id": "folic-acid",
+    "category": {
+      "en": "OB/GYN & Hematology (Supplements)",
+      "ar": "OB/GYN & Hematology (Supplements)"
+    },
+    "genericName": {
+      "en": "Folic Acid",
+      "ar": "Folic Acid"
+    },
+    "tradeNames": [
+      "Folic Acid 0.5 mg",
+      "Folic Acid 5 mg",
+      "Folicum",
+      "Folivit"
+    ],
+    "forms": {
+      "en": "Tab: 0.5 mg (500 mcg), 5 mg",
+      "ar": "Tab: 0.5 mg (500 mcg), 5 mg"
+    },
+    "adultDose": {
+      "en": "Routine Pregnancy (1st Trimester): 0.5 mg PO OD | High-Risk NTD / Megaloblastic Anemia: 5 mg PO OD",
+      "ar": "Routine Pregnancy (1st Trimester): 0.5 mg PO OD | High-Risk NTD / Megaloblastic Anemia: 5 mg PO OD"
+    },
+    "pediatricDose": {
+      "en": "Anemia: 0.5–1 mg/day",
+      "ar": "Anemia: 0.5–1 mg/day"
+    },
+    "notes": {
+      "en": "Essential from pre-conception through end of 1st trimester to prevent neural tube defects. Always rule out B12 deficiency in megaloblastic anemia.",
+      "ar": "Essential from pre-conception through end of 1st trimester to prevent neural tube defects. Always rule out B12 deficiency in megaloblastic anemia."
+    }
+  },
+  {
+    "id": "magnesium-sulfate",
+    "category": {
+      "en": "OB/GYN & Emergency",
+      "ar": "OB/GYN & Emergency"
+    },
+    "genericName": {
+      "en": "Magnesium Sulfate (MgSO4)",
+      "ar": "Magnesium Sulfate (MgSO4)"
+    },
+    "tradeNames": [
+      "Magnesium Sulfate 10% Amp",
+      "Magnesium Sulfate 50% Amp"
+    ],
+    "forms": {
+      "en": "Ampoule: 10% (1 gm/10 ml), 50% (5 gm/10 ml)",
+      "ar": "Ampoule: 10% (1 gm/10 ml), 50% (5 gm/10 ml)"
+    },
+    "adultDose": {
+      "en": "Eclampsia/Severe Preeclampsia: 4–6 gm IV loading over 20 min, then 1–2 gm/hr infusion | Severe Asthma/Torsades: 2 gm IV over 20 min",
+      "ar": "Eclampsia/Severe Preeclampsia: 4–6 gm IV loading over 20 min, then 1–2 gm/hr infusion | Severe Asthma/Torsades: 2 gm IV over 20 min"
+    },
+    "pediatricDose": {
+      "en": "Severe Asthma: 25–50 mg/kg IV (max 2 gm) over 20 min",
+      "ar": "Severe Asthma: 25–50 mg/kg IV (max 2 gm) over 20 min"
+    },
+    "notes": {
+      "en": "Monitor patellar reflexes, RR (> 16), and urine output (> 30 ml/hr). Antidote for toxicity: Calcium Gluconate 10% 10 ml IV.",
+      "ar": "Monitor patellar reflexes, RR (> 16), and urine output (> 30 ml/hr). Antidote for toxicity: Calcium Gluconate 10% 10 ml IV."
+    }
+  },
+  {
+    "id": "sumatriptan",
+    "category": {
+      "en": "Neurology (Antimigraine - Triptans)",
+      "ar": "Neurology (Antimigraine - Triptans)"
+    },
+    "genericName": {
+      "en": "Sumatriptan / Zolmitriptan",
+      "ar": "Sumatriptan / Zolmitriptan"
+    },
+    "tradeNames": [
+      "Imigran",
+      "Sumatriptan",
+      "Zomig",
+      "Zolmitriptan"
+    ],
+    "forms": {
+      "en": "Sumatriptan Tab: 50, 100 mg | Zolmitriptan Tab: 2.5 mg",
+      "ar": "Sumatriptan Tab: 50, 100 mg | Zolmitriptan Tab: 2.5 mg"
+    },
+    "adultDose": {
+      "en": "Sumatriptan 50–100 mg PO at headache onset (may repeat once after 2h; max 200 mg/day)",
+      "ar": "Sumatriptan 50–100 mg PO at headache onset (may repeat once after 2h; max 200 mg/day)"
+    },
+    "pediatricDose": {
+      "en": "Not recommended in children < 12 yrs",
+      "ar": "Not recommended in children < 12 yrs"
+    },
+    "notes": {
+      "en": "Contraindicated in ischemic heart disease, uncontrolled HTN, stroke/TIA, and hemiplegic migraine.",
+      "ar": "Contraindicated in ischemic heart disease, uncontrolled HTN, stroke/TIA, and hemiplegic migraine."
+    }
+  },
+  {
+    "id": "pregabalin-gabapentin",
+    "category": {
+      "en": "Neurology (Neuropathic Pain)",
+      "ar": "Neurology (Neuropathic Pain)"
+    },
+    "genericName": {
+      "en": "Pregabalin / Gabapentin",
+      "ar": "Pregabalin / Gabapentin"
+    },
+    "tradeNames": [
+      "Lyrica",
+      "Kemirica",
+      "Averopreg",
+      "Neurontin",
+      "Gaptin",
+      "Conventin"
+    ],
+    "forms": {
+      "en": "Pregabalin Cap: 50, 75, 150 mg | Gabapentin Cap: 100, 300, 400 mg",
+      "ar": "Pregabalin Cap: 50, 75, 150 mg | Gabapentin Cap: 100, 300, 400 mg"
+    },
+    "adultDose": {
+      "en": "Pregabalin: Start 75 mg PO at bedtime, titrate to 75–150 mg BID | Gabapentin: Start 300 mg HS, titrate to 300 mg TID",
+      "ar": "Pregabalin: Start 75 mg PO at bedtime, titrate to 75–150 mg BID | Gabapentin: Start 300 mg HS, titrate to 300 mg TID"
+    },
+    "pediatricDose": {
+      "en": "Specialist use only",
+      "ar": "Specialist use only"
+    },
+    "notes": {
+      "en": "First-line for diabetic neuropathy, sciatica, and post-herpetic neuralgia. Causes dizziness/sedation; taper gradually, do not stop abruptly.",
+      "ar": "First-line for diabetic neuropathy, sciatica, and post-herpetic neuralgia. Causes dizziness/sedation; taper gradually, do not stop abruptly."
+    }
+  },
+  {
+    "id": "betahistine",
+    "category": {
+      "en": "ENT & Neurology (Antivertigo)",
+      "ar": "ENT & Neurology (Antivertigo)"
+    },
+    "genericName": {
+      "en": "Betahistine Dihydrochloride",
+      "ar": "Betahistine Dihydrochloride"
+    },
+    "tradeNames": [
+      "Betaserc",
+      "Verserc",
+      "Histine",
+      "Betahistine"
+    ],
+    "forms": {
+      "en": "Tab: 8, 16, 24 mg",
+      "ar": "Tab: 8, 16, 24 mg"
+    },
+    "adultDose": {
+      "en": "16 mg PO TID (or 24 mg BID) with meals",
+      "ar": "16 mg PO TID (or 24 mg BID) with meals"
+    },
+    "pediatricDose": {
+      "en": "Not recommended",
+      "ar": "Not recommended"
+    },
+    "notes": {
+      "en": "Used for Meniere disease and peripheral vertigo; use with caution in peptic ulcer disease and bronchial asthma. Contraindicated in pheochromocytoma.",
+      "ar": "Used for Meniere disease and peripheral vertigo; use with caution in peptic ulcer disease and bronchial asthma. Contraindicated in pheochromocytoma."
+    }
+  },
+  {
+    "id": "metoclopramide",
+    "category": {
+      "en": "GIT (Antiemetics & Prokinetics)",
+      "ar": "GIT (Antiemetics & Prokinetics)"
+    },
+    "genericName": {
+      "en": "Metoclopramide",
+      "ar": "Metoclopramide"
+    },
+    "tradeNames": [
+      "Primperan",
+      "Meclopram",
+      "Plasil"
+    ],
+    "forms": {
+      "en": "Tab: 10 mg | Amp: 10 mg/2 ml | Syrup: 5 mg/5 ml",
+      "ar": "Tab: 10 mg | Amp: 10 mg/2 ml | Syrup: 5 mg/5 ml"
+    },
+    "adultDose": {
+      "en": "10 mg PO/IM/IV every 8h (max 30 mg/day, max 5 days)",
+      "ar": "10 mg PO/IM/IV every 8h (max 30 mg/day, max 5 days)"
+    },
+    "pediatricDose": {
+      "en": "Avoid in children < 1 yr; use Ondansetron instead due to high dystonia risk",
+      "ar": "Avoid in children < 1 yr; use Ondansetron instead due to high dystonia risk"
+    },
+    "notes": {
+      "en": "Risk of acute dystonia / extrapyramidal symptoms (treat with Biperiden/Diphenhydramine). Contraindicated in GI obstruction.",
+      "ar": "Risk of acute dystonia / extrapyramidal symptoms (treat with Biperiden/Diphenhydramine). Contraindicated in GI obstruction."
+    }
+  },
+  {
+    "id": "esomeprazole",
+    "category": {
+      "en": "GIT (Proton Pump Inhibitors - PPI)",
+      "ar": "GIT (Proton Pump Inhibitors - PPI)"
+    },
+    "genericName": {
+      "en": "Esomeprazole",
+      "ar": "Esomeprazole"
+    },
+    "tradeNames": [
+      "Nexium",
+      "Esmopump",
+      "Nexicure",
+      "Esomep",
+      "Napizole"
+    ],
+    "forms": {
+      "en": "Tab/Cap: 20, 40 mg | IV Vial: 40 mg | Sachets: 10 mg",
+      "ar": "Tab/Cap: 20, 40 mg | IV Vial: 40 mg | Sachets: 10 mg"
+    },
+    "adultDose": {
+      "en": "20–40 mg PO once daily 30 min before breakfast (Upper GI Bleed: 80 mg IV bolus, then 8 mg/hr)",
+      "ar": "20–40 mg PO once daily 30 min before breakfast (Upper GI Bleed: 80 mg IV bolus, then 8 mg/hr)"
+    },
+    "pediatricDose": {
+      "en": "1–11 yrs: 10–20 mg PO OD",
+      "ar": "1–11 yrs: 10–20 mg PO OD"
+    },
+    "notes": {
+      "en": "Potent acid suppression for GERD, PUD, and H. pylori regimens.",
+      "ar": "Potent acid suppression for GERD, PUD, and H. pylori regimens."
+    }
+  },
+  {
+    "id": "loperamide",
+    "category": {
+      "en": "GIT (Antidiarrheals)",
+      "ar": "GIT (Antidiarrheals)"
+    },
+    "genericName": {
+      "en": "Loperamide",
+      "ar": "Loperamide"
+    },
+    "tradeNames": [
+      "Imodium",
+      "Diacure",
+      "Loperamide",
+      "Vacontil"
+    ],
+    "forms": {
+      "en": "Cap: 2 mg",
+      "ar": "Cap: 2 mg"
+    },
+    "adultDose": {
+      "en": "4 mg (2 caps) initially, then 2 mg after each loose stool (max 16 mg/day)",
+      "ar": "4 mg (2 caps) initially, then 2 mg after each loose stool (max 16 mg/day)"
+    },
+    "pediatricDose": {
+      "en": "Contraindicated in children < 2 yrs (generally avoided in pediatrics)",
+      "ar": "Contraindicated in children < 2 yrs (generally avoided in pediatrics)"
+    },
+    "notes": {
+      "en": "STRICTLY contraindicated in bloody diarrhea (dysentery), high fever, or suspected C. diff colitis.",
+      "ar": "STRICTLY contraindicated in bloody diarrhea (dysentery), high fever, or suspected C. diff colitis."
+    }
+  },
+  {
+    "id": "nitazoxanide",
+    "category": {
+      "en": "GIT (Antiprotozoal / Antiviral)",
+      "ar": "GIT (Antiprotozoal / Antiviral)"
+    },
+    "genericName": {
+      "en": "Nitazoxanide",
+      "ar": "Nitazoxanide"
+    },
+    "tradeNames": [
+      "Nitazode",
+      "Nanazoxid",
+      "Antinal-N",
+      "Cryptonaz"
+    ],
+    "forms": {
+      "en": "Tab: 500 mg | Susp: 100 mg/5 ml",
+      "ar": "Tab: 500 mg | Susp: 100 mg/5 ml"
+    },
+    "adultDose": {
+      "en": "500 mg PO every 12h with food for 3 days",
+      "ar": "500 mg PO every 12h with food for 3 days"
+    },
+    "pediatricDose": {
+      "en": "1–3 yrs: 5 ml (100 mg) q12h x 3d | 4–11 yrs: 10 ml (200 mg) q12h x 3d",
+      "ar": "1–3 yrs: 5 ml (100 mg) q12h x 3d | 4–11 yrs: 10 ml (200 mg) q12h x 3d"
+    },
+    "notes": {
+      "en": "Effective for Giardia, Cryptosporidium, and viral/rotavirus diarrhea; may color urine bright yellow.",
+      "ar": "Effective for Giardia, Cryptosporidium, and viral/rotavirus diarrhea; may color urine bright yellow."
+    }
+  },
+  {
+    "id": "ipratropium-bromide",
+    "category": {
+      "en": "Respiratory (Anticholinergic Bronchodilators - SAMA)",
+      "ar": "Respiratory (Anticholinergic Bronchodilators - SAMA)"
+    },
+    "genericName": {
+      "en": "Ipratropium Bromide",
+      "ar": "Ipratropium Bromide"
+    },
+    "tradeNames": [
+      "Atrovent",
+      "Atrovent Nebules",
+      "Ipra-Neb"
+    ],
+    "forms": {
+      "en": "Nebulizer Solution: 250 mcg/ml, 500 mcg/2 ml | MDI",
+      "ar": "Nebulizer Solution: 250 mcg/ml, 500 mcg/2 ml | MDI"
+    },
+    "adultDose": {
+      "en": "Acute Asthma/COPD: 500 mcg (2 ml) nebulized with Salbutamol q20 min x 3 doses, then q4–6h",
+      "ar": "Acute Asthma/COPD: 500 mcg (2 ml) nebulized with Salbutamol q20 min x 3 doses, then q4–6h"
+    },
+    "pediatricDose": {
+      "en": "250 mcg (1 ml) nebulized with Salbutamol q20 min x 3 doses",
+      "ar": "250 mcg (1 ml) nebulized with Salbutamol q20 min x 3 doses"
+    },
+    "notes": {
+      "en": "Avoid mist contacting eyes (risk of acute angle-closure glaucoma).",
+      "ar": "Avoid mist contacting eyes (risk of acute angle-closure glaucoma)."
+    }
+  },
+  {
+    "id": "budesonide-neb",
+    "category": {
+      "en": "Respiratory (Inhaled Corticosteroids - ICS)",
+      "ar": "Respiratory (Inhaled Corticosteroids - ICS)"
+    },
+    "genericName": {
+      "en": "Budesonide (Nebulizer / Inhaler)",
+      "ar": "Budesonide (Nebulizer / Inhaler)"
+    },
+    "tradeNames": [
+      "Pulmicort",
+      "Budecort",
+      "Miflonide",
+      "Symbicort (+Formoterol)"
+    ],
+    "forms": {
+      "en": "Nebulizer Respules: 0.25 mg/2 ml, 0.5 mg/2 ml | Turbuhaler",
+      "ar": "Nebulizer Respules: 0.25 mg/2 ml, 0.5 mg/2 ml | Turbuhaler"
+    },
+    "adultDose": {
+      "en": "Nebulizer: 0.5–1 mg BID | Maintenance Inhaler: 200–400 mcg BID",
+      "ar": "Nebulizer: 0.5–1 mg BID | Maintenance Inhaler: 200–400 mcg BID"
+    },
+    "pediatricDose": {
+      "en": "Croup: 2 mg single nebulized dose | Asthma Maintenance: 0.25–0.5 mg nebulized OD–BID",
+      "ar": "Croup: 2 mg single nebulized dose | Asthma Maintenance: 0.25–0.5 mg nebulized OD–BID"
+    },
+    "notes": {
+      "en": "Rinse mouth and wash face after inhalation/nebulization to prevent oral thrush.",
+      "ar": "Rinse mouth and wash face after inhalation/nebulization to prevent oral thrush."
+    }
+  },
+  {
+    "id": "calcium-supplements",
+    "category": {
+      "en": "OB/GYN & Pediatrics (Supplements)",
+      "ar": "OB/GYN & Pediatrics (Supplements)"
+    },
+    "genericName": {
+      "en": "Calcium Carbonate / Citrate (± Vit D3)",
+      "ar": "Calcium Carbonate / Citrate (± Vit D3)"
+    },
+    "tradeNames": [
+      "Calcitron",
+      "Calcid",
+      "Osteocare",
+      "Pedical Syrup",
+      "Calcimate"
+    ],
+    "forms": {
+      "en": "Tab/Cap: 500–600 mg elemental Ca | Pediatric Syrup",
+      "ar": "Tab/Cap: 500–600 mg elemental Ca | Pediatric Syrup"
+    },
+    "adultDose": {
+      "en": "Pregnancy (from 4th month) / Osteoporosis: 1 tab/cap PO OD–BID after meals",
+      "ar": "Pregnancy (from 4th month) / Osteoporosis: 1 tab/cap PO OD–BID after meals"
+    },
+    "pediatricDose": {
+      "en": "Pedical Syrup: 5 ml PO q8–12h",
+      "ar": "Pedical Syrup: 5 ml PO q8–12h"
+    },
+    "notes": {
+      "en": "Separate by at least 2–4 hours from iron, levothyroxine, and fluoroquinolones.",
+      "ar": "Separate by at least 2–4 hours from iron, levothyroxine, and fluoroquinolones."
+    }
+  },
+  {
+    "id": "insulin-regular-basal",
+    "category": {
+      "en": "Endocrinology (Insulins)",
+      "ar": "Endocrinology (Insulins)"
+    },
+    "genericName": {
+      "en": "Regular Insulin / Premixed (70/30) / Glargine",
+      "ar": "Regular Insulin / Premixed (70/30) / Glargine"
+    },
+    "tradeNames": [
+      "Actrapid",
+      "Humulin R",
+      "Mixtard 30",
+      "Lantus",
+      "Toujeo",
+      "NovoRapid"
+    ],
+    "forms": {
+      "en": "Vial / Pen: 100 IU/ml (300 IU/pen)",
+      "ar": "Vial / Pen: 100 IU/ml (300 IU/pen)"
+    },
+    "adultDose": {
+      "en": "DKA/Hyperkalemia (Regular IV): 0.1 IU/kg/hr infusion | Basal (Glargine): Start 10 IU SC once daily at bedtime | Mixtard: 0.3–0.5 IU/kg/day (2/3 AM, 1/3 PM)",
+      "ar": "DKA/Hyperkalemia (Regular IV): 0.1 IU/kg/hr infusion | Basal (Glargine): Start 10 IU SC once daily at bedtime | Mixtard: 0.3–0.5 IU/kg/day (2/3 AM, 1/3 PM)"
+    },
+    "pediatricDose": {
+      "en": "DKA: 0.05–0.1 IU/kg/hr IV infusion (NO IV bolus in pediatrics)",
+      "ar": "DKA: 0.05–0.1 IU/kg/hr IV infusion (NO IV bolus in pediatrics)"
+    },
+    "notes": {
+      "en": "Monitor blood glucose and K+ closely. Never use Glargine/Mixtard IV; only Regular/Rapid insulin can be given IV.",
+      "ar": "Monitor blood glucose and K+ closely. Never use Glargine/Mixtard IV; only Regular/Rapid insulin can be given IV."
+    }
+  },
+  {
+    "id": "sglt2-inhibitors",
+    "category": {
+      "en": "Endocrinology (Antidiabetics - SGLT2i)",
+      "ar": "Endocrinology (Antidiabetics - SGLT2i)"
+    },
+    "genericName": {
+      "en": "Empagliflozin / Dapagliflozin",
+      "ar": "Empagliflozin / Dapagliflozin"
+    },
+    "tradeNames": [
+      "Jardiance",
+      "Empacoza",
+      "Mellitofix",
+      "Forxiga",
+      "Dapagliflozin"
+    ],
+    "forms": {
+      "en": "Empagliflozin Tab: 10, 25 mg | Dapagliflozin Tab: 5, 10 mg",
+      "ar": "Empagliflozin Tab: 10, 25 mg | Dapagliflozin Tab: 5, 10 mg"
+    },
+    "adultDose": {
+      "en": "Empagliflozin: 10–25 mg PO OD | Dapagliflozin: 10 mg PO OD (morning)",
+      "ar": "Empagliflozin: 10–25 mg PO OD | Dapagliflozin: 10 mg PO OD (morning)"
+    },
+    "pediatricDose": {
+      "en": "Not recommended",
+      "ar": "Not recommended"
+    },
+    "notes": {
+      "en": "Cardiorenal protective (preferred in T2DM with Heart Failure or CKD). Hold during acute illness/surgery (risk of euglycemic DKA) and watch for genital mycotic infections.",
+      "ar": "Cardiorenal protective (preferred in T2DM with Heart Failure or CKD). Hold during acute illness/surgery (risk of euglycemic DKA) and watch for genital mycotic infections."
+    }
+  },
+  {
+    "id": "dpp4-inhibitors",
+    "category": {
+      "en": "Endocrinology (Antidiabetics - DPP-4i)",
+      "ar": "Endocrinology (Antidiabetics - DPP-4i)"
+    },
+    "genericName": {
+      "en": "Sitagliptin / Vildagliptin (± Metformin)",
+      "ar": "Sitagliptin / Vildagliptin (± Metformin)"
+    },
+    "tradeNames": [
+      "Januvia",
+      "Janumet",
+      "Galvus",
+      "Galvus Met",
+      "Gliptus",
+      "Sugarlo"
+    ],
+    "forms": {
+      "en": "Sitagliptin Tab: 50, 100 mg | Vildagliptin Tab: 50 mg",
+      "ar": "Sitagliptin Tab: 50, 100 mg | Vildagliptin Tab: 50 mg"
+    },
+    "adultDose": {
+      "en": "Sitagliptin: 100 mg PO OD | Vildagliptin: 50 mg PO BID (or OD if with SU)",
+      "ar": "Sitagliptin: 100 mg PO OD | Vildagliptin: 50 mg PO BID (or OD if with SU)"
+    },
+    "pediatricDose": {
+      "en": "Not recommended",
+      "ar": "Not recommended"
+    },
+    "notes": {
+      "en": "Weight-neutral with very low hypoglycemia risk. Reduce Sitagliptin dose in renal impairment; check LFTs with Vildagliptin.",
+      "ar": "Weight-neutral with very low hypoglycemia risk. Reduce Sitagliptin dose in renal impairment; check LFTs with Vildagliptin."
+    }
+  },
+  {
+    "id": "doacs-rivaroxaban-apixaban",
+    "category": {
+      "en": "Antithrombotics (DOACs)",
+      "ar": "Antithrombotics (DOACs)"
+    },
+    "genericName": {
+      "en": "Rivaroxaban / Apixaban",
+      "ar": "Rivaroxaban / Apixaban"
+    },
+    "tradeNames": [
+      "Xarelto",
+      "Rivarospire",
+      "Vaxato",
+      "Eliquis",
+      "Apixab",
+      "Artixiban"
+    ],
+    "forms": {
+      "en": "Rivaroxaban Tab: 10, 15, 20 mg | Apixaban Tab: 2.5, 5 mg",
+      "ar": "Rivaroxaban Tab: 10, 15, 20 mg | Apixaban Tab: 2.5, 5 mg"
+    },
+    "adultDose": {
+      "en": "AF: Rivaroxaban 20 mg OD with dinner OR Apixaban 5 mg BID | DVT/PE: Rivaroxaban 15 mg BID x 21d then 20 mg OD",
+      "ar": "AF: Rivaroxaban 20 mg OD with dinner OR Apixaban 5 mg BID | DVT/PE: Rivaroxaban 15 mg BID x 21d then 20 mg OD"
+    },
+    "pediatricDose": {
+      "en": "Specialist use only",
+      "ar": "Specialist use only"
+    },
+    "notes": {
+      "en": "Take Rivaroxaban 15/20 mg with food for absorption. Contraindicated in mechanical heart valves, moderate-severe mitral stenosis, pregnancy, and CrCl < 15.",
+      "ar": "Take Rivaroxaban 15/20 mg with food for absorption. Contraindicated in mechanical heart valves, moderate-severe mitral stenosis, pregnancy, and CrCl < 15."
+    }
+  },
+  {
+    "id": "warfarin",
+    "category": {
+      "en": "Antithrombotics (Vitamin K Antagonists)",
+      "ar": "Antithrombotics (Vitamin K Antagonists)"
+    },
+    "genericName": {
+      "en": "Warfarin Sodium",
+      "ar": "Warfarin Sodium"
+    },
+    "tradeNames": [
+      "Marevan 1 mg",
+      "Marevan 3 mg",
+      "Marevan 5 mg",
+      "Hemofarin"
+    ],
+    "forms": {
+      "en": "Tab: 1, 3, 5 mg",
+      "ar": "Tab: 1, 3, 5 mg"
+    },
+    "adultDose": {
+      "en": "Start 2–5 mg PO OD; titrate to target INR (2–3 for AF/DVT, 2.5–3.5 for mechanical valves)",
+      "ar": "Start 2–5 mg PO OD; titrate to target INR (2–3 for AF/DVT, 2.5–3.5 for mechanical valves)"
+    },
+    "pediatricDose": {
+      "en": "0.1–0.2 mg/kg/day titrated to INR",
+      "ar": "0.1–0.2 mg/kg/day titrated to INR"
+    },
+    "notes": {
+      "en": "Teratogenic (contraindicated in pregnancy). Numerous drug/food interactions (NSAIDs, antibiotics, leafy greens). Reversal: Vitamin K + FFP/PCC.",
+      "ar": "Teratogenic (contraindicated in pregnancy). Numerous drug/food interactions (NSAIDs, antibiotics, leafy greens). Reversal: Vitamin K + FFP/PCC."
+    }
+  },
+  {
+    "id": "digoxin",
+    "category": {
+      "en": "Cardiovascular (Cardiac Glycosides)",
+      "ar": "Cardiovascular (Cardiac Glycosides)"
+    },
+    "genericName": {
+      "en": "Digoxin",
+      "ar": "Digoxin"
+    },
+    "tradeNames": [
+      "Lanoxin",
+      "Cardixin",
+      "Digoxin Amp"
+    ],
+    "forms": {
+      "en": "Tab: 0.25 mg | Pediatric Elixir: 0.05 mg/ml | IV Amp: 0.5 mg/2 ml",
+      "ar": "Tab: 0.25 mg | Pediatric Elixir: 0.05 mg/ml | IV Amp: 0.5 mg/2 ml"
+    },
+    "adultDose": {
+      "en": "Maintenance: 0.125–0.25 mg PO OD (5–7 days/week) | IV Loading: 0.25–0.5 mg slow IV",
+      "ar": "Maintenance: 0.125–0.25 mg PO OD (5–7 days/week) | IV Loading: 0.25–0.5 mg slow IV"
+    },
+    "pediatricDose": {
+      "en": "Weight-based by pediatric cardiologist",
+      "ar": "Weight-based by pediatric cardiologist"
+    },
+    "notes": {
+      "en": "Narrow therapeutic index. Toxicity precipitated by hypokalemia, renal impairment, or elderly age (nausea, yellow vision, arrhythmias). Check HR (> 60) before giving.",
+      "ar": "Narrow therapeutic index. Toxicity precipitated by hypokalemia, renal impairment, or elderly age (nausea, yellow vision, arrhythmias). Check HR (> 60) before giving."
+    }
+  },
+  {
+    "id": "norepinephrine",
+    "category": {
+      "en": "Emergency & Resuscitation (Vasopressors)",
+      "ar": "Emergency & Resuscitation (Vasopressors)"
+    },
+    "genericName": {
+      "en": "Norepinephrine (Noradrenaline)",
+      "ar": "Norepinephrine (Noradrenaline)"
+    },
+    "tradeNames": [
+      "Levophed",
+      "Noradrenaline Amp",
+      "Norepinephrine 4 mg/4 ml"
+    ],
+    "forms": {
+      "en": "IV Ampoule: 4 mg/4 ml, 8 mg/4 ml",
+      "ar": "IV Ampoule: 4 mg/4 ml, 8 mg/4 ml"
+    },
+    "adultDose": {
+      "en": "Septic/Vasodilatory Shock: Start 0.05–0.1 mcg/kg/min IV infusion, titrate to MAP ≥ 65 mmHg",
+      "ar": "Septic/Vasodilatory Shock: Start 0.05–0.1 mcg/kg/min IV infusion, titrate to MAP ≥ 65 mmHg"
+    },
+    "pediatricDose": {
+      "en": "0.05–0.1 mcg/kg/min IV infusion (max 2 mcg/kg/min)",
+      "ar": "0.05–0.1 mcg/kg/min IV infusion (max 2 mcg/kg/min)"
+    },
+    "notes": {
+      "en": "First-line vasopressor in septic shock. Dilute in D5W; administer via central line (or large-bore proximal IV temporarily) to avoid extravasation necrosis.",
+      "ar": "First-line vasopressor in septic shock. Dilute in D5W; administer via central line (or large-bore proximal IV temporarily) to avoid extravasation necrosis."
+    }
+  },
+  {
+    "id": "vitamin-k",
+    "category": {
+      "en": "Emergency & Hematology (Hemostatics)",
+      "ar": "Emergency & Hematology (Hemostatics)"
+    },
+    "genericName": {
+      "en": "Phytomenadione (Vitamin K1)",
+      "ar": "Phytomenadione (Vitamin K1)"
+    },
+    "tradeNames": [
+      "Konakion MM",
+      "Amri-K",
+      "K-Viton"
+    ],
+    "forms": {
+      "en": "Ampoule: 10 mg/1 ml (Adult), 2 mg/0.2 ml (Pediatric)",
+      "ar": "Ampoule: 10 mg/1 ml (Adult), 2 mg/0.2 ml (Pediatric)"
+    },
+    "adultDose": {
+      "en": "Warfarin Overdose / Bleeding: 2.5–10 mg PO or slow IV (in 50 ml D5W over 20–30 min)",
+      "ar": "Warfarin Overdose / Bleeding: 2.5–10 mg PO or slow IV (in 50 ml D5W over 20–30 min)"
+    },
+    "pediatricDose": {
+      "en": "Newborn Prophylaxis: 1 mg IM single dose at birth",
+      "ar": "Newborn Prophylaxis: 1 mg IM single dose at birth"
+    },
+    "notes": {
+      "en": "Avoid rapid IV push (risk of anaphylactoid reaction). Full INR reversal takes 12–24 hours.",
+      "ar": "Avoid rapid IV push (risk of anaphylactoid reaction). Full INR reversal takes 12–24 hours."
+    }
+  },
+  {
+    "id": "potassium-chloride",
+    "category": {
+      "en": "Emergency & Electrolytes",
+      "ar": "Emergency & Electrolytes"
+    },
+    "genericName": {
+      "en": "Potassium Chloride (KCl)",
+      "ar": "Potassium Chloride (KCl)"
+    },
+    "tradeNames": [
+      "KCl 15% Amp",
+      "Slow-K",
+      "K-Sol Syrup"
+    ],
+    "forms": {
+      "en": "IV Amp: 15% (2 mEq/ml) | SR Tab: 600 mg (8 mEq) | Oral Solution",
+      "ar": "IV Amp: 15% (2 mEq/ml) | SR Tab: 600 mg (8 mEq) | Oral Solution"
+    },
+    "adultDose": {
+      "en": "Mild-Mod Hypokalemia: 20–40 mEq PO/day | Severe IV: 10–20 mEq/hr diluted in NS (max peripheral conc 40 mEq/L)",
+      "ar": "Mild-Mod Hypokalemia: 20–40 mEq PO/day | Severe IV: 10–20 mEq/hr diluted in NS (max peripheral conc 40 mEq/L)"
+    },
+    "pediatricDose": {
+      "en": "0.5–1 mEq/kg IV over 1–2h (max 0.5 mEq/kg/hr)",
+      "ar": "0.5–1 mEq/kg IV over 1–2h (max 0.5 mEq/kg/hr)"
+    },
+    "notes": {
+      "en": "NEVER give IV push (fatal cardiac arrest). Verify adequate urine output before infusing potassium.",
+      "ar": "NEVER give IV push (fatal cardiac arrest). Verify adequate urine output before infusing potassium."
+    }
+  },
+  {
+    "id": "sodium-bicarbonate",
+    "category": {
+      "en": "Emergency & Electrolytes",
+      "ar": "Emergency & Electrolytes"
+    },
+    "genericName": {
+      "en": "Sodium Bicarbonate 8.4%",
+      "ar": "Sodium Bicarbonate 8.4%"
+    },
+    "tradeNames": [
+      "Sodium Bicarbonate 8.4% Amp",
+      "NaHCO3 50 ml Vial"
+    ],
+    "forms": {
+      "en": "IV Amp/Vial: 8.4% (1 mEq/ml)",
+      "ar": "IV Amp/Vial: 8.4% (1 mEq/ml)"
+    },
+    "adultDose": {
+      "en": "Severe Metabolic Acidosis (pH < 7.1) / TCA Toxicity / Hyperkalemia: 1 mEq/kg (50–100 mEq) slow IV",
+      "ar": "Severe Metabolic Acidosis (pH < 7.1) / TCA Toxicity / Hyperkalemia: 1 mEq/kg (50–100 mEq) slow IV"
+    },
+    "pediatricDose": {
+      "en": "1 mEq/kg diluted 1:1 with sterile water slow IV",
+      "ar": "1 mEq/kg diluted 1:1 with sterile water slow IV"
+    },
+    "notes": {
+      "en": "Do NOT mix with Calcium or Catecholamines in the same IV line. Monitor ABG and K+.",
+      "ar": "Do NOT mix with Calcium or Catecholamines in the same IV line. Monitor ABG and K+."
+    }
+  },
+  {
+    "id": "phenytoin-levetiracetam",
+    "category": {
+      "en": "Neurology & Emergency (Anticonvulsants)",
+      "ar": "Neurology & Emergency (Anticonvulsants)"
+    },
+    "genericName": {
+      "en": "Phenytoin / Levetiracetam",
+      "ar": "Phenytoin / Levetiracetam"
+    },
+    "tradeNames": [
+      "Epanutin",
+      "Phenytoin Amp",
+      "Keppra",
+      "Tiratam",
+      "Levetiracetam"
+    ],
+    "forms": {
+      "en": "Phenytoin: 100 mg Cap, 250 mg/5 ml Amp | Levetiracetam: 500/1000 mg Tab, 500 mg IV Vial",
+      "ar": "Phenytoin: 100 mg Cap, 250 mg/5 ml Amp | Levetiracetam: 500/1000 mg Tab, 500 mg IV Vial"
+    },
+    "adultDose": {
+      "en": "Status Epilepticus (2nd line): Phenytoin 15–20 mg/kg IV (max 50 mg/min in NS) OR Levetiracetam 1000–3000 mg IV over 15 min",
+      "ar": "Status Epilepticus (2nd line): Phenytoin 15–20 mg/kg IV (max 50 mg/min in NS) OR Levetiracetam 1000–3000 mg IV over 15 min"
+    },
+    "pediatricDose": {
+      "en": "Phenytoin 20 mg/kg IV OR Levetiracetam 40–60 mg/kg IV",
+      "ar": "Phenytoin 20 mg/kg IV OR Levetiracetam 40–60 mg/kg IV"
+    },
+    "notes": {
+      "en": "Phenytoin precipitates in dextrose (use NS ONLY) and requires ECG/BP monitoring. Levetiracetam has fewer drug interactions and safer IV profile.",
+      "ar": "Phenytoin precipitates in dextrose (use NS ONLY) and requires ECG/BP monitoring. Levetiracetam has fewer drug interactions and safer IV profile."
+    }
+  },
+  {
+    "id": "haloperidol",
+    "category": {
+      "en": "Psychiatry & Emergency (Antipsychotics)",
+      "ar": "Psychiatry & Emergency (Antipsychotics)"
+    },
+    "genericName": {
+      "en": "Haloperidol",
+      "ar": "Haloperidol"
+    },
+    "tradeNames": [
+      "Haldol",
+      "Safinace",
+      "Haloperidol Amp"
+    ],
+    "forms": {
+      "en": "Amp: 5 mg/1 ml | Tab: 1.5, 5 mg | Drops: 2 mg/ml",
+      "ar": "Amp: 5 mg/1 ml | Tab: 1.5, 5 mg | Drops: 2 mg/ml"
+    },
+    "adultDose": {
+      "en": "Acute Agitation/Psychosis (ER): 2.5–5 mg IM (often combined with Promethazine/Midazolam)",
+      "ar": "Acute Agitation/Psychosis (ER): 2.5–5 mg IM (often combined with Promethazine/Midazolam)"
+    },
+    "pediatricDose": {
+      "en": "Specialist use only",
+      "ar": "Specialist use only"
+    },
+    "notes": {
+      "en": "Monitor for QT prolongation and acute extrapyramidal symptoms/dystonia (treat with Biperiden). Avoid in Parkinson disease.",
+      "ar": "Monitor for QT prolongation and acute extrapyramidal symptoms/dystonia (treat with Biperiden). Avoid in Parkinson disease."
+    }
+  },
+  {
+    "id": "chlorpheniramine-pheniramine",
+    "category": {
+      "en": "Emergency & Allergy (1st Gen Antihistamines)",
+      "ar": "Emergency & Allergy (1st Gen Antihistamines)"
+    },
+    "genericName": {
+      "en": "Pheniramine / Chlorpheniramine Maleate",
+      "ar": "Pheniramine / Chlorpheniramine Maleate"
+    },
+    "tradeNames": [
+      "Avil Amp",
+      "Allergyl",
+      "Anallerge",
+      "Piriton"
+    ],
+    "forms": {
+      "en": "Avil Amp: 45.5 mg/2 ml | Tab: 4 mg | Syrup: 2 mg/5 ml",
+      "ar": "Avil Amp: 45.5 mg/2 ml | Tab: 4 mg | Syrup: 2 mg/5 ml"
+    },
+    "adultDose": {
+      "en": "Acute Urticaria / Allergic Reaction (ER): Avil 1 amp IM or slow IV | Oral: 4 mg q6–8h",
+      "ar": "Acute Urticaria / Allergic Reaction (ER): Avil 1 amp IM or slow IV | Oral: 4 mg q6–8h"
+    },
+    "pediatricDose": {
+      "en": "0.1 mg/kg/dose q6–8h",
+      "ar": "0.1 mg/kg/dose q6–8h"
+    },
+    "notes": {
+      "en": "Adjunct ONLY in anaphylaxis (never replaces Adrenaline). Causes marked drowsiness; avoid driving.",
+      "ar": "Adjunct ONLY in anaphylaxis (never replaces Adrenaline). Causes marked drowsiness; avoid driving."
+    }
+  },
+  {
+    "id": "rifaximin",
+    "category": {
+      "en": "GIT & Hepatology (Non-Absorbable Antibiotics)",
+      "ar": "GIT & Hepatology (Non-Absorbable Antibiotics)"
+    },
+    "genericName": {
+      "en": "Rifaximin",
+      "ar": "Rifaximin"
+    },
+    "tradeNames": [
+      "Gastrobiotic",
+      "Trencedia",
+      "Rifaximin 200/550 mg"
+    ],
+    "forms": {
+      "en": "Tab: 200 mg, 550 mg",
+      "ar": "Tab: 200 mg, 550 mg"
+    },
+    "adultDose": {
+      "en": "Hepatic Encephalopathy: 550 mg PO BID | Traveler Diarrhea / IBS-D: 200 mg PO TID x 3d (or 550 mg TID x 14d)",
+      "ar": "Hepatic Encephalopathy: 550 mg PO BID | Traveler Diarrhea / IBS-D: 200 mg PO TID x 3d (or 550 mg TID x 14d)"
+    },
+    "pediatricDose": {
+      "en": "≥ 12 yrs: 200 mg TID x 3d",
+      "ar": "≥ 12 yrs: 200 mg TID x 3d"
+    },
+    "notes": {
+      "en": "Minimally absorbed from GI tract; combine with Lactulose for recurrent hepatic encephalopathy.",
+      "ar": "Minimally absorbed from GI tract; combine with Lactulose for recurrent hepatic encephalopathy."
+    }
+  },
+  {
+    "id": "ursodeoxycholic-acid",
+    "category": {
+      "en": "GIT & Hepatology (Bile Acids)",
+      "ar": "GIT & Hepatology (Bile Acids)"
+    },
+    "genericName": {
+      "en": "Ursodeoxycholic Acid (UDCA)",
+      "ar": "Ursodeoxycholic Acid (UDCA)"
+    },
+    "tradeNames": [
+      "Ursofalk",
+      "Ursoplus",
+      "Livagoal",
+      "Ursogall"
+    ],
+    "forms": {
+      "en": "Cap: 250 mg | Tab: 500 mg",
+      "ar": "Cap: 250 mg | Tab: 500 mg"
+    },
+    "adultDose": {
+      "en": "Cholesterol Gallstones / Cholestasis: 8–15 mg/kg/day PO in 2 divided doses (typically 250 mg BID–TID)",
+      "ar": "Cholesterol Gallstones / Cholestasis: 8–15 mg/kg/day PO in 2 divided doses (typically 250 mg BID–TID)"
+    },
+    "pediatricDose": {
+      "en": "10–20 mg/kg/day divided BID",
+      "ar": "10–20 mg/kg/day divided BID"
+    },
+    "notes": {
+      "en": "Safe and first-line for intrahepatic cholestasis of pregnancy (ICP).",
+      "ar": "Safe and first-line for intrahepatic cholestasis of pregnancy (ICP)."
+    }
+  },
+  {
+    "id": "sildenafil-tadalafil",
+    "category": {
+      "en": "Urology (PDE-5 Inhibitors)",
+      "ar": "Urology (PDE-5 Inhibitors)"
+    },
+    "genericName": {
+      "en": "Sildenafil / Tadalafil",
+      "ar": "Sildenafil / Tadalafil"
+    },
+    "tradeNames": [
+      "Viagra",
+      "Erec",
+      "Silden",
+      "Cialis",
+      "Starkoprex",
+      "Diamonrecta"
+    ],
+    "forms": {
+      "en": "Sildenafil Tab: 25, 50, 100 mg | Tadalafil Tab: 5, 20 mg",
+      "ar": "Sildenafil Tab: 25, 50, 100 mg | Tadalafil Tab: 5, 20 mg"
+    },
+    "adultDose": {
+      "en": "Sildenafil: 50 mg PO 1h before intercourse (max 100 mg/day) | Tadalafil: 10–20 mg PRN or 5 mg OD (also for BPH)",
+      "ar": "Sildenafil: 50 mg PO 1h before intercourse (max 100 mg/day) | Tadalafil: 10–20 mg PRN or 5 mg OD (also for BPH)"
+    },
+    "pediatricDose": {
+      "en": "Not applicable",
+      "ar": "Not applicable"
+    },
+    "notes": {
+      "en": "STRICTLY contraindicated with Nitrates (Dinitra/Nitroglycerin) due to life-threatening hypotension. Use caution with alpha-blockers.",
+      "ar": "STRICTLY contraindicated with Nitrates (Dinitra/Nitroglycerin) due to life-threatening hypotension. Use caution with alpha-blockers."
+    }
+  },
+  {
+    "id": "oxybutynin-solifenacin",
+    "category": {
+      "en": "Urology (Antimuscarinics)",
+      "ar": "Urology (Antimuscarinics)"
+    },
+    "genericName": {
+      "en": "Oxybutynin / Solifenacin",
+      "ar": "Oxybutynin / Solifenacin"
+    },
+    "tradeNames": [
+      "Uripan",
+      "Detronin",
+      "Vesicare",
+      "Solifen"
+    ],
+    "forms": {
+      "en": "Oxybutynin: 5 mg Tab, 5 mg/5 ml Syrup | Solifenacin: 5, 10 mg Tab",
+      "ar": "Oxybutynin: 5 mg Tab, 5 mg/5 ml Syrup | Solifenacin: 5, 10 mg Tab"
+    },
+    "adultDose": {
+      "en": "Overactive Bladder: Oxybutynin 5 mg BID–TID OR Solifenacin 5–10 mg OD",
+      "ar": "Overactive Bladder: Oxybutynin 5 mg BID–TID OR Solifenacin 5–10 mg OD"
+    },
+    "pediatricDose": {
+      "en": "Nocturnal Enuresis (> 6 yrs): Uripan 5 ml at bedtime",
+      "ar": "Nocturnal Enuresis (> 6 yrs): Uripan 5 ml at bedtime"
+    },
+    "notes": {
+      "en": "Contraindicated in acute angle-closure glaucoma, urinary retention, and severe GI motility disorders. Causes dry mouth/constipation.",
+      "ar": "Contraindicated in acute angle-closure glaucoma, urinary retention, and severe GI motility disorders. Causes dry mouth/constipation."
+    }
+  },
+  {
+    "id": "miconazole-clotrimazole-vag",
+    "category": {
+      "en": "OB/GYN (Vaginal Antifungals)",
+      "ar": "OB/GYN (Vaginal Antifungals)"
+    },
+    "genericName": {
+      "en": "Miconazole / Clotrimazole (Vaginal)",
+      "ar": "Miconazole / Clotrimazole (Vaginal)"
+    },
+    "tradeNames": [
+      "Gyno-Daktarin",
+      "Gynozol 400",
+      "Miconaz",
+      "Amrizole-N",
+      "Canesten Vag"
+    ],
+    "forms": {
+      "en": "Vaginal Supp: 200, 400 mg | Vaginal Cream: 2%",
+      "ar": "Vaginal Supp: 200, 400 mg | Vaginal Cream: 2%"
+    },
+    "adultDose": {
+      "en": "Candida Vaginitis: 1 vaginal supp (400 mg) at bedtime for 3–7 days (± external cream BID)",
+      "ar": "Candida Vaginitis: 1 vaginal supp (400 mg) at bedtime for 3–7 days (± external cream BID)"
+    },
+    "pediatricDose": {
+      "en": "Not applicable (virgins use oral Fluconazole + external cream only)",
+      "ar": "Not applicable (virgins use oral Fluconazole + external cream only)"
+    },
+    "notes": {
+      "en": "First-line and SAFE in pregnancy (7-day topical course preferred over oral Fluconazole). Oil-based suppositories can weaken latex condoms.",
+      "ar": "First-line and SAFE in pregnancy (7-day topical course preferred over oral Fluconazole). Oil-based suppositories can weaken latex condoms."
+    }
+  },
+  {
+    "id": "adapalene-bpo",
+    "category": {
+      "en": "Dermatology (Acne Vulgaris)",
+      "ar": "Dermatology (Acne Vulgaris)"
+    },
+    "genericName": {
+      "en": "Adapalene 0.1% / Benzoyl Peroxide",
+      "ar": "Adapalene 0.1% / Benzoyl Peroxide"
+    },
+    "tradeNames": [
+      "Adapalene 0.1% Gel",
+      "Marbalene",
+      "Differin",
+      "Akneroxid",
+      "Epiduo"
+    ],
+    "forms": {
+      "en": "Topical Gel: Adapalene 0.1%, BPO 2.5–5%",
+      "ar": "Topical Gel: Adapalene 0.1%, BPO 2.5–5%"
+    },
+    "adultDose": {
+      "en": "Apply pea-sized amount to dry face once daily at night (start every other night for 2 weeks)",
+      "ar": "Apply pea-sized amount to dry face once daily at night (start every other night for 2 weeks)"
+    },
+    "pediatricDose": {
+      "en": "≥ 12 yrs: Same as adult",
+      "ar": "≥ 12 yrs: Same as adult"
+    },
+    "notes": {
+      "en": "Adapalene is contraindicated in pregnancy. Use oil-free sunscreen daily; BPO bleaches towels and pillowcases.",
+      "ar": "Adapalene is contraindicated in pregnancy. Use oil-free sunscreen daily; BPO bleaches towels and pillowcases."
+    }
+  },
+  {
+    "id": "ciprofloxacin-ear-eye",
+    "category": {
+      "en": "ENT & Ophthalmology (Fluoroquinolone Drops)",
+      "ar": "ENT & Ophthalmology (Fluoroquinolone Drops)"
+    },
+    "genericName": {
+      "en": "Ciprofloxacin / Ofloxacin / Moxifloxacin Drops",
+      "ar": "Ciprofloxacin / Ofloxacin / Moxifloxacin Drops"
+    },
+    "tradeNames": [
+      "Ciprocin Eye/Ear",
+      "Oflox",
+      "Vigamox",
+      "Moxiflox",
+      "Otal Ear Drops"
+    ],
+    "forms": {
+      "en": "Eye/Ear Drops: 0.3% (Cipro/Oflox), 0.5% (Moxifloxacin)",
+      "ar": "Eye/Ear Drops: 0.3% (Cipro/Oflox), 0.5% (Moxifloxacin)"
+    },
+    "adultDose": {
+      "en": "Otitis Externa / Perforated AOM: 3–4 drops q8–12h x 7d | Bacterial Conjunctivitis: 1 drop q4–6h x 5–7d",
+      "ar": "Otitis Externa / Perforated AOM: 3–4 drops q8–12h x 7d | Bacterial Conjunctivitis: 1 drop q4–6h x 5–7d"
+    },
+    "pediatricDose": {
+      "en": "Same topical dosing (safe even with tympanic membrane perforation)",
+      "ar": "Same topical dosing (safe even with tympanic membrane perforation)"
+    },
+    "notes": {
+      "en": "Preferred ear drops when TM perforation or otorrhea is present (non-ototoxic).",
+      "ar": "Preferred ear drops when TM perforation or otorrhea is present (non-ototoxic)."
     }
   }
 ]

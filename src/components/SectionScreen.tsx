@@ -107,7 +107,7 @@ export const SectionScreen: React.FC<SectionScreenProps> = ({
         <button
           type="button"
           onClick={() => onOpenCondition(condition.id)}
-          className="flex-1 min-h-[44px] py-3.5 text-start flex items-center"
+          className="flex-1 min-h-[44px] py-3.5 text-start flex items-center transition-transform duration-150 active:scale-[0.98]"
         >
           <span className="text-base font-semibold text-[var(--ink)] leading-snug break-words">
             {t(condition.title)}
@@ -188,7 +188,7 @@ export const SectionScreen: React.FC<SectionScreenProps> = ({
                 role="tab"
                 aria-selected={activeSubcategoryKey === 'all'}
                 onClick={() => setSelectedSubcategoryKey('all')}
-                className={`min-h-[44px] px-3.5 py-2 rounded-full text-sm whitespace-nowrap shrink-0 inline-flex items-center gap-1.5 transition-colors duration-150 ${
+                className={`min-h-[44px] px-3.5 py-2 rounded-full text-sm whitespace-nowrap shrink-0 inline-flex items-center gap-1.5 transition duration-150 active:scale-[0.98] ${
                   activeSubcategoryKey === 'all'
                     ? 'bg-[var(--teal)] text-white font-semibold'
                     : 'bg-[var(--surface)] text-[var(--ink)] border border-[var(--line)] font-medium'
@@ -215,7 +215,7 @@ export const SectionScreen: React.FC<SectionScreenProps> = ({
                     role="tab"
                     aria-selected={isSelected}
                     onClick={() => setSelectedSubcategoryKey(group.key)}
-                    className={`min-h-[44px] px-3.5 py-2 rounded-full text-sm whitespace-nowrap shrink-0 inline-flex items-center gap-1.5 transition-colors duration-150 ${
+                    className={`min-h-[44px] px-3.5 py-2 rounded-full text-sm whitespace-nowrap shrink-0 inline-flex items-center gap-1.5 transition duration-150 active:scale-[0.98] ${
                       isSelected
                         ? 'bg-[var(--teal)] text-white font-semibold'
                         : 'bg-[var(--surface)] text-[var(--ink)] border border-[var(--line)] font-medium'
@@ -237,31 +237,33 @@ export const SectionScreen: React.FC<SectionScreenProps> = ({
             </div>
 
             {/* Grouped Subsections (when "All" is selected) or Single Filtered List */}
-            {activeSubcategoryKey === 'all' ? (
-              <div className="space-y-4">
-                {visibleGroups.map((group, idx) => (
-                  <section key={group.key} aria-labelledby={`subcat-heading-${idx}`}>
-                    <h2
-                      id={`subcat-heading-${idx}`}
-                      className="text-sm font-semibold text-[var(--teal-deep)] bg-[var(--teal-tint-soft)] border border-[#0F766E]/20 dark:border-[#7FE3D9]/20 px-3 py-1.5 rounded-lg mb-2 mt-4 flex items-center justify-between gap-2"
-                    >
-                      <span className="break-words">{t(group.label)}</span>
-                      <span className="text-xs font-medium opacity-85 shrink-0">
-                        ({group.items.length})
-                      </span>
-                    </h2>
+            <div key={activeSubcategoryKey} className="animate-view-fade">
+              {activeSubcategoryKey === 'all' ? (
+                <div className="space-y-4">
+                  {visibleGroups.map((group, idx) => (
+                    <section key={group.key} aria-labelledby={`subcat-heading-${idx}`}>
+                      <h2
+                        id={`subcat-heading-${idx}`}
+                        className="text-sm font-semibold text-[var(--teal-deep)] bg-[var(--teal-tint-soft)] border border-[#0F766E]/20 dark:border-[#7FE3D9]/20 px-3 py-1.5 rounded-lg mb-2 mt-4 flex items-center justify-between gap-2"
+                      >
+                        <span className="break-words">{t(group.label)}</span>
+                        <span className="text-xs font-medium opacity-85 shrink-0">
+                          ({group.items.length})
+                        </span>
+                      </h2>
 
-                    <ul className="border-t border-[var(--line)]">
-                      {group.items.map(renderConditionRow)}
-                    </ul>
-                  </section>
-                ))}
-              </div>
-            ) : (
-              <ul className="border-t border-[var(--line)] mt-1">
-                {visibleGroups[0]?.items.map(renderConditionRow)}
-              </ul>
-            )}
+                      <ul className="border-t border-[var(--line)]">
+                        {group.items.map(renderConditionRow)}
+                      </ul>
+                    </section>
+                  ))}
+                </div>
+              ) : (
+                <ul className="border-t border-[var(--line)] mt-1">
+                  {visibleGroups[0]?.items.map(renderConditionRow)}
+                </ul>
+              )}
+            </div>
           </div>
         ) : (
           <ul className="border-t border-[var(--line)] mt-2">

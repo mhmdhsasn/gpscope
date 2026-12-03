@@ -51,6 +51,7 @@ export interface EgyptianDrugItem {
 export interface StructuredDrug {
   name: LocalizedText;
   tradeName?: LocalizedText;
+  altBrands?: string[];
   strength: LocalizedText;
   form: LocalizedText;
   dose: LocalizedText;
@@ -59,6 +60,11 @@ export interface StructuredDrug {
   note?: LocalizedText;
   warningLevel?: 'yellow' | 'red';
   warningText?: LocalizedText;
+}
+
+export interface ClinicSmartIntro {
+  presentation: LocalizedList;
+  takeCare: LocalizedList;
 }
 
 export interface PatientVariant {
@@ -95,6 +101,8 @@ export interface ClinicalCase {
   keywords?: string[];
   initialAction?: LocalizedText;
   definition?: LocalizedText;
+  smartIntro?: ClinicSmartIntro;
+  medicationsOnlyRx?: boolean;
   clinicCriteria?: LocalizedText;
   target?: LocalizedText;
   details?: LocalizedText;

@@ -379,9 +379,17 @@ function ensureCaseIndex() {
       });
     }
 
-    // 6. Definition / Initial Action
+    // 6. Definition / Initial Action / Smart Intro
     for (const def of extractBothLocales(c.definition ?? c.initialAction)) {
       rawEntries.push({ text: def, weight: 1.5, isHighSignal: false });
+    }
+    const smartPres = extractBothLocaleLists(c.smartIntro?.presentation);
+    if (smartPres.length > 0) {
+      rawEntries.push({ text: smartPres.join(' '), weight: 1.5, isHighSignal: false });
+    }
+    const smartCare = extractBothLocaleLists(c.smartIntro?.takeCare);
+    if (smartCare.length > 0) {
+      rawEntries.push({ text: smartCare.join(' '), weight: 1.6, isHighSignal: false });
     }
 
     // 7. Contraindications & Red Flags
@@ -660,8 +668,11 @@ function serializeCompactCaseContext(c: ClinicalCase): MatchedCaseContext {
   const section = SECTION_LABELS[secId]?.en || secId;
   const subcategory = resolveText(c.subcategory, 'en') || undefined;
   const dx = resolveText(c.dx, 'en') || undefined;
+  const smartPresEn = resolveList(c.smartIntro?.presentation, 'en').join(' ');
+  const smartCareEn = resolveList(c.smartIntro?.takeCare, 'en').join(' ');
   const definition =
     resolveText(c.definition ?? c.initialAction, 'en').replace(/\*\*/g, '') ||
+    smartPresEn.replace(/\*\*/g, '') ||
     undefined;
 
   const regimens: string[] = [];
@@ -692,9 +703,13 @@ function serializeCompactCaseContext(c: ClinicalCase): MatchedCaseContext {
     ...(definition ? { definition: definition.slice(0, 260) } : {}),
     regimens,
     ...(adviceList.length > 0 ? { advice: adviceList.join(' | ').slice(0, 280) } : {}),
-    ...(c.basicNotes || c.clinicalNotes
+    ...(c.basicNotes || c.clinicalNotes || smartCareEn
       ? {
-          basicNotes: resolveText(c.basicNotes ?? c.clinicalNotes, 'en').slice(0, 240),
+          basicNotes: (
+            resolveText(c.basicNotes ?? c.clinicalNotes, 'en') || smartCareEn
+          )
+            .replace(/\*\*/g, '')
+            .slice(0, 240),
         }
       : {}),
     ...(c.ifNoResponse

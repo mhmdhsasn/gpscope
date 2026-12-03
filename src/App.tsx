@@ -88,6 +88,7 @@ const DEFAULT_BRANCHES: BranchSection[] = [
 
 const SPLASH_SESSION_KEY = 'gp-scope-splash-shown';
 const RECENTLY_VIEWED_KEY = 'gp-scope-recently-viewed';
+const MAX_RECENTLY_VIEWED = 5;
 
 const BrandSplashScreen: React.FC = () => {
   const { t } = useApp();
@@ -190,6 +191,28 @@ function didPrimaryViewChange(
   );
 }
 
+type NavDirection = 'forward' | 'back' | 'tab';
+
+function getPrimaryViewRank(snap: GPScopeNavSnapshot): number {
+  if (snap.isSettingsOpen) return 3;
+  if (snap.activeConditionId) return 2;
+  if (snap.activeTab === 'home' && snap.activeSectionId) return 1;
+  return 0;
+}
+
+function resolveNavDirection(
+  prev: GPScopeNavSnapshot,
+  next: GPScopeNavSnapshot
+): NavDirection {
+  const prevRank = getPrimaryViewRank(prev);
+  const nextRank = getPrimaryViewRank(next);
+  if (nextRank === 0 && prev.activeTab !== next.activeTab) return 'tab';
+  if (nextRank > prevRank) return 'forward';
+  if (nextRank < prevRank) return 'back';
+  if (nextRank === 0) return 'tab';
+  return next.depth < prev.depth ? 'back' : 'forward';
+}
+
 function isSameNavView(
   a: Omit<GPScopeNavSnapshot, '__gpScope' | 'depth'>,
   b: Omit<GPScopeNavSnapshot, '__gpScope' | 'depth'>
@@ -213,6 +236,7 @@ const GPScopeShell: React.FC = () => {
     return parseHistorySnapshot(window.history.state) ?? ROOT_NAV_SNAPSHOT;
   });
 
+  const [navDirection, setNavDirection] = useState<NavDirection>('tab');
   const navRef = useRef<GPScopeNavSnapshot>(nav);
   const isBackPendingRef = useRef<boolean>(false);
   const pendingTargetAfterGoRef = useRef<GPScopeNavSnapshot | null>(null);
@@ -230,10 +254,11 @@ const GPScopeShell: React.FC = () => {
   const applyNav = useCallback((next: GPScopeNavSnapshot) => {
     const prev = navRef.current;
     navRef.current = next;
-    setNav(next);
     if (didPrimaryViewChange(prev, next)) {
+      setNavDirection(resolveNavDirection(prev, next));
       window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
     }
+    setNav(next);
   }, []);
 
   // Stamp root history entry on initial mount and sync all mobile Back / swipe-back gestures via popstate
@@ -316,13 +341,24 @@ const GPScopeShell: React.FC = () => {
       if (!raw) return [];
       const parsed: unknown = JSON.parse(raw);
       if (Array.isArray(parsed)) {
-        return parsed.filter((id): id is string => typeof id === 'string').slice(0, 3);
+        return parsed
+          .filter((id): id is string => typeof id === 'string')
+          .slice(0, MAX_RECENTLY_VIEWED);
       }
     } catch {
       // Ignore storage restrictions
     }
     return [];
   });
+
+  const handleClearRecentlyViewed = useCallback(() => {
+    setRecentConditionIds([]);
+    try {
+      localStorage.removeItem(RECENTLY_VIEWED_KEY);
+    } catch {
+      // Ignore storage restrictions
+    }
+  }, []);
 
   const [showSplash, setShowSplash] = useState<boolean>(() => {
     try {
@@ -471,7 +507,10 @@ const GPScopeShell: React.FC = () => {
 
   const handleOpenCondition = (caseId: string) => {
     setRecentConditionIds((prev) => {
-      const next = [caseId, ...prev.filter((id) => id !== caseId)].slice(0, 3);
+      const next = [caseId, ...prev.filter((id) => id !== caseId)].slice(
+        0,
+        MAX_RECENTLY_VIEWED
+      );
       try {
         localStorage.setItem(RECENTLY_VIEWED_KEY, JSON.stringify(next));
       } catch {
@@ -569,55 +608,73 @@ const GPScopeShell: React.FC = () => {
     }));
   };
 
+  const activeViewKey = isSettingsOpen
+    ? 'view-settings'
+    : activeCondition && activeSection
+      ? `view-case-${activeCondition.id}`
+      : activeTab === 'home' && activeSectionId && activeSection
+        ? `view-section-${activeSection.id}`
+        : `view-tab-${activeTab}`;
+
+  const activeViewAnimClass =
+    navDirection === 'forward'
+      ? 'animate-nav-forward'
+      : navDirection === 'back'
+        ? 'animate-nav-back'
+        : 'animate-nav-tab';
+
   return (
     <div className="min-h-dvh flex flex-col bg-[var(--bg)] text-[var(--ink)]">
-      <main className="flex-1 w-full pb-28">
-        {isSettingsOpen ? (
-          <SettingsScreen onBack={handleCloseSettings} />
-        ) : activeCondition && activeSection ? (
-          <PrescriptionScreen
-            condition={activeCondition}
-            section={activeSection}
-            isBookmarked={bookmarkedIds.has(activeCondition.id)}
-            onBack={handleBackFromCondition}
-            onOpenSettings={handleOpenSettings}
-          />
-        ) : activeTab === 'home' && activeSectionId && activeSection ? (
-          <SectionScreen
-            section={activeSection}
-            conditions={sectionConditions}
-            bookmarkedIds={bookmarkedIds}
-            onBack={handleBackFromSection}
-            onOpenCondition={handleOpenCondition}
-            onOpenSettings={handleOpenSettings}
-          />
-        ) : activeTab === 'favorites' ? (
-          <FavoritesScreen
-            cases={CLINICAL_CASES}
-            bookmarks={safeBookmarks}
-            onOpenCondition={handleOpenCondition}
-            onOpenSettings={handleOpenSettings}
-          />
-        ) : activeTab === 'calculators' ? (
-          <CalculatorsScreen onOpenSettings={handleOpenSettings} />
-        ) : activeTab === 'drugs' ? (
-          <DrugsScreen onOpenSettings={handleOpenSettings} />
-        ) : (
-          <HomeScreen
-            branches={branches}
-            cases={CLINICAL_CASES}
-            bookmarks={safeBookmarks}
-            recentConditionIds={recentConditionIds}
-            recentSearches={recentSearches}
-            onOpenSection={handleOpenSection}
-            onOpenCondition={handleOpenCondition}
-            onOpenSettings={handleOpenSettings}
-            onOpenShiftTrap={handleOpenShiftTrap}
-            isNotificationsOpen={isNotificationsOpen}
-            onOpenNotifications={handleOpenNotifications}
-            onCloseNotifications={handleCloseNotifications}
-          />
-        )}
+      <main className="flex-1 w-full pb-28 overflow-x-clip">
+        <div key={activeViewKey} className={activeViewAnimClass}>
+          {isSettingsOpen ? (
+            <SettingsScreen onBack={handleCloseSettings} />
+          ) : activeCondition && activeSection ? (
+            <PrescriptionScreen
+              condition={activeCondition}
+              section={activeSection}
+              isBookmarked={bookmarkedIds.has(activeCondition.id)}
+              onBack={handleBackFromCondition}
+              onOpenSettings={handleOpenSettings}
+            />
+          ) : activeTab === 'home' && activeSectionId && activeSection ? (
+            <SectionScreen
+              section={activeSection}
+              conditions={sectionConditions}
+              bookmarkedIds={bookmarkedIds}
+              onBack={handleBackFromSection}
+              onOpenCondition={handleOpenCondition}
+              onOpenSettings={handleOpenSettings}
+            />
+          ) : activeTab === 'favorites' ? (
+            <FavoritesScreen
+              cases={CLINICAL_CASES}
+              bookmarks={safeBookmarks}
+              onOpenCondition={handleOpenCondition}
+              onOpenSettings={handleOpenSettings}
+            />
+          ) : activeTab === 'calculators' ? (
+            <CalculatorsScreen onOpenSettings={handleOpenSettings} />
+          ) : activeTab === 'drugs' ? (
+            <DrugsScreen onOpenSettings={handleOpenSettings} />
+          ) : (
+            <HomeScreen
+              branches={branches}
+              cases={CLINICAL_CASES}
+              bookmarks={safeBookmarks}
+              recentConditionIds={recentConditionIds}
+              recentSearches={recentSearches}
+              onOpenSection={handleOpenSection}
+              onOpenCondition={handleOpenCondition}
+              onClearRecentlyViewed={handleClearRecentlyViewed}
+              onOpenSettings={handleOpenSettings}
+              onOpenShiftTrap={handleOpenShiftTrap}
+              isNotificationsOpen={isNotificationsOpen}
+              onOpenNotifications={handleOpenNotifications}
+              onCloseNotifications={handleCloseNotifications}
+            />
+          )}
+        </div>
       </main>
 
       <DailyShiftTrapModal

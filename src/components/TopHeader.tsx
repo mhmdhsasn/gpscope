@@ -192,8 +192,8 @@ export const TopHeader: React.FC<TopHeaderProps> = ({
         </div>
       </header>
 
-      {/* 2. Sticky Full-Width 48px Search Bar First Beneath Header (16px top & bottom spacing) */}
-      <div className="sticky top-16 z-30 bg-[var(--bg)] px-4 py-4">
+      {/* 2. Sticky Full-Width 48px Search Bar First Beneath Header */}
+      <div className="sticky top-16 z-30 bg-[var(--bg)] px-4 pt-3.5 pb-2.5">
         <div ref={searchWrapperRef} className="max-w-xl mx-auto relative">
           <div className="relative flex items-center">
             <Search

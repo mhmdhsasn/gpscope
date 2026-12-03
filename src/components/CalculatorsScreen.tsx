@@ -63,7 +63,7 @@ export const CalculatorsScreen: React.FC<CalculatorsScreenProps> = ({
                 role="tab"
                 aria-selected={isSelected}
                 onClick={() => setActiveCalc(tab.id)}
-                className={`min-h-[44px] px-4 py-2 rounded-[8px] text-sm whitespace-nowrap shrink-0 transition-colors duration-150 ${
+                className={`min-h-[44px] px-4 py-2 rounded-[8px] text-sm whitespace-nowrap shrink-0 transition duration-150 active:scale-[0.98] ${
                   isSelected
                     ? 'bg-[var(--teal)] text-white font-bold'
                     : 'bg-[var(--surface)] text-[var(--ink)] border border-[var(--line)] font-medium'
@@ -75,10 +75,12 @@ export const CalculatorsScreen: React.FC<CalculatorsScreenProps> = ({
           })}
         </div>
 
-        {activeCalc === 'peds' && <PediatricDoseCalculatorTool />}
-        {activeCalc === 'abg' && <ABGInterpreterTool />}
-        {activeCalc === 'peds-fluids' && <PediatricIVFluidsTool />}
-        {activeCalc === 'renal-ca' && <RenalCalciumTool />}
+        <div key={activeCalc} className="animate-view-fade">
+          {activeCalc === 'peds' && <PediatricDoseCalculatorTool />}
+          {activeCalc === 'abg' && <ABGInterpreterTool />}
+          {activeCalc === 'peds-fluids' && <PediatricIVFluidsTool />}
+          {activeCalc === 'renal-ca' && <RenalCalciumTool />}
+        </div>
       </div>
     </div>
   );

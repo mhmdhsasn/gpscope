@@ -21,7 +21,7 @@ interface PrescriptionScreenProps {
 }
 
 const CLINICAL_LTR_REGEX =
-  /(\*\*[^*]+\*\*|\([A-Za-z<>≤≥][^)]*\)|(?:\d+(?:[.\-–/]\d+)?\s*(?:[A-Za-z][A-Za-z0-9'’.\-–/%]*)(?:\s*(?:[+/&]|[-–]|[<>≤≥]|vs\.?|and|or|,|:)\s*(?:[A-Za-z0-9%<>≤≥'’.\-–/]+|\([^)]+\))|\s+[A-Za-z][A-Za-z0-9'’.\-–/%]*|\s+\d+(?:[.\-–/]\d+)?\s*(?:%|mmHg|mm|mg|mcg|gm|g|ml|L|hrs?|h|min|IU)?)*)|(?:[A-Za-z][A-Za-z0-9'’.\-–/]*(?:\s*(?:[+/&]|[-–]|[<>≤≥]|vs\.?|and|or|,|:)\s*(?:[A-Za-z0-9%<>≤≥'’.\-–/]+|\([^)]+\))|\s+[A-Za-z][A-Za-z0-9'’.\-–/%]*|\s+\d+(?:[.\-–/]\d+)?\s*(?:%|mmHg|mm|mg|mcg|gm|g|ml|L|hrs?|h|min|IU)?)*)|(?:[<>≤≥]\s*\d+(?:[.\-–/]\d+)?(?:\s*(?:%|mmHg|mm|mg|mcg|gm|g|ml|L|hrs?|h|min|IU))?)|(?:\d+(?:[.\-–/]\d+)?\s*(?:%|mmHg|mm|mg|mcg|gm|g|ml|L|hrs?|h|min|IU)(?![\u0600-\u06FF])))/g;
+  /(\*\*[^*]+\*\*|(?:[A-Za-z][A-Za-z0-9²³⁺⁻/.\-–]*(?:\s+[A-Za-z][A-Za-z0-9²³⁺⁻/.\-–]*){0,2}\s*[<>≤≥]\s*\d[\d,.\-–/]*(?:\s*(?:×\s*10\^\d+\/L|years?|yrs?|yr|months?|mos?|days?|d|hrs?|h|min|sec|%|mmHg|mm|cm|mg\/dL|mg\/dl|mg\/L|mg\/kg|mg|mcg|gm|g\/dL|g\/dl|g|ml\/day|ml\/hr|ml\/kg|ml|mEq\/L|mEq|L|IU|bpm|\/min))?)|\([A-Za-z<>≤≥][^)\u0600-\u06FF]*\)|(?:\d[\d,.\-–/]*\s*(?:[A-Za-z][A-Za-z0-9'’.\-–/%]*)(?:\s*(?:[+/&]|[-–]|[<>≤≥]|vs\.?|and|or|,|:)\s*(?:[A-Za-z0-9%<>≤≥'’.\-–/,]+|\([^)\u0600-\u06FF]+\))|\s+[A-Za-z][A-Za-z0-9'’.\-–/%]*|\s+\d[\d,.\-–/]*\s*(?:%|mmHg|mm|cm|mg\/dL|mg\/dl|mg\/L|mg\/kg|mg|mcg|gm|g\/dL|g\/dl|g|ml\/day|ml\/hr|ml\/kg|ml|mEq\/L|mEq|L|hrs?|h|min|sec|IU|bpm)?)*)|(?:[A-Za-z][A-Za-z0-9'’.\-–/]*(?:\s*(?:[+/&]|[-–]|[<>≤≥]|vs\.?|and|or|,|:)\s*(?:[A-Za-z0-9%<>≤≥'’.\-–/,]+|\([^)\u0600-\u06FF]+\))|\s+[A-Za-z][A-Za-z0-9'’.\-–/%]*|\s+\d[\d,.\-–/]*\s*(?:%|mmHg|mm|cm|mg\/dL|mg\/dl|mg\/L|mg\/kg|mg|mcg|gm|g\/dL|g\/dl|g|ml\/day|ml\/hr|ml\/kg|ml|mEq\/L|mEq|L|hrs?|h|min|sec|IU|bpm)?)*)|(?:[<>≤≥]\s*\d[\d,.\-–/]*(?:\s*(?:×\s*10\^\d+\/L|years?|yrs?|yr|months?|mos?|days?|d|hrs?|h|min|sec|%|mmHg|mm|cm|mg\/dL|mg\/dl|mg\/L|mg\/kg|mg|mcg|gm|g\/dL|g\/dl|g|ml\/day|ml\/hr|ml\/kg|ml|mEq\/L|mEq|L|IU|bpm|\/min))?)|(?:\d[\d,.\-–/]*\s*(?:×\s*10\^\d+\/L|%|mmHg|mm|cm|mg\/dL|mg\/dl|mg\/L|mg\/kg|mg|mcg|gm|g\/dL|g\/dl|g|ml\/day|ml\/hr|ml\/kg|ml|mEq\/L|mEq|L|hrs?|h|min|sec|IU|bpm)(?![\u0600-\u06FF])))/g;
 
 /**
  * Isolates English clinical/drug/lab tokens inside `<bdi dir="ltr">` while
@@ -115,6 +115,15 @@ export const PrescriptionScreen: React.FC<PrescriptionScreenProps> = ({
     (condition.sectionId || condition.categoryId || section.id) === 'emergency';
 
   const sectionTitle = lang === 'ar' ? section.nameAr || section.name : section.name;
+  const smartPresentation = tList(condition.smartIntro?.presentation);
+  const smartTakeCare = tList(condition.smartIntro?.takeCare);
+  const hasSmartIntro = smartPresentation.length > 0 || smartTakeCare.length > 0;
+  const isMedicationsOnlyRx = Boolean(condition.medicationsOnlyRx);
+  const belowRxInvestigations = tList(
+    activeVariant?.investigations ?? condition.investigations
+  );
+  const belowRxAdvice = tList(activeVariant?.advice ?? condition.advice);
+
   const definitionText = t(condition.definition ?? condition.initialAction).trim();
   const definitionParagraphs = useMemo(
     () =>
@@ -260,79 +269,158 @@ export const PrescriptionScreen: React.FC<PrescriptionScreenProps> = ({
           />
         ) : (
           <>
-            {/* Short Definition Block in Surface Color */}
-            {definitionParagraphs.length > 0 && (
-              <div
-                dir={HAS_ARABIC_REGEX.test(definitionText) ? 'rtl' : undefined}
-                className="bg-[var(--surface)] border border-[var(--line)] rounded-[10px] p-3.5 text-[15px] text-[var(--ink)] leading-relaxed break-words space-y-2 text-start"
-              >
-                {definitionParagraphs.map((para, pIdx) => (
-                  <p key={pIdx}>
-                    {pIdx === 0 && (
-                      <strong className="font-bold me-1.5">
-                        <bdi dir="ltr">{t(UI_STRINGS.prescription.definitionLabel)}</bdi>
-                      </strong>
-                    )}
-                    <span>{renderHighlightedDefinition(para)}</span>
-                  </p>
-                ))}
-              </div>
-            )}
-
-            {/* Concise Clinic vs Red Flags Block (Directly Above Rx Card) */}
-            {hasTopClinicVsRedFlags && (
+            {hasSmartIntro ? (
+              /* Compact Smart Clinic Intro: العيان هيجيلك إزاي؟ + ناخد بالنا من إيه؟ */
               <section
                 dir={
-                  HAS_ARABIC_REGEX.test(clinicCriteria) ||
-                  formattedRedFlags.some((f) => HAS_ARABIC_REGEX.test(f))
+                  smartPresentation.some((s) => HAS_ARABIC_REGEX.test(s)) ||
+                  smartTakeCare.some((s) => HAS_ARABIC_REGEX.test(s)) ||
+                  lang === 'ar'
                     ? 'rtl'
                     : undefined
                 }
-                aria-label={t(UI_STRINGS.prescription.clinicVsRedFlagsTitle)}
-                className="bg-[var(--surface)] border border-[var(--line)] rounded-[10px] overflow-hidden text-start"
+                aria-label="Clinical overview"
+                className="bg-[var(--surface)] border border-[var(--line)] rounded-[10px] divide-y divide-[var(--line)] overflow-hidden text-start"
               >
-                <div className="px-3.5 py-2 border-b border-[var(--line)] text-xs font-bold tracking-wide text-[var(--ink)]">
-                  {renderBidiText(
-                    HAS_ARABIC_REGEX.test(clinicCriteria)
-                      ? 'العيادة vs Red Flags'
-                      : t(UI_STRINGS.prescription.clinicVsRedFlagsTitle)
-                  )}
-                </div>
+                {smartPresentation.length > 0 && (
+                  <div className="p-3.5 space-y-2">
+                    <div className="flex items-center gap-2">
+                      <span
+                        aria-hidden="true"
+                        className="w-1 h-3.5 rounded-full bg-[#0F766E] dark:bg-[#7FE3D9] shrink-0"
+                      />
+                      <h2 className="font-sans text-[13.5px] font-bold text-[#0F766E] dark:text-[#7FE3D9] leading-snug">
+                        {smartPresentation.some((s) => HAS_ARABIC_REGEX.test(s)) || lang === 'ar'
+                          ? 'العيان هيجيلك إزاي؟'
+                          : 'How the Patient Presents'}
+                      </h2>
+                    </div>
+                    <ul className="space-y-1.5 text-[14px] leading-relaxed text-[var(--ink)]">
+                      {smartPresentation.map((item, idx) => (
+                        <li key={idx} className="flex items-start gap-2 break-words">
+                          <span
+                            aria-hidden="true"
+                            className="text-[#0F766E] dark:text-[#7FE3D9] font-bold mt-0.5 shrink-0"
+                          >
+                            •
+                          </span>
+                          <span className="min-w-0 flex-1">
+                            {renderHighlightedDefinition(item)}
+                          </span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
 
-                {/* Outpatient Stable */}
-                <div className="px-3.5 py-2.5 border-s-4 border-s-[var(--teal)] text-sm text-[var(--ink)] leading-relaxed break-words">
-                  <strong className="font-bold text-[#0F766E] dark:text-[#7FE3D9] me-1.5">
-                    {renderBidiText(
-                      HAS_ARABIC_REGEX.test(clinicCriteria)
-                        ? 'في العيادة:'
-                        : t(UI_STRINGS.prescription.outpatientStableLabel)
-                    )}
-                  </strong>
-                  <span>{renderHighlightedDefinition(clinicCriteria)}</span>
-                </div>
-
-                {/* Red Flags (Immediate ER Referral) */}
-                {formattedRedFlags.length > 0 && (
-                  <div className="px-3.5 py-2.5 border-t border-[var(--line)] border-s-4 border-s-[var(--red)] text-sm text-[var(--ink)] leading-relaxed break-words">
-                    <strong className="font-bold text-[var(--red-ink)] me-1.5">
-                      {renderBidiText(
-                        formattedRedFlags.some((f) => HAS_ARABIC_REGEX.test(f))
-                          ? 'Red Flags:'
-                          : t(UI_STRINGS.prescription.redFlagsUrgentLabel)
-                      )}
-                    </strong>
-                    {formattedRedFlags.length === 1 ? (
-                      <span>{renderHighlightedDefinition(formattedRedFlags[0])}</span>
-                    ) : (
-                      <ul className="list-disc ps-5 mt-1 space-y-0.5">
-                        {formattedRedFlags.map((flag, idx) => (
-                          <li key={idx}>{renderHighlightedDefinition(flag)}</li>
-                        ))}
-                      </ul>
-                    )}
+                {smartTakeCare.length > 0 && (
+                  <div className="p-3.5 space-y-2">
+                    <div className="flex items-center gap-2">
+                      <span
+                        aria-hidden="true"
+                        className="w-1 h-3.5 rounded-full bg-amber-600 dark:bg-amber-400 shrink-0"
+                      />
+                      <h2 className="font-sans text-[13.5px] font-bold text-[var(--ink)] leading-snug">
+                        {smartTakeCare.some((s) => HAS_ARABIC_REGEX.test(s)) || lang === 'ar'
+                          ? 'ناخد بالنا من إيه؟'
+                          : 'Clinical Cautions'}
+                      </h2>
+                    </div>
+                    <ul className="space-y-1.5 text-[14px] leading-relaxed text-[var(--ink)]">
+                      {smartTakeCare.map((item, idx) => (
+                        <li key={idx} className="flex items-start gap-2 break-words">
+                          <span
+                            aria-hidden="true"
+                            className="text-amber-600 dark:text-amber-400 font-bold mt-0.5 shrink-0"
+                          >
+                            •
+                          </span>
+                          <span className="min-w-0 flex-1">
+                            {renderHighlightedDefinition(item)}
+                          </span>
+                        </li>
+                      ))}
+                    </ul>
                   </div>
                 )}
               </section>
+            ) : (
+              <>
+                {/* Short Definition Block in Surface Color */}
+                {definitionParagraphs.length > 0 && (
+                  <div
+                    dir={HAS_ARABIC_REGEX.test(definitionText) ? 'rtl' : undefined}
+                    className="bg-[var(--surface)] border border-[var(--line)] rounded-[10px] p-3.5 text-[15px] text-[var(--ink)] leading-relaxed break-words space-y-2 text-start"
+                  >
+                    {definitionParagraphs.map((para, pIdx) => (
+                      <p key={pIdx}>
+                        {pIdx === 0 && (
+                          <strong className="font-bold me-1.5">
+                            <bdi dir="ltr">{t(UI_STRINGS.prescription.definitionLabel)}</bdi>
+                          </strong>
+                        )}
+                        <span>{renderHighlightedDefinition(para)}</span>
+                      </p>
+                    ))}
+                  </div>
+                )}
+
+                {/* Concise Clinic vs Red Flags Block (Directly Above Rx Card) */}
+                {hasTopClinicVsRedFlags && (
+                  <section
+                    dir={
+                      HAS_ARABIC_REGEX.test(clinicCriteria) ||
+                      formattedRedFlags.some((f) => HAS_ARABIC_REGEX.test(f))
+                        ? 'rtl'
+                        : undefined
+                    }
+                    aria-label={t(UI_STRINGS.prescription.clinicVsRedFlagsTitle)}
+                    className="bg-[var(--surface)] border border-[var(--line)] rounded-[10px] overflow-hidden text-start"
+                  >
+                    <div className="px-3.5 py-2 border-b border-[var(--line)] text-xs font-bold tracking-wide text-[var(--ink)]">
+                      {renderBidiText(
+                        HAS_ARABIC_REGEX.test(clinicCriteria)
+                          ? 'العيادة vs Red Flags'
+                          : t(UI_STRINGS.prescription.clinicVsRedFlagsTitle)
+                      )}
+                    </div>
+
+                    {/* Outpatient Stable */}
+                    <div className="px-3.5 py-2.5 border-s-4 border-s-[var(--teal)] text-sm text-[var(--ink)] leading-relaxed break-words">
+                      <strong className="font-bold text-[#0F766E] dark:text-[#7FE3D9] me-1.5">
+                        {renderBidiText(
+                          HAS_ARABIC_REGEX.test(clinicCriteria)
+                            ? 'في العيادة:'
+                            : t(UI_STRINGS.prescription.outpatientStableLabel)
+                        )}
+                      </strong>
+                      <span>{renderHighlightedDefinition(clinicCriteria)}</span>
+                    </div>
+
+                    {/* Red Flags (Immediate ER Referral) */}
+                    {formattedRedFlags.length > 0 && (
+                      <div className="px-3.5 py-2.5 border-t border-[var(--line)] border-s-4 border-s-[var(--red)] text-sm text-[var(--ink)] leading-relaxed break-words">
+                        <strong className="font-bold text-[var(--red-ink)] me-1.5">
+                          {renderBidiText(
+                            formattedRedFlags.some((f) => HAS_ARABIC_REGEX.test(f))
+                              ? 'Red Flags:'
+                              : t(UI_STRINGS.prescription.redFlagsUrgentLabel)
+                          )}
+                        </strong>
+                        {formattedRedFlags.length === 1 ? (
+                          <span>{renderHighlightedDefinition(formattedRedFlags[0])}</span>
+                        ) : (
+                          <ul className="list-disc ps-5 mt-1 space-y-0.5">
+                            {formattedRedFlags.map((flag, idx) => (
+                              <li key={idx}>{renderHighlightedDefinition(flag)}</li>
+                            ))}
+                          </ul>
+                        )}
+                      </div>
+                    )}
+                  </section>
+                )}
+              </>
             )}
 
             {/* THE PRESCRIPTION SHEET */}
@@ -340,7 +428,93 @@ export const PrescriptionScreen: React.FC<PrescriptionScreenProps> = ({
               condition={condition}
               section={section}
               variant={activeVariant}
+              hideClinicalFooter={isMedicationsOnlyRx}
             />
+
+            {/* Below-Rx Investigations & Advice (for medications-only smart clinic layout) */}
+            {isMedicationsOnlyRx &&
+              (belowRxInvestigations.length > 0 || belowRxAdvice.length > 0) && (
+                <section
+                  dir={
+                    belowRxInvestigations.some((s) => HAS_ARABIC_REGEX.test(s)) ||
+                    belowRxAdvice.some((s) => HAS_ARABIC_REGEX.test(s))
+                      ? 'rtl'
+                      : undefined
+                  }
+                  aria-label="Investigations and Advice"
+                  className="bg-[var(--surface)] border border-[var(--line)] rounded-[10px] divide-y divide-[var(--line)] overflow-hidden text-start"
+                >
+                  {belowRxInvestigations.length > 0 && (
+                    <div className="p-3.5 space-y-1.5">
+                      <div className="flex items-center gap-2">
+                        <span
+                          aria-hidden="true"
+                          className="w-1 h-3.5 rounded-full bg-[#0F766E] dark:bg-[#7FE3D9] shrink-0"
+                        />
+                        <h2 className="font-sans text-[13.5px] font-bold text-[#0F766E] dark:text-[#7FE3D9] leading-snug">
+                          <bdi dir="ltr">Investigations</bdi>
+                        </h2>
+                      </div>
+                      {belowRxInvestigations.length === 1 ? (
+                        <p className="text-[14px] leading-relaxed text-[var(--ink)] break-words">
+                          {renderHighlightedDefinition(belowRxInvestigations[0])}
+                        </p>
+                      ) : (
+                        <ul className="space-y-1 text-[14px] leading-relaxed text-[var(--ink)]">
+                          {belowRxInvestigations.map((inv, idx) => (
+                            <li key={idx} className="flex items-start gap-2 break-words">
+                              <span
+                                aria-hidden="true"
+                                className="text-[#0F766E] dark:text-[#7FE3D9] font-bold mt-0.5 shrink-0"
+                              >
+                                •
+                              </span>
+                              <span className="min-w-0 flex-1">
+                                {renderHighlightedDefinition(inv)}
+                              </span>
+                            </li>
+                          ))}
+                        </ul>
+                      )}
+                    </div>
+                  )}
+
+                  {belowRxAdvice.length > 0 && (
+                    <div className="p-3.5 space-y-1.5">
+                      <div className="flex items-center gap-2">
+                        <span
+                          aria-hidden="true"
+                          className="w-1 h-3.5 rounded-full bg-[#0F766E] dark:bg-[#7FE3D9] shrink-0"
+                        />
+                        <h2 className="font-sans text-[13.5px] font-bold text-[#0F766E] dark:text-[#7FE3D9] leading-snug">
+                          <bdi dir="ltr">Advice</bdi>
+                        </h2>
+                      </div>
+                      {belowRxAdvice.length === 1 ? (
+                        <p className="text-[14px] leading-relaxed text-[var(--ink)] break-words">
+                          {renderHighlightedDefinition(belowRxAdvice[0])}
+                        </p>
+                      ) : (
+                        <ul className="space-y-1 text-[14px] leading-relaxed text-[var(--ink)]">
+                          {belowRxAdvice.map((adv, idx) => (
+                            <li key={idx} className="flex items-start gap-2 break-words">
+                              <span
+                                aria-hidden="true"
+                                className="text-[#0F766E] dark:text-[#7FE3D9] font-bold mt-0.5 shrink-0"
+                              >
+                                •
+                              </span>
+                              <span className="min-w-0 flex-1">
+                                {renderHighlightedDefinition(adv)}
+                              </span>
+                            </li>
+                          ))}
+                        </ul>
+                      )}
+                    </div>
+                  )}
+                </section>
+              )}
 
             {/* Distinct Scannable Protocol Note Cards */}
             {(contraindications ||

@@ -94,7 +94,7 @@ export const PediatricIVFluidsTool: React.FC = () => {
               key={w}
               type="button"
               onClick={() => setWeightInput(w)}
-              className={`min-h-[44px] min-w-[52px] px-3 py-2 text-sm rounded-[8px] border ${
+              className={`min-h-[44px] min-w-[52px] px-3 py-2 text-sm rounded-[8px] border transition-transform duration-150 active:scale-[0.98] ${
                 weightInput === w
                   ? 'bg-[var(--teal)] text-white border-[var(--teal)] font-bold'
                   : 'bg-[var(--bg)] border-[var(--line)] text-[var(--ink)] font-medium'

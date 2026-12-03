@@ -306,7 +306,7 @@ function buildDrugSigData(
     noteText = '';
   }
 
-  if (lang === 'en') {
+  if (lang === 'en' && !rawDose.includes('·')) {
     const dilMatch = /^dilute\s+in\s+([^;]+);\s*give\s+(.+)$/i.exec(doseText);
     if (dilMatch) {
       doseText = `${dilMatch[2].trim()} (in ${dilMatch[1].trim()})`;
@@ -473,14 +473,32 @@ function buildDrugDetails(
     activeIngredient = `${activeIngredient} ${strength}`;
   }
 
-  // 3. Alternatives from the Drug Index (single-drug lines only)
+  // 3. Alternatives from explicit drug.altBrands + the Drug Index (single-drug lines only)
   let alternatives: PricedBrand[] = [];
+  const altSeen = new Set<string>(seen);
+
+  if (drug.altBrands && drug.altBrands.length > 0) {
+    for (const rawAlt of drug.altBrands) {
+      const trimmed = rawAlt.trim();
+      if (!trimmed) continue;
+      const dedupKey = trimmed.toLowerCase();
+      if (altSeen.has(dedupKey)) continue;
+      altSeen.add(dedupKey);
+      const baseKey = normalizeBaseBrandKey(trimmed);
+      if (baseKey) seen.add(baseKey);
+      alternatives.push({ brand: trimmed, price: getBrandPrice(trimmed) });
+    }
+  }
+
   if (!isCombination && matchedItems.length === 1) {
     const altNames = matchedItems[0].tradeNames.filter((name) => {
       const key = normalizeBaseBrandKey(name);
       return key && !seen.has(key);
     });
-    alternatives = sortTradeNamesByPrice(altNames).slice(0, 6);
+    const remainingSlots = Math.max(0, 6 - alternatives.length);
+    if (remainingSlots > 0) {
+      alternatives = [...alternatives, ...sortTradeNamesByPrice(altNames).slice(0, remainingSlots)];
+    }
   }
 
   // 4. Warnings / contraindications (from explicit drug warningText, protocol sig, + Drug Index safety notes)
@@ -596,7 +614,7 @@ export function formatPrescriptionPlainText(
 }
 
 const SHEET_LTR_REGEX =
-  /(\([A-Za-z<>≤≥][^)]*\)|(?:\d+(?:[.\-–/]\d+)?\s*(?:[A-Za-z][A-Za-z0-9'’.\-–/%]*)(?:\s*(?:[+/&]|[-–]|[<>≤≥]|vs\.?|and|or|,|:)\s*(?:[A-Za-z0-9%<>≤≥'’.\-–/]+|\([^)]+\))|\s+[A-Za-z][A-Za-z0-9'’.\-–/%]*|\s+\d+(?:[.\-–/]\d+)?\s*(?:%|mmHg|mm|mg|mcg|gm|g|ml|L|hrs?|h|min|IU)?)*)|(?:[A-Za-z][A-Za-z0-9'’.\-–/]*(?:\s*(?:[+/&]|[-–]|[<>≤≥]|vs\.?|and|or|,|:)\s*(?:[A-Za-z0-9%<>≤≥'’.\-–/]+|\([^)]+\))|\s+[A-Za-z][A-Za-z0-9'’.\-–/%]*|\s+\d+(?:[.\-–/]\d+)?\s*(?:%|mmHg|mm|mg|mcg|gm|g|ml|L|hrs?|h|min|IU)?)*)|(?:[<>≤≥]\s*\d+(?:[.\-–/]\d+)?(?:\s*(?:%|mmHg|mm|mg|mcg|gm|g|ml|L|hrs?|h|min|IU))?)|(?:\d+(?:[.\-–/]\d+)?\s*(?:%|mmHg|mm|mg|mcg|gm|g|ml|L|hrs?|h|min|IU)(?![\u0600-\u06FF])))/g;
+  /((?:[A-Za-z][A-Za-z0-9²³⁺⁻/.\-–]*(?:\s+[A-Za-z][A-Za-z0-9²³⁺⁻/.\-–]*){0,2}\s*[<>≤≥]\s*\d[\d,.\-–/]*(?:\s*(?:×\s*10\^\d+\/L|years?|yrs?|yr|months?|mos?|days?|d|hrs?|h|min|sec|%|mmHg|mm|cm|mg\/dL|mg\/dl|mg\/L|mg\/kg|mg|mcg|gm|g\/dL|g\/dl|g|ml\/day|ml\/hr|ml\/kg|ml|mEq\/L|mEq|L|IU|bpm|\/min))?)|\([A-Za-z<>≤≥][^)\u0600-\u06FF]*\)|(?:\d[\d,.\-–/]*\s*(?:[A-Za-z][A-Za-z0-9'’.\-–/%]*)(?:\s*(?:[+/&]|[-–]|[<>≤≥]|vs\.?|and|or|,|:)\s*(?:[A-Za-z0-9%<>≤≥'’.\-–/,]+|\([^)\u0600-\u06FF]+\))|\s+[A-Za-z][A-Za-z0-9'’.\-–/%]*|\s+\d[\d,.\-–/]*\s*(?:%|mmHg|mm|cm|mg\/dL|mg\/dl|mg\/L|mg\/kg|mg|mcg|gm|g\/dL|g\/dl|g|ml\/day|ml\/hr|ml\/kg|ml|mEq\/L|mEq|L|hrs?|h|min|sec|IU|bpm)?)*)|(?:[A-Za-z][A-Za-z0-9'’.\-–/]*(?:\s*(?:[+/&]|[-–]|[<>≤≥]|vs\.?|and|or|,|:)\s*(?:[A-Za-z0-9%<>≤≥'’.\-–/,]+|\([^)\u0600-\u06FF]+\))|\s+[A-Za-z][A-Za-z0-9'’.\-–/%]*|\s+\d[\d,.\-–/]*\s*(?:%|mmHg|mm|cm|mg\/dL|mg\/dl|mg\/L|mg\/kg|mg|mcg|gm|g\/dL|g\/dl|g|ml\/day|ml\/hr|ml\/kg|ml|mEq\/L|mEq|L|hrs?|h|min|sec|IU|bpm)?)*)|(?:[<>≤≥]\s*\d[\d,.\-–/]*(?:\s*(?:×\s*10\^\d+\/L|years?|yrs?|yr|months?|mos?|days?|d|hrs?|h|min|sec|%|mmHg|mm|cm|mg\/dL|mg\/dl|mg\/L|mg\/kg|mg|mcg|gm|g\/dL|g\/dl|g|ml\/day|ml\/hr|ml\/kg|ml|mEq\/L|mEq|L|IU|bpm|\/min))?)|(?:\d[\d,.\-–/]*\s*(?:×\s*10\^\d+\/L|%|mmHg|mm|cm|mg\/dL|mg\/dl|mg\/L|mg\/kg|mg|mcg|gm|g\/dL|g\/dl|g|ml\/day|ml\/hr|ml\/kg|ml|mEq\/L|mEq|L|hrs?|h|min|sec|IU|bpm)(?![\u0600-\u06FF])))/g;
 
 const HAS_ARABIC_REGEX = /[\u0600-\u06FF]/;
 
@@ -730,7 +748,7 @@ export const PrescriptionSheet: React.FC<PrescriptionSheetProps> = ({
         {targetText && (
           <div
             dir={HAS_ARABIC_REGEX.test(targetText) ? 'rtl' : undefined}
-            className="mb-3 pb-2.5 border-b border-[var(--paper-line)] font-display text-[13px] leading-relaxed text-slate-800 break-words text-start"
+            className="mb-3 pb-2.5 border-b border-[var(--paper-line)] font-sans text-[13px] leading-relaxed text-slate-800 break-words text-start"
           >
             <strong className="font-bold text-[#0F766E] me-1.5">
               <bdi dir="ltr">Target:</bdi>
@@ -779,7 +797,7 @@ export const PrescriptionSheet: React.FC<PrescriptionSheetProps> = ({
             return (
               <li key={idx} className="break-words">
                 {/* Line 1: Numbered trade name + strength + form */}
-                <div className="font-['Kalam',cursive] text-[18px] sm:text-[19px] leading-snug text-slate-900 font-bold">
+                <div className="font-hand text-[18px] sm:text-[19px] leading-snug text-slate-900 font-bold">
                   <span dir="ltr" className="me-1.5">
                     {idx + 1}.
                   </span>
@@ -789,7 +807,7 @@ export const PrescriptionSheet: React.FC<PrescriptionSheetProps> = ({
 
                 {/* Line 2: Dosage / Sig */}
                 {dosageLine && (
-                  <div className="ps-5 mt-0.5 font-['Kalam',cursive] text-[16.5px] sm:text-[17px] leading-snug text-slate-700">
+                  <div className="ps-5 mt-0.5 font-hand text-[16.5px] sm:text-[17px] leading-snug text-slate-700">
                     {renderBidiText(dosageLine)}
                   </div>
                 )}
@@ -828,7 +846,7 @@ export const PrescriptionSheet: React.FC<PrescriptionSheetProps> = ({
                       }`}
                     >
                       <div className="overflow-hidden">
-                        <div className="rounded-[8px] border border-slate-200 bg-slate-50 px-3 py-2.5 font-display text-[12px] leading-relaxed text-slate-700 space-y-2">
+                        <div className="rounded-[8px] border border-slate-200 bg-slate-50 px-3 py-2.5 font-sans text-[12px] leading-relaxed text-slate-700 space-y-2">
                           {/* Row 1: Inline Generic / Active Ingredient */}
                           {details.activeIngredient && (
                             <div className="flex items-baseline gap-2">
@@ -926,7 +944,7 @@ export const PrescriptionSheet: React.FC<PrescriptionSheetProps> = ({
         </ol>
 
         {protocolDetails && (
-          <div className="mt-3.5 pt-2.5 border-t border-dashed border-[var(--paper-line)] font-display text-[12.5px] leading-relaxed text-slate-700 break-words">
+          <div className="mt-3.5 pt-2.5 border-t border-dashed border-[var(--paper-line)] font-sans text-[12.5px] leading-relaxed text-slate-700 break-words">
             <strong className="font-bold text-[#0F766E] me-1.5">
               <bdi dir="ltr">Details:</bdi>
             </strong>
@@ -937,7 +955,7 @@ export const PrescriptionSheet: React.FC<PrescriptionSheetProps> = ({
 
       {/* 3. Clean Clinical Sans-Serif Footer + Signature */}
       {!hideClinicalFooter && (
-        <div className="px-4 sm:px-5 pt-3.5 pb-6 print:pb-5 border-t border-[var(--paper-line)] font-display">
+        <div className="px-4 sm:px-5 pt-3.5 pb-6 print:pb-5 border-t border-[var(--paper-line)] font-sans">
           {(dx || investigations.length > 0 || advice.length > 0 || followUp) && (
             <div className="space-y-1.5 text-[13.5px] leading-relaxed font-medium text-slate-800">
               {dx && (
@@ -991,7 +1009,7 @@ export const PrescriptionSheet: React.FC<PrescriptionSheetProps> = ({
           <div className="mt-6 flex justify-end">
             <div className="min-w-[150px] text-center">
               {cleanDocName ? (
-                <div className="font-['Kalam',cursive] text-[20px] font-bold text-[var(--pen-blue)] leading-snug">
+                <div className="font-sans text-[15px] font-semibold text-[var(--pen-blue)] leading-snug">
                   {`${t(UI_STRINGS.prescription.doctorLabel)} ${cleanDocName}`}
                 </div>
               ) : (

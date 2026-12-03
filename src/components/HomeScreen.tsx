@@ -21,7 +21,7 @@ import type {
   RecentMedicalSearch,
   SpecialtyIconName,
 } from '../types/clinical';
-import { normalizeSearchText, resolveText } from '../utils/arabicNormalize';
+import { normalizeSearchText, resolveList, resolveText } from '../utils/arabicNormalize';
 import {
   buildSearchIndex,
   searchIndexedItems,
@@ -65,6 +65,7 @@ interface HomeScreenProps {
   recentSearches: RecentMedicalSearch[];
   onOpenSection: (sectionId: string) => void;
   onOpenCondition: (caseId: string) => void;
+  onClearRecentlyViewed?: () => void;
   onOpenSettings: () => void;
   onOpenShiftTrap?: () => void;
   isNotificationsOpen?: boolean;
@@ -80,6 +81,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
   recentSearches,
   onOpenSection,
   onOpenCondition,
+  onClearRecentlyViewed,
   onOpenSettings,
   onOpenShiftTrap,
   isNotificationsOpen,
@@ -100,15 +102,10 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
     [bookmarks]
   );
 
-  const branchById = useMemo(
-    () => new Map(branches.map((b) => [b.id, b])),
-    [branches]
-  );
-
   const recentlyViewedCases = useMemo(() => {
     const map = new Map(cases.map((c) => [c.id, c]));
     return recentConditionIds
-      .slice(0, 3)
+      .slice(0, 5)
       .map((id) => map.get(id))
       .filter((c): c is ClinicalCase => c !== undefined);
   }, [cases, recentConditionIds]);
@@ -132,6 +129,10 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
         { text: section?.nameAr, weight: 1.15 },
         { text: resolveText(c.initialAction ?? c.definition, 'en'), weight: 1.0 },
         { text: resolveText(c.initialAction ?? c.definition, 'ar'), weight: 1.0 },
+        ...resolveList(c.smartIntro?.presentation, 'en').map((text) => ({ text, weight: 1.0 })),
+        ...resolveList(c.smartIntro?.presentation, 'ar').map((text) => ({ text, weight: 1.0 })),
+        ...resolveList(c.smartIntro?.takeCare, 'en').map((text) => ({ text, weight: 1.0 })),
+        ...resolveList(c.smartIntro?.takeCare, 'ar').map((text) => ({ text, weight: 1.0 })),
       ];
 
       (c.drugs ?? []).forEach((d) => {
@@ -139,7 +140,8 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
           { text: resolveText(d.tradeName, 'en'), weight: 1.3 },
           { text: resolveText(d.tradeName, 'ar'), weight: 1.3 },
           { text: resolveText(d.name, 'en'), weight: 1.3 },
-          { text: resolveText(d.name, 'ar'), weight: 1.3 }
+          { text: resolveText(d.name, 'ar'), weight: 1.3 },
+          ...(d.altBrands ?? []).map((alt) => ({ text: alt, weight: 1.3 }))
         );
       });
 
@@ -149,7 +151,8 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
             { text: resolveText(d.tradeName, 'en'), weight: 1.3 },
             { text: resolveText(d.tradeName, 'ar'), weight: 1.3 },
             { text: resolveText(d.name, 'en'), weight: 1.3 },
-            { text: resolveText(d.name, 'ar'), weight: 1.3 }
+            { text: resolveText(d.name, 'ar'), weight: 1.3 },
+            ...(d.altBrands ?? []).map((alt) => ({ text: alt, weight: 1.3 }))
           );
         });
       });
@@ -192,7 +195,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
       />
 
       {/* Body */}
-      <div className="max-w-xl mx-auto px-4 pt-0 pb-6 space-y-6">
+      <div className="max-w-xl mx-auto px-4 pt-2.5 pb-6">
         {normalizedQuery ? (
           /* Live Search Results */
           <section aria-label={t(UI_STRINGS.home.searchResultsHeading)} className="space-y-2">
@@ -216,7 +219,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
                       <button
                         type="button"
                         onClick={() => handleSelectSearchResult(condition)}
-                        className="flex-1 min-h-[44px] py-3.5 text-start flex items-center"
+                        className="flex-1 min-h-[44px] py-3.5 text-start flex items-center transition-transform duration-150 active:scale-[0.98]"
                       >
                         <span className="text-base font-semibold text-[var(--ink)] leading-snug break-words">
                           {t(condition.title)}
@@ -247,9 +250,59 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
             )}
           </section>
         ) : (
-          <>
-            {/* 1. Sections: Clean Single-Column Vertical List (No Chevrons) */}
-            <section aria-labelledby="sections-heading" className="space-y-3">
+          <div className="space-y-3.5">
+            {/* 1. Recently Viewed: Sleek Single-Line Horizontal Chips Above Specialties */}
+            {recentlyViewedCases.length > 0 && (
+              <section aria-labelledby="recently-viewed-heading">
+                <div className="flex items-center justify-between gap-2 mb-1.5">
+                  <h2
+                    id="recently-viewed-heading"
+                    className="text-[13px] font-semibold text-slate-800 dark:text-[var(--ink)] leading-snug"
+                  >
+                    {t(UI_STRINGS.home.recentlyViewedHeading)}
+                  </h2>
+
+                  {onClearRecentlyViewed && (
+                    <button
+                      type="button"
+                      onClick={onClearRecentlyViewed}
+                      aria-label={t(UI_STRINGS.home.clearRecentlyViewedAria)}
+                      className="px-2 py-1 -me-1.5 rounded-md text-xs font-medium text-slate-500 hover:text-slate-800 dark:text-[var(--muted)] dark:hover:text-[var(--ink)] hover:bg-[var(--surface)] leading-snug transition-colors duration-150"
+                    >
+                      {t(UI_STRINGS.home.clearRecentlyViewed)}
+                    </button>
+                  )}
+                </div>
+
+                <ul className="flex items-center overflow-x-auto no-scrollbar gap-2 pb-0.5">
+                  {recentlyViewedCases.map((recentItem) => {
+                    const itemTitle = t(recentItem.title);
+                    return (
+                      <li key={recentItem.id} className="shrink-0">
+                        <button
+                          type="button"
+                          title={itemTitle}
+                          onClick={() => onOpenCondition(recentItem.id)}
+                          className="max-w-[220px] py-2 px-3 rounded-xl bg-white dark:bg-[var(--surface)] border border-slate-200/90 dark:border-[var(--line)] shadow-xs hover:bg-slate-50/90 dark:hover:bg-slate-800/60 hover:border-[#0F766E]/35 dark:hover:border-[#7FE3D9]/35 inline-flex items-center gap-1.5 text-start transition duration-150 active:scale-[0.98]"
+                        >
+                          <span className="truncate text-[13px] font-medium text-slate-900 dark:text-[var(--ink)] leading-tight">
+                            {itemTitle}
+                          </span>
+
+                          <ChevronRight
+                            aria-hidden="true"
+                            className="w-3.5 h-3.5 text-slate-400 dark:text-[var(--muted)] shrink-0 rtl:rotate-180"
+                          />
+                        </button>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </section>
+            )}
+
+            {/* 2. Sections: Clean Single-Column Vertical List (No Chevrons) */}
+            <section aria-labelledby="sections-heading" className="space-y-2.5">
               <h2
                 id="sections-heading"
                 className="font-display text-lg font-bold tracking-tight text-slate-900 dark:text-[var(--ink)]"
@@ -269,7 +322,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
                       key={section.id}
                       type="button"
                       onClick={() => onOpenSection(section.id)}
-                      className="w-full min-h-[52px] px-4 py-3 rounded-[10px] bg-[var(--teal-tint)] text-[var(--teal-deep)] flex items-center gap-3 text-start"
+                      className="w-full min-h-[52px] px-4 py-3 rounded-[10px] bg-[var(--teal-tint)] text-[var(--teal-deep)] flex items-center gap-3 text-start transition-transform duration-150 active:scale-[0.98]"
                     >
                       <Icon
                         aria-hidden="true"
@@ -283,56 +336,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
                 })}
               </div>
             </section>
-
-            {/* 2. Recently Viewed (Up to 3 clinical cards, hidden completely when empty) */}
-            {recentlyViewedCases.length > 0 && (
-              <section aria-labelledby="recently-viewed-heading" className="space-y-3">
-                <h2
-                  id="recently-viewed-heading"
-                  className="font-display text-lg font-bold tracking-tight text-slate-900 dark:text-[var(--ink)]"
-                >
-                  {t(UI_STRINGS.home.recentlyViewedHeading)}
-                </h2>
-
-                <ul className="flex flex-col gap-2.5">
-                  {recentlyViewedCases.map((recentItem) => {
-                    const itemBranch = branchById.get(
-                      recentItem.sectionId ?? recentItem.categoryId ?? ''
-                    );
-                    const departmentLabel = itemBranch
-                      ? getBranchName(itemBranch)
-                      : '';
-
-                    return (
-                      <li key={recentItem.id}>
-                        <button
-                          type="button"
-                          onClick={() => onOpenCondition(recentItem.id)}
-                          className="w-full min-h-[56px] px-4 py-3 rounded-xl bg-white dark:bg-[var(--surface)] border border-slate-200/90 dark:border-[var(--line)] shadow-xs hover:bg-slate-50/90 dark:hover:bg-slate-800/60 hover:border-[#0F766E]/35 dark:hover:border-[#7FE3D9]/35 flex items-center justify-between gap-3 text-start transition-colors duration-150"
-                        >
-                          <div className="min-w-0 flex-1 space-y-1">
-                            <div className="text-base font-semibold text-slate-900 dark:text-[var(--ink)] leading-snug break-words">
-                              {t(recentItem.title)}
-                            </div>
-                            {departmentLabel && (
-                              <span className="inline-flex items-center text-xs font-medium px-2 py-0.5 rounded-md bg-[var(--teal-tint)] text-[var(--teal-deep)]">
-                                {departmentLabel}
-                              </span>
-                            )}
-                          </div>
-
-                          <ChevronRight
-                            aria-hidden="true"
-                            className="w-4 h-4 text-slate-400 dark:text-[var(--muted)] shrink-0 rtl:rotate-180"
-                          />
-                        </button>
-                      </li>
-                    );
-                  })}
-                </ul>
-              </section>
-            )}
-          </>
+          </div>
         )}
       </div>
     </div>

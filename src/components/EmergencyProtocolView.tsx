@@ -25,7 +25,7 @@ function cleanBranchSegment(text: string): string {
 }
 
 const CLINICAL_LTR_REGEX =
-  /(\*\*[^*]+\*\*|\([A-Za-z<>≤≥][^)]*\)|(?:\d+(?:[.\-–/]\d+)?\s*(?:[A-Za-z][A-Za-z0-9'’.\-–/%]*)(?:\s*(?:[+/&]|[-–]|[<>≤≥]|vs\.?|and|or|,|:)\s*(?:[A-Za-z0-9%<>≤≥'’.\-–/]+|\([^)]+\))|\s+[A-Za-z][A-Za-z0-9'’.\-–/%]*|\s+\d+(?:[.\-–/]\d+)?\s*(?:%|mmHg|mm|mg|mcg|gm|g|ml|L|hrs?|h|min|IU)?)*)|(?:[A-Za-z][A-Za-z0-9'’.\-–/]*(?:\s*(?:[+/&]|[-–]|[<>≤≥]|vs\.?|and|or|,|:)\s*(?:[A-Za-z0-9%<>≤≥'’.\-–/]+|\([^)]+\))|\s+[A-Za-z][A-Za-z0-9'’.\-–/%]*|\s+\d+(?:[.\-–/]\d+)?\s*(?:%|mmHg|mm|mg|mcg|gm|g|ml|L|hrs?|h|min|IU)?)*)|(?:[<>≤≥]\s*\d+(?:[.\-–/]\d+)?(?:\s*(?:%|mmHg|mm|mg|mcg|gm|g|ml|L|hrs?|h|min|IU))?)|(?:\d+(?:[.\-–/]\d+)?\s*(?:%|mmHg|mm|mg|mcg|gm|g|ml|L|hrs?|h|min|IU)(?![\u0600-\u06FF])))/g;
+  /(\*\*[^*]+\*\*|(?:[A-Za-z][A-Za-z0-9²³⁺⁻/.\-–]*(?:\s+[A-Za-z][A-Za-z0-9²³⁺⁻/.\-–]*){0,2}\s*[<>≤≥]\s*\d[\d,.\-–/]*(?:\s*(?:×\s*10\^\d+\/L|years?|yrs?|yr|months?|mos?|days?|d|hrs?|h|min|sec|%|mmHg|mm|cm|mg\/dL|mg\/dl|mg\/L|mg\/kg|mg|mcg|gm|g\/dL|g\/dl|g|ml\/day|ml\/hr|ml\/kg|ml|mEq\/L|mEq|L|IU|bpm|\/min))?)|\([A-Za-z<>≤≥][^)\u0600-\u06FF]*\)|(?:\d[\d,.\-–/]*\s*(?:[A-Za-z][A-Za-z0-9'’.\-–/%]*)(?:\s*(?:[+/&]|[-–]|[<>≤≥]|vs\.?|and|or|,|:)\s*(?:[A-Za-z0-9%<>≤≥'’.\-–/,]+|\([^)\u0600-\u06FF]+\))|\s+[A-Za-z][A-Za-z0-9'’.\-–/%]*|\s+\d[\d,.\-–/]*\s*(?:%|mmHg|mm|cm|mg\/dL|mg\/dl|mg\/L|mg\/kg|mg|mcg|gm|g\/dL|g\/dl|g|ml\/day|ml\/hr|ml\/kg|ml|mEq\/L|mEq|L|hrs?|h|min|sec|IU|bpm)?)*)|(?:[A-Za-z][A-Za-z0-9'’.\-–/]*(?:\s*(?:[+/&]|[-–]|[<>≤≥]|vs\.?|and|or|,|:)\s*(?:[A-Za-z0-9%<>≤≥'’.\-–/,]+|\([^)\u0600-\u06FF]+\))|\s+[A-Za-z][A-Za-z0-9'’.\-–/%]*|\s+\d[\d,.\-–/]*\s*(?:%|mmHg|mm|cm|mg\/dL|mg\/dl|mg\/L|mg\/kg|mg|mcg|gm|g\/dL|g\/dl|g|ml\/day|ml\/hr|ml\/kg|ml|mEq\/L|mEq|L|hrs?|h|min|sec|IU|bpm)?)*)|(?:[<>≤≥]\s*\d[\d,.\-–/]*(?:\s*(?:×\s*10\^\d+\/L|years?|yrs?|yr|months?|mos?|days?|d|hrs?|h|min|sec|%|mmHg|mm|cm|mg\/dL|mg\/dl|mg\/L|mg\/kg|mg|mcg|gm|g\/dL|g\/dl|g|ml\/day|ml\/hr|ml\/kg|ml|mEq\/L|mEq|L|IU|bpm|\/min))?)|(?:\d[\d,.\-–/]*\s*(?:×\s*10\^\d+\/L|%|mmHg|mm|cm|mg\/dL|mg\/dl|mg\/L|mg\/kg|mg|mcg|gm|g\/dL|g\/dl|g|ml\/day|ml\/hr|ml\/kg|ml|mEq\/L|mEq|L|hrs?|h|min|sec|IU|bpm)(?![\u0600-\u06FF])))/g;
 
 /**
  * Identifies English medication/dose/form tokens (e.g., `Dinitra 5mg`,
@@ -36,27 +36,25 @@ const MEDICATION_TOKEN_REGEX =
   /\b(?:\d+(?:\.\d+)?\s*(?:mg|mcg|gm|g|ml|iu|meq|units?)|amp|amps|tab|tabs|cap|caps|vial|vials|syrup|susp|drops|spray|patch|neb|oint|cream|dinitra|aspocid|aspirin|plavicard|plavix|clopidogrel|pethidine|nalufin|morphine|primperan|metoclopramide|adrenaline|epinephrine|farcolin|salbutamol|atrovent|ipratropium|pulmicort|budesonide|lasix|furosemide|frusemide|capoten|capotril|captopril|solu-?cortef|hydrocortisone|dexamethasone|predsol|xilone|apidone|phenadone|mgso4|magnesium\s+sulph?ate|mg\s+sulph?ate|aminophylline|salbovent|glucose|insulin|humulin(?:\s+r)?|actrapid|avil|zyrtec|controloc|pantazol|zurcal|antodine|gastrodine|famotidine|visceralgine|buscopan|zofran|danset|rehydran|hydro-?safe|paracetamol|cetal|abimol|brufen|ibuprofen|voltaren|anti-?cox|reparil|ceftriaxone|cefotaxime|cefixime|cefpodoxime|ampicillin|amoxicillin(?:-clavulanate)?|augmentin|hibiotic|curam|flagyl|amrizole|metronidazole|ciprofloxacin|cipro|ciprofar|valium|neuril|diazepam|stesolid|declophen|epilog|phenytoin|phentolept|sominaletta|phenobarbital|fenistil|glucagon|octreotide|nitroderm|corasore|vascon|cortilone|becozyme|b\s+comp|diclac|ketolac|ketorolac|adolor|mebo|dermazin|fucidin|heparin|clexane|enoxaparin|ringer|lidocaine|mepecaine|marcaine|dopamine|cyclokapron|dicynone|amiodarone|naloxone|narcan|atropine|activated\s+charcoal|charcoal|ipecac|mucogel|benox|lactulose|coconut\s+oil|liquid\s+paraffin|n-?acetylcysteine|nac|methionine|akineton|phenergan|antivenom|betadine|hydrogen\s+peroxide|bivetracin|tetanus\s+toxoid|tetanus\s+immunoglobulin|rabies\s+vaccine|sodium\s+nitrate|hydroxocobalamin|sodium\s+bicarbonate|calcium\s+gluconate|iv\s+calcium|normal\s+saline|saline)\b/i;
 
 const RX_NAME_CLASS =
-  "font-['Kalam',cursive] text-[18px] sm:text-[18.5px] font-bold text-slate-900 dark:text-[var(--ink)] leading-snug";
-const RX_DOSE_CLASS =
-  "font-['Kalam',cursive] text-[16.5px] sm:text-[17px] leading-snug text-slate-700 dark:text-[var(--ink)]/90";
+  'font-hand text-[18px] sm:text-[18.5px] font-bold text-slate-900 dark:text-[var(--ink)] leading-snug';
+const RX_TOKEN_CLASS =
+  'font-hand text-[16.5px] sm:text-[17px] font-bold text-slate-900 dark:text-[var(--ink)]';
 
 interface RenderClinicalOptions {
-  isMedication?: boolean;
-  isDanger?: boolean;
-  plainBidi?: boolean;
+  allowRxFont?: boolean;
 }
 
 /**
  * Isolates English clinical terms, drug/lab runs, and comparisons inside
- * `<bdi dir="ltr">` so RTL layout never reverses order or flips punctuation,
- * while styling medication/dose tokens with PrescriptionSheet's `Kalam` font.
+ * `<bdi dir="ltr">` so RTL layout never reverses order or flips punctuation.
+ * `Kalam` is applied strictly to medication/dose tokens when `allowRxFont` is true.
  */
 function renderClinicalText(
   text: string,
   options: RenderClinicalOptions = {}
 ): React.ReactNode {
   if (!text) return text;
-  const { isMedication = false, isDanger = false, plainBidi = false } = options;
+  const { allowRxFont = false } = options;
   const nodes: React.ReactNode[] = [];
   let lastIdx = 0;
   let keyCounter = 0;
@@ -86,13 +84,8 @@ function renderClinicalText(
         token = token.slice(0, -1);
       }
       if (token) {
-        const tokenIsMed = !plainBidi && MEDICATION_TOKEN_REGEX.test(token);
         const tokenClass =
-          !plainBidi && (tokenIsMed || isMedication)
-            ? isDanger
-              ? "font-['Kalam',cursive] text-[16px] sm:text-[16.5px] font-bold text-[var(--red-ink)]"
-              : "font-['Kalam',cursive] text-[16px] sm:text-[16.5px] font-bold text-slate-900 dark:text-[var(--ink)]"
-            : undefined;
+          allowRxFont && MEDICATION_TOKEN_REGEX.test(token) ? RX_TOKEN_CLASS : undefined;
         nodes.push(
           <bdi key={`ltr-${keyCounter++}`} dir="ltr" className={tokenClass}>
             {token}
@@ -126,9 +119,9 @@ const SectionHeading: React.FC<{ id: string; title: string }> = ({ id, title }) 
     />
     <h2
       id={id}
-      className="font-display text-[14px] font-bold text-[#0F766E] dark:text-[#7FE3D9] leading-snug"
+      className="font-sans text-[14px] font-bold text-[#0F766E] dark:text-[#7FE3D9] leading-snug"
     >
-      {renderClinicalText(title, { plainBidi: true })}
+      {renderClinicalText(title)}
     </h2>
   </div>
 );
@@ -139,14 +132,13 @@ interface FlowBranchShape {
   action: string;
   subBranches?: GuideBranchNode[];
   subSteps?: string[];
-  isMedication?: boolean;
   isDanger?: boolean;
 }
 
 /**
  * Calm clinical decision-flow node: renders the trigger/condition at the top
  * with a subtle hairline vertical rail and elbow connector pointing (`←`) to
- * the resulting action and any nested follow-up sub-branches.
+ * the resulting action and any nested follow-up sub-branches using standard UI font.
  */
 const DecisionFlowNode: React.FC<{
   item: FlowBranchShape;
@@ -154,7 +146,6 @@ const DecisionFlowNode: React.FC<{
   depth?: number;
 }> = ({ item, arrow, depth = 0 }) => {
   const isDanger = Boolean(item.isDanger);
-  const isMedication = Boolean(item.isMedication);
   const hasNested =
     (item.subBranches && item.subBranches.length > 0) ||
     (item.subSteps && item.subSteps.length > 0);
@@ -179,12 +170,8 @@ const DecisionFlowNode: React.FC<{
 
   const condColorClass = isDanger ? 'text-[var(--red-ink)]' : 'text-[var(--ink)]';
   const actionColorClass = isDanger
-    ? isMedication
-      ? "font-['Kalam',cursive] text-[17px] font-bold text-[var(--red-ink)]"
-      : 'text-[var(--red-ink)] font-bold'
-    : isMedication
-      ? RX_DOSE_CLASS
-      : 'text-[var(--ink)] font-normal';
+    ? 'text-[var(--red-ink)] font-bold'
+    : 'text-[var(--ink)] font-normal';
   const arrowColorClass = isDanger
     ? 'text-[var(--red-ink)]'
     : 'text-[#0F766E] dark:text-[#7FE3D9]';
@@ -196,7 +183,7 @@ const DecisionFlowNode: React.FC<{
           {renderClinicalText(cleanBranchSegment(item.label))}:
         </span>
         <span className={actionColorClass}>
-          {renderClinicalText(cleanBranchSegment(item.action), { isMedication, isDanger })}
+          {renderClinicalText(cleanBranchSegment(item.action))}
         </span>
       </div>
     );
@@ -205,7 +192,7 @@ const DecisionFlowNode: React.FC<{
   if (!item.condition) {
     return (
       <div className={`text-sm leading-relaxed break-words ${actionColorClass}`}>
-        {renderClinicalText(cleanBranchSegment(item.action), { isMedication, isDanger })}
+        {renderClinicalText(cleanBranchSegment(item.action))}
       </div>
     );
   }
@@ -235,7 +222,7 @@ const DecisionFlowNode: React.FC<{
           />
         )}
         <span className={`font-semibold min-w-0 flex-1 ${condColorClass}`}>
-          {renderClinicalText(cleanBranchSegment(item.condition), { isDanger })}
+          {renderClinicalText(cleanBranchSegment(item.condition))}
         </span>
       </div>
 
@@ -252,15 +239,12 @@ const DecisionFlowNode: React.FC<{
           />
           <span
             aria-hidden="true"
-            className={`text-xs font-semibold select-none shrink-0 ${arrowColorClass}`}
+            className={`font-sans text-xs font-semibold select-none shrink-0 ${arrowColorClass}`}
           >
             {arrow}
           </span>
           <span className={`min-w-0 flex-1 ${actionColorClass}`}>
-            {renderClinicalText(cleanBranchSegment(item.action), {
-              isMedication,
-              isDanger,
-            })}
+            {renderClinicalText(cleanBranchSegment(item.action))}
           </span>
         </div>
 
@@ -274,7 +258,6 @@ const DecisionFlowNode: React.FC<{
                   condition: sub.condition,
                   action: sub.action,
                   subBranches: sub.subBranches,
-                  isMedication: sub.isMedication ?? isMedication,
                   isDanger: sub.tone === 'danger' || isDanger,
                 }}
                 arrow={arrow}
@@ -300,7 +283,7 @@ const DecisionFlowNode: React.FC<{
                       {sIdx + 1}.
                     </span>
                     <span className="min-w-0 flex-1">
-                      {renderClinicalText(cleanBranchSegment(stepText), { isDanger })}
+                      {renderClinicalText(cleanBranchSegment(stepText))}
                     </span>
                   </li>
                 ))}
@@ -322,8 +305,8 @@ const GuideBranchRow: React.FC<{
     <div
       className={
         isDanger
-          ? 'px-3.5 py-3 bg-[var(--red-tint)] border-s-2 border-[var(--red)]'
-          : 'px-3.5 py-3 bg-[var(--bg)]'
+          ? 'px-3.5 py-2.5 bg-[var(--red-tint)] border-s-2 border-[var(--red)]'
+          : 'px-3.5 py-2.5 bg-[var(--bg)]'
       }
     >
       <DecisionFlowNode
@@ -331,7 +314,6 @@ const GuideBranchRow: React.FC<{
           condition: node.condition,
           action: node.action,
           subBranches: node.subBranches,
-          isMedication: node.isMedication,
           isDanger,
         }}
         arrow={arrow}
@@ -381,61 +363,53 @@ const StructuredEmergencyView: React.FC<{
         </section>
       )}
 
-      {/* 1. امتى تبدأ شغل فوراً؟ */}
+      {/* 1. امتى تبدأ شغل فوراً؟ (Consolidated start-acting rules + conditional/warning branches) */}
       <section
         aria-labelledby="er-guide-trigger-heading"
-        className="rounded-[10px] p-4 bg-[var(--surface)] border border-[var(--line)] space-y-2.5"
+        className="rounded-[10px] p-4 bg-[var(--surface)] border border-[var(--line)] space-y-3"
       >
         <SectionHeading id="er-guide-trigger-heading" title={guide.trigger.heading} />
 
-        <ul className="space-y-2.5 text-[14px] leading-relaxed text-[var(--ink)]">
-          {guide.trigger.bullets.map((b, idx) => (
-            <li key={idx} className="break-words">
-              {b.condition ? (
-                <DecisionFlowNode
-                  item={{
-                    condition: b.condition,
-                    action: b.action,
-                    subBranches: b.subBranches,
-                    isMedication: b.isMedication,
-                    isDanger: b.tone === 'danger',
-                  }}
-                  arrow={arrow}
-                />
-              ) : (
-                <div className="flex items-start gap-2">
-                  <span
-                    aria-hidden="true"
-                    className="text-[#0F766E] dark:text-[#7FE3D9] font-bold mt-0.5 shrink-0"
-                  >
-                    •
-                  </span>
-                  <span className="min-w-0 flex-1">{renderClinicalText(b.action)}</span>
-                </div>
-              )}
-            </li>
-          ))}
-        </ul>
+        {guide.trigger.bullets.length > 0 && (
+          <ul className="space-y-2 text-[14px] leading-relaxed text-[var(--ink)]">
+            {guide.trigger.bullets.map((b, idx) => (
+              <li key={idx} className="break-words">
+                {b.condition ? (
+                  <DecisionFlowNode
+                    item={{
+                      condition: b.condition,
+                      action: b.action,
+                      subBranches: b.subBranches,
+                      isDanger: b.tone === 'danger',
+                    }}
+                    arrow={arrow}
+                  />
+                ) : (
+                  <div className="flex items-start gap-2">
+                    <span
+                      aria-hidden="true"
+                      className="text-[#0F766E] dark:text-[#7FE3D9] font-bold mt-0.5 shrink-0"
+                    >
+                      •
+                    </span>
+                    <span className="min-w-0 flex-1">{renderClinicalText(b.action)}</span>
+                  </div>
+                )}
+              </li>
+            ))}
+          </ul>
+        )}
+
+        {guide.trigger.branches && guide.trigger.branches.length > 0 && (
+          <div className="rounded-[8px] border border-[var(--line)] divide-y divide-[var(--line)] overflow-hidden">
+            {guide.trigger.branches.map((branch, idx) => (
+              <GuideBranchRow key={idx} node={branch} arrow={arrow} />
+            ))}
+          </div>
+        )}
       </section>
 
-      {/* Conditional Decision Flow Branches */}
-      <section
-        aria-label={guide.branching.heading || 'لو لقيت إيه ← تعمل إيه؟'}
-        className="rounded-[10px] p-4 bg-[var(--bg)] border border-[var(--line)] space-y-2.5"
-      >
-        <SectionHeading
-          id="er-guide-branching-heading"
-          title={guide.branching.heading || 'لو لقيت إيه ← تعمل إيه؟'}
-        />
-
-        <div className="rounded-[8px] border border-[var(--line)] divide-y divide-[var(--line)] overflow-hidden">
-          {guide.branching.branches.map((branch, idx) => (
-            <GuideBranchRow key={idx} node={branch} arrow={arrow} />
-          ))}
-        </div>
-      </section>
-
-      {/* 3. هنعمله إيه بالترتيب؟ (Medications integrated with Rx Kalam font) */}
+      {/* 2. هنعمله إيه بالترتيب؟ (Medications integrated with Rx Kalam font) */}
       <section
         aria-labelledby="er-guide-actions-heading"
         className="rounded-[10px] p-4 bg-[var(--surface)] border border-[var(--line)] space-y-3"
@@ -459,17 +433,13 @@ const StructuredEmergencyView: React.FC<{
                   {step.items.map((item, iIdx) => (
                     <li
                       key={iIdx}
-                      className={`flex items-start gap-1.5 break-words ${
-                        step.isMedication
-                          ? RX_DOSE_CLASS
-                          : 'text-sm text-[var(--ink)] leading-relaxed'
-                      }`}
+                      className="flex items-start gap-1.5 break-words text-sm text-[var(--ink)] leading-relaxed"
                     >
                       <span aria-hidden="true" className="text-[var(--muted)] shrink-0">
                         –
                       </span>
                       <span className="min-w-0 flex-1">
-                        {renderClinicalText(item, { isMedication: step.isMedication })}
+                        {renderClinicalText(item, { allowRxFont: Boolean(step.isMedication) })}
                       </span>
                     </li>
                   ))}
@@ -553,7 +523,6 @@ const FallbackBranchRow: React.FC<{
       label: item.label,
       action: item.action,
       subSteps: item.subSteps,
-      isMedication: item.isMedication,
       isDanger,
     }}
     arrow={arrow}
@@ -578,18 +547,23 @@ export const EmergencyProtocolView: React.FC<EmergencyProtocolViewProps> = ({
     return <StructuredEmergencyView guide={structuredGuide} />;
   }
 
-  const hasBranching =
-    model.branching.escalations.length > 0 ||
-    model.branching.contraindications.length > 0 ||
-    model.branching.redFlags.length > 0;
+  const hasConsolidatedBranches =
+    model.trigger.escalations.length > 0 ||
+    model.trigger.contraindications.length > 0 ||
+    model.trigger.redFlags.length > 0;
+
+  const hasTriggerSection =
+    Boolean(model.trigger.lead) ||
+    model.trigger.branches.length > 0 ||
+    hasConsolidatedBranches;
 
   return (
     <div dir="rtl" className="space-y-3.5 text-start pb-4">
-      {/* 1. Trigger: امتى تبدأ شغل فوراً؟ */}
-      {(model.trigger.lead || model.trigger.branches.length > 0) && (
+      {/* 1. Trigger: امتى تبدأ شغل فوراً؟ (Consolidated start-acting + conditional/warning branches) */}
+      {hasTriggerSection && (
         <section
           aria-labelledby="er-trigger-heading"
-          className="rounded-[10px] p-4 bg-[var(--surface)] border border-[var(--line)] space-y-2.5"
+          className="rounded-[10px] p-4 bg-[var(--surface)] border border-[var(--line)] space-y-3"
         >
           <SectionHeading id="er-trigger-heading" title={model.trigger.heading} />
 
@@ -606,80 +580,63 @@ export const EmergencyProtocolView: React.FC<EmergencyProtocolViewProps> = ({
               ))}
             </div>
           )}
+
+          {hasConsolidatedBranches && (
+            <div className="rounded-[8px] border border-[var(--line)] divide-y divide-[var(--line)] overflow-hidden">
+              {model.trigger.escalations.length > 0 && (
+                <div className="px-3.5 py-2.5 bg-[var(--bg)] space-y-2">
+                  <div className="text-xs font-bold text-[#0F766E] dark:text-[#7FE3D9]">
+                    {renderClinicalText(model.trigger.escalationsLabel)}
+                  </div>
+                  <div className="space-y-2.5">
+                    {model.trigger.escalations.map((item, idx) => (
+                      <FallbackBranchRow key={idx} item={item} arrow={model.arrow} />
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {model.trigger.contraindications.length > 0 && (
+                <div className="px-3.5 py-2.5 bg-[var(--red-tint)] border-s-2 border-[var(--red)] space-y-2">
+                  <div className="flex items-center gap-1.5 text-xs font-bold text-[var(--red-ink)]">
+                    <AlertTriangle
+                      aria-hidden="true"
+                      strokeWidth={1.75}
+                      className="w-3.5 h-3.5 shrink-0"
+                    />
+                    <span>{renderClinicalText(model.trigger.contraindicationsLabel)}</span>
+                  </div>
+                  <div className="space-y-2.5">
+                    {model.trigger.contraindications.map((item, idx) => (
+                      <FallbackBranchRow key={idx} item={item} arrow={model.arrow} isDanger />
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {model.trigger.redFlags.length > 0 && (
+                <div className="px-3.5 py-2.5 bg-[var(--red-tint)] border-s-2 border-[var(--red)] space-y-2">
+                  <div className="flex items-center gap-1.5 text-xs font-bold text-[var(--red-ink)]">
+                    <AlertTriangle
+                      aria-hidden="true"
+                      strokeWidth={1.75}
+                      className="w-3.5 h-3.5 shrink-0"
+                    />
+                    <span>{renderClinicalText(model.trigger.redFlagsLabel)}</span>
+                  </div>
+                  <div className="space-y-2.5">
+                    {model.trigger.redFlags.map((item, idx) => (
+                      <FallbackBranchRow key={idx} item={item} arrow={model.arrow} isDanger />
+                    ))}
+                  </div>
+                </div>
+              )}
+            </div>
+          )}
         </section>
       )}
 
-      {/* 2. Conditional Decision Flow Branches */}
-      {hasBranching && (
-        <section
-          aria-label={model.branching.heading || 'لو لقيت إيه ← تعمل إيه؟'}
-          className="rounded-[10px] p-4 bg-[var(--bg)] border border-[var(--line)] space-y-2.5"
-        >
-          <SectionHeading
-            id="er-branching-heading"
-            title={model.branching.heading || 'لو لقيت إيه ← تعمل إيه؟'}
-          />
-
-          <div className="rounded-[8px] border border-[var(--line)] divide-y divide-[var(--line)] overflow-hidden">
-            {model.branching.escalations.length > 0 && (
-              <div className="px-3.5 py-3 bg-[var(--bg)] space-y-2.5">
-                <div className="text-xs font-bold text-[#0F766E] dark:text-[#7FE3D9]">
-                  {renderClinicalText(model.branching.escalationsLabel, { plainBidi: true })}
-                </div>
-                <div className="space-y-3">
-                  {model.branching.escalations.map((item, idx) => (
-                    <FallbackBranchRow key={idx} item={item} arrow={model.arrow} />
-                  ))}
-                </div>
-              </div>
-            )}
-
-            {model.branching.contraindications.length > 0 && (
-              <div className="px-3.5 py-3 bg-[var(--red-tint)] border-s-2 border-[var(--red)] space-y-2.5">
-                <div className="flex items-center gap-1.5 text-xs font-bold text-[var(--red-ink)]">
-                  <AlertTriangle
-                    aria-hidden="true"
-                    strokeWidth={1.75}
-                    className="w-3.5 h-3.5 shrink-0"
-                  />
-                  <span>
-                    {renderClinicalText(model.branching.contraindicationsLabel, {
-                      plainBidi: true,
-                    })}
-                  </span>
-                </div>
-                <div className="space-y-3">
-                  {model.branching.contraindications.map((item, idx) => (
-                    <FallbackBranchRow key={idx} item={item} arrow={model.arrow} isDanger />
-                  ))}
-                </div>
-              </div>
-            )}
-
-            {model.branching.redFlags.length > 0 && (
-              <div className="px-3.5 py-3 bg-[var(--red-tint)] border-s-2 border-[var(--red)] space-y-2.5">
-                <div className="flex items-center gap-1.5 text-xs font-bold text-[var(--red-ink)]">
-                  <AlertTriangle
-                    aria-hidden="true"
-                    strokeWidth={1.75}
-                    className="w-3.5 h-3.5 shrink-0"
-                  />
-                  <span>
-                    {renderClinicalText(model.branching.redFlagsLabel, { plainBidi: true })}
-                  </span>
-                </div>
-                <div className="space-y-3">
-                  {model.branching.redFlags.map((item, idx) => (
-                    <FallbackBranchRow key={idx} item={item} arrow={model.arrow} isDanger />
-                  ))}
-                </div>
-              </div>
-            )}
-          </div>
-        </section>
-      )}
-
-      {/* 3. Step-by-Step Management: هنعمله إيه بالترتيب؟ */}
+      {/* 2. Step-by-Step Management: هنعمله إيه بالترتيب؟ */}
       <section
         aria-labelledby="er-actions-heading"
         className="rounded-[10px] p-4 bg-[var(--surface)] border border-[var(--line)] space-y-3"
@@ -704,8 +661,8 @@ export const EmergencyProtocolView: React.FC<EmergencyProtocolViewProps> = ({
                         <bdi dir="ltr">{step.title}</bdi>
                       </div>
                       {step.text && (
-                        <p className={`${RX_DOSE_CLASS} break-words`}>
-                          {renderClinicalText(step.text, { isMedication: true })}
+                        <p className="text-sm text-[var(--ink)] leading-relaxed break-words">
+                          {renderClinicalText(step.text, { allowRxFont: true })}
                         </p>
                       )}
                     </div>
@@ -760,7 +717,7 @@ export const EmergencyProtocolView: React.FC<EmergencyProtocolViewProps> = ({
           {model.workup.dx && (
             <div className="rounded-[8px] bg-[var(--surface)] border border-[var(--line)] px-3 py-2 space-y-0.5">
               <div className="text-[11px] font-bold text-[#0F766E] dark:text-[#7FE3D9]">
-                {renderClinicalText(model.workup.dxLabel, { plainBidi: true })}
+                {renderClinicalText(model.workup.dxLabel)}
               </div>
               <div className="text-sm font-semibold text-[var(--ink)] break-words">
                 <bdi dir="ltr">{model.workup.dx}</bdi>
@@ -771,7 +728,7 @@ export const EmergencyProtocolView: React.FC<EmergencyProtocolViewProps> = ({
           {model.workup.investigations.length > 0 && (
             <div className="space-y-1.5">
               <div className="text-xs font-bold text-[var(--muted)]">
-                {renderClinicalText(model.workup.investigationsLabel, { plainBidi: true })}
+                {renderClinicalText(model.workup.investigationsLabel)}
               </div>
               <ul className="list-disc ps-5 space-y-1 text-sm text-[var(--ink)] leading-relaxed">
                 {model.workup.investigations.map((inv, idx) => (
@@ -786,7 +743,7 @@ export const EmergencyProtocolView: React.FC<EmergencyProtocolViewProps> = ({
           {model.workup.followUp && (
             <div className="pt-2 border-t border-[var(--line)] flex flex-wrap items-baseline gap-1.5 text-sm">
               <span className="font-bold text-[#0F766E] dark:text-[#7FE3D9] shrink-0">
-                {renderClinicalText(model.workup.followUpLabel, { plainBidi: true })}:
+                {renderClinicalText(model.workup.followUpLabel)}:
               </span>
               <span className="text-[var(--ink)] font-medium break-words">
                 {renderClinicalText(model.workup.followUp)}

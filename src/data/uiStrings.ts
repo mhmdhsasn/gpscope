@@ -106,6 +106,14 @@ export const UI_STRINGS = {
       en: 'Recently viewed',
       ar: 'شوهد مؤخراً',
     },
+    clearRecentlyViewed: {
+      en: 'Clear',
+      ar: 'مسح',
+    },
+    clearRecentlyViewedAria: {
+      en: 'Clear recently viewed cases',
+      ar: 'مسح الحالات التي شوهدت مؤخراً',
+    },
     favoritesHeading: {
       en: 'Favorites',
       ar: 'المفضلة',
