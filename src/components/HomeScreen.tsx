@@ -1,4 +1,4 @@
-﻿import React, { useMemo, useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import {
   Baby,
   Bookmark,
@@ -188,8 +188,11 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
     showToast(saved ? UI_STRINGS.toasts.savedOffline : UI_STRINGS.toasts.removedOffline);
   };
 
-  const getBranchName = (branch: BranchSection) =>
-    lang === 'ar' ? branch.nameAr || branch.name : branch.name;
+  const getBranchName = (branch: BranchSection) => {
+    if (lang === 'ar') return branch.nameAr || branch.name;
+    if (branch.id === 'obgyn') return 'OB/GYN';
+    return branch.name;
+  };
 
   return (
     <div>
@@ -293,17 +296,12 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
                           type="button"
                           title={itemTitle}
                           onClick={() => onOpenCondition(recentItem.id)}
-                          className="max-w-[210px] py-1.5 px-2.5 rounded-lg bg-[var(--surface)] border border-[var(--line)]/70 hover:border-[var(--teal)]/40 inline-flex items-center gap-1 text-start transition-colors duration-150 active:scale-[0.98]"
+                          className="max-w-[260px] py-2 px-3 rounded-lg bg-[var(--surface)] border border-[var(--line)] hover:border-[var(--teal)]/50 inline-flex items-center text-start transition-colors duration-150 active:scale-[0.98]"
                         >
-                          <span className="truncate text-xs font-medium text-[var(--ink)] leading-tight">
+                          <span className="truncate text-[13px] font-medium text-[var(--ink)] leading-snug">
                             {itemTitle}
                           </span>
-
-                          <ChevronRight
-                            aria-hidden="true"
-                            className="w-3 h-3 text-[var(--muted)] shrink-0 rtl:rotate-180"
-                          />
-                        </button>
+                          </button>
                       </li>
                     );
                   })}
@@ -311,9 +309,16 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
               </section>
             )}
 
-            {/* 2. Priority Emergency Card */}
-            {emergencyBranch && (
-              <section aria-label={getBranchName(emergencyBranch)}>
+            {/* 2. Clinical Sections: Priority Emergency + 2-Column Specialty Grid */}
+            <section aria-labelledby="sections-heading" className="space-y-2.5">
+              <h2
+                id="sections-heading"
+                className="text-[11px] font-bold uppercase tracking-wider text-[var(--muted)]"
+              >
+                {t(UI_STRINGS.home.sectionsHeading)}
+              </h2>
+
+              {emergencyBranch && (
                 <button
                   type="button"
                   onClick={() => onOpenSection(emergencyBranch.id)}
@@ -339,17 +344,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
                     className="w-4 h-4 text-[var(--muted)] shrink-0 rtl:rotate-180"
                   />
                 </button>
-              </section>
-            )}
-
-            {/* 3. Specialty Clinics: Clean 2-Column Editorial Grid */}
-            <section aria-labelledby="sections-heading" className="space-y-2.5">
-              <h2
-                id="sections-heading"
-                className="text-[11px] font-bold uppercase tracking-wider text-[var(--muted)]"
-              >
-                {t(UI_STRINGS.home.sectionsHeading)}
-              </h2>
+              )}
 
               <div className="grid grid-cols-2 gap-2.5">
                 {clinicBranches.map((section) => {
@@ -363,7 +358,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
                       key={section.id}
                       type="button"
                       onClick={() => onOpenSection(section.id)}
-                      className="min-h-[86px] p-3.5 rounded-xl bg-white dark:bg-[var(--surface)] border border-[var(--line)] hover:border-[var(--teal)]/45 flex flex-col justify-between items-start gap-2.5 text-start transition-colors duration-150 active:scale-[0.98]"
+                      className="min-h-[88px] p-3.5 rounded-xl bg-white dark:bg-[var(--surface)] border border-[var(--line)] hover:border-[var(--teal)]/45 flex flex-col justify-between items-start gap-2.5 text-start transition-colors duration-150 active:scale-[0.98]"
                     >
                       <div className="w-8 h-8 rounded-lg bg-[var(--teal-tint)] text-[var(--teal-deep)] flex items-center justify-center shrink-0">
                         <Icon aria-hidden="true" className="w-4 h-4" />
