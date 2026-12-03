@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+﻿import React, { useMemo, useState } from 'react';
 import {
   Baby,
   Bookmark,
@@ -95,6 +95,16 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
   const specialtyBranches = useMemo(
     () => branches.filter((b) => b.id !== 'drugs'),
     [branches]
+  );
+
+  const emergencyBranch = useMemo(
+    () => specialtyBranches.find((b) => b.id === 'emergency'),
+    [specialtyBranches]
+  );
+
+  const clinicBranches = useMemo(
+    () => specialtyBranches.filter((b) => b.id !== 'emergency'),
+    [specialtyBranches]
   );
 
   const bookmarkedIds = useMemo(
@@ -195,7 +205,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
       />
 
       {/* Body */}
-      <div className="max-w-xl mx-auto px-4 pt-2.5 pb-6">
+      <div className="max-w-xl mx-auto px-4 pt-3 pb-24">
         {normalizedQuery ? (
           /* Live Search Results */
           <section aria-label={t(UI_STRINGS.home.searchResultsHeading)} className="space-y-2">
@@ -250,14 +260,14 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
             )}
           </section>
         ) : (
-          <div className="space-y-3.5">
-            {/* 1. Recently Viewed: Sleek Single-Line Horizontal Chips Above Specialties */}
+          <div className="space-y-4">
+            {/* 1. Recently Viewed: Subtle Editorial Chips */}
             {recentlyViewedCases.length > 0 && (
               <section aria-labelledby="recently-viewed-heading">
                 <div className="flex items-center justify-between gap-2 mb-1.5">
                   <h2
                     id="recently-viewed-heading"
-                    className="text-[13px] font-semibold text-slate-800 dark:text-[var(--ink)] leading-snug"
+                    className="text-[11px] font-bold uppercase tracking-wider text-[var(--muted)]"
                   >
                     {t(UI_STRINGS.home.recentlyViewedHeading)}
                   </h2>
@@ -267,14 +277,14 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
                       type="button"
                       onClick={onClearRecentlyViewed}
                       aria-label={t(UI_STRINGS.home.clearRecentlyViewedAria)}
-                      className="px-2 py-1 -me-1.5 rounded-md text-xs font-medium text-slate-500 hover:text-slate-800 dark:text-[var(--muted)] dark:hover:text-[var(--ink)] hover:bg-[var(--surface)] leading-snug transition-colors duration-150"
+                      className="px-1.5 py-0.5 -me-1 rounded text-xs font-medium text-[var(--muted)] hover:text-[var(--ink)] transition-colors duration-150"
                     >
                       {t(UI_STRINGS.home.clearRecentlyViewed)}
                     </button>
                   )}
                 </div>
 
-                <ul className="flex items-center overflow-x-auto no-scrollbar gap-2 pb-0.5">
+                <ul className="flex items-center overflow-x-auto no-scrollbar gap-1.5 pb-0.5">
                   {recentlyViewedCases.map((recentItem) => {
                     const itemTitle = t(recentItem.title);
                     return (
@@ -283,15 +293,15 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
                           type="button"
                           title={itemTitle}
                           onClick={() => onOpenCondition(recentItem.id)}
-                          className="max-w-[220px] py-2 px-3 rounded-xl bg-white dark:bg-[var(--surface)] border border-slate-200/90 dark:border-[var(--line)] shadow-xs hover:bg-slate-50/90 dark:hover:bg-slate-800/60 hover:border-[#0F766E]/35 dark:hover:border-[#7FE3D9]/35 inline-flex items-center gap-1.5 text-start transition duration-150 active:scale-[0.98]"
+                          className="max-w-[210px] py-1.5 px-2.5 rounded-lg bg-[var(--surface)] border border-[var(--line)]/70 hover:border-[var(--teal)]/40 inline-flex items-center gap-1 text-start transition-colors duration-150 active:scale-[0.98]"
                         >
-                          <span className="truncate text-[13px] font-medium text-slate-900 dark:text-[var(--ink)] leading-tight">
+                          <span className="truncate text-xs font-medium text-[var(--ink)] leading-tight">
                             {itemTitle}
                           </span>
 
                           <ChevronRight
                             aria-hidden="true"
-                            className="w-3.5 h-3.5 text-slate-400 dark:text-[var(--muted)] shrink-0 rtl:rotate-180"
+                            className="w-3 h-3 text-[var(--muted)] shrink-0 rtl:rotate-180"
                           />
                         </button>
                       </li>
@@ -301,17 +311,48 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
               </section>
             )}
 
-            {/* 2. Sections: Clean Single-Column Vertical List (No Chevrons) */}
+            {/* 2. Priority Emergency Card */}
+            {emergencyBranch && (
+              <section aria-label={getBranchName(emergencyBranch)}>
+                <button
+                  type="button"
+                  onClick={() => onOpenSection(emergencyBranch.id)}
+                  className="w-full p-3.5 rounded-xl bg-white dark:bg-[var(--surface)] border border-[var(--line)] border-s-4 border-s-red-600 dark:border-s-red-500 flex items-center justify-between gap-3 text-start hover:border-red-300 dark:hover:border-red-500/50 transition-colors duration-150 active:scale-[0.99]"
+                >
+                  <div className="flex items-center gap-3 min-w-0">
+                    <div className="w-10 h-10 rounded-lg bg-red-50 dark:bg-red-950/40 text-red-600 dark:text-red-400 flex items-center justify-center shrink-0">
+                      <Siren aria-hidden="true" className="w-5 h-5" />
+                    </div>
+                    <div className="min-w-0">
+                      <div className="text-base font-bold text-[var(--ink)] leading-snug">
+                        {getBranchName(emergencyBranch)}
+                      </div>
+                      <div className="text-xs text-[var(--muted)] truncate mt-0.5">
+                        {lang === 'ar'
+                          ? 'بروتوكولات الاستقبال والإنعاش والسموم'
+                          : 'ER protocols, resuscitation & toxicology'}
+                      </div>
+                    </div>
+                  </div>
+                  <ChevronRight
+                    aria-hidden="true"
+                    className="w-4 h-4 text-[var(--muted)] shrink-0 rtl:rotate-180"
+                  />
+                </button>
+              </section>
+            )}
+
+            {/* 3. Specialty Clinics: Clean 2-Column Editorial Grid */}
             <section aria-labelledby="sections-heading" className="space-y-2.5">
               <h2
                 id="sections-heading"
-                className="font-display text-lg font-bold tracking-tight text-slate-900 dark:text-[var(--ink)]"
+                className="text-[11px] font-bold uppercase tracking-wider text-[var(--muted)]"
               >
                 {t(UI_STRINGS.home.sectionsHeading)}
               </h2>
 
-              <div className="flex flex-col gap-2.5">
-                {specialtyBranches.map((section) => {
+              <div className="grid grid-cols-2 gap-2.5">
+                {clinicBranches.map((section) => {
                   const Icon =
                     (section.icon ? SPECIALTY_ICON_MAP[section.icon] : undefined) ??
                     SECTION_ID_FALLBACK_ICON[section.id] ??
@@ -322,13 +363,12 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
                       key={section.id}
                       type="button"
                       onClick={() => onOpenSection(section.id)}
-                      className="w-full min-h-[52px] px-4 py-3 rounded-[10px] bg-[var(--teal-tint)] text-[var(--teal-deep)] flex items-center gap-3 text-start transition-transform duration-150 active:scale-[0.98]"
+                      className="min-h-[86px] p-3.5 rounded-xl bg-white dark:bg-[var(--surface)] border border-[var(--line)] hover:border-[var(--teal)]/45 flex flex-col justify-between items-start gap-2.5 text-start transition-colors duration-150 active:scale-[0.98]"
                     >
-                      <Icon
-                        aria-hidden="true"
-                        className="w-5 h-5 text-[var(--teal-deep)] shrink-0"
-                      />
-                      <span className="text-base font-semibold leading-snug break-words">
+                      <div className="w-8 h-8 rounded-lg bg-[var(--teal-tint)] text-[var(--teal-deep)] flex items-center justify-center shrink-0">
+                        <Icon aria-hidden="true" className="w-4 h-4" />
+                      </div>
+                      <span className="text-sm font-semibold text-[var(--ink)] leading-snug break-words">
                         {getBranchName(section)}
                       </span>
                     </button>

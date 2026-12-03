@@ -99,8 +99,9 @@ export const SectionScreen: React.FC<SectionScreenProps> = ({
       .map((g) => ({
         ...g,
         items: g.items.filter((item) => {
-          const en = (item.title?.en || '').toLowerCase();
-          const ar = (item.title?.ar || '').toLowerCase();
+          const title = item.title;
+          const en = (typeof title === 'string' ? title : title?.en || '').toLowerCase();
+          const ar = (typeof title === 'string' ? '' : title?.ar || '').toLowerCase();
           return en.includes(q) || ar.includes(q);
         }),
       }))
