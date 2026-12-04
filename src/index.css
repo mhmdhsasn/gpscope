@@ -142,6 +142,52 @@
   .animate-view-enter {
     animation: view-enter 190ms cubic-bezier(0.22, 1, 0.36, 1);
   }
+
+  .howto-anim-happy {
+    animation: howto-happy-bounce 2.8s ease-in-out infinite;
+    transform-origin: 50% 85%;
+  }
+
+  .howto-anim-sparkle {
+    animation: howto-sparkle-twinkle 2.4s ease-in-out infinite;
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+
+  .howto-anim-curious {
+    animation: howto-curious-wiggle 4.6s ease-in-out infinite;
+    transform-origin: 50% 80%;
+  }
+
+  .howto-anim-blink {
+    animation: howto-curious-blink 4.2s ease-in-out infinite;
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+
+  .howto-anim-glance {
+    animation: howto-curious-glance 5.4s ease-in-out infinite;
+  }
+
+  .howto-anim-sleepy {
+    animation: howto-sleepy-breathe 3.8s ease-in-out infinite;
+    transform-origin: 50% 90%;
+  }
+
+  .howto-anim-tap-pop {
+    animation: howto-tap-pop 420ms cubic-bezier(0.22, 1, 0.36, 1);
+    transform-origin: 50% 85%;
+  }
+
+  .howto-anim-talk {
+    animation: howto-talk-mouth 210ms ease-in-out infinite;
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+
+  .howto-cursor-blink {
+    animation: howto-cursor-blink 880ms steps(2, start) infinite;
+  }
 }
 
 @keyframes view-fade {
@@ -184,6 +230,133 @@
   }
 }
 
+@keyframes howto-happy-bounce {
+  0%,
+  72%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+  80% {
+    transform: translateY(-1.8px) scale(1.03);
+  }
+  87% {
+    transform: translateY(0) scale(0.99);
+  }
+  94% {
+    transform: translateY(-1px) scale(1.015);
+  }
+}
+
+@keyframes howto-sparkle-twinkle {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scale(0.8) rotate(0deg);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.12) rotate(12deg);
+  }
+}
+
+@keyframes howto-curious-wiggle {
+  0%,
+  82%,
+  100% {
+    transform: rotate(0deg);
+  }
+  86% {
+    transform: rotate(-6deg) translateY(-0.6px);
+  }
+  90% {
+    transform: rotate(5.5deg) translateY(-0.6px);
+  }
+  94% {
+    transform: rotate(-3.5deg);
+  }
+  97% {
+    transform: rotate(2deg);
+  }
+}
+
+@keyframes howto-curious-blink {
+  0%,
+  44%,
+  50%,
+  94%,
+  100% {
+    transform: scaleY(1);
+  }
+  47%,
+  97% {
+    transform: scaleY(0.12);
+  }
+}
+
+@keyframes howto-curious-glance {
+  0%,
+  28%,
+  100% {
+    transform: translateX(0);
+  }
+  36%,
+  52% {
+    transform: translateX(0.85px);
+  }
+  62%,
+  78% {
+    transform: translateX(-0.85px);
+  }
+  86% {
+    transform: translateX(0);
+  }
+}
+
+@keyframes howto-sleepy-breathe {
+  0%,
+  100% {
+    transform: translateY(0) scale(1, 1);
+  }
+  50% {
+    transform: translateY(0.9px) scale(0.98, 0.95);
+  }
+}
+
+@keyframes howto-tap-pop {
+  0% {
+    transform: translateY(0) scale(1) rotate(0deg);
+  }
+  32% {
+    transform: translateY(-7px) scale(1.08, 0.95) rotate(-5deg);
+  }
+  65% {
+    transform: translateY(1px) scale(0.96, 1.03) rotate(3.5deg);
+  }
+  100% {
+    transform: translateY(0) scale(1) rotate(0deg);
+  }
+}
+
+@keyframes howto-talk-mouth {
+  0%,
+  100% {
+    transform: scaleY(1);
+  }
+  50% {
+    transform: scaleY(1.45);
+  }
+}
+
+@keyframes howto-cursor-blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -195,9 +368,22 @@
   }
 
   .animate-view-fade,
-  .animate-view-enter {
+  .animate-view-enter,
+  .howto-anim-happy,
+  .howto-anim-sparkle,
+  .howto-anim-curious,
+  .howto-anim-blink,
+  .howto-anim-glance,
+  .howto-anim-sleepy,
+  .howto-anim-tap-pop,
+  .howto-anim-talk {
     animation: none !important;
     transform: none !important;
+  }
+
+  .howto-cursor-blink {
+    animation: none !important;
+    opacity: 1 !important;
   }
 }
 

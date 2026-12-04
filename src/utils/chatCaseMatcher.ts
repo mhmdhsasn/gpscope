@@ -47,6 +47,7 @@ const SECTION_LABELS: Record<string, { en: string; ar: string }> = {
   ophthalmology: { en: 'Ophthalmology', ar: 'الرمد والعيون' },
   ent: { en: 'ENT', ar: 'الأنف والأذن والحنجرة' },
   dermatology: { en: 'Dermatology', ar: 'الجلدية' },
+  'how-to': { en: 'How To?', ar: 'دليل المهارات' },
 };
 
 /**

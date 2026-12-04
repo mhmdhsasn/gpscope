@@ -2,6 +2,7 @@ import React, { useMemo, useState } from 'react';
 import {
   Baby,
   Bookmark,
+  BookOpen,
   ChevronRight,
   Ear,
   Eye,
@@ -27,6 +28,7 @@ import {
   searchIndexedItems,
   type WeightedFieldInput,
 } from '../utils/smartSearch';
+import { HowToMascotIcon, recordHowToOpened } from './HowToMascotIcon';
 import { TopHeader } from './TopHeader';
 
 const SPECIALTY_ICON_MAP: Record<
@@ -41,6 +43,7 @@ const SPECIALTY_ICON_MAP: Record<
   Eye,
   Ear,
   Sparkles,
+  BookOpen,
 };
 
 const SECTION_ID_FALLBACK_ICON: Record<
@@ -55,6 +58,7 @@ const SECTION_ID_FALLBACK_ICON: Record<
   ophthalmology: Eye,
   ent: Ear,
   dermatology: Sparkles,
+  'how-to': BookOpen,
 };
 
 interface HomeScreenProps {
@@ -91,7 +95,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
   const { lang, t, showToast } = useApp();
   const [query, setQuery] = useState('');
 
-  // Display all 8 clinical specialties
+  // Display all 9 clinical sections
   const specialtyBranches = useMemo(
     () => branches.filter((b) => b.id !== 'drugs'),
     [branches]
@@ -296,9 +300,9 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
                           type="button"
                           title={itemTitle}
                           onClick={() => onOpenCondition(recentItem.id)}
-                          className="max-w-[260px] py-2 px-3 rounded-lg bg-[var(--surface)] border border-[var(--line)] hover:border-[var(--teal)]/50 inline-flex items-center text-start transition-colors duration-150 active:scale-[0.98]"
+                          className="max-w-[240px] py-1.5 px-2.5 rounded-md bg-[var(--surface)] hover:bg-[var(--line)]/50 inline-flex items-center text-start transition-colors duration-150 active:scale-[0.98]"
                         >
-                          <span className="truncate text-[13px] font-medium text-[var(--ink)] leading-snug">
+                          <span className="truncate text-xs font-normal text-[var(--muted)] hover:text-[var(--ink)] leading-snug">
                             {itemTitle}
                           </span>
                           </button>
@@ -348,6 +352,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
 
               <div className="grid grid-cols-2 gap-2.5">
                 {clinicBranches.map((section) => {
+                  const isHowTo = section.id === 'how-to';
                   const Icon =
                     (section.icon ? SPECIALTY_ICON_MAP[section.icon] : undefined) ??
                     SECTION_ID_FALLBACK_ICON[section.id] ??
@@ -357,11 +362,26 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
                     <button
                       key={section.id}
                       type="button"
-                      onClick={() => onOpenSection(section.id)}
+                      onClick={() => {
+                        if (isHowTo) {
+                          recordHowToOpened();
+                        }
+                        onOpenSection(section.id);
+                      }}
                       className="min-h-[88px] p-3.5 rounded-xl bg-white dark:bg-[var(--surface)] border border-[var(--line)] hover:border-[var(--teal)]/45 flex flex-col justify-between items-start gap-2.5 text-start transition-colors duration-150 active:scale-[0.98]"
                     >
-                      <div className="w-8 h-8 rounded-lg bg-[var(--teal-tint)] text-[var(--teal-deep)] flex items-center justify-center shrink-0">
-                        <Icon aria-hidden="true" className="w-4 h-4" />
+                      <div
+                        className={
+                          isHowTo
+                            ? 'relative w-9 h-9 -my-0.5 rounded-xl bg-[var(--teal-tint)] text-[var(--teal-deep)] flex items-center justify-center shrink-0'
+                            : 'w-8 h-8 rounded-lg bg-[var(--teal-tint)] text-[var(--teal-deep)] flex items-center justify-center shrink-0'
+                        }
+                      >
+                        {isHowTo ? (
+                          <HowToMascotIcon />
+                        ) : (
+                          <Icon aria-hidden="true" className="w-4 h-4" />
+                        )}
                       </div>
                       <span className="text-sm font-semibold text-[var(--ink)] leading-snug break-words">
                         {getBranchName(section)}

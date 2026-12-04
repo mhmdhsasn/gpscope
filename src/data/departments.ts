@@ -14,6 +14,7 @@ export interface DepartmentDefinition {
     | 'Eye'
     | 'Ear'
     | 'Sparkles'
+    | 'BookOpen'
     | 'Pill';
 }
 
@@ -145,6 +146,22 @@ export const DEPARTMENTS: DepartmentDefinition[] = [
       ar: 'الأمراض الجلدية والحساسية',
     },
     iconName: 'Sparkles',
+  },
+  {
+    id: 'how-to',
+    title: {
+      en: 'How To?',
+      ar: 'دليل المهارات',
+    },
+    shortTitle: {
+      en: 'How To?',
+      ar: 'دليل المهارات',
+    },
+    subtitle: {
+      en: 'ECG, Chest X-Ray & practical bedside skills',
+      ar: 'قراءة رسم القلب والأشعة والمهارات الإكلينيكية',
+    },
+    iconName: 'BookOpen',
   },
   {
     id: 'drugs',

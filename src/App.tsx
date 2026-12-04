@@ -84,6 +84,14 @@ const DEFAULT_BRANCHES: BranchSection[] = [
     logo: '/branches/dermatology.svg',
     accentColor: '#0F766E',
   },
+  {
+    id: 'how-to',
+    name: 'How To?',
+    nameAr: 'دليل المهارات',
+    icon: 'BookOpen',
+    logo: '/branches/how-to.svg',
+    accentColor: '#0F766E',
+  },
 ];
 
 const SPLASH_SESSION_KEY = 'gp-scope-splash-shown';

@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import {
   AlertTriangle,
   Baby,
+  BookOpen,
   ChevronDown,
   Ear,
   Eye,
@@ -49,6 +50,7 @@ const SPECIALTY_ICON_MAP: Record<
   Eye,
   Ear,
   Sparkles,
+  BookOpen,
 };
 
 const SECTION_ID_FALLBACK_ICON: Record<
@@ -63,6 +65,7 @@ const SECTION_ID_FALLBACK_ICON: Record<
   ophthalmology: Eye,
   ent: Ear,
   dermatology: Sparkles,
+  'how-to': BookOpen,
 };
 
 /* ------------------------------------------------------------------ */

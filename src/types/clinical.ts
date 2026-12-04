@@ -11,7 +11,8 @@ export type SpecialtyIconName =
   | 'HeartHandshake'
   | 'Eye'
   | 'Ear'
-  | 'Sparkles';
+  | 'Sparkles'
+  | 'BookOpen';
 
 export interface BilingualText {
   en: string;
