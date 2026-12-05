@@ -55,9 +55,12 @@ interface NodeLikeResponse {
   end?: (chunk?: string) => void;
 }
 
+// gemini-2.5-flash and gemini-2.0-flash were retired for this key (Google now
+// answers them with 404 "no longer available to new users"). Google's own error
+// names the replacements, kept here in that order.
 const GEMINI_MODELS = [
-  'gemini-2.5-flash',
-  'gemini-2.0-flash',
+  'gemini-3.5-flash-lite',
+  'gemini-3.8-flash',
   'gemini-flash-latest',
 ] as const;
 
