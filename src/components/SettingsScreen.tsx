@@ -3,12 +3,15 @@ import { ChevronLeft } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { UI_STRINGS } from '../data/uiStrings';
 import { clearAllRecentSearches } from '../db/db';
+import type { UsePush } from '../push/push';
+import { PushSettingsSection } from './PushSettingsSection';
 
 interface SettingsScreenProps {
   onBack: () => void;
+  push: UsePush;
 }
 
-export const SettingsScreen: React.FC<SettingsScreenProps> = ({ onBack }) => {
+export const SettingsScreen: React.FC<SettingsScreenProps> = ({ onBack, push }) => {
   const {
     theme,
     doctorName,
@@ -143,6 +146,8 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({ onBack }) => {
             </div>
           </div>
         </section>
+
+        <PushSettingsSection push={push} />
 
         {/* 3. Clear Local Search History */}
         <div className="pt-4 border-t border-[var(--line)]">
