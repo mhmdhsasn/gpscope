@@ -1,7 +1,10 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   AlertCircle,
+  Check,
+  Copy,
   Database,
+  Info,
   Loader2,
   RotateCcw,
   Send,
@@ -39,6 +42,11 @@ interface AiChatWidgetProps {
 }
 
 const CHAT_STORAGE_KEY = 'gp-scope-ai-chat-v1';
+
+/** Arabic (or mixed Arabic-first) content is laid out RTL; Latin stays LTR. */
+function directionFor(text: string): 'rtl' | 'ltr' {
+  return /[\u0600-\u06FF]/.test(text) ? 'rtl' : 'ltr';
+}
 const MAX_STORED_MESSAGES = 30;
 
 function loadStoredMessages(): StoredChatMessage[] {
@@ -120,7 +128,10 @@ function renderInlineSegments(text: string): React.ReactNode {
 /**
  * Structured, XSS-safe clinical Markdown-lite renderer for assistant replies.
  */
-function renderAssistantContent(content: string): React.ReactNode {
+function renderAssistantContent(
+  content: string,
+  dir: 'rtl' | 'ltr'
+): React.ReactNode {
   const lines = content.split('\n');
   const elements: React.ReactNode[] = [];
   let listItems: Array<{ ordered: boolean; text: string }> = [];
@@ -132,10 +143,10 @@ function renderAssistantContent(content: string): React.ReactNode {
     elements.push(
       <ListTag
         key={`list-${keyPrefix}`}
-        dir="auto"
+        dir={dir}
         className={`${
           isOrdered ? 'list-decimal' : 'list-disc'
-        } ps-5 space-y-1 text-sm leading-relaxed`}
+        } ps-5 space-y-1 text-sm leading-relaxed list-outside`}
       >
         {listItems.map((item, i) => (
           <li key={i} className="break-words">
@@ -170,7 +181,7 @@ function renderAssistantContent(content: string): React.ReactNode {
       elements.push(
         <h3
           key={`h-${idx}`}
-          dir="auto"
+          dir={dir}
           className="font-display text-sm font-bold text-[#0F766E] dark:text-[#7FE3D9] pt-1 break-words"
         >
           {renderInlineSegments(headingMatch[2].trim())}
@@ -199,14 +210,18 @@ function renderAssistantContent(content: string): React.ReactNode {
 
     flushList(idx);
     elements.push(
-      <p key={`p-${idx}`} dir="auto" className="text-sm leading-relaxed break-words text-start">
+      <p key={`p-${idx}`} dir={dir} className="text-sm leading-relaxed break-words text-start">
         {renderInlineSegments(trimmed)}
       </p>
     );
   });
 
   flushList(lines.length);
-  return <div className="space-y-2">{elements}</div>;
+  return (
+    <div dir={dir} className="space-y-2">
+      {elements}
+    </div>
+  );
 }
 
 export const AiChatWidget: React.FC<AiChatWidgetProps> = ({
@@ -247,6 +262,8 @@ export const AiChatWidget: React.FC<AiChatWidgetProps> = ({
   const [isOnline, setIsOnline] = useState<boolean>(() =>
     typeof navigator !== 'undefined' ? navigator.onLine : true
   );
+  const [showDisclaimer, setShowDisclaimer] = useState(false);
+  const [copiedId, setCopiedId] = useState<string | null>(null);
 
   const scrollContainerRef = useRef<HTMLDivElement | null>(null);
   const textareaRef = useRef<HTMLTextAreaElement | null>(null);
@@ -284,12 +301,41 @@ export const AiChatWidget: React.FC<AiChatWidgetProps> = ({
     return () => document.removeEventListener('keydown', handleKeyDown);
   }, [isOpen, closeChat]);
 
+  // Keep the floating window sized to the visual viewport so the composer stays
+  // visible above the on-screen keyboard instead of being covered by it.
+  useEffect(() => {
+    if (!isOpen || typeof window === 'undefined') return;
+    const vv = window.visualViewport;
+    const root = document.documentElement;
+    const sync = () => {
+      const height = vv?.height ?? window.innerHeight;
+      const offsetTop = vv?.offsetTop ?? 0;
+      root.style.setProperty('--gp-ai-vvh', `${Math.round(height)}px`);
+      root.style.setProperty('--gp-ai-vv-top', `${Math.round(offsetTop)}px`);
+    };
+    sync();
+    vv?.addEventListener('resize', sync);
+    vv?.addEventListener('scroll', sync);
+    window.addEventListener('resize', sync);
+    return () => {
+      vv?.removeEventListener('resize', sync);
+      vv?.removeEventListener('scroll', sync);
+      window.removeEventListener('resize', sync);
+      root.style.removeProperty('--gp-ai-vvh');
+      root.style.removeProperty('--gp-ai-vv-top');
+    };
+  }, [isOpen]);
+
   useEffect(() => {
     if (!isOpen) return;
     const container = scrollContainerRef.current;
-    if (container) {
-      container.scrollTop = container.scrollHeight;
+    if (!container) return;
+    // The empty state reads top-down; only a conversation pins to the newest turn.
+    if (messages.length === 0 && !isLoading && !errorMessage) {
+      container.scrollTop = 0;
+      return;
     }
+    container.scrollTop = container.scrollHeight;
   }, [isOpen, messages, isLoading, errorMessage]);
 
   useEffect(() => {
@@ -475,6 +521,22 @@ export const AiChatWidget: React.FC<AiChatWidgetProps> = ({
     void requestAssistantReply(lastFailedMessages);
   };
 
+  const copyLabel = lang === 'ar' ? 'نسخ' : 'Copy';
+  const copiedLabel = lang === 'ar' ? 'تم النسخ' : 'Copied';
+
+  const handleCopy = async (msg: StoredChatMessage) => {
+    try {
+      await navigator.clipboard.writeText(msg.content);
+      setCopiedId(msg.id);
+      window.setTimeout(
+        () => setCopiedId((cur) => (cur === msg.id ? null : cur)),
+        1600
+      );
+    } catch {
+      // Clipboard access can be blocked; leave the label unchanged.
+    }
+  };
+
   return (
     <>
       {/* Compact Mobile-First `AI SCOPE` Floating Action Button */}
@@ -498,125 +560,160 @@ export const AiChatWidget: React.FC<AiChatWidgetProps> = ({
         </div>
       )}
 
-      {/* Clean Clinical Chat Modal / Sheet */}
+      {/* Floating AI SCOPE window over the dimmed home screen */}
       {isOpen && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="gp-scope-ai-chat-title"
-          onClick={closeChat}
-          className="fixed inset-0 z-50 bg-black/45 flex items-end sm:items-center justify-center p-0 sm:p-4"
-        >
+        <>
           <div
-            onClick={(e) => e.stopPropagation()}
-            className="w-full sm:max-w-[480px] h-[78dvh] sm:h-[560px] sm:max-h-[82dvh] bg-[var(--bg)] text-[var(--ink)] rounded-t-2xl sm:rounded-xl border border-[var(--line)] shadow-md flex flex-col overflow-hidden"
+            aria-hidden="true"
+            className="fixed inset-0 z-40 bg-[#0B2B29]/45 backdrop-blur-[1.5px]"
+          />
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="gp-scope-ai-chat-title"
+            className="fixed inset-x-2.5 z-50 flex flex-col overflow-hidden rounded-[26px] bg-[var(--bg)] text-[var(--ink)] shadow-[0_24px_64px_-12px_rgba(0,0,0,0.5)] ring-1 ring-black/10"
+            style={{
+              bottom: 'calc(var(--gp-ai-vv-top, 0px) + 8px)',
+              height: 'calc(var(--gp-ai-vvh, 100dvh) * 0.86)',
+              maxHeight: 'calc(var(--gp-ai-vvh, 100dvh) - 16px)',
+            }}
           >
-            {/* Crisp Solid #0F766E Teal Header */}
-            <header className="h-14 px-4 bg-[#0F766E] text-white flex items-center justify-between gap-2 shrink-0">
-              <div className="flex items-center gap-2.5 min-w-0">
+          {/* Header */}
+          <header className="px-4 py-2.5 bg-[#0F766E] text-white flex items-center justify-between gap-3 shrink-0">
+            <div className="flex items-center gap-3 min-w-0">
+              <div className="w-9 h-9 rounded-xl bg-white/15 flex items-center justify-center shrink-0">
                 <GPScopeLogoMark className="w-6 h-6" />
+              </div>
+              <div className="min-w-0">
                 <h2
                   id="gp-scope-ai-chat-title"
                   dir="ltr"
-                  className="font-display text-[17px] font-extrabold tracking-tight text-white leading-none select-none"
+                  className="font-display text-base font-extrabold tracking-tight leading-tight text-white"
                 >
                   {t(UI_STRINGS.aiChat.modalTitle)}
                 </h2>
+                <p className="text-[11px] text-white/80 leading-tight truncate">
+                  {t(UI_STRINGS.aiChat.modalSubtitle)}
+                </p>
               </div>
-
-              <div className="flex items-center gap-1 shrink-0">
-                {messages.length > 0 && (
-                  <button
-                    type="button"
-                    onClick={handleClearChat}
-                    className="min-h-[40px] px-2.5 py-1.5 rounded-[8px] text-xs font-semibold text-white/95 hover:bg-white/10 inline-flex items-center gap-1.5 transition-colors duration-150 focus-visible:outline-white"
-                  >
-                    <Trash2 className="w-4 h-4 shrink-0" aria-hidden="true" />
-                    <span className="hidden min-[380px]:inline">
-                      {t(UI_STRINGS.aiChat.clearChat)}
-                    </span>
-                  </button>
-                )}
-
-                <button
-                  type="button"
-                  onClick={closeChat}
-                  aria-label={t(UI_STRINGS.aiChat.closeAriaLabel)}
-                  className="min-h-[40px] min-w-[40px] inline-flex items-center justify-center rounded-[8px] text-white hover:bg-white/10 transition-colors duration-150 focus-visible:outline-white"
-                >
-                  <X className="w-5 h-5" />
-                </button>
-              </div>
-            </header>
-
-            {/* Subtle Clinical Reference Strip */}
-            <div className="px-4 py-1.5 bg-[var(--surface)] border-b border-[var(--line)] text-[11px] text-[var(--muted)] leading-snug shrink-0">
-              {t(UI_STRINGS.aiChat.disclaimer)}
             </div>
 
-            {/* Offline Status Banner */}
-            {!isOnline && (
-              <div
-                role="status"
-                className="mx-4 mt-3 rounded-xl p-3 bg-amber-50 dark:bg-amber-950/35 border border-amber-200 dark:border-amber-800/60 text-amber-900 dark:text-amber-200 text-xs leading-relaxed flex items-start gap-2.5 shrink-0"
+            <div className="flex items-center gap-1 shrink-0">
+              <button
+                type="button"
+                onClick={() => setShowDisclaimer((v) => !v)}
+                aria-label={t(UI_STRINGS.aiChat.disclaimer)}
+                aria-expanded={showDisclaimer}
+                className="min-h-[40px] min-w-[40px] inline-flex items-center justify-center rounded-[8px] text-white/80 hover:text-white hover:bg-white/10 transition-colors duration-150"
               >
-                <WifiOff className="w-4 h-4 shrink-0 mt-0.5" aria-hidden="true" />
-                <span className="break-words">{t(UI_STRINGS.aiChat.offlineBanner)}</span>
-              </div>
-            )}
+                <Info className="w-5 h-5" aria-hidden="true" />
+              </button>
 
-            {/* Scrollable Messages & Starter Prompts Body */}
+              {messages.length > 0 && (
+                <button
+                  type="button"
+                  onClick={handleClearChat}
+                  aria-label={t(UI_STRINGS.aiChat.clearChat)}
+                  className="min-h-[40px] min-w-[40px] inline-flex items-center justify-center rounded-[8px] text-white/90 hover:bg-white/10 transition-colors duration-150"
+                >
+                  <Trash2 className="w-5 h-5" aria-hidden="true" />
+                </button>
+              )}
+
+              <button
+                type="button"
+                onClick={closeChat}
+                aria-label={t(UI_STRINGS.aiChat.closeAriaLabel)}
+                className="min-h-[40px] min-w-[40px] inline-flex items-center justify-center rounded-[8px] text-white hover:bg-white/10 transition-colors duration-150"
+              >
+                <X className="w-5 h-5" aria-hidden="true" />
+              </button>
+            </div>
+          </header>
+
+          {showDisclaimer && (
+            <div className="px-4 py-2 bg-[var(--surface)] border-b border-[var(--line)] text-[11px] text-[var(--muted)] leading-snug shrink-0">
+              {t(UI_STRINGS.aiChat.disclaimer)}
+            </div>
+          )}
+
+          {!isOnline && (
             <div
-              ref={scrollContainerRef}
-              className="flex-1 overflow-y-auto px-4 py-3.5 space-y-3"
+              role="status"
+              className="mx-4 mt-3 rounded-xl p-3 bg-amber-50 dark:bg-amber-950/35 border border-amber-200 dark:border-amber-800/60 text-amber-900 dark:text-amber-200 text-xs leading-relaxed flex items-start gap-2.5 shrink-0"
             >
-              {messages.length === 0 ? (
-                <div className="space-y-3.5 py-0.5">
-                  <div className="space-y-1">
-                    <h3 className="font-display text-sm font-bold text-[var(--ink)]">
-                      {t(UI_STRINGS.aiChat.emptyTitle)}
-                    </h3>
-                    <p className="text-xs text-[var(--muted)] leading-relaxed">
-                      {t(UI_STRINGS.aiChat.emptySubtitle)}
-                    </p>
-                  </div>
+              <WifiOff className="w-4 h-4 shrink-0 mt-0.5" aria-hidden="true" />
+              <span className="break-words">{t(UI_STRINGS.aiChat.offlineBanner)}</span>
+            </div>
+          )}
 
-                  <div className="grid grid-cols-1 gap-2">
-                    {starterPrompts.map((item) => (
-                      <button
-                        key={item.id}
-                        type="button"
-                        disabled={isLoading}
-                        onClick={() => handleSendText(item.prompt)}
-                        className="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-[var(--surface)] border border-[#D9E0E5] dark:border-[var(--line)] hover:border-[#0F766E]/45 dark:hover:border-[#7FE3D9]/40 hover:bg-slate-50/80 dark:hover:bg-slate-800/60 text-start space-y-1 transition-colors duration-150"
-                      >
-                        <span className="inline-flex items-center px-2 py-0.5 rounded-md bg-[var(--teal-tint)] text-[var(--teal-deep)] text-[11px] font-semibold">
-                          {item.badge}
-                        </span>
-                        <p className="text-[13px] text-[var(--ink)] leading-snug break-words">
-                          {item.prompt}
-                        </p>
-                      </button>
-                    ))}
+          <div
+            ref={scrollContainerRef}
+            className="flex-1 overflow-y-auto px-4 py-4 space-y-4"
+          >
+            {messages.length === 0 ? (
+              <div className="space-y-4 pt-2">
+                <div className="space-y-1.5">
+                  <div className="w-11 h-11 rounded-2xl bg-[var(--teal-tint)] flex items-center justify-center">
+                    <GPScopeLogoMark className="w-7 h-7" />
                   </div>
+                  <h3 className="font-display text-base font-bold text-[var(--ink)] pt-1">
+                    {t(UI_STRINGS.aiChat.emptyTitle)}
+                  </h3>
+                  <p className="text-xs text-[var(--muted)] leading-relaxed">
+                    {t(UI_STRINGS.aiChat.emptySubtitle)}
+                  </p>
                 </div>
-              ) : (
-                messages.map((msg) =>
-                  msg.role === 'user' ? (
-                    <div key={msg.id} className="flex justify-end">
-                      <div
-                        dir="auto"
-                        className="max-w-[85%] rounded-xl rounded-ee-sm px-3.5 py-2.5 bg-[#0F766E] text-white text-sm leading-relaxed break-words"
-                      >
-                        {msg.content}
-                      </div>
+
+                <div className="space-y-2">
+                  <p className="text-[11px] font-semibold uppercase tracking-wide text-[var(--muted)]">
+                    {t(UI_STRINGS.aiChat.startersHeading)}
+                  </p>
+                  {starterPrompts.map((item) => (
+                    <button
+                      key={item.id}
+                      type="button"
+                      onClick={() => handleSendText(item.prompt)}
+                      className="w-full text-start rounded-xl border border-[var(--line)] bg-[var(--surface)] hover:border-[#0F766E]/40 hover:bg-[var(--teal-tint)] px-3.5 py-3 transition-colors duration-150"
+                    >
+                      <span className="block text-[11px] font-semibold text-[#0F766E] dark:text-[#7FE3D9]">
+                        {item.badge}
+                      </span>
+                      <span className="block text-[13px] text-[var(--ink)] leading-relaxed mt-0.5">
+                        {item.prompt}
+                      </span>
+                    </button>
+                  ))}
+                </div>
+              </div>
+            ) : (
+              messages.map((msg) =>
+                msg.role === 'user' ? (
+                  <div key={msg.id} className="flex justify-end">
+                    <div
+                      dir={directionFor(msg.content)}
+                      className="max-w-[82%] rounded-2xl rounded-ee-md px-3.5 py-2.5 bg-[#0F766E] text-white text-sm leading-7 break-words text-start"
+                    >
+                      {msg.content}
                     </div>
-                  ) : (
-                    <div key={msg.id} className="flex justify-start">
-                      <div className="max-w-[92%] rounded-xl rounded-es-sm px-3.5 py-3 bg-[var(--surface)] text-[var(--ink)] border border-[var(--line)] space-y-2.5 text-start leading-7">
-                        {/* Grounded in GP Scope Database Indicator Badge */}
+                  </div>
+                ) : (
+                  <div
+                    key={msg.id}
+                    dir={directionFor(msg.content)}
+                    className="flex items-start gap-2.5"
+                  >
+                    <div className="w-7 h-7 rounded-full bg-[var(--teal-tint)] border border-[#0F766E]/20 flex items-center justify-center shrink-0 mt-1">
+                      <GPScopeLogoMark className="w-4 h-4" />
+                    </div>
+
+                    <div className="min-w-0 max-w-[86%]">
+                      <div
+                        dir={directionFor(msg.content)}
+                        className="rounded-2xl rounded-es-md px-3.5 py-3 bg-[var(--surface)] border border-[var(--line)] text-[var(--ink)] text-sm leading-7 break-words text-start"
+                      >
                         {msg.groundedInDb && (
-                          <div className="flex flex-wrap items-center gap-1.5 pb-1.5 border-b border-[var(--line)]">
+                          <div className="flex flex-wrap items-center gap-1.5 pb-2 mb-2 border-b border-[var(--line)]">
                             <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-[var(--teal-tint)] text-[var(--teal-deep)] border border-[#0F766E]/25 dark:border-[#7FE3D9]/25 text-[11px] font-semibold">
                               <Database className="w-3 h-3 shrink-0" aria-hidden="true" />
                               <span>{t(UI_STRINGS.aiChat.groundedBadge)}</span>
@@ -651,88 +748,110 @@ export const AiChatWidget: React.FC<AiChatWidgetProps> = ({
                           </div>
                         )}
 
-                        {renderAssistantContent(msg.content)}
+                        {renderAssistantContent(
+                          msg.content,
+                          directionFor(msg.content)
+                        )}
                       </div>
-                    </div>
-                  )
-                )
-              )}
 
-              {/* Loading Indicator */}
-              {isLoading && (
-                <div className="flex justify-start">
-                  <div className="rounded-xl rounded-es-sm px-3.5 py-2.5 bg-[var(--surface)] border border-[var(--line)] text-xs font-medium text-[var(--muted)] inline-flex items-center gap-2">
-                    <Loader2
-                      className="w-4 h-4 animate-spin text-[#0F766E] dark:text-[#7FE3D9] shrink-0"
-                      aria-hidden="true"
-                    />
-                    <span>{t(UI_STRINGS.aiChat.thinking)}</span>
-                  </div>
-                </div>
-              )}
-
-              {/* Error Feedback Card */}
-              {errorMessage && (
-                <div
-                  role="alert"
-                  className="rounded-xl p-3 bg-red-50/80 dark:bg-red-950/35 border border-red-200 dark:border-red-800/60 text-red-900 dark:text-red-200 text-xs leading-relaxed space-y-2"
-                >
-                  <div className="flex items-start gap-2">
-                    <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-red-700 dark:text-red-300" />
-                    <span className="break-words">{errorMessage}</span>
-                  </div>
-
-                  {lastFailedMessages && !isLoading && (
-                    <div>
                       <button
                         type="button"
-                        onClick={handleRetry}
-                        className="min-h-[36px] px-3 py-1.5 rounded-[8px] bg-white dark:bg-[var(--bg)] border border-red-200 dark:border-red-800/60 text-red-800 dark:text-red-200 text-xs font-semibold inline-flex items-center gap-1.5 hover:bg-red-50 dark:hover:bg-red-950/50 transition-colors duration-150"
+                        dir={directionFor(msg.content)}
+                        onClick={() => void handleCopy(msg)}
+                        className="mt-1 ms-1 inline-flex items-center gap-1.5 rounded-md px-1.5 py-1 text-[11px] font-medium text-[var(--muted)] hover:text-[var(--teal-deep)] hover:bg-[var(--surface)] transition-colors duration-150"
                       >
-                        <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
-                        <span>{t(UI_STRINGS.aiChat.retryBtn)}</span>
+                        {copiedId === msg.id ? (
+                          <Check className="w-3.5 h-3.5" aria-hidden="true" />
+                        ) : (
+                          <Copy className="w-3.5 h-3.5" aria-hidden="true" />
+                        )}
+                        <span>
+                          {copiedId === msg.id ? copiedLabel : copyLabel}
+                        </span>
                       </button>
                     </div>
-                  )}
+                  </div>
+                )
+              )
+            )}
+
+            {isLoading && (
+              <div className="flex items-start gap-2.5">
+                <div className="w-7 h-7 rounded-full bg-[var(--teal-tint)] border border-[#0F766E]/20 flex items-center justify-center shrink-0 mt-1">
+                  <GPScopeLogoMark className="w-4 h-4" />
                 </div>
-              )}
-            </div>
-
-            {/* Unified Rounded Chat Input Bar (`SCOPE ANYTHING`) */}
-            <form
-              onSubmit={handleFormSubmit}
-              className="px-3.5 py-2.5 bg-[var(--bg)] border-t border-[var(--line)] pb-safe shrink-0"
-            >
-              <div className="rounded-xl border border-slate-200 dark:border-[var(--line)] bg-slate-50 dark:bg-[var(--surface)] focus-within:border-[#0F766E] dark:focus-within:border-[#7FE3D9] focus-within:bg-white dark:focus-within:bg-[var(--bg)] px-3 py-1.5 flex items-center gap-2 transition-colors duration-150">
-                <textarea
-                  ref={textareaRef}
-                  rows={1}
-                  value={input}
-                  onChange={(e) => {
-                    setInput(e.target.value);
-                    e.target.style.height = 'auto';
-                    e.target.style.height = `${Math.min(e.target.scrollHeight, 96)}px`;
-                  }}
-                  onKeyDown={handleTextareaKeyDown}
-                  placeholder={t(UI_STRINGS.aiChat.inputPlaceholder)}
-                  aria-label={t(UI_STRINGS.aiChat.inputPlaceholder)}
-                  disabled={isLoading}
-                  dir="auto"
-                  className="flex-1 max-h-24 bg-transparent border-0 focus:outline-none focus:ring-0 resize-none py-1 font-sans text-sm leading-5 text-slate-800 dark:text-[var(--ink)] placeholder:text-slate-400 dark:placeholder:text-[var(--muted)] placeholder:font-medium"
-                />
-
-                <button
-                  type="submit"
-                  disabled={!input.trim() || isLoading}
-                  aria-label={t(UI_STRINGS.aiChat.sendAriaLabel)}
-                  className="w-8 h-8 rounded-lg bg-[#0F766E] hover:bg-[#0B5A53] disabled:opacity-40 disabled:pointer-events-none text-white inline-flex items-center justify-center shrink-0 transition-colors duration-150"
-                >
-                  <Send className="w-4 h-4 rtl:-scale-x-100" aria-hidden="true" />
-                </button>
+                <div className="rounded-2xl rounded-es-md px-3.5 py-3 bg-[var(--surface)] border border-[var(--line)] inline-flex items-center gap-2">
+                  <Loader2
+                    className="w-4 h-4 animate-spin text-[#0F766E] dark:text-[#7FE3D9] shrink-0"
+                    aria-hidden="true"
+                  />
+                  <span className="text-xs font-medium text-[var(--muted)]">
+                    {t(UI_STRINGS.aiChat.thinking)}
+                  </span>
+                </div>
               </div>
-            </form>
+            )}
+
+            {errorMessage && (
+              <div
+                role="alert"
+                className="rounded-xl p-3 bg-red-50/80 dark:bg-red-950/35 border border-red-200 dark:border-red-800/60 text-red-900 dark:text-red-200 text-xs leading-relaxed space-y-2"
+              >
+                <div className="flex items-start gap-2">
+                  <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-red-700 dark:text-red-300" />
+                  <span className="break-words">{errorMessage}</span>
+                </div>
+
+                {lastFailedMessages && !isLoading && (
+                  <div>
+                    <button
+                      type="button"
+                      onClick={handleRetry}
+                      className="min-h-[36px] px-3 py-1.5 rounded-[8px] bg-white dark:bg-[var(--bg)] border border-red-200 dark:border-red-800/60 text-red-800 dark:text-red-200 text-xs font-semibold inline-flex items-center gap-1.5 hover:bg-red-50 dark:hover:bg-red-950/50 transition-colors duration-150"
+                    >
+                      <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
+                      <span>{t(UI_STRINGS.aiChat.retryBtn)}</span>
+                    </button>
+                  </div>
+                )}
+              </div>
+            )}
           </div>
-        </div>
+
+          <form
+            onSubmit={handleFormSubmit}
+            className="px-3.5 pt-2.5 pb-3 bg-[var(--bg)] border-t border-[var(--line)] shrink-0"
+          >
+            <div className="rounded-2xl border border-[var(--line)] bg-[var(--surface)] focus-within:border-[#0F766E] dark:focus-within:border-[#7FE3D9] px-3 py-1.5 flex items-end gap-2 transition-colors duration-150">
+              <textarea
+                ref={textareaRef}
+                rows={1}
+                value={input}
+                onChange={(e) => {
+                  setInput(e.target.value);
+                  e.target.style.height = 'auto';
+                  e.target.style.height = `${Math.min(e.target.scrollHeight, 96)}px`;
+                }}
+                onKeyDown={handleTextareaKeyDown}
+                placeholder={t(UI_STRINGS.aiChat.inputPlaceholder)}
+                aria-label={t(UI_STRINGS.aiChat.inputPlaceholder)}
+                disabled={isLoading}
+                dir="auto"
+                className="flex-1 max-h-24 bg-transparent border-0 focus:outline-none focus:ring-0 resize-none py-2 font-sans text-sm leading-6 text-[var(--ink)] placeholder:text-[var(--muted)] placeholder:font-medium"
+              />
+
+              <button
+                type="submit"
+                disabled={!input.trim() || isLoading}
+                aria-label={t(UI_STRINGS.aiChat.sendAriaLabel)}
+                className="w-9 h-9 mb-0.5 rounded-xl bg-[#0F766E] hover:bg-[#0B5A53] disabled:bg-[var(--line)] disabled:text-[var(--muted)] disabled:pointer-events-none text-white inline-flex items-center justify-center shrink-0 transition-colors duration-150"
+              >
+                <Send className="w-4 h-4 rtl:-scale-x-100" aria-hidden="true" />
+              </button>
+            </div>
+          </form>
+          </div>
+        </>
       )}
     </>
   );
