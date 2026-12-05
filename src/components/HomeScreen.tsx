@@ -75,6 +75,8 @@ interface HomeScreenProps {
   isNotificationsOpen?: boolean;
   onOpenNotifications?: () => void;
   onCloseNotifications?: () => void;
+  /** Optional card rendered at the top of the home content, under the header. */
+  topBanner?: React.ReactNode;
 }
 
 export const HomeScreen: React.FC<HomeScreenProps> = ({
@@ -91,6 +93,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
   isNotificationsOpen,
   onOpenNotifications,
   onCloseNotifications,
+  topBanner,
 }) => {
   const { lang, t, showToast } = useApp();
   const [query, setQuery] = useState('');
@@ -213,6 +216,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
 
       {/* Body */}
       <div className="max-w-xl mx-auto px-4 pt-3 pb-24">
+        {topBanner}
         {normalizedQuery ? (
           /* Live Search Results */
           <section aria-label={t(UI_STRINGS.home.searchResultsHeading)} className="space-y-2">
