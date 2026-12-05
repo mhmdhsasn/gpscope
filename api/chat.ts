@@ -65,6 +65,10 @@ const MAX_HISTORY_MESSAGES = 16;
 const MAX_MESSAGE_CHARS = 4000;
 const MAX_MATCHED_CASES = 6;
 const UPSTREAM_TIMEOUT_MS = 28000;
+// Per-model budgets. Gemini sometimes answers a model with a 503 or stalls with
+// no response at all; without a per-model cap the first model eats the whole
+// request budget and the fallback models never get a turn.
+const ATTEMPT_TIMEOUTS_MS = [12000, 9000, 6000];
 
 function sanitizeEnvKey(raw: string | undefined): string | undefined {
   if (typeof raw !== 'string') return undefined;
@@ -492,53 +496,78 @@ async function callGeminiChat(
   signal: AbortSignal
 ): Promise<string> {
   const contents = buildAlternatingGeminiContents(messages);
-  let lastNotFoundError = '';
+  let lastAttemptError = '';
 
   for (let i = 0; i < GEMINI_MODELS.length; i++) {
     const model = GEMINI_MODELS[i];
+    const isLastModel = i === GEMINI_MODELS.length - 1;
     const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`;
 
+    // Per-model budget, capped by the overall request deadline.
+    const attempt = new AbortController();
+    const onOuterAbort = () => attempt.abort();
+    signal.addEventListener('abort', onOuterAbort);
+    const attemptTimeout = ATTEMPT_TIMEOUTS_MS[i] ?? 6000;
+    const attemptTimer = setTimeout(() => attempt.abort(), attemptTimeout);
+
     const startedAt = Date.now();
-    const response = await fetch(url, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({
-        systemInstruction: {
-          parts: [{ text: systemPrompt }],
+    let response: Awaited<ReturnType<typeof fetch>> | null = null;
+    try {
+      response = await fetch(url, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
         },
-        contents,
-        generationConfig: {
-          temperature: 0.2,
-          maxOutputTokens: 2560,
-          // gemini-2.5-flash thinks by default, and thinking tokens count
-          // against maxOutputTokens; that can push one call past the timeout.
-          thinkingConfig: { thinkingBudget: 0 },
-        },
-      }),
-      signal,
-    }).catch((fetchErr: unknown) => {
+        body: JSON.stringify({
+          systemInstruction: {
+            parts: [{ text: systemPrompt }],
+          },
+          contents,
+          generationConfig: {
+            temperature: 0.2,
+            maxOutputTokens: 2560,
+            // gemini-2.5-flash thinks by default, and thinking tokens count
+            // against maxOutputTokens; that can push one call past the timeout.
+            thinkingConfig: { thinkingBudget: 0 },
+          },
+        }),
+        signal: attempt.signal,
+      });
+    } catch (fetchErr: unknown) {
       const elapsed = Date.now() - startedAt;
       const detail =
         fetchErr instanceof Error
           ? `${fetchErr.name}: ${fetchErr.message}`
           : String(fetchErr);
       console.error(
-        `[api/chat] Gemini fetch failed [${model}] after ${elapsed}ms: ${detail}`
+        `[api/chat] Gemini fetch failed [${model}] after ${elapsed}ms (budget ${attemptTimeout}ms): ${detail}`
       );
-      throw fetchErr;
-    });
+      if (signal.aborted) {
+        throw fetchErr;
+      }
+      lastAttemptError = `Gemini API [${model}] no response after ${elapsed}ms: ${detail}`;
+    } finally {
+      clearTimeout(attemptTimer);
+      signal.removeEventListener('abort', onOuterAbort);
+    }
+
+    if (!response) {
+      continue;
+    }
 
     if (!response.ok) {
       const upstreamMsg = await parseGeminiUpstreamError(response, apiKey);
+      const elapsed = Date.now() - startedAt;
       console.error(
-        `[api/chat] Gemini HTTP ${response.status} [${model}] after ${Date.now() - startedAt}ms: ${upstreamMsg}`
+        `[api/chat] Gemini HTTP ${response.status} [${model}] after ${elapsed}ms: ${upstreamMsg}`
       );
 
-      // Try next fallback model if current model returns 404 (not found / unsupported)
-      if (response.status === 404 && i < GEMINI_MODELS.length - 1) {
-        lastNotFoundError = `Gemini API (404) [${model}]: ${upstreamMsg}`;
+      // 404 (retired/unknown model), 429 (per-model quota) and 5xx (overloaded)
+      // are worth trying on the next model.
+      const retryableStatus =
+        response.status === 404 || response.status === 429 || response.status >= 500;
+      if (retryableStatus && !isLastModel) {
+        lastAttemptError = `Gemini API (${response.status}) [${model}]: ${upstreamMsg}`;
         continue;
       }
 
@@ -583,11 +612,13 @@ async function callGeminiChat(
         .trim();
 
     if (!reply) {
-      throw new UpstreamChatError(
-        `Gemini API (200) [${model}]: Empty candidate response returned.`,
-        502,
-        'EMPTY_REPLY'
-      );
+      const emptyMsg = `Gemini API (200) [${model}]: Empty candidate response returned.`;
+      console.error(`[api/chat] ${emptyMsg}`);
+      if (!isLastModel) {
+        lastAttemptError = emptyMsg;
+        continue;
+      }
+      throw new UpstreamChatError(emptyMsg, 502, 'EMPTY_REPLY');
     }
 
     console.log(
@@ -598,9 +629,9 @@ async function callGeminiChat(
   }
 
   throw new UpstreamChatError(
-    lastNotFoundError || 'Gemini API (404): Requested Gemini models were not found.',
-    404,
-    'MODEL_NOT_FOUND'
+    lastAttemptError || 'Gemini API: every model attempt failed.',
+    502,
+    'GEMINI_API_ERROR'
   );
 }
 
