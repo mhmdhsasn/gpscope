@@ -10,6 +10,8 @@ declare const process:
     }
   | undefined;
 
+import { allow } from './_lib/ratelimit';
+
 export type ChatRole = 'user' | 'assistant';
 
 export interface ChatMessageInput {
@@ -596,6 +598,21 @@ export default async function handler(
     return sendJsonResponse(isWeb, res, 405, {
       error: 'Method not allowed. Use POST /api/chat.',
       code: 'METHOD_NOT_ALLOWED',
+    });
+  }
+
+  // Rate limit: per client IP, plus a daily cap for the whole app so a flood cannot burn the Gemini quota.
+  const rawIp = isWeb
+    ? (req as Request).headers.get('x-forwarded-for')
+    : (req as NodeLikeRequest).headers?.['x-forwarded-for'];
+  const ip =
+    (Array.isArray(rawIp) ? rawIp[0] : rawIp)?.split(',')[0]?.trim() || 'unknown';
+  const perIpOk = await allow(`chat:ip:${ip}`, 12, 600);
+  const globalOk = perIpOk && (await allow('chat:global-day', 1500, 86400));
+  if (!perIpOk || !globalOk) {
+    return sendJsonResponse(isWeb, res, 429, {
+      error: 'Too many requests. Please wait a few minutes and try again.',
+      code: 'RATE_LIMITED',
     });
   }
 
