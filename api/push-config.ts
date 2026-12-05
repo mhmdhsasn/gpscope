@@ -1,4 +1,4 @@
-import { env, send, type Req, type Res } from './_lib/http';
+import { env, send, type Req, type Res } from './_lib/http.js';
 
 // Returns the public VAPID key so the app does not need a rebuild when keys change.
 export default function handler(req: Req, res: Res): void {

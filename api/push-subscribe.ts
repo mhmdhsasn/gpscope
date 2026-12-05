@@ -1,5 +1,5 @@
-import { readJson, send, type Req, type Res } from './_lib/http';
-import { saveSub, storeConfigured, type PushPrefs } from './_lib/store';
+import { readJson, send, type Req, type Res } from './_lib/http.js';
+import { saveSub, storeConfigured, type PushPrefs } from './_lib/store.js';
 
 interface Body {
   subscription?: { endpoint?: unknown; keys?: { p256dh?: unknown; auth?: unknown } };

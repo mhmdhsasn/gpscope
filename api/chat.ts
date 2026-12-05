@@ -10,7 +10,7 @@ declare const process:
     }
   | undefined;
 
-import { allow } from './_lib/ratelimit';
+import { allow } from './_lib/ratelimit.js';
 
 export type ChatRole = 'user' | 'assistant';
 

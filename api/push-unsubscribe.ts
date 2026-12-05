@@ -1,5 +1,5 @@
-import { readJson, send, type Req, type Res } from './_lib/http';
-import { removeSub, storeConfigured } from './_lib/store';
+import { readJson, send, type Req, type Res } from './_lib/http.js';
+import { removeSub, storeConfigured } from './_lib/store.js';
 
 export default async function handler(req: Req, res: Res): Promise<void> {
   if (req.method !== 'POST') return send(res, 405, { error: 'POST only' });

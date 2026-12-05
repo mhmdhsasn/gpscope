@@ -3,8 +3,8 @@
 //  - GET  with "Authorization: Bearer <CRON_SECRET>": the daily shift-trap push (called by Vercel Cron).
 // Notification text never contains patient data or quiz answers.
 import webpush from 'web-push';
-import { bearer, env, readJson, safeEqual, send, type Req, type Res } from './_lib/http';
-import { listSubs, removeSub, storeConfigured, type StoredSub } from './_lib/store';
+import { bearer, env, readJson, safeEqual, send, type Req, type Res } from './_lib/http.js';
+import { listSubs, removeSub, storeConfigured, type StoredSub } from './_lib/store.js';
 
 type Category = 'daily' | 'updates';
 
