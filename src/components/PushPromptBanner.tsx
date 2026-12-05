@@ -18,9 +18,9 @@ export const PushPromptBanner: React.FC<Props> = ({ push, hidden }) => {
   return (
     <aside
       aria-label={t(UI_STRINGS.push.bannerTitle)}
-      className="fixed bottom-[124px] inset-x-0 z-30 px-4 pointer-events-none"
+      className="mb-3"
     >
-      <div className="pointer-events-auto relative w-full max-w-xl mx-auto bg-[var(--bg)] text-[var(--ink)] border border-[var(--line)] rounded-xl p-3 shadow-[0_8px_24px_rgba(22,32,42,0.14)]">
+      <div className="relative w-full bg-[var(--surface)] text-[var(--ink)] border border-[var(--line)] rounded-xl p-3">
         <button
           type="button"
           onClick={dismissBanner}
