@@ -498,6 +498,7 @@ async function callGeminiChat(
     const model = GEMINI_MODELS[i];
     const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`;
 
+    const startedAt = Date.now();
     const response = await fetch(url, {
       method: 'POST',
       headers: {
@@ -511,13 +512,29 @@ async function callGeminiChat(
         generationConfig: {
           temperature: 0.2,
           maxOutputTokens: 2560,
+          // gemini-2.5-flash thinks by default, and thinking tokens count
+          // against maxOutputTokens; that can push one call past the timeout.
+          thinkingConfig: { thinkingBudget: 0 },
         },
       }),
       signal,
+    }).catch((fetchErr: unknown) => {
+      const elapsed = Date.now() - startedAt;
+      const detail =
+        fetchErr instanceof Error
+          ? `${fetchErr.name}: ${fetchErr.message}`
+          : String(fetchErr);
+      console.error(
+        `[api/chat] Gemini fetch failed [${model}] after ${elapsed}ms: ${detail}`
+      );
+      throw fetchErr;
     });
 
     if (!response.ok) {
       const upstreamMsg = await parseGeminiUpstreamError(response, apiKey);
+      console.error(
+        `[api/chat] Gemini HTTP ${response.status} [${model}] after ${Date.now() - startedAt}ms: ${upstreamMsg}`
+      );
 
       // Try next fallback model if current model returns 404 (not found / unsupported)
       if (response.status === 404 && i < GEMINI_MODELS.length - 1) {
@@ -572,6 +589,10 @@ async function callGeminiChat(
         'EMPTY_REPLY'
       );
     }
+
+    console.log(
+      `[api/chat] Gemini ${model} replied in ${Date.now() - startedAt}ms`
+    );
 
     return reply;
   }
