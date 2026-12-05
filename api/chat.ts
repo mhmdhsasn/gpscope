@@ -471,11 +471,17 @@ async function parseGeminiUpstreamError(
     let extracted = '';
     try {
       const parsed = JSON.parse(rawText) as {
-        error?: { message?: string; status?: string } | string;
+        error?:
+          | { message?: string; status?: string; details?: unknown }
+          | string;
         message?: string;
       };
       if (typeof parsed?.error === 'object' && parsed.error?.message) {
         extracted = parsed.error.message;
+        if (parsed.error.details) {
+          const detailText = JSON.stringify(parsed.error.details).slice(0, 300);
+          extracted = `${extracted} | details: ${detailText}`;
+        }
       } else if (typeof parsed?.error === 'string') {
         extracted = parsed.error;
       } else if (typeof parsed?.message === 'string') {
@@ -504,6 +510,7 @@ async function callGeminiChat(
   for (let i = 0; i < GEMINI_MODELS.length; i++) {
     const model = GEMINI_MODELS[i];
     const isLastModel = i === GEMINI_MODELS.length - 1;
+    const supportsThinkingBudget = model.startsWith('gemini-2.5');
     const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`;
 
     // Per-model budget, capped by the overall request deadline.
@@ -529,9 +536,12 @@ async function callGeminiChat(
           generationConfig: {
             temperature: 0.2,
             maxOutputTokens: 2560,
-            // gemini-2.5-flash thinks by default, and thinking tokens count
-            // against maxOutputTokens; that can push one call past the timeout.
-            thinkingConfig: { thinkingBudget: 0 },
+            // 2.5-era models think by default and those thinking tokens count
+            // against maxOutputTokens. Gemini 3.x rejects the field outright
+            // (400 invalid argument), so only send it where it is supported.
+            ...(supportsThinkingBudget
+              ? { thinkingConfig: { thinkingBudget: 0 } }
+              : {}),
           },
         }),
         signal: attempt.signal,
