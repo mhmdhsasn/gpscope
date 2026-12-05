@@ -15,6 +15,8 @@ import { DrugsScreen } from './components/DrugsScreen';
 import { SettingsScreen } from './components/SettingsScreen';
 import { InstallPromptBanner } from './components/InstallPromptBanner';
 import { AiChatWidget } from './components/AiChatWidget';
+import { usePush } from './push/push';
+import { PushPromptBanner } from './components/PushPromptBanner';
 import { DailyShiftTrapModal } from './components/DailyShiftTrapModal';
 
 const CLINICAL_CASES = casesData as ClinicalCase[];
@@ -376,6 +378,7 @@ const GPScopeShell: React.FC = () => {
     }
   });
   const [isInstallBannerVisible, setIsInstallBannerVisible] = useState(false);
+  const push = usePush();
 
   useEffect(() => {
     if (!showSplash) return;
@@ -609,6 +612,22 @@ const GPScopeShell: React.FC = () => {
     }));
   };
 
+  // A tapped "shift trap" notification opens the app at /?open=shift-trap.
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('open') === 'shift-trap') {
+      params.delete('open');
+      const qs = params.toString();
+      window.history.replaceState(
+        window.history.state,
+        '',
+        window.location.pathname + (qs ? `?${qs}` : '') + window.location.hash
+      );
+      handleOpenShiftTrap();
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   const handleCloseShiftTrap = () => {
     stepBack((curr) => ({
       ...curr,
@@ -636,7 +655,7 @@ const GPScopeShell: React.FC = () => {
       <main className="flex-1 w-full pb-28 overflow-x-clip">
         <div key={activeViewKey} className={activeViewAnimClass}>
           {isSettingsOpen ? (
-            <SettingsScreen onBack={handleCloseSettings} />
+            <SettingsScreen onBack={handleCloseSettings} push={push} />
           ) : activeCondition && activeSection ? (
             <PrescriptionScreen
               condition={activeCondition}
@@ -705,6 +724,7 @@ const GPScopeShell: React.FC = () => {
       )}
 
       <InstallPromptBanner onVisibilityChange={setIsInstallBannerVisible} />
+      <PushPromptBanner push={push} hidden={isInstallBannerVisible || isAiChatOpen} />
 
       <AiChatWidget
         liftAboveBanner={isInstallBannerVisible}
