@@ -691,12 +691,6 @@ const GPScopeShell: React.FC = () => {
             <DrugsScreen onOpenSettings={handleOpenSettings} />
           ) : (
             <HomeScreen
-              topBanner={
-                <PushPromptBanner
-                  push={push}
-                  hidden={isInstallBannerVisible || isAiChatOpen}
-                />
-              }
               branches={branches}
               cases={CLINICAL_CASES}
               bookmarks={safeBookmarks}
@@ -735,6 +729,10 @@ const GPScopeShell: React.FC = () => {
       )}
 
       <InstallPromptBanner onVisibilityChange={setIsInstallBannerVisible} />
+
+      {activeTab === 'home' && !activeSectionId && !activeCondition && !isSettingsOpen && (
+        <PushPromptBanner push={push} hidden={isInstallBannerVisible || isAiChatOpen} />
+      )}
 
       <AiChatWidget
         liftAboveBanner={isInstallBannerVisible}
