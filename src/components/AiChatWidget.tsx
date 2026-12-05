@@ -82,8 +82,20 @@ function saveStoredMessages(messages: StoredChatMessage[]): void {
  * Safe inline formatter for `**bold**` and `` `code` `` segments inside assistant text.
  */
 function renderInlineSegments(text: string): React.ReactNode {
-  const parts = text.split(/(\*\*[^*]+\*\*|`[^`]+`)/g);
+  const parts = text.split(/(\*\*[^*]+\*\*|`[^`]+`|\*[^*\n]+\*)/g);
   return parts.map((part, idx) => {
+    if (
+      part.startsWith('*') &&
+      part.endsWith('*') &&
+      part.length > 2 &&
+      !part.startsWith('**')
+    ) {
+      return (
+        <em key={idx} className="italic">
+          {part.slice(1, -1)}
+        </em>
+      );
+    }
     if (part.startsWith('**') && part.endsWith('**') && part.length > 4) {
       return (
         <strong key={idx} className="font-semibold text-[var(--ink)]">
@@ -143,6 +155,15 @@ function renderAssistantContent(content: string): React.ReactNode {
       return;
     }
 
+    // Horizontal rule: ---, ***, ___ (Gemini puts these before its disclaimer)
+    if (/^([-*_])\1{2,}$/.test(trimmed)) {
+      flushList(idx);
+      elements.push(
+        <hr key={`hr-${idx}`} className="border-0 border-t border-[var(--line)] my-1" />
+      );
+      return;
+    }
+
     const headingMatch = /^(#{1,4})\s+(.+)$/.exec(trimmed);
     if (headingMatch) {
       flushList(idx);
@@ -178,7 +199,7 @@ function renderAssistantContent(content: string): React.ReactNode {
 
     flushList(idx);
     elements.push(
-      <p key={`p-${idx}`} dir="auto" className="text-sm leading-relaxed break-words">
+      <p key={`p-${idx}`} dir="auto" className="text-sm leading-relaxed break-words text-start">
         {renderInlineSegments(trimmed)}
       </p>
     );
@@ -592,7 +613,7 @@ export const AiChatWidget: React.FC<AiChatWidgetProps> = ({
                     </div>
                   ) : (
                     <div key={msg.id} className="flex justify-start">
-                      <div className="max-w-[92%] rounded-xl rounded-es-sm px-3.5 py-3 bg-[var(--surface)] text-[var(--ink)] border border-[var(--line)] space-y-2">
+                      <div className="max-w-[92%] rounded-xl rounded-es-sm px-3.5 py-3 bg-[var(--surface)] text-[var(--ink)] border border-[var(--line)] space-y-2.5 text-start leading-7">
                         {/* Grounded in GP Scope Database Indicator Badge */}
                         {msg.groundedInDb && (
                           <div className="flex flex-wrap items-center gap-1.5 pb-1.5 border-b border-[var(--line)]">
