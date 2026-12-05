@@ -1,5 +1,5 @@
 // Subscription store on Upstash Redis (Vercel Marketplace), via its REST API. No extra dependency.
-import { env } from './http';
+import { env } from './http.js';
 
 export interface PushPrefs {
   daily: boolean;

@@ -1,6 +1,6 @@
 // Fixed-window rate limit. Uses Upstash Redis when configured (shared across instances),
 // otherwise falls back to per-instance memory (best effort).
-import { env } from './http';
+import { env } from './http.js';
 
 const mem = new Map<string, { n: number; reset: number }>();
 
