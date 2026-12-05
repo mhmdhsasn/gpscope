@@ -533,7 +533,7 @@ export const UI_STRINGS = {
     },
     inputPlaceholder: {
       en: 'SCOPE ANYTHING',
-      ar: 'SCOPE ANYTHING',
+      ar: 'اسأل عن أي حاجة',
     },
     sendAriaLabel: {
       en: 'Send clinical question',
