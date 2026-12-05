@@ -452,6 +452,27 @@ const GPScopeShell: React.FC = () => {
     );
   }, [activeSectionId]);
 
+  // A tapped "shift trap" notification opens the app at /?open=shift-trap.
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('open') === 'shift-trap') {
+      params.delete('open');
+      const qs = params.toString();
+      window.history.replaceState(
+        window.history.state,
+        '',
+        window.location.pathname + (qs ? `?${qs}` : '') + window.location.hash
+      );
+      pushNav((curr) => ({
+        ...curr,
+        isShiftTrapOpen: true,
+        isNotificationsOpen: false,
+        isAiChatOpen: false,
+      }));
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   // Render centered brand splash while offline IndexedDB hydrates or during initial splash sequence
   if (showSplash || bookmarks === undefined) {
     return <BrandSplashScreen />;
@@ -611,22 +632,6 @@ const GPScopeShell: React.FC = () => {
       isAiChatOpen: false,
     }));
   };
-
-  // A tapped "shift trap" notification opens the app at /?open=shift-trap.
-  useEffect(() => {
-    const params = new URLSearchParams(window.location.search);
-    if (params.get('open') === 'shift-trap') {
-      params.delete('open');
-      const qs = params.toString();
-      window.history.replaceState(
-        window.history.state,
-        '',
-        window.location.pathname + (qs ? `?${qs}` : '') + window.location.hash
-      );
-      handleOpenShiftTrap();
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
 
   const handleCloseShiftTrap = () => {
     stepBack((curr) => ({
