@@ -134,11 +134,56 @@ function renderInlineSegments(text: string): React.ReactNode {
 /**
  * Structured, XSS-safe clinical Markdown-lite renderer for assistant replies.
  */
+/**
+ * The model closes every reply with a clinical-reference note (and a rule above
+ * it). The screen no longer shows that note, so drop a trailing rule plus a
+ * trailing disclaimer paragraph before rendering. Nothing else is touched.
+ */
+function stripTrailingDisclaimer(content: string): string {
+  const lines = content.replace(/\r\n/g, '\n').split('\n');
+  const isBlank = (line: string) => !line.trim();
+  const isRule = (line: string) => /^([-*_])\s*\1\s*\1[-*_\s]*$/.test(line.trim());
+  const dropTrailingBlanks = () => {
+    while (lines.length > 0 && isBlank(lines[lines.length - 1])) lines.pop();
+  };
+  const dropTrailingParagraph = () => {
+    while (lines.length > 0 && !isBlank(lines[lines.length - 1])) lines.pop();
+  };
+  const lastParagraph = () => {
+    let start = lines.length;
+    while (start > 0 && !isBlank(lines[start - 1])) start -= 1;
+    return lines.slice(start).join(' ');
+  };
+
+  const disclaimerPattern =
+    /(ملاحظة|تنبيه|إخلاء مسؤولية|هذا الرد|هذه المعلومات|هذا المحتوى|أداة مرجعية|أداة إرشادية|لا يغني|لا تُغني|لا يعوّض|لا يعوض|التقييم السريري|الفحص السريري)|(disclaimer|clinical judgment|reference aid|does not replace|not a substitute|always consult)/i;
+
+  dropTrailingBlanks();
+  if (lines.length > 0 && isRule(lines[lines.length - 1])) {
+    lines.pop();
+    dropTrailingBlanks();
+  }
+  if (lines.length > 0) {
+    const paragraph = lastParagraph();
+    if (paragraph.length <= 400 && disclaimerPattern.test(paragraph.replace(/[*_`]/g, ''))) {
+      dropTrailingParagraph();
+      dropTrailingBlanks();
+      if (lines.length > 0 && isRule(lines[lines.length - 1])) {
+        lines.pop();
+        dropTrailingBlanks();
+      }
+    }
+  }
+
+  const stripped = lines.join('\n').trimEnd();
+  return stripped || content;
+}
+
 function renderAssistantContent(
   content: string,
   dir: 'rtl' | 'ltr'
 ): React.ReactNode {
-  const lines = content.split('\n');
+  const lines = stripTrailingDisclaimer(content).split('\n');
   const elements: React.ReactNode[] = [];
   let listItems: Array<{ ordered: boolean; text: string }> = [];
 
@@ -634,7 +679,7 @@ export const AiChatWidget: React.FC<AiChatWidgetProps> = ({
                 >
                   {t(UI_STRINGS.aiChat.modalTitle)}
                 </h2>
-                <p className="text-[11px] text-white/80 leading-tight truncate">
+                <p className="text-[11px] text-white/80 leading-[1.25]">
                   {t(UI_STRINGS.aiChat.modalSubtitle)}
                 </p>
               </div>
