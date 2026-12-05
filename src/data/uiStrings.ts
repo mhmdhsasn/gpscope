@@ -472,7 +472,7 @@ export const UI_STRINGS = {
       ar: 'AI SCOPE',
     },
     modalSubtitle: {
-      en: 'Clinical Reference Aid',
+      en: 'AI Scope can make mistakes',
       ar: 'مساعد مرجعي سريري',
     },
     disclaimer: {
