@@ -49,6 +49,12 @@ function directionFor(text: string): 'rtl' | 'ltr' {
 }
 const MAX_STORED_MESSAGES = 30;
 
+/** Floating window geometry, in CSS pixels. */
+const WINDOW_EDGE_GAP = 8;
+const WINDOW_MIN_HEIGHT = 240;
+const WINDOW_MIN_HEIGHT_FLOOR = 120;
+const WINDOW_TOP_RATIO = 0.14;
+
 function loadStoredMessages(): StoredChatMessage[] {
   if (typeof window === 'undefined') return [];
   try {
@@ -266,12 +272,17 @@ export const AiChatWidget: React.FC<AiChatWidgetProps> = ({
   const [copiedId, setCopiedId] = useState<string | null>(null);
 
   const scrollContainerRef = useRef<HTMLDivElement | null>(null);
+  const hasConversationRef = useRef(false);
   const textareaRef = useRef<HTMLTextAreaElement | null>(null);
   const abortControllerRef = useRef<AbortController | null>(null);
 
   useEffect(() => {
     saveStoredMessages(messages);
   }, [messages]);
+
+  useEffect(() => {
+    hasConversationRef.current = messages.length > 0 || isLoading || Boolean(errorMessage);
+  }, [messages, isLoading, errorMessage]);
 
   useEffect(() => {
     const handleOnline = () => {
@@ -301,18 +312,32 @@ export const AiChatWidget: React.FC<AiChatWidgetProps> = ({
     return () => document.removeEventListener('keydown', handleKeyDown);
   }, [isOpen, closeChat]);
 
-  // Keep the floating window sized to the visual viewport so the composer stays
-  // visible above the on-screen keyboard instead of being covered by it.
+  // Size the floating window from the visual viewport, which is what actually
+  // shrinks when the on-screen keyboard opens. `bottom` is measured from the
+  // layout viewport, which the keyboard does not resize, so the window's top and
+  // height are computed in pixels from the visible area instead: the top edge
+  // stays put and the bottom edge lands just above the keyboard.
   useEffect(() => {
     if (!isOpen || typeof window === 'undefined') return;
     const vv = window.visualViewport;
     const root = document.documentElement;
+
     const sync = () => {
-      const height = vv?.height ?? window.innerHeight;
-      const offsetTop = vv?.offsetTop ?? 0;
-      root.style.setProperty('--gp-ai-vvh', `${Math.round(height)}px`);
-      root.style.setProperty('--gp-ai-vv-top', `${Math.round(offsetTop)}px`);
+      const layoutHeight = window.innerHeight;
+      const visibleHeight = vv ? vv.height : layoutHeight;
+      const visibleTop = vv ? vv.offsetTop : 0;
+      const topGap = Math.min(
+        Math.max(WINDOW_EDGE_GAP, Math.round(layoutHeight * WINDOW_TOP_RATIO)),
+        Math.max(WINDOW_EDGE_GAP, Math.round(visibleHeight - WINDOW_MIN_HEIGHT))
+      );
+      const height = Math.max(
+        WINDOW_MIN_HEIGHT_FLOOR,
+        Math.round(visibleHeight - topGap - WINDOW_EDGE_GAP)
+      );
+      root.style.setProperty('--gp-ai-top', `${Math.round(visibleTop + topGap)}px`);
+      root.style.setProperty('--gp-ai-height', `${height}px`);
     };
+
     sync();
     vv?.addEventListener('resize', sync);
     vv?.addEventListener('scroll', sync);
@@ -321,8 +346,26 @@ export const AiChatWidget: React.FC<AiChatWidgetProps> = ({
       vv?.removeEventListener('resize', sync);
       vv?.removeEventListener('scroll', sync);
       window.removeEventListener('resize', sync);
-      root.style.removeProperty('--gp-ai-vvh');
-      root.style.removeProperty('--gp-ai-vv-top');
+      root.style.removeProperty('--gp-ai-top');
+      root.style.removeProperty('--gp-ai-height');
+    };
+  }, [isOpen]);
+
+  // After the window resizes (keyboard opening or closing) keep the newest turn
+  // sitting right above the composer.
+  useEffect(() => {
+    if (!isOpen || typeof window === 'undefined') return;
+    const vv = window.visualViewport;
+    const stickToNewest = () => {
+      if (!hasConversationRef.current) return;
+      const container = scrollContainerRef.current;
+      if (container) container.scrollTop = container.scrollHeight;
+    };
+    vv?.addEventListener('resize', stickToNewest);
+    window.addEventListener('resize', stickToNewest);
+    return () => {
+      vv?.removeEventListener('resize', stickToNewest);
+      window.removeEventListener('resize', stickToNewest);
     };
   }, [isOpen]);
 
@@ -573,9 +616,8 @@ export const AiChatWidget: React.FC<AiChatWidgetProps> = ({
             aria-labelledby="gp-scope-ai-chat-title"
             className="fixed inset-x-2.5 z-50 flex flex-col overflow-hidden rounded-[26px] bg-[var(--bg)] text-[var(--ink)] shadow-[0_24px_64px_-12px_rgba(0,0,0,0.5)] ring-1 ring-black/10"
             style={{
-              bottom: 'calc(var(--gp-ai-vv-top, 0px) + 8px)',
-              height: 'calc(var(--gp-ai-vvh, 100dvh) * 0.86)',
-              maxHeight: 'calc(var(--gp-ai-vvh, 100dvh) - 16px)',
+              top: 'var(--gp-ai-top, 14vh)',
+              height: 'var(--gp-ai-height, 86dvh)',
             }}
           >
           {/* Header */}
