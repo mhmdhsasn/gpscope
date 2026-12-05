@@ -53,6 +53,40 @@ export const UI_STRINGS = {
       ar: 'إغلاق الإشعارات',
     },
   },
+  push: {
+    heading: { en: 'Notifications', ar: 'التنبيهات' },
+    help: {
+      en: 'Get the daily shift trap and important updates on this device.',
+      ar: 'استقبل فخ الشيفت اليومي والتحديثات المهمة على جهازك.',
+    },
+    enableBtn: { en: 'Turn on notifications', ar: 'تفعيل التنبيهات' },
+    disableBtn: { en: 'Turn off notifications', ar: 'إيقاف التنبيهات' },
+    dailyLabel: { en: 'Daily shift trap', ar: 'فخ الشيفت اليومي' },
+    updatesLabel: { en: 'Updates and corrections', ar: 'التحديثات والتصحيحات' },
+    deniedHelp: {
+      en: 'Notifications are blocked. Allow them from your phone or browser settings for this app.',
+      ar: 'التنبيهات محظورة. اسمح بيها من إعدادات الموبايل أو المتصفح لهذا التطبيق.',
+    },
+    iosHelp: {
+      en: 'On iPhone: tap Share, then "Add to Home Screen", open GP Scope from the home screen, then turn notifications on.',
+      ar: 'على الآيفون: اضغط مشاركة ثم «إضافة إلى الشاشة الرئيسية»، افتح التطبيق من الشاشة الرئيسية، وبعدها فعّل التنبيهات.',
+    },
+    unsupportedHelp: {
+      en: 'This browser does not support notifications.',
+      ar: 'المتصفح ده مش بيدعم التنبيهات.',
+    },
+    error: {
+      en: 'Could not complete setup. Check your connection and try again.',
+      ar: 'ماكملش الإعداد. اتأكد من الإنترنت وجرب تاني.',
+    },
+    activeLabel: { en: 'Notifications are on', ar: 'التنبيهات شغالة' },
+    bannerTitle: { en: 'Turn on notifications?', ar: 'تفعّل التنبيهات؟' },
+    bannerBody: {
+      en: 'Daily shift trap and important updates.',
+      ar: 'فخ الشيفت اليومي والتحديثات المهمة.',
+    },
+    bannerDismiss: { en: 'Dismiss', ar: 'إغلاق' },
+  },
   installBanner: {
     title: {
       en: 'Install GP Scope',
